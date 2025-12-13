@@ -1,0 +1,322 @@
+{
+    "id": "67459117875ee3e1ea328da9",
+    "reportType": "HYPERLOCAL_DASHBOARD_SEGMENT_CONFIGURATION",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": false,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        // General 
+        "partner_id": {
+            "key": "partner_id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "partner_name",
+            "selector": "hyperlocal_entity_metadata.partner_name",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "os_client_id",
+            "selector": "hyperlocal_entity_metadata.client_id",
+            "type": "STRING"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "hyperlocal_entity_metadata.zone",
+            "type": "STRING"
+        },
+        "region": {
+            "key": "region",
+            "selector": "hyperlocal_entity_metadata.region",
+            "type": "STRING"
+        },
+        "state": {
+            "key": "state",
+            "selector": "hyperlocal_entity_metadata.state",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "city",
+            "selector": "hyperlocal_entity_metadata.city",
+            "type": "STRING"
+        },
+        "city_tier": {
+            "key": "city_tier",
+            "selector": "hyperlocal_entity_metadata.city_tier",
+            "type": "STRING"
+        },
+        "status": {
+            "key": "status",
+            "selector": "hyperlocal_entity_metadata.status"
+        },
+        "retainer_status": {
+            "key": "retainer_status",
+            "selector": "hyperlocal_entity_metadata.retainer_status"
+        },
+        // Targeting 
+        "targeting_type": {
+            "key": "targeting_type",
+            "selector": "hyperlocal_entity_metadata.targeting_type",
+            "type": "STRING"
+        },
+        "estimated_reach_bucket": {
+            "key": "estimated_reach_bucket",
+            "selector": "hyperlocal_entity_metadata.estimated_reach_bucket",
+            "type": "STRING"
+        },
+        "estimated_reach": {
+            "key": "estimated_reach",
+            "selector": "hyperlocal_entity_metadata.estimated_reach",
+            "type": "NUMBER"
+        },
+        // Wallet
+        "remaining_wallet_balance": {
+            "key": "remaining_wallet_balance",
+            "selector": "hyperlocal_entity_metadata.remaining_wallet_balance",
+            "type": "NUMBER"
+        },
+        "lifetime_topup_amount": {
+            "key": "lifetime_topup_amount",
+            "selector": "hyperlocal_entity_metadata.lifetime_topup_amount",
+            "type": "NUMBER"
+        },
+        "lifetime_spend_amount": {
+            "key": "lifetime_spend_amount",
+            "selector": "hyperlocal_entity_metadata.lifetime_spend_amount",
+            "type": "NUMBER"
+        },
+        "recent_incentive_value": {
+            "key": "recent_incentive_value",
+            "selector": "hyperlocal_entity_metadata.recent_incentive_value",
+            "type": "NUMBER"
+        },
+        "recent_topup_value": {
+            "key": "recent_topup_value",
+            "selector": "hyperlocal_entity_metadata.recent_topup_value",
+            "type": "NUMBER"
+        },
+        // Performance
+        "mtd_spend": {
+            "key": "mtd_spend",
+            "selector": "hyperlocal_entity_metadata.mtd_spend",
+            "type": "NUMBER"
+        },
+        "ytd_spend": {
+            "key": "ytd_spend",
+            "selector": "hyperlocal_entity_metadata.ytd_spend",
+            "type": "NUMBER"
+        },
+        "last_15_days_cost": {
+            "key": "last_15_days_cost",
+            "selector": "hyperlocal_entity_metadata.last_15_days_cost",
+            "type": "NUMBER"
+        },
+        "last_15_days_paid_leads": {
+            "key": "last_15_days_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_15_days_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_15_days_facebook_spend": {
+            "key": "last_15_days_facebook_spend",
+            "selector": "hyperlocal_entity_metadata.last_15_days_facebook_cost",
+            "type": "NUMBER"
+        },
+        "last_15_days_facebook_paid_leads": {
+            "key": "last_15_days_facebook_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_15_days_facebook_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_15_days_google_spend": {
+            "key": "last_15_days_google_spend",
+            "selector": "hyperlocal_entity_metadata.last_15_days_google_cost",
+            "type": "NUMBER"
+        },
+        "last_15_days_google_paid_leads": {
+            "key": "last_15_days_google_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_15_days_google_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_30_days_cost": {
+            "key": "last_30_days_cost",
+            "selector": "hyperlocal_entity_metadata.last_30_days_cost",
+            "type": "NUMBER"
+        },
+        "last_30_days_paid_leads": {
+            "key": "last_30_days_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_30_days_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_30_days_facebook_spend": {
+            "key": "last_30_days_facebook_spend",
+            "selector": "hyperlocal_entity_metadata.last_30_days_facebook_cost",
+            "type": "NUMBER"
+        },
+        "last_30_days_facebook_paid_leads": {
+            "key": "last_30_days_facebook_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_30_days_facebook_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_30_days_google_spend": {
+            "key": "last_30_days_google_spend",
+            "selector": "hyperlocal_entity_metadata.last_30_days_google_cost",
+            "type": "NUMBER"
+        },
+        "last_30_days_google_paid_leads": {
+            "key": "last_30_days_google_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_30_days_google_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_7_days_cost": {
+            "key": "last_7_days_cost",
+            "selector": "hyperlocal_entity_metadata.last_7_days_cost",
+            "type": "NUMBER"
+        },
+        "last_7_days_paid_leads": {
+            "key": "last_7_days_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_7_days_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_7_days_facebook_spend": {
+            "key": "last_7_days_facebook_spend",
+            "selector": "hyperlocal_entity_metadata.last_7_days_facebook_cost",
+            "type": "NUMBER"
+        },
+        "last_7_days_facebook_paid_leads": {
+            "key": "last_7_days_facebook_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_7_days_facebook_paid_leads",
+            "type": "NUMBER"
+        },
+        "last_7_days_google_spend": {
+            "key": "last_7_days_google_spend",
+            "selector": "hyperlocal_entity_metadata.last_7_days_google_cost",
+            "type": "NUMBER"
+        },
+        "last_7_days_google_paid_leads" : {
+            "key": "last_7_days_google_paid_leads",
+            "selector": "hyperlocal_entity_metadata.last_7_days_google_paid_leads",
+            "type": "NUMBER"
+        },
+        "yesterday_spend": {
+            "key": "yesterday_spend",
+            "selector": "hyperlocal_entity_metadata.yesterday_cost",
+            "type": "NUMBER"
+        },
+        "yesterday_paid_leads": {
+            "key": "yesterday_paid_leads",
+            "selector": "hyperlocal_entity_metadata.yesterday_paid_leads",
+            "type": "NUMBER"
+        },
+        "yesterday_facebook_spend": {
+            "key": "yesterday_facebook_spend",
+            "selector": "hyperlocal_entity_metadata.yesterday_facebook_cost",
+            "type": "NUMBER"
+        },
+        "yesterday_facebook_paid_leads": {
+            "key": "yesterday_facebook_paid_leads",
+            "selector": "hyperlocal_entity_metadata.yesterday_facebook_paid_leads",
+            "type": "NUMBER"
+        },
+        "yesterday_google_spend": {
+            "key": "yesterday_google_spend",
+            "selector": "hyperlocal_entity_metadata.yesterday_google_cost",
+            "type": "NUMBER"
+        },
+        "yesterday_google_paid_leads": {
+            "key": "yesterday_google_paid_leads",
+            "selector": "hyperlocal_entity_metadata.yesterday_google_paid_leads",
+            "type": "NUMBER"
+        },
+        // Marketing Campaigns
+        "total_marketing_campaigns": {
+            "key": "total_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.total_marketing_campaigns",
+            "type": "NUMBER"
+        },
+        "total_facebook_marketing_campaigns": {
+            "key": "total_facebook_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.total_facebook_marketing_campaigns",
+            "type": "NUMBER"
+        },
+        "total_google_marketing_campaigns": {
+            "key": "total_google_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.total_google_marketing_campaigns",
+            "type": "NUMBER"
+        },
+        "active_marketing_campaigns": {
+            "key": "active_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.active_marketing_campaigns",
+            "type": "NUMBER"
+        },
+        "active_facebook_marketing_campaigns": {
+            "key": "active_facebook_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.active_facebook_marketing_campaigns",
+            "type": "NUMBER"
+        },
+        "active_google_marketing_campaigns": {
+            "key": "active_google_marketing_campaigns",
+            "selector": "hyperlocal_entity_metadata.active_google_marketing_campaigns",
+            "type": "NUMBER"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "eligiblePartnerCount": {
+            "key": "eligiblePartnerCount",
+            "selector": "COUNT(DISTINCT hyperlocal_entity_metadata.client_id)",
+            "type": "STRING"
+        },
+        "clients": {
+            "key": "clients",
+            "selector": "COUNT(DISTINCT hyperlocal_entity_metadata.client_id)",
+            "type": "STRING"
+        }
+    },
+    "groupedMetrics": {
+        "eligiblePartnerCount": {
+            "key": "eligiblePartnerCount",
+            "selector": "COUNT(DISTINCT hyperlocal_entity_metadata.client_id)",
+            "type": "STRING"
+        },
+        "clients": {
+            "key": "clients",
+            "selector": "COUNT(DISTINCT hyperlocal_entity_metadata.client_id)",
+            "type": "STRING"
+        }
+    },
+    "merchantMetrics": {
+        "city": {
+            "key": "mcity",
+            "selector": "hyperlocal_entity_metadata.city",
+            "type": "STRING"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Partner Details",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata WHERE user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND __SEGMENT_FILTER__ AND __FILTER__ AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` hyperlocal_entity_metadata WHERE user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND __SEGMENT_FILTER__ AND __FILTER__ AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id;"
+    },
+    "application": "irisTestApplication"
+}

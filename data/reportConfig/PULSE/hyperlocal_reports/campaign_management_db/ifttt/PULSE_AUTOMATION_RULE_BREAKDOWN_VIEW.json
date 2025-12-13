@@ -1,0 +1,117 @@
+{
+    "reportType": "PULSE_AUTOMATION_RULE_BREAKDOWN_VIEW",
+    "id": "67989ee41f50f575e4149eec",
+    "source": "GOOGLE_BIG_QUERY",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "attributes": {
+        "os_client_id": {
+            "key": "client_id",
+            "selector": "sku_data.os_client_id"
+        },
+        "partner_id": {
+            "key": "partner_id",
+            "selector": "sku_data.partner_id"
+        },
+        "partner_name": {
+            "key": "partner_name",
+            "selector": "sku_data.partner_name"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "sku_data.zone"
+        },
+        "region": {
+            "key": "region",
+            "selector": "sku_data.region"
+        },
+        "state": {
+            "key": "state",
+            "selector": "sku_data.state"
+        },
+        "city": {
+            "key": "city",
+            "selector": "sku_data.city"
+        },
+        "channel": {
+            "key": "channel",
+            "selector": "sku_data.channel"
+        },
+        "sku": {
+            "key": "sku",
+            "selector": "sku_data.sku"
+        },
+        "base_sku_id": {
+            "key": "base_sku_id",
+            "selector": "sku_data.base_sku_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "HYPERLOCAL_GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spends": {
+            "key": "spends",
+            "selector": "SUM(sku_data.spends)"
+        },
+        "paid_leads": {
+            "key": "paid_leads",
+            "selector": "SUM(sku_data.paid_leads)"
+        },
+        "lead_threshold": {
+            "key": "lead_threshold",
+            "selector": "SUM(sku_data.lead_threshold)"
+        },
+        "spend_threshold": {
+            "key": "spend_threshold",
+            "selector": "SUM(sku_data.spend_threshold)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "spends": {
+            "key": "spends",
+            "selector": "SUM(sku_data.spends)"
+        },
+        "paid_leads": {
+            "key": "paid_leads",
+            "selector": "SUM(sku_data.paid_leads)"
+        },
+        "lead_threshold": {
+            "key": "lead_threshold",
+            "selector": "SUM(sku_data.lead_threshold)"
+        },
+        "spend_threshold": {
+            "key": "spend_threshold",
+            "selector": "SUM(sku_data.spend_threshold)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Bulk Rule Creation Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 90
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT hyperlocal_entity_metadata.agency_id AS agency_id, hyperlocal_entity_metadata.zone AS zone, hyperlocal_entity_metadata.region AS region, hyperlocal_entity_metadata.state AS state, hyperlocal_entity_metadata.city AS city, hyperlocal_entity_metadata.partner_id AS partner_id, hyperlocal_entity_metadata.client_id AS os_client_id, hyperlocal_entity_metadata.partner_name AS partner_name, COALESCE( COALESCE( hyperlocal_merchandise_product_dimensions.product_name, INITCAP ( REPLACE ( hyperlocal_ad_creative_performance_facts.base_sku_id, '_', ' ' ) ) ), 'NA' ) AS sku, LOWER(COALESCE(hyperlocal_merchandise_product_dimensions.base_sku_id, hyperlocal_ad_creative_performance_facts.base_sku_id)) AS base_sku_id, channel_table.channel AS channel, SUM( CASE WHEN channel_table.channel = hyperlocal_ad_creative_performance_facts.vendor THEN COALESCE(hyperlocal_ad_creative_performance_facts.cost, 0) ELSE 0 END ) AS spends, SUM( CASE WHEN channel_table.channel = hyperlocal_ad_creative_performance_facts.vendor THEN COALESCE( hyperlocal_ad_creative_performance_facts.leads_generated, 0 ) ELSE 0 END ) AS paid_leads, NULL AS lead_threshold, NULL AS spend_threshold FROM `prj-onlinesales-prod-01.reporting.hyperlocal_ad_creative_performance_facts` AS hyperlocal_ad_creative_performance_facts RIGHT JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_merchandise_product_dimensions` AS hyperlocal_merchandise_product_dimensions ON ( hyperlocal_merchandise_product_dimensions.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = hyperlocal_ad_creative_performance_facts.client_id AND LOWER( hyperlocal_merchandise_product_dimensions.base_sku_id ) = LOWER( hyperlocal_ad_creative_performance_facts.base_sku_id ) AND hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) RIGHT JOIN `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping ON ( hyperlocal_merchandise_product_dimensions.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = user_agency_client_mapping.client_id AND hyperlocal_merchandise_product_dimensions.availability = 'in stock' ) INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' ) CROSS JOIN ( SELECT 'google' AS channel UNION ALL SELECT 'facebook' AS channel ) AS channel_table WHERE hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' AND __SEGMENT_FILTER__ GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ) sku_data WHERE sku_data.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT hyperlocal_entity_metadata.agency_id AS agency_id, hyperlocal_entity_metadata.zone AS zone, hyperlocal_entity_metadata.region AS region, hyperlocal_entity_metadata.state AS state, hyperlocal_entity_metadata.city AS city, hyperlocal_entity_metadata.partner_id AS partner_id, hyperlocal_entity_metadata.client_id AS os_client_id, hyperlocal_entity_metadata.partner_name AS partner_name, COALESCE( COALESCE( hyperlocal_merchandise_product_dimensions.product_name, INITCAP ( REPLACE ( hyperlocal_ad_creative_performance_facts.base_sku_id, '_', ' ' ) ) ), 'NA' ) AS sku, LOWER(COALESCE(hyperlocal_merchandise_product_dimensions.base_sku_id, hyperlocal_ad_creative_performance_facts.base_sku_id)) AS base_sku_id, channel_table.channel AS channel, SUM( CASE WHEN channel_table.channel = hyperlocal_ad_creative_performance_facts.vendor THEN COALESCE(hyperlocal_ad_creative_performance_facts.cost, 0) ELSE 0 END ) AS spends, SUM( CASE WHEN channel_table.channel = hyperlocal_ad_creative_performance_facts.vendor THEN COALESCE( hyperlocal_ad_creative_performance_facts.leads_generated, 0 ) ELSE 0 END ) AS paid_leads, NULL AS lead_threshold, NULL AS spend_threshold FROM `prj-onlinesales-prod-01.reporting.hyperlocal_ad_creative_performance_facts` AS hyperlocal_ad_creative_performance_facts RIGHT JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_merchandise_product_dimensions` AS hyperlocal_merchandise_product_dimensions ON ( hyperlocal_merchandise_product_dimensions.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = hyperlocal_ad_creative_performance_facts.client_id AND LOWER( hyperlocal_merchandise_product_dimensions.base_sku_id ) = LOWER( hyperlocal_ad_creative_performance_facts.base_sku_id ) AND hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) RIGHT JOIN `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping ON ( hyperlocal_merchandise_product_dimensions.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = user_agency_client_mapping.client_id AND hyperlocal_merchandise_product_dimensions.availability = 'in stock' ) INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' ) CROSS JOIN ( SELECT 'google' AS channel UNION ALL SELECT 'facebook' AS channel ) AS channel_table WHERE hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' AND __SEGMENT_FILTER__ GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ) sku_data WHERE sku_data.agency_id = '__AGENCY_ID__' AND __FILTER__;"
+    },
+    "application": "kamService"
+}

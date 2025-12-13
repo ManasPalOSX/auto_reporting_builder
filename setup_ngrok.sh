@@ -1,0 +1,32 @@
+#!/bin/bash
+
+echo "========================================="
+echo "Campaign Analytics API - Public URL Setup"
+echo "========================================="
+echo ""
+echo "Your FastAPI server is running at: http://localhost:8000"
+echo ""
+echo "To expose it publicly with ngrok:"
+echo ""
+echo "1. Sign up for a free ngrok account:"
+echo "   https://dashboard.ngrok.com/signup"
+echo ""
+echo "2. Get your authtoken from:"
+echo "   https://dashboard.ngrok.com/get-started/your-authtoken"
+echo ""
+echo "3. Configure ngrok with your token:"
+echo "   ngrok config add-authtoken YOUR_AUTH_TOKEN"
+echo ""
+echo "4. Start the tunnel:"
+echo "   ngrok http 8000"
+echo ""
+echo "========================================="
+echo "API Endpoints:"
+echo "POST /query - Send queries to the campaign analytics agent"
+echo "  Request body: {\"query\": \"...\", \"agencyId\": \"...\", \"userId\": \"...\"}"
+echo ""
+echo "Example curl command (replace YOUR_NGROK_URL):"
+echo 'curl -X POST "YOUR_NGROK_URL/query" \'
+echo '  -H "Content-Type: application/json" \'
+echo '  -d "{\"query\": \"Show top performing campaigns\", \"agencyId\": \"444\", \"userId\": \"user123\"}"'
+echo "========================================="

@@ -1,0 +1,677 @@
+{
+    "reportType": "OS_REPORTING_TVING_OMS_RIBBON_CLIENT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "ROUND(SUM(program_data.spend))"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "ROUND(SUM(program_data.spend_prev))"
+        },
+        "spend_change": {
+            "key": "spend_change",
+            "selector": "ROUND(SUM(program_data.spend) - SUM(program_data.spend_prev))"
+        },
+        "spend_perc": {
+            "key": "spend_perc",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE((SUM(program_data.spend) - SUM(program_data.spend_prev)) * 100, SUM(program_data.spend)), 0))"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(program_data.impressions)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "SUM(program_data.impressions_prev)"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "SUM(program_data.impressions) - SUM(program_data.impressions_prev)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.impressions) - SUM(program_data.impressions_prev)) * 100, SUM(program_data.impressions)), 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(program_data.clicks)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "SUM(program_data.clicks_prev)"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "SUM(program_data.clicks) - SUM(program_data.clicks_prev)"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.clicks) - SUM(program_data.clicks_prev)) * 100, SUM(program_data.clicks)), 0)"
+        },
+        "revenue": {
+            "key": "revenue",
+            "selector": "SUM(program_data.revenue)"
+        },
+        "revenue_prev": {
+            "key": "revenue_prev",
+            "selector": "SUM(program_data.revenue_prev)"
+        },
+        "revenue_change": {
+            "key": "revenue_change",
+            "selector": "SUM(program_data.revenue) - SUM(program_data.revenue_prev)"
+        },
+        "revenue_perc": {
+            "key": "revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.revenue) - SUM(program_data.revenue_prev)) * 100, SUM(program_data.revenue)), 0)"
+        },
+        "conversions": {
+            "key": "conversions",
+            "selector": "SUM(program_data.conversions)"
+        },
+        "conversions_prev": {
+            "key": "conversions_prev",
+            "selector": "SUM(program_data.conversions_prev)"
+        },
+        "conversions_change": {
+            "key": "conversions_change",
+            "selector": "SUM(program_data.conversions) - SUM(program_data.conversions_prev)"
+        },
+        "conversions_perc": {
+            "key": "conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.conversions) - SUM(program_data.conversions_prev)) * 100, SUM(program_data.conversions)), 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.clicks) * 100, SUM(program_data.impressions)), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.clicks_prev) * 100, SUM(program_data.impressions_prev)), 0)"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.clicks), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.clicks_prev), SUM(program_data.impressions_prev)), 0)) * 100"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.clicks), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.clicks_prev), SUM(program_data.impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.clicks), SUM(program_data.impressions)), 0)), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend) * 1000, SUM(program_data.impressions)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev) * 1000, SUM(program_data.impressions_prev)), 0)"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.impressions_prev)), 0)) * 1000"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.impressions)), 0)), 0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.clicks)), 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.clicks_prev)), 0)"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.clicks_prev)), 0)"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.clicks_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.clicks)), 0)), 0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.revenue), SUM(program_data.spend)), 0)"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.revenue_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "roi_change": {
+            "key": "roi_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.revenue), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.revenue_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "roi_perc": {
+            "key": "roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.revenue), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.revenue_prev), SUM(program_data.spend_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.revenue), SUM(program_data.spend)), 0)), 0)"
+        },
+        "display_spend": {
+            "key": "display_spend",
+            "selector": "ROUND(SUM(program_data.display_spend))"
+        },
+        "display_spend_prev": {
+            "key": "display_spend_prev",
+            "selector": "ROUND(SUM(program_data.display_spend_prev))"
+        },
+        "display_spend_change": {
+            "key": "display_spend_change",
+            "selector": "ROUND(SUM(program_data.display_spend) - SUM(program_data.display_spend_prev))"
+        },
+        "display_spend_perc": {
+            "key": "display_spend_perc",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE((SUM(program_data.display_spend) - SUM(program_data.display_spend_prev)) * 100, SUM(program_data.display_spend)), 0))"
+        },
+        "display_impressions": {
+            "key": "display_impressions",
+            "selector": "SUM(program_data.display_impressions)"
+        },
+        "display_impressions_prev": {
+            "key": "display_impressions_prev",
+            "selector": "SUM(program_data.display_impressions_prev)"
+        },
+        "display_impressions_change": {
+            "key": "display_impressions_change",
+            "selector": "SUM(program_data.display_impressions) - SUM(program_data.display_impressions_prev)"
+        },
+        "display_impressions_perc": {
+            "key": "display_impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.display_impressions) - SUM(program_data.display_impressions_prev)) * 100, SUM(program_data.display_impressions)), 0)"
+        },
+        "display_clicks": {
+            "key": "display_clicks",
+            "selector": "SUM(program_data.display_clicks)"
+        },
+        "display_clicks_prev": {
+            "key": "display_clicks_prev",
+            "selector": "SUM(program_data.display_clicks_prev)"
+        },
+        "display_clicks_change": {
+            "key": "display_clicks_change",
+            "selector": "SUM(program_data.display_clicks) - SUM(program_data.display_clicks_prev)"
+        },
+        "display_clicks_perc": {
+            "key": "display_clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.display_clicks) - SUM(program_data.display_clicks_prev)) * 100, SUM(program_data.display_clicks)), 0)"
+        },
+        "display_revenue": {
+            "key": "display_revenue",
+            "selector": "SUM(program_data.display_revenue)"
+        },
+        "display_revenue_prev": {
+            "key": "display_revenue_prev",
+            "selector": "SUM(program_data.display_revenue_prev)"
+        },
+        "display_revenue_change": {
+            "key": "display_revenue_change",
+            "selector": "SUM(program_data.display_revenue) - SUM(program_data.display_revenue_prev)"
+        },
+        "display_revenue_perc": {
+            "key": "display_revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.display_revenue) - SUM(program_data.display_revenue_prev)) * 100, SUM(program_data.display_revenue)), 0)"
+        },
+        "display_conversions": {
+            "key": "display_conversions",
+            "selector": "SUM(program_data.display_conversions)"
+        },
+        "display_conversions_prev": {
+            "key": "display_conversions_prev",
+            "selector": "SUM(program_data.display_conversions_prev)"
+        },
+        "display_conversions_change": {
+            "key": "display_conversions_change",
+            "selector": "SUM(program_data.display_conversions) - SUM(program_data.display_conversions_prev)"
+        },
+        "display_conversions_perc": {
+            "key": "display_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.display_conversions) - SUM(program_data.display_conversions_prev)) * 100, SUM(program_data.display_conversions)), 0)"
+        },
+        "companion_banner_clicks": {
+            "key": "companion_banner_clicks",
+            "selector": "SUM(program_data.companion_banner_clicks)"
+        },
+        "companion_banner_clicks_prev": {
+            "key": "companion_banner_clicks_prev",
+            "selector": "SUM(program_data.companion_banner_clicks_prev)"
+        },
+        "companion_banner_clicks_change": {
+            "key": "companion_banner_clicks_change",
+            "selector": "SUM(program_data.companion_banner_clicks) - SUM(program_data.companion_banner_clicks_prev)"
+        },
+        "companion_banner_clicks_perc": {
+            "key": "companion_banner_clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.companion_banner_clicks) - SUM(program_data.companion_banner_clicks_prev)) * 100, SUM(program_data.companion_banner_clicks)), 0)"
+        },
+        "companion_banner_impressions": {
+            "key": "companion_banner_impressions",
+            "selector": "SUM(program_data.companion_banner_impressions)"
+        },
+        "companion_banner_impressions_prev": {
+            "key": "companion_banner_impressions_prev",
+            "selector": "SUM(program_data.companion_banner_impressions_prev)"
+        },
+        "companion_banner_impressions_change": {
+            "key": "companion_banner_impressions_change",
+            "selector": "SUM(program_data.companion_banner_impressions) - SUM(program_data.companion_banner_impressions_prev)"
+        },
+        "companion_banner_impressions_perc": {
+            "key": "companion_banner_impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.companion_banner_impressions) - SUM(program_data.companion_banner_impressions_prev)) * 100, SUM(program_data.companion_banner_impressions)), 0)"
+        },
+        "display_ctr": {
+            "key": "display_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks) * 100, SUM(program_data.display_impressions)), 0)"
+        },
+        "display_ctr_prev": {
+            "key": "display_ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks_prev) * 100, SUM(program_data.display_impressions_prev)), 0)"
+        },
+        "display_ctr_change": {
+            "key": "display_ctr_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks), SUM(program_data.display_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks_prev), SUM(program_data.display_impressions_prev)), 0)) * 100"
+        },
+        "display_ctr_perc": {
+            "key": "display_ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks), SUM(program_data.display_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks_prev), SUM(program_data.display_impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.display_clicks), SUM(program_data.display_impressions)), 0)), 0)"
+        },
+        "display_cpm": {
+            "key": "display_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend) * 1000, SUM(program_data.display_impressions)), 0)"
+        },
+        "display_cpm_prev": {
+            "key": "display_cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev) * 1000, SUM(program_data.display_impressions_prev)), 0)"
+        },
+        "display_cpm_change": {
+            "key": "display_cpm_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev), SUM(program_data.display_impressions_prev)), 0)) * 1000"
+        },
+        "display_cpm_perc": {
+            "key": "display_cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev), SUM(program_data.display_impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_impressions)), 0)), 0)"
+        },
+        "display_cpc": {
+            "key": "display_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_clicks)), 0)"
+        },
+        "display_cpc_prev": {
+            "key": "display_cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev), SUM(program_data.display_clicks_prev)), 0)"
+        },
+        "display_cpc_change": {
+            "key": "display_cpc_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev), SUM(program_data.display_clicks_prev)), 0)"
+        },
+        "display_cpc_perc": {
+            "key": "display_cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend_prev), SUM(program_data.display_clicks_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.display_spend), SUM(program_data.display_clicks)), 0)), 0)"
+        },
+        "display_roi": {
+            "key": "display_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue), SUM(program_data.display_spend)), 0)"
+        },
+        "display_roi_prev": {
+            "key": "display_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue_prev), SUM(program_data.display_spend_prev)), 0)"
+        },
+        "display_roi_change": {
+            "key": "display_roi_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue), SUM(program_data.display_spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue_prev), SUM(program_data.display_spend_prev)), 0)"
+        },
+        "display_roi_perc": {
+            "key": "display_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue), SUM(program_data.display_spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue_prev), SUM(program_data.display_spend_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.display_revenue), SUM(program_data.display_spend)), 0)), 0)"
+        },
+        "video_spend": {
+            "key": "video_spend",
+            "selector": "ROUND(SUM(program_data.video_spend))"
+        },
+        "video_spend_prev": {
+            "key": "video_spend_prev",
+            "selector": "ROUND(SUM(program_data.video_spend_prev))"
+        },
+        "video_spend_change": {
+            "key": "video_spend_change",
+            "selector": "ROUND(SUM(program_data.video_spend) - SUM(program_data.video_spend_prev))"
+        },
+        "video_spend_perc": {
+            "key": "video_spend_perc",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE((SUM(program_data.video_spend) - SUM(program_data.video_spend_prev)) * 100, SUM(program_data.video_spend)), 0))"
+        },
+        "video_impressions": {
+            "key": "video_impressions",
+            "selector": "SUM(program_data.video_impressions)"
+        },
+        "video_impressions_prev": {
+            "key": "video_impressions_prev",
+            "selector": "SUM(program_data.video_impressions_prev)"
+        },
+        "video_impressions_change": {
+            "key": "video_impressions_change",
+            "selector": "SUM(program_data.video_impressions) - SUM(program_data.video_impressions_prev)"
+        },
+        "video_impressions_perc": {
+            "key": "video_impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_impressions) - SUM(program_data.video_impressions_prev)) * 100, SUM(program_data.video_impressions)), 0)"
+        },
+        "video_clicks": {
+            "key": "video_clicks",
+            "selector": "SUM(program_data.video_clicks)"
+        },
+        "video_clicks_prev": {
+            "key": "video_clicks_prev",
+            "selector": "SUM(program_data.video_clicks_prev)"
+        },
+        "video_clicks_change": {
+            "key": "video_clicks_change",
+            "selector": "SUM(program_data.video_clicks) - SUM(program_data.video_clicks_prev)"
+        },
+        "video_clicks_perc": {
+            "key": "video_clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_clicks) - SUM(program_data.video_clicks_prev)) * 100, SUM(program_data.video_clicks)), 0)"
+        },
+        "video_revenue": {
+            "key": "video_revenue",
+            "selector": "SUM(program_data.video_revenue)"
+        },
+        "video_revenue_prev": {
+            "key": "video_revenue_prev",
+            "selector": "SUM(program_data.video_revenue_prev)"
+        },
+        "video_revenue_change": {
+            "key": "video_revenue_change",
+            "selector": "SUM(program_data.video_revenue) - SUM(program_data.video_revenue_prev)"
+        },
+        "video_revenue_perc": {
+            "key": "video_revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_revenue) - SUM(program_data.video_revenue_prev)) * 100, SUM(program_data.video_revenue)), 0)"
+        },
+        "video_conversions": {
+            "key": "video_conversions",
+            "selector": "SUM(program_data.video_conversions)"
+        },
+        "video_conversions_prev": {
+            "key": "video_conversions_prev",
+            "selector": "SUM(program_data.video_conversions_prev)"
+        },
+        "video_conversions_change": {
+            "key": "video_conversions_change",
+            "selector": "SUM(program_data.video_conversions) - SUM(program_data.video_conversions_prev)"
+        },
+        "video_conversions_perc": {
+            "key": "video_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_conversions) - SUM(program_data.video_conversions_prev)) * 100, SUM(program_data.video_conversions)), 0)"
+        },
+        "video_ctr": {
+            "key": "video_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks) * 100, SUM(program_data.video_impressions)), 0)"
+        },
+        "video_ctr_prev": {
+            "key": "video_ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks_prev) * 100, SUM(program_data.video_impressions_prev)), 0)"
+        },
+        "video_ctr_change": {
+            "key": "video_ctr_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks), SUM(program_data.video_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks_prev), SUM(program_data.video_impressions_prev)), 0)) * 100"
+        },
+        "video_ctr_perc": {
+            "key": "video_ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks), SUM(program_data.video_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks_prev), SUM(program_data.video_impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_clicks), SUM(program_data.video_impressions)), 0)), 0)"
+        },
+        "video_cpm": {
+            "key": "video_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend) * 1000, SUM(program_data.video_impressions)), 0)"
+        },
+        "video_cpm_prev": {
+            "key": "video_cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev) * 1000, SUM(program_data.video_impressions_prev)), 0)"
+        },
+        "video_cpm_change": {
+            "key": "video_cpm_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev), SUM(program_data.video_impressions_prev)), 0)) * 1000"
+        },
+        "video_cpm_perc": {
+            "key": "video_cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev), SUM(program_data.video_impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_impressions)), 0)), 0)"
+        },
+        "video_cpc": {
+            "key": "video_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_clicks)), 0)"
+        },
+        "video_cpc_prev": {
+            "key": "video_cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev), SUM(program_data.video_clicks_prev)), 0)"
+        },
+        "video_cpc_change": {
+            "key": "video_cpc_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev), SUM(program_data.video_clicks_prev)), 0)"
+        },
+        "video_cpc_perc": {
+            "key": "video_cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend_prev), SUM(program_data.video_clicks_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_spend), SUM(program_data.video_clicks)), 0)), 0)"
+        },
+        "video_roi": {
+            "key": "video_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue), SUM(program_data.video_spend)), 0)"
+        },
+        "video_roi_prev": {
+            "key": "video_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue_prev), SUM(program_data.video_spend_prev)), 0)"
+        },
+        "video_roi_change": {
+            "key": "video_roi_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue), SUM(program_data.video_spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue_prev), SUM(program_data.video_spend_prev)), 0)"
+        },
+        "video_roi_perc": {
+            "key": "video_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue), SUM(program_data.video_spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue_prev), SUM(program_data.video_spend_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_revenue), SUM(program_data.video_spend)), 0)), 0)"
+        },
+        "video_play_start": {
+            "key": "video_play_start",
+            "selector": "SUM(program_data.video_play_start)"
+        },
+        "video_play_start_prev": {
+            "key": "video_play_start_prev",
+            "selector": "SUM(program_data.video_play_start_prev)"
+        },
+        "video_play_start_change": {
+            "key": "video_play_start_change",
+            "selector": "SUM(program_data.video_play_start) - SUM(program_data.video_play_start_prev)"
+        },
+        "video_play_start_perc": {
+            "key": "video_play_start_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_play_start) - SUM(program_data.video_play_start_prev)) * 100, SUM(program_data.video_play_start)), 0)"
+        },
+        "video_play_1_q": {
+            "key": "video_play_1_q",
+            "selector": "SUM(program_data.video_play_1q)"
+        },
+        "video_play_1_q_prev": {
+            "key": "video_play_1_q_prev",
+            "selector": "SUM(program_data.video_play_1q_prev)"
+        },
+        "video_play_1_q_change": {
+            "key": "video_play_1_q_change",
+            "selector": "SUM(program_data.video_play_1q) - SUM(program_data.video_play_1q_prev)"
+        },
+        "video_play_1_q_perc": {
+            "key": "video_play_1_q_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_play_1q) - SUM(program_data.video_play_1q_prev)) * 100, SUM(program_data.video_play_1q)), 0)"
+        },
+        "video_play_2_q": {
+            "key": "video_play_2_q",
+            "selector": "SUM(program_data.video_play_2q)"
+        },
+        "video_play_2_q_prev": {
+            "key": "video_play_2_q_prev",
+            "selector": "SUM(program_data.video_play_2q_prev)"
+        },
+        "video_play_2_q_change": {
+            "key": "video_play_2_q_change",
+            "selector": "SUM(program_data.video_play_2q) - SUM(program_data.video_play_2q_prev)"
+        },
+        "video_play_2_q_perc": {
+            "key": "video_play_2_q_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_play_2q) - SUM(program_data.video_play_2q_prev)) * 100, SUM(program_data.video_play_2q)), 0)"
+        },
+        "video_play_3_q": {
+            "key": "video_play_3_q",
+            "selector": "SUM(program_data.video_play_3q)"
+        },
+        "video_play_3_q_prev": {
+            "key": "video_play_3_q_prev",
+            "selector": "SUM(program_data.video_play_3q_prev)"
+        },
+        "video_play_3_q_change": {
+            "key": "video_play_3_q_change",
+            "selector": "SUM(program_data.video_play_3q) - SUM(program_data.video_play_3q_prev)"
+        },
+        "video_play_3_q_perc": {
+            "key": "video_play_3_q_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_play_3q) - SUM(program_data.video_play_3q_prev)) * 100, SUM(program_data.video_play_3q)), 0)"
+        },
+        "video_play_4_q": {
+            "key": "video_play_4_q",
+            "selector": "SUM(program_data.video_play_4q)"
+        },
+        "video_play_4_q_prev": {
+            "key": "video_play_4_q_prev",
+            "selector": "SUM(program_data.video_play_4q_prev)"
+        },
+        "video_play_4_q_change": {
+            "key": "video_play_4_q_change",
+            "selector": "SUM(program_data.video_play_4q) - SUM(program_data.video_play_4q_prev)"
+        },
+        "video_play_4_q_perc": {
+            "key": "video_play_4_q_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.video_play_4q) - SUM(program_data.video_play_4q_prev)) * 100, SUM(program_data.video_play_4q)), 0)"
+        },
+        "payout_views": {
+            "key": "payout_views",
+            "selector": "SUM(program_data.payout_views)"
+        },
+        "payout_views_prev": {
+            "key": "payout_views_prev",
+            "selector": "SUM(program_data.payout_views_prev)"
+        },
+        "payout_views_change": {
+            "key": "payout_views_change",
+            "selector": "SUM(program_data.payout_views) - SUM(program_data.payout_views_prev)"
+        },
+        "payout_views_perc": {
+            "key": "payout_views_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(program_data.payout_views) - SUM(program_data.payout_views_prev)) * 100, SUM(program_data.payout_views)), 0)"
+        },
+        "cpv": {
+            "key": "cpv",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.payout_views)), 0)"
+        },
+        "cpv_prev": {
+            "key": "cpv_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.payout_views_prev)), 0)"
+        },
+        "cpv_change": {
+            "key": "cpv_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.payout_views)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.payout_views_prev)), 0)"
+        },
+        "cpv_perc": {
+            "key": "cpv_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.payout_views)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.spend_prev), SUM(program_data.payout_views_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.spend), SUM(program_data.payout_views)), 0)), 0)"
+        },
+        "vtr": {
+            "key": "vtr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q) * 100, SUM(program_data.impressions)), 0)"
+        },
+        "vtr_prev": {
+            "key": "vtr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev) * 100, SUM(program_data.impressions_prev)), 0)"
+        },
+        "vtr_change": {
+            "key": "vtr_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.impressions_prev)), 0)) * 100"
+        },
+        "vtr_perc": {
+            "key": "vtr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.impressions)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.impressions_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.impressions)), 0)), 0)"
+        },
+        "cpcv": {
+            "key": "cpcv",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.spend)), 0)"
+        },
+        "cpcv_prev": {
+            "key": "cpcv_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "cpcv_change": {
+            "key": "cpcv_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "cpcv_perc": {
+            "key": "cpcv_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.conversions_prev), SUM(program_data.spend_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0)), 0)"
+        },
+        "cpcov": {
+            "key": "cpcov",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0)"
+        },
+        "cpcov_prev": {
+            "key": "cpcov_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.conversions_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "cpcov_change": {
+            "key": "cpcov_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.conversions_prev), SUM(program_data.spend_prev)), 0)"
+        },
+        "cpcov_perc": {
+            "key": "cpcov_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.conversions_prev), SUM(program_data.spend_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.conversions), SUM(program_data.spend)), 0)), 0)"
+        },
+        "video_play_completion_rate": {
+            "key": "video_play_completion_rate",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q) * 100, SUM(program_data.video_play_start)), 0)"
+        },
+        "video_play_completion_rate_prev": {
+            "key": "video_play_completion_rate_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev) * 100, SUM(program_data.video_play_start_prev)), 0)"
+        },
+        "video_play_completion_rate_change": {
+            "key": "video_play_completion_rate_change",
+            "selector": "(COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.video_play_start)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.video_play_start_prev)), 0)) * 100"
+        },
+        "video_play_completion_rate_perc": {
+            "key": "video_play_completion_rate_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.video_play_start)), 0) - COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q_prev), SUM(program_data.video_play_start_prev)), 0)) * 100, COALESCE(SAFE_DIVIDE(SUM(program_data.video_play_4q), SUM(program_data.video_play_start)), 0)), 0)"
+        }
+    },
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __METRICS__ FROM ( SELECT dimensions.agency_id AS agency_id, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS spend, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS spend_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then impressions else 0 end ) AS impressions, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then impressions else 0 end ) AS impressions_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then clicks else 0 end ) AS clicks, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then clicks else 0 end ) AS clicks_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then conversions else 0 end ) AS conversions, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then conversions else 0 end ) AS conversions_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS revenue, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS revenue_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then video_play_start else 0 end ) AS video_play_start, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then video_play_start else 0 end ) AS video_play_start_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then video_play_1q else 0 end ) AS video_play_1q, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then video_play_1q else 0 end ) AS video_play_1q_prev, SUM( case when ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) then video_play_2q else 0 end ) AS video_play_2q, SUM( case when ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) then video_play_2q else 0 end ) AS video_play_2q_prev, SUM( CASE WHEN ( facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) THEN facts.video_play_3q ELSE 0 END ) AS video_play_3q, SUM( CASE WHEN ( facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) THEN facts.video_play_3q ELSE 0 END ) AS video_play_3q_prev, SUM( CASE WHEN ( facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) THEN facts.video_play_4q ELSE 0 END ) AS video_play_4q, SUM( CASE WHEN ( facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) THEN facts.video_play_4q ELSE 0 END ) AS video_play_4q_prev, SUM( CASE WHEN ( facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) THEN facts.payout_views ELSE 0 END ) AS payout_views, SUM( CASE WHEN ( facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) THEN facts.payout_views ELSE 0 END ) AS payout_views_prev, SUM( CASE WHEN ( facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) THEN facts.companion_banner_clicks ELSE 0 END ) AS companion_banner_clicks, SUM( CASE WHEN ( facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) THEN facts.companion_banner_clicks ELSE 0 END ) AS companion_banner_clicks_prev, SUM( CASE WHEN ( facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) THEN facts.companion_banner_impressions ELSE 0 END ) AS companion_banner_impressions, SUM( CASE WHEN ( facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) THEN facts.companion_banner_impressions ELSE 0 END ) AS companion_banner_impressions_prev, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS display_spend, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS display_spend_prev, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then impressions else 0 end ) AS display_impressions, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then impressions else 0 end ) AS display_impressions_prev, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then clicks else 0 end ) AS display_clicks, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then clicks else 0 end ) AS display_clicks_prev, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then conversions else 0 end ) AS display_conversions, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then conversions else 0 end ) AS display_conversions_prev, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS display_revenue, SUM( case when ( dimensions.inventory_type = 'DISPLAY' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS display_revenue_prev, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS video_spend, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then ( spend * static_currency_conversion.conversion_factor ) else 0 end ) AS video_spend_prev, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then impressions else 0 end ) AS video_impressions, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then impressions else 0 end ) AS video_impressions_prev, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then clicks else 0 end ) AS video_clicks, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then clicks else 0 end ) AS video_clicks_prev, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then conversions else 0 end ) AS video_conversions, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then conversions else 0 end ) AS video_conversions_prev, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_1__' AND facts.date <= '__END_DATE_1__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS video_revenue, SUM( case when ( dimensions.inventory_type = 'VIDEO' AND facts.date >= '__START_DATE_2__' AND facts.date <= '__END_DATE_2__' ) then revenue * static_currency_conversion.conversion_factor else 0 end ) AS video_revenue_prev FROM `prj-onlinesales-prod-01.reporting.tving_oms_dimensions` dimensions, `prj-onlinesales-prod-01.reporting.tving_oms_facts` facts, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.clients` clients WHERE facts.client_id = dimensions.client_id AND facts.booking_id = dimensions.booking_id AND facts.creative_id = dimensions.creative_id AND facts.package_id = dimensions.package_id AND clients.client_id = facts.client_id AND clients.client_id = dimensions.client_id AND facts.campaign_template_id = dimensions.campaign_template_id AND static_currency_conversion.from_currency = facts.currency AND static_currency_conversion.to_currency = dimensions.currency AND ( ( facts.date >= '__START_DATE_1__' and facts.date <= '__END_DATE_1__' ) OR ( facts.date >= '__START_DATE_2__' and facts.date <= '__END_DATE_2__' ) ) AND dimensions.agency_id = '__AGENCY_ID__' AND dimensions.client_id = '__CLIENT_ID__' AND __FILTER__ GROUP BY 1 ) AS program_data",
+        "GROUPED":""
+    }
+}

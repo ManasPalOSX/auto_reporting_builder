@@ -1,0 +1,48 @@
+{
+    "reportType": "LOCALIUM_PRODUCT_SCORECARD_REPORT",
+    "id":"68c29e2ce055c0f7f54cbc6f",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS_EXTERNAL_DATASET"
+    },
+    "attributes": {
+        "goal": {
+            "key": "goal",
+            "selector": "localium_product_scoreboard.goal",
+            "type": "STRING"
+        },
+        "metrics": {
+            "key": "metrics",
+            "selector": "localium_product_scoreboard.metrics",
+            "type": "STRING"
+        },
+        "score": {
+            "key": "score",
+            "selector": "localium_product_scoreboard.score * 100",
+            "type": "STRING"
+        },
+        "actions_to_be_taken": {
+            "key": "actions_to_be_taken",
+            "selector": "localium_product_scoreboard.actions_to_be_taken",
+            "type": "STRING"
+        },
+        "priority": {
+            "key": "priority",
+            "selector": "localium_product_scoreboard.priority",
+            "type": "STRING"
+        }
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false,
+        "cachingExpiryInSec": 900
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {},
+    "merchantMetrics": {},
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__ FROM `prj-onlinesales-prod-01.localium_external_dataset.localium_product_scoreboard` AS localium_product_scoreboard WHERE __USER_ID__ = __USER_ID__ AND agency_id = '__AGENCY_ID__' AND __FILTER__ ORDER BY localium_product_scoreboard.priority  LIMIT __LIMIT__ OFFSET __OFFSET__" 
+    },
+    "application": "irisTestApplication"
+}

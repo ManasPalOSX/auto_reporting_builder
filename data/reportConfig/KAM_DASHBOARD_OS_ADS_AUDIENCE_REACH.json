@@ -1,0 +1,39 @@
+{
+    "reportType": "KAM_DASHBOARD_OS_ADS_AUDIENCE_REACH",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "POSITIVE_AUDIENCE_CLUSTER_IDS": {
+            "key": "POSITIVE_AUDIENCE_CLUSTER_IDS",
+            "selector": "positive_uacm.audience_cluster_id",
+            "applyCaseInsensitiveFilter": true
+        },
+        "NEGATIVE_AUDIENCE_CLUSTER_IDS": {
+            "key": "NEGATIVE_AUDIENCE_CLUSTER_IDS",
+            "selector": "negative_uacm.audience_cluster_id",
+            "applyCaseInsensitiveFilter": true
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "TOTAL_AUDIENCE_REACH": {
+            "key": "TOTAL_AUDIENCE_REACH",
+            "selector": "COUNT(DISTINCT pacm.ubid)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "query": {
+        "REPORTING": "WITH negative_ubids AS ( SELECT DISTINCT ubid FROM prj-onlinesales-prod-01.reporting.OS_ADS_UBID_AUDIENCE_CLUSTER_MAPPING___CLIENT_ID__ AS negative_uacm WHERE is_deleted = false AND __ADDITIONAL_FILTER_2__ ),  positive_ubids AS ( SELECT DISTINCT ubid FROM prj-onlinesales-prod-01.reporting.OS_ADS_UBID_AUDIENCE_CLUSTER_MAPPING___CLIENT_ID__ AS positive_uacm WHERE is_deleted = false AND __ADDITIONAL_FILTER_1__ )  SELECT __METRICS__ FROM positive_ubids pacm LEFT JOIN negative_ubids nacm ON pacm.ubid = nacm.ubid WHERE nacm.ubid IS NULL;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

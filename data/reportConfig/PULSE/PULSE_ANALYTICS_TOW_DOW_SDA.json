@@ -1,0 +1,94 @@
+{
+    "reportType": "PULSE_ANALYTICS_TOW_DOW_SDA",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 43200
+    },
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "hour": {
+            "key": "Hour",
+            "selector": "(CASE WHEN performance_data.hour = 0 THEN '00:00 - 02:00' WHEN performance_data.hour = 1 THEN '02:00 - 04:00' WHEN performance_data.hour = 2 THEN '04:00 - 06:00' WHEN performance_data.hour = 3 THEN '06:00 - 08:00' WHEN performance_data.hour = 4 THEN '08:00 - 10:00' WHEN performance_data.hour = 5 THEN '10:00 - 12:00' WHEN performance_data.hour = 6 THEN '12:00 - 14:00' WHEN performance_data.hour = 7 THEN '14:00 - 16:00' WHEN performance_data.hour = 8 THEN '16:00 - 18:00' WHEN performance_data.hour = 9 THEN '18:00 - 20:00' WHEN performance_data.hour = 10 THEN '20:00 - 22:00' WHEN performance_data.hour = 11 THEN '22:00 - 24:00' END)",
+            "type": "STRING"
+        },
+        "week_day": {
+            "key": "Week Day",
+            "selector": "performance_data.week_day",
+            "type": "STRING"
+        },
+        "week_day_number": {
+            "key": "Week Day Number",
+            "selector": "performance_data.week_day_number",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(performance_data.spend)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(performance_data.clicks)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(performance_data.impressions)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(performance_data.spend), SUM(performance_data.clicks)),0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(performance_data.clicks) * 100, SUM(performance_data.impressions)),0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(performance_data.spend) * 1000, SUM(performance_data.impressions)),0)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Display Ads - TOW DOW",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 7,
+        "maxDataFetchDaysDuration": 7
+    },
+    "query": {
+        "REPORTING": "WITH performance_data AS( SELECT c.agency_id AS agency_id, c.seller_id AS merchant_id, floor( EXTRACT( HOUR FROM cvcpf.date_hour ) / 2 ) AS hour, EXTRACT( DAYOFWEEK FROM cvcpf.date_hour ) AS week_day_number, FORMAT_DATE('%A', cvcpf.date_hour) AS week_day, SUM(cvcpf.cost) AS spend, SUM(cvcpf.impressions) AS impressions, SUM(cvcpf.clicks) AS clicks, FROM `prj-onlinesales-prod-01.reporting.hourly_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE cvcpf.date_hour >= DATETIME_SUB(CURRENT_DATE(c.timezone), INTERVAL 7 DAY) AND cvcpf.date_hour < CURRENT_DATE(c.timezone) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND cvcpf.channel = 'os_brand_ads' AND c.agency_id = ( select case when agency_id = '154' THEN '122' ELSE agency_id END as agency_id from `prj-onlinesales-prod-01.reporting.marketplace_clients` where agency_id = '__AGENCY_ID__' ) AND cvcpf.agency_id = ( select case when agency_id = '154' THEN '122' ELSE agency_id END as agency_id from `prj-onlinesales-prod-01.reporting.marketplace_clients` where agency_id = '__AGENCY_ID__' ) AND marketplace_clients.agency_id = c.agency_id AND marketplace_clients.agency_id = cvcpf.agency_id AND marketplace_clients.marketplace_client_id != c.client_id AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3, 4, 5 ) SELECT __ATTRIBUTES__, __METRICS__ FROM performance_data JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS monetize_merchant_dimensions ON performance_data.agency_id = monetize_merchant_dimensions.agency_id AND performance_data.merchant_id = monetize_merchant_dimensions.merchant_id AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    }
+}

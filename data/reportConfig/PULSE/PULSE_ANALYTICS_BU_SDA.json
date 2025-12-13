@@ -1,0 +1,67 @@
+{
+  "reportType": "PULSE_ANALYTICS_BU_SDA",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "date": {
+      "key": "Date",
+      "selector": "DATE(overall_client_data.date)"
+    },
+    "merchant_id": {
+      "key": "Merchant Id",
+      "selector": "monetize_merchant_dimensions.merchant_id"
+    },
+    "merchant_name": {
+      "key": "Merchant Name",
+      "selector": "monetize_merchant_dimensions.merchant_name"
+    },
+    "merchant_type": {
+      "key": "Merchant Type",
+      "selector": "UPPER(monetize_merchant_dimensions.merchant_type)"
+    }
+  },
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+  "merchantAttributes": {},
+  "advancedFilters": {},
+  "metrics": {
+    "daily_budget": {
+      "key": "daily_budget",
+      "selector": "SUM( overall_client_data.daily_budget )"
+    },
+    "spend": {
+      "key": "spend",
+      "selector": "SUM(overall_client_data.spend)"
+    },
+    "daily_budget_utilization": {
+      "key": "daily_budget_utilization",
+      "selector": "CASE WHEN SUM( overall_client_data.snapshot_remaining_budget ) > 0 THEN ( SUM(overall_client_data.spend) * 100 )/ SUM( overall_client_data.daily_budget ) ELSE 0.0 END"
+    }
+  },
+  "merchantMetrics": {},
+  "groupedMetrics": {},
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Display Ads Overall BU",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "dateRanges": {
+    "count": 1,
+    "dataAvailabilityDays": 180,
+    "maxDataFetchDaysDuration": 30
+  },
+  "query": {
+    "REPORTING": "WITH overall_client_data AS( WITH camp_bud AS ( SELECT marketing_campaign_dimensions_daily.date AS date, marketing_campaign_dimensions_daily.client_id, monetize_merchant_dimensions.agency_id, campaign_performance_facts.currency, SUM( CASE WHEN marketing_campaign_dimensions_daily.effective_status = 'ACTIVE' THEN marketing_campaign_dimensions_daily.daily_budget WHEN marketing_campaign_dimensions_daily.effective_status != 'ACTIVE' AND campaign_performance_facts.cost > 0 THEN ( campaign_performance_facts.cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS daily_budget, SUM( campaign_performance_facts.cost * static_currency_conversion.conversion_factor ) AS daily_spend FROM `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS monetize_merchant_dimensions INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_performance_facts` AS campaign_performance_facts ON campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = campaign_performance_facts.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON campaign_tagging_data.campaign_id = campaign_performance_facts.campaign_id AND campaign_tagging_data.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = campaign_performance_facts.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.client_id = monetize_merchant_dimensions.client_id AND marketing_campaign_dimensions.client_id = campaign_performance_facts.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions_daily` marketing_campaign_dimensions_daily ON marketing_campaign_dimensions.marketing_campaign_id = marketing_campaign_dimensions_daily.marketing_campaign_id AND marketing_campaign_dimensions_daily.date = campaign_performance_facts.date AND marketing_campaign_dimensions.client_id = marketing_campaign_dimensions_daily.client_id AND marketing_campaign_dimensions_daily.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions_daily.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions_daily.client_id = monetize_merchant_dimensions.client_id AND marketing_campaign_dimensions_daily.client_id = campaign_performance_facts.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.agency_id = '__AGENCY_ID__' INNER JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion ON static_currency_conversion.to_currency = marketplace_clients.currency AND static_currency_conversion.from_currency = campaign_performance_facts.currency WHERE marketing_campaign_dimensions.campaign_type = 'INVENTORY' and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' AND marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' AND campaign_tagging_data.marketing_campaign_id = marketing_campaign_dimensions_daily.marketing_campaign_id AND campaign_tagging_data.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND marketing_campaign_dimensions_daily.date >= '__START_DATE_1__' AND marketing_campaign_dimensions_daily.date <= '__END_DATE_1__' AND campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__'   AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY 1, 2, 3, 4 ) SELECT DATE(camp_bud.date) AS date, camp_bud.client_id AS client_id, SUM( CASE WHEN client_budget_snapshot.remaining_budget_usd IS NOT NULL AND camp_bud.daily_spend IS NOT NULL AND camp_bud.daily_spend > ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) THEN camp_bud.daily_spend WHEN client_budget_snapshot.remaining_budget_usd IS NOT NULL AND ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) <= camp_bud.daily_budget THEN ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) ELSE camp_bud.daily_budget END ) AS snapshot_remaining_budget, SUM(camp_bud.daily_spend) AS spend, SUM( CASE WHEN client_budget_snapshot.remaining_budget_usd IS NOT NULL AND camp_bud.daily_spend IS NOT NULL AND camp_bud.daily_spend > ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) THEN (camp_bud.daily_spend) WHEN client_budget_snapshot.remaining_budget_usd IS NOT NULL AND ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) <= camp_bud.daily_budget THEN ( client_budget_snapshot.remaining_budget_usd * static_currency_conversion.conversion_factor ) ELSE camp_bud.daily_budget END ) AS daily_budget FROM camp_bud INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients ON marketplace_clients.agency_id = camp_bud.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' INNER JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion ON static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency INNER JOIN `prj-onlinesales-prod-01.reporting.client_budget_snapshot` AS client_budget_snapshot ON client_budget_snapshot.agency_id = camp_bud.agency_id AND client_budget_snapshot.client_id = camp_bud.client_id AND client_budget_snapshot.date = camp_bud.date AND client_budget_snapshot.agency_id = '__AGENCY_ID__' WHERE client_budget_snapshot.date >= '__START_DATE_1__' AND client_budget_snapshot.date <= '__END_DATE_1__' AND client_budget_snapshot.agency_id = '__AGENCY_ID__'  GROUP BY 1, 2 ) SELECT __ATTRIBUTES__, __METRICS__ FROM overall_client_data GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__",
+    "MERCHANT": ""
+  },
+  "application": "irisTestApplication"
+}

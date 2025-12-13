@@ -1,0 +1,1738 @@
+{
+    "reportType": "OS_AUDIENCE_TARGETING_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "DATE(atr_data.date)",
+            "type": "STRING"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "atr_data.marketing_campaign_id",
+            "type": "STRING"
+        },
+        "channel": {
+            "key": "channel",
+            "selector": "atr_data.channel",
+            "type": "STRING"
+        },
+        "vendor": {
+            "key": "vendor",
+            "selector": "atr_data.vendor",
+            "type": "STRING"
+        },
+        "campaign_name": {
+            "key": "campaign_name",
+            "selector": "atr_data.campaign_name",
+            "type": "STRING"
+        },
+        "audience_name": {
+            "key": "audience_name",
+            "selector": "atr_data.audience_name",
+            "type": "STRING"
+        }
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "metrics": {
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(atr_data.clicks)"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(atr_data.cost)"
+        },
+        "cost_usd": {
+            "key": "cost_usd",
+            "selector": "SUM(atr_data.cost_usd)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(atr_data.impressions)"
+        },
+        "program_per_aet_add_to_cart": {
+            "key": "program_per_aet_add_to_cart",
+            "selector": "SUM(atr_data.program_per_aet_add_to_cart)"
+        },
+        "program_per_aet_conversions": {
+            "key": "program_per_aet_conversions",
+            "selector": "SUM(atr_data.program_per_aet_conversions)"
+        },
+        "offline_program_per_aet_conversions": {
+            "key": "offline_program_per_aet_conversions",
+            "selector": "SUM(atr_data.offline_program_per_aet_conversions)"
+        },
+        "online_program_per_aet_conversions": {
+            "key": "online_program_per_aet_conversions",
+            "selector": "(SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.offline_program_per_aet_conversions))"
+        },
+        "program_per_aet_sales": {
+            "key": "program_per_aet_sales",
+            "selector": "SUM(atr_data.program_per_aet_sales)"
+        },
+        "offline_program_per_aet_sales": {
+            "key": "offline_program_per_aet_sales",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales)"
+        },
+        "online_program_per_aet_sales": {
+            "key": "online_program_per_aet_sales",
+            "selector": "(SUM(atr_data.program_per_aet_sales) - SUM(atr_data.offline_program_per_aet_sales))"
+        },
+        "program_per_aet_sales_usd": {
+            "key": "program_per_aet_sales_usd",
+            "selector": "SUM(atr_data.program_per_aet_sales_usd)"
+        },
+        "offline_program_per_aet_sales_usd": {
+            "key": "offline_program_per_aet_sales_usd",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_usd)"
+        },
+        "online_program_per_aet_sales_usd": {
+            "key": "online_program_per_aet_sales_usd",
+            "selector": "(SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.offline_program_per_aet_sales_usd))"
+        },
+        "program_per_aet_viewproduct": {
+            "key": "program_per_aet_viewproduct",
+            "selector": "SUM(atr_data.program_per_aet_viewproduct)"
+        },
+        "program_per_lead_timestamp_add_to_cart": {
+            "key": "program_per_lead_timestamp_add_to_cart",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_add_to_cart)"
+        },
+        "program_per_lead_timestamp_conversions": {
+            "key": "program_per_lead_timestamp_conversions",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_conversions)"
+        },
+        "offline_program_per_lead_timestamp_conversions": {
+            "key": "offline_program_per_lead_timestamp_conversions",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_conversions)"
+        },
+        "online_program_per_lead_timestamp_conversions": {
+            "key": "online_program_per_lead_timestamp_conversions",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_conversions), 0)"
+        },
+        "program_per_lead_timestamp_sales": {
+            "key": "program_per_lead_timestamp_sales",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales)"
+        },
+        "offline_program_per_lead_timestamp_sales": {
+            "key": "offline_program_per_lead_timestamp_sales",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales)"
+        },
+        "online_program_per_lead_timestamp_sales": {
+            "key": "online_program_per_lead_timestamp_sales",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales), 0)"
+        },
+        "program_per_lead_timestamp_sales_usd": {
+            "key": "program_per_lead_timestamp_sales_usd",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_usd)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd": {
+            "key": "offline_program_per_lead_timestamp_sales_usd",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_usd)"
+        },
+        "online_program_per_lead_timestamp_sales_usd": {
+            "key": "online_program_per_lead_timestamp_sales_usd",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_usd), 0)"
+        },
+        "program_per_lead_timestamp_viewproduct": {
+            "key": "program_per_lead_timestamp_viewproduct",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_viewproduct)"
+        },
+        "campaign_count": {
+            "key": "campaign_count",
+            "selector": "COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0)"
+        },
+        "program_per_aet_roi": {
+            "key": "program_per_aet_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0)"
+        },
+        "offline_program_per_aet_roi": {
+            "key": "offline_program_per_aet_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_aet_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "online_program_per_aet_roi": {
+            "key": "online_program_per_aet_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_aet_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi": {
+            "key": "program_per_lead_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi": {
+            "key": "offline_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_lead_timestamp_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi": {
+            "key": "online_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_lead_timestamp_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "SUM(atr_data.clicks_prev)"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "SUM(atr_data.cost_prev)"
+        },
+        "cost_usd_prev": {
+            "key": "cost_usd_prev",
+            "selector": "SUM(atr_data.cost_usd_prev)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "SUM(atr_data.impressions_prev)"
+        },
+        "program_per_aet_add_to_cart_prev": {
+            "key": "program_per_aet_add_to_cart_prev",
+            "selector": "SUM(atr_data.program_per_aet_add_to_cart_prev)"
+        },
+        "program_per_aet_conversions_prev": {
+            "key": "program_per_aet_conversions_prev",
+            "selector": "SUM(atr_data.program_per_aet_conversions_prev)"
+        },
+        "offline_program_per_aet_conversions_prev": {
+            "key": "offline_program_per_aet_conversions_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_conversions_prev)"
+        },
+        "online_program_per_aet_conversions_prev": {
+            "key": "online_program_per_aet_conversions_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_conversions_prev),0)"
+        },
+        "program_per_aet_sales_prev": {
+            "key": "program_per_aet_sales_prev",
+            "selector": "SUM(atr_data.program_per_aet_sales_prev)"
+        },
+        "offline_program_per_aet_sales_prev": {
+            "key": "offline_program_per_aet_sales_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_prev)"
+        },
+        "online_program_per_aet_sales_prev": {
+            "key": "online_program_per_aet_sales_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_sales_prev),0)"
+        },
+        "program_per_aet_sales_usd_prev": {
+            "key": "program_per_aet_sales_usd_prev",
+            "selector": "SUM(atr_data.program_per_aet_sales_usd_prev)"
+        },
+        "offline_program_per_aet_sales_usd_prev": {
+            "key": "offline_program_per_aet_sales_usd_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_usd_prev)"
+        },
+        "online_program_per_aet_sales_usd_prev": {
+            "key": "online_program_per_aet_sales_usd_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_sales_usd_prev),0)"
+        },
+        "program_per_aet_viewproduct_prev": {
+            "key": "program_per_aet_viewproduct_prev",
+            "selector": "SUM(atr_data.program_per_aet_viewproduct_prev)"
+        },
+        "program_per_lead_timestamp_add_to_cart_prev": {
+            "key": "program_per_lead_timestamp_add_to_cart_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev)"
+        },
+        "program_per_lead_timestamp_conversions_prev": {
+            "key": "program_per_lead_timestamp_conversions_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_conversions_prev)"
+        },
+        "offline_program_per_lead_timestamp_conversions_prev": {
+            "key": "offline_program_per_lead_timestamp_conversions_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_conversions_prev)"
+        },
+        "online_program_per_lead_timestamp_conversions_prev": {
+            "key": "online_program_per_lead_timestamp_conversions_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_conversions_prev), 0)"
+        },
+        "program_per_lead_timestamp_sales_prev": {
+            "key": "program_per_lead_timestamp_sales_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_prev)"
+        },
+        "offline_program_per_lead_timestamp_sales_prev": {
+            "key": "offline_program_per_lead_timestamp_sales_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_prev)"
+        },
+        "online_program_per_lead_timestamp_sales_prev": {
+            "key": "online_program_per_lead_timestamp_sales_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_prev), 0)"
+        },
+        "program_per_lead_timestamp_sales_usd_prev": {
+            "key": "program_per_lead_timestamp_sales_usd_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_usd_prev)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_prev": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_usd_prev)"
+        },
+        "online_program_per_lead_timestamp_sales_usd_prev": {
+            "key": "online_program_per_lead_timestamp_sales_usd_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_usd_prev),0)"
+        },
+        "program_per_lead_timestamp_viewproduct_prev": {
+            "key": "program_per_lead_timestamp_viewproduct_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_viewproduct_prev)"
+        },
+        "campaign_count_prev": {
+            "key": "campaign_count_prev",
+            "selector": "COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)"
+        },
+        "program_per_aet_roi_prev": {
+            "key": "program_per_aet_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)"
+        },
+        "offline_program_per_aet_roi_prev": {
+            "key": "offline_program_per_aet_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_aet_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_prev": {
+            "key": "online_program_per_aet_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_aet_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_prev": {
+            "key": "program_per_lead_timestamp_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_prev": {
+            "key": "offline_program_per_lead_timestamp_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_prev": {
+            "key": "online_program_per_lead_timestamp_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "(SUM(atr_data.clicks) - SUM(atr_data.clicks_prev))"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "(SUM(atr_data.cost) - SUM(atr_data.cost_prev))"
+        },
+        "cost_usd_change": {
+            "key": "cost_usd_change",
+            "selector": "(SUM(atr_data.cost_usd) - SUM(atr_data.cost_usd_prev))"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "(SUM(atr_data.impressions) - SUM(atr_data.impressions_prev))"
+        },
+        "program_per_aet_add_to_cart_change": {
+            "key": "program_per_aet_add_to_cart_change",
+            "selector": "(SUM(atr_data.program_per_aet_add_to_cart) - SUM(atr_data.program_per_aet_add_to_cart_prev))"
+        },
+        "program_per_aet_conversions_change": {
+            "key": "program_per_aet_conversions_change",
+            "selector": "(SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.program_per_aet_conversions_prev))"
+        },
+        "offline_program_per_aet_conversions_change": {
+            "key": "offline_program_per_aet_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_conversions",
+                    "previous": "offline_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_aet_conversions_change": {
+            "key": "online_program_per_aet_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_conversions",
+                    "previous": "online_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_change": {
+            "key": "program_per_aet_sales_change",
+            "selector": "(SUM(atr_data.program_per_aet_sales) - SUM(atr_data.program_per_aet_sales_prev))"
+        },
+        "offline_program_per_aet_sales_change": {
+            "key": "offline_program_per_aet_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_sales",
+                    "previous": "offline_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_change": {
+            "key": "online_program_per_aet_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_sales",
+                    "previous": "online_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_usd_change": {
+            "key": "program_per_aet_sales_usd_change",
+            "selector": "(SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.program_per_aet_sales_usd_prev))"
+        },
+        "offline_program_per_aet_sales_usd_change": {
+            "key": "offline_program_per_aet_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_sales_usd",
+                    "previous": "offline_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_usd_change": {
+            "key": "online_program_per_aet_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_sales_usd",
+                    "previous": "online_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_aet_viewproduct_change": {
+            "key": "program_per_aet_viewproduct_change",
+            "selector": "(SUM(atr_data.program_per_aet_viewproduct) - SUM(atr_data.program_per_aet_viewproduct_prev))"
+        },
+        "program_per_lead_timestamp_add_to_cart_change": {
+            "key": "program_per_lead_timestamp_add_to_cart_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_add_to_cart) - SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev))"
+        },
+        "program_per_lead_timestamp_conversions_change": {
+            "key": "program_per_lead_timestamp_conversions_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_conversions) - SUM(atr_data.program_per_lead_timestamp_conversions_prev))"
+        },
+        "offline_program_per_lead_timestamp_conversions_change": {
+            "key": "offline_program_per_lead_timestamp_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_conversions",
+                    "previous": "offline_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_conversions_change": {
+            "key": "online_program_per_lead_timestamp_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_conversions",
+                    "previous": "online_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_change": {
+            "key": "program_per_lead_timestamp_sales_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_sales) - SUM(atr_data.program_per_lead_timestamp_sales_prev))"
+        },
+        "offline_program_per_lead_timestamp_sales_change": {
+            "key": "offline_program_per_lead_timestamp_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales",
+                    "previous": "offline_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_change": {
+            "key": "online_program_per_lead_timestamp_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales",
+                    "previous": "online_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_usd_change": {
+            "key": "program_per_lead_timestamp_sales_usd_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_sales_usd) - SUM(atr_data.program_per_lead_timestamp_sales_usd_prev))"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_change": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales_usd",
+                    "previous": "offline_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_usd_change": {
+            "key": "online_program_per_lead_timestamp_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales_usd",
+                    "previous": "online_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_viewproduct_change": {
+            "key": "program_per_lead_timestamp_viewproduct_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_viewproduct) - SUM(atr_data.program_per_lead_timestamp_viewproduct_prev))"
+        },
+        "campaign_count_change": {
+            "key": "campaign_count_change",
+            "selector": "(COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0) - COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0))"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)), 0)"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)), 0)"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)), 0)"
+        },
+        "program_per_aet_roi_change": {
+            "key": "program_per_aet_roi_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)), 0)"
+        },
+        "offline_program_per_aet_roi_change": {
+            "key": "offline_program_per_aet_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "offline_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_change": {
+            "key": "online_program_per_aet_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "online_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_change": {
+            "key": "program_per_lead_timestamp_roi_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_change": {
+            "key": "offline_program_per_lead_timestamp_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "offline_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_change": {
+            "key": "online_program_per_lead_timestamp_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "online_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.clicks) - SUM(atr_data.clicks_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.clicks_prev), 0), 0)), 0)"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.cost) - SUM(atr_data.cost_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.cost_prev), 0), 0)), 0)"
+        },
+        "cost_usd_perc": {
+            "key": "cost_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.cost_usd) - SUM(atr_data.cost_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.cost_usd_prev), 0), 0)), 0)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.impressions) - SUM(atr_data.impressions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.impressions_prev), 0), 0)), 0)"
+        },
+        "program_per_aet_add_to_cart_perc": {
+            "key": "program_per_aet_add_to_cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_add_to_cart) - SUM(atr_data.program_per_aet_add_to_cart_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_add_to_cart_prev), 0), 0)), 0)"
+        },
+        "program_per_aet_conversions_perc": {
+            "key": "program_per_aet_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.program_per_aet_conversions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_conversions_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_conversions_perc": {
+            "key": "offline_program_per_aet_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_conversions",
+                    "previous": "offline_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_aet_conversions_perc": {
+            "key": "online_program_per_aet_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_conversions",
+                    "previous": "online_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_perc": {
+            "key": "program_per_aet_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_sales) - SUM(atr_data.program_per_aet_sales_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_sales_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_sales_perc": {
+            "key": "offline_program_per_aet_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_sales",
+                    "previous": "offline_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_perc": {
+            "key": "online_program_per_aet_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_sales",
+                    "previous": "online_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_usd_perc": {
+            "key": "program_per_aet_sales_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.program_per_aet_sales_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_sales_usd_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_sales_usd_perc": {
+            "key": "offline_program_per_aet_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_sales_usd",
+                    "previous": "offline_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_usd_perc": {
+            "key": "online_program_per_aet_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_sales_usd",
+                    "previous": "online_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_aet_viewproduct_perc": {
+            "key": "program_per_aet_viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_viewproduct) - SUM(atr_data.program_per_aet_viewproduct_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_viewproduct_prev), 0), 0)), 0)"
+        },
+        "program_per_lead_timestamp_add_to_cart_perc": {
+            "key": "program_per_lead_timestamp_add_to_cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_add_to_cart) - SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev), 0), 0)), 0)"
+        },
+        "program_per_lead_timestamp_conversions_perc": {
+            "key": "program_per_lead_timestamp_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_conversions) - SUM(atr_data.program_per_lead_timestamp_conversions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_conversions_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_conversions_perc": {
+            "key": "offline_program_per_lead_timestamp_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_conversions",
+                    "previous": "offline_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_conversions_perc": {
+            "key": "online_program_per_lead_timestamp_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_conversions",
+                    "previous": "online_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_perc": {
+            "key": "program_per_lead_timestamp_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_sales) - SUM(atr_data.program_per_lead_timestamp_sales_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_sales_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_sales_perc": {
+            "key": "offline_program_per_lead_timestamp_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales",
+                    "previous": "offline_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_perc": {
+            "key": "online_program_per_lead_timestamp_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales",
+                    "previous": "online_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_usd_perc": {
+            "key": "program_per_lead_timestamp_sales_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_sales_usd) - SUM(atr_data.program_per_lead_timestamp_sales_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_sales_usd_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_perc": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales_usd",
+                    "previous": "offline_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_usd_perc": {
+            "key": "online_program_per_lead_timestamp_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales_usd",
+                    "previous": "online_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_viewproduct_perc": {
+            "key": "program_per_lead_timestamp_viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_viewproduct) - SUM(atr_data.program_per_lead_timestamp_viewproduct_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_viewproduct_prev), 0), 0)), 0)"
+        },
+        "campaign_count_perc": {
+            "key": "campaign_count_perc",
+            "selector": "COALESCE( SAFE_DIVIDE ( ( ( COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0 ) - COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0 ) ) ) * 100, COALESCE( NULLIF( COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0 ), 0 ), 0 ) ), 0 )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0), 0), 0)), 0)"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0), 0), 0)), 0)"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0), 0), 0)), 0)"
+        },
+        "program_per_aet_roi_perc": {
+            "key": "program_per_aet_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_roi_perc": {
+            "key": "offline_program_per_aet_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "offline_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_perc": {
+            "key": "online_program_per_aet_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "online_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_perc": {
+            "key": "program_per_lead_timestamp_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_perc": {
+            "key": "offline_program_per_lead_timestamp_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "offline_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_perc": {
+            "key": "online_program_per_lead_timestamp_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "online_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        }
+    },
+    "groupedMetrics": {
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(atr_data.clicks)"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(atr_data.cost)"
+        },
+        "cost_usd": {
+            "key": "cost_usd",
+            "selector": "SUM(atr_data.cost_usd)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(atr_data.impressions)"
+        },
+        "program_per_aet_add_to_cart": {
+            "key": "program_per_aet_add_to_cart",
+            "selector": "SUM(atr_data.program_per_aet_add_to_cart)"
+        },
+        "program_per_aet_conversions": {
+            "key": "program_per_aet_conversions",
+            "selector": "SUM(atr_data.program_per_aet_conversions)"
+        },
+        "offline_program_per_aet_conversions": {
+            "key": "offline_program_per_aet_conversions",
+            "selector": "SUM(atr_data.offline_program_per_aet_conversions)"
+        },
+        "online_program_per_aet_conversions": {
+            "key": "online_program_per_aet_conversions",
+            "selector": "(SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.offline_program_per_aet_conversions))"
+        },
+        "program_per_aet_sales": {
+            "key": "program_per_aet_sales",
+            "selector": "SUM(atr_data.program_per_aet_sales)"
+        },
+        "offline_program_per_aet_sales": {
+            "key": "offline_program_per_aet_sales",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales)"
+        },
+        "online_program_per_aet_sales": {
+            "key": "online_program_per_aet_sales",
+            "selector": "(SUM(atr_data.program_per_aet_sales) - SUM(atr_data.offline_program_per_aet_sales))"
+        },
+        "program_per_aet_sales_usd": {
+            "key": "program_per_aet_sales_usd",
+            "selector": "SUM(atr_data.program_per_aet_sales_usd)"
+        },
+        "offline_program_per_aet_sales_usd": {
+            "key": "offline_program_per_aet_sales_usd",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_usd)"
+        },
+        "online_program_per_aet_sales_usd": {
+            "key": "online_program_per_aet_sales_usd",
+            "selector": "(SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.offline_program_per_aet_sales_usd))"
+        },
+        "program_per_aet_viewproduct": {
+            "key": "program_per_aet_viewproduct",
+            "selector": "SUM(atr_data.program_per_aet_viewproduct)"
+        },
+        "program_per_lead_timestamp_add_to_cart": {
+            "key": "program_per_lead_timestamp_add_to_cart",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_add_to_cart)"
+        },
+        "program_per_lead_timestamp_conversions": {
+            "key": "program_per_lead_timestamp_conversions",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_conversions)"
+        },
+        "offline_program_per_lead_timestamp_conversions": {
+            "key": "offline_program_per_lead_timestamp_conversions",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_conversions)"
+        },
+        "online_program_per_lead_timestamp_conversions": {
+            "key": "online_program_per_lead_timestamp_conversions",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_conversions), 0)"
+        },
+        "program_per_lead_timestamp_sales": {
+            "key": "program_per_lead_timestamp_sales",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales)"
+        },
+        "offline_program_per_lead_timestamp_sales": {
+            "key": "offline_program_per_lead_timestamp_sales",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales)"
+        },
+        "online_program_per_lead_timestamp_sales": {
+            "key": "online_program_per_lead_timestamp_sales",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales), 0)"
+        },
+        "program_per_lead_timestamp_sales_usd": {
+            "key": "program_per_lead_timestamp_sales_usd",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_usd)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd": {
+            "key": "offline_program_per_lead_timestamp_sales_usd",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_usd)"
+        },
+        "online_program_per_lead_timestamp_sales_usd": {
+            "key": "online_program_per_lead_timestamp_sales_usd",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_usd), 0)"
+        },
+        "program_per_lead_timestamp_viewproduct": {
+            "key": "program_per_lead_timestamp_viewproduct",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_viewproduct)"
+        },
+        "campaign_count": {
+            "key": "campaign_count",
+            "selector": "COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0)"
+        },
+        "program_per_aet_roi": {
+            "key": "program_per_aet_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0)"
+        },
+        "offline_program_per_aet_roi": {
+            "key": "offline_program_per_aet_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_aet_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "online_program_per_aet_roi": {
+            "key": "online_program_per_aet_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_aet_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi": {
+            "key": "program_per_lead_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi": {
+            "key": "offline_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_lead_timestamp_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi": {
+            "key": "online_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_lead_timestamp_sales",
+                    "denominator": "cost"
+                }
+            }
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "SUM(atr_data.clicks_prev)"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "SUM(atr_data.cost_prev)"
+        },
+        "cost_usd_prev": {
+            "key": "cost_usd_prev",
+            "selector": "SUM(atr_data.cost_usd_prev)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "SUM(atr_data.impressions_prev)"
+        },
+        "program_per_aet_add_to_cart_prev": {
+            "key": "program_per_aet_add_to_cart_prev",
+            "selector": "SUM(atr_data.program_per_aet_add_to_cart_prev)"
+        },
+        "program_per_aet_conversions_prev": {
+            "key": "program_per_aet_conversions_prev",
+            "selector": "SUM(atr_data.program_per_aet_conversions_prev)"
+        },
+        "offline_program_per_aet_conversions_prev": {
+            "key": "offline_program_per_aet_conversions_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_conversions_prev)"
+        },
+        "online_program_per_aet_conversions_prev": {
+            "key": "online_program_per_aet_conversions_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_conversions_prev),0)"
+        },
+        "program_per_aet_sales_prev": {
+            "key": "program_per_aet_sales_prev",
+            "selector": "SUM(atr_data.program_per_aet_sales_prev)"
+        },
+        "offline_program_per_aet_sales_prev": {
+            "key": "offline_program_per_aet_sales_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_prev)"
+        },
+        "online_program_per_aet_sales_prev": {
+            "key": "online_program_per_aet_sales_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_sales_prev),0)"
+        },
+        "program_per_aet_sales_usd_prev": {
+            "key": "program_per_aet_sales_usd_prev",
+            "selector": "SUM(atr_data.program_per_aet_sales_usd_prev)"
+        },
+        "offline_program_per_aet_sales_usd_prev": {
+            "key": "offline_program_per_aet_sales_usd_prev",
+            "selector": "SUM(atr_data.offline_program_per_aet_sales_usd_prev)"
+        },
+        "online_program_per_aet_sales_usd_prev": {
+            "key": "online_program_per_aet_sales_usd_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_aet_sales_usd_prev),0)"
+        },
+        "program_per_aet_viewproduct_prev": {
+            "key": "program_per_aet_viewproduct_prev",
+            "selector": "SUM(atr_data.program_per_aet_viewproduct_prev)"
+        },
+        "program_per_lead_timestamp_add_to_cart_prev": {
+            "key": "program_per_lead_timestamp_add_to_cart_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev)"
+        },
+        "program_per_lead_timestamp_conversions_prev": {
+            "key": "program_per_lead_timestamp_conversions_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_conversions_prev)"
+        },
+        "offline_program_per_lead_timestamp_conversions_prev": {
+            "key": "offline_program_per_lead_timestamp_conversions_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_conversions_prev)"
+        },
+        "online_program_per_lead_timestamp_conversions_prev": {
+            "key": "online_program_per_lead_timestamp_conversions_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_conversions_prev), 0)"
+        },
+        "program_per_lead_timestamp_sales_prev": {
+            "key": "program_per_lead_timestamp_sales_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_prev)"
+        },
+        "offline_program_per_lead_timestamp_sales_prev": {
+            "key": "offline_program_per_lead_timestamp_sales_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_prev)"
+        },
+        "online_program_per_lead_timestamp_sales_prev": {
+            "key": "online_program_per_lead_timestamp_sales_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_prev), 0)"
+        },
+        "program_per_lead_timestamp_sales_usd_prev": {
+            "key": "program_per_lead_timestamp_sales_usd_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_sales_usd_prev)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_prev": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_prev",
+            "selector": "SUM(atr_data.offline_program_per_lead_timestamp_sales_usd_prev)"
+        },
+        "online_program_per_lead_timestamp_sales_usd_prev": {
+            "key": "online_program_per_lead_timestamp_sales_usd_prev",
+            "selector": "COALESCE(SUM(atr_data.online_program_per_lead_timestamp_sales_usd_prev),0)"
+        },
+        "program_per_lead_timestamp_viewproduct_prev": {
+            "key": "program_per_lead_timestamp_viewproduct_prev",
+            "selector": "SUM(atr_data.program_per_lead_timestamp_viewproduct_prev)"
+        },
+        "campaign_count_prev": {
+            "key": "campaign_count_prev",
+            "selector": "COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)"
+        },
+        "program_per_aet_roi_prev": {
+            "key": "program_per_aet_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)"
+        },
+        "offline_program_per_aet_roi_prev": {
+            "key": "offline_program_per_aet_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_aet_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_prev": {
+            "key": "online_program_per_aet_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_aet_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_prev": {
+            "key": "program_per_lead_timestamp_roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_prev": {
+            "key": "offline_program_per_lead_timestamp_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_prev": {
+            "key": "online_program_per_lead_timestamp_roi_prev",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator": "cost_prev"
+                }
+            }
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "(SUM(atr_data.clicks) - SUM(atr_data.clicks_prev))"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "(SUM(atr_data.cost) - SUM(atr_data.cost_prev))"
+        },
+        "cost_usd_change": {
+            "key": "cost_usd_change",
+            "selector": "(SUM(atr_data.cost_usd) - SUM(atr_data.cost_usd_prev))"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "(SUM(atr_data.impressions) - SUM(atr_data.impressions_prev))"
+        },
+        "program_per_aet_add_to_cart_change": {
+            "key": "program_per_aet_add_to_cart_change",
+            "selector": "(SUM(atr_data.program_per_aet_add_to_cart) - SUM(atr_data.program_per_aet_add_to_cart_prev))"
+        },
+        "program_per_aet_conversions_change": {
+            "key": "program_per_aet_conversions_change",
+            "selector": "(SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.program_per_aet_conversions_prev))"
+        },
+        "offline_program_per_aet_conversions_change": {
+            "key": "offline_program_per_aet_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_conversions",
+                    "previous": "offline_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_aet_conversions_change": {
+            "key": "online_program_per_aet_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_conversions",
+                    "previous": "online_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_change": {
+            "key": "program_per_aet_sales_change",
+            "selector": "(SUM(atr_data.program_per_aet_sales) - SUM(atr_data.program_per_aet_sales_prev))"
+        },
+        "offline_program_per_aet_sales_change": {
+            "key": "offline_program_per_aet_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_sales",
+                    "previous": "offline_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_change": {
+            "key": "online_program_per_aet_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_sales",
+                    "previous": "online_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_usd_change": {
+            "key": "program_per_aet_sales_usd_change",
+            "selector": "(SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.program_per_aet_sales_usd_prev))"
+        },
+        "offline_program_per_aet_sales_usd_change": {
+            "key": "offline_program_per_aet_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_aet_sales_usd",
+                    "previous": "offline_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_usd_change": {
+            "key": "online_program_per_aet_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_aet_sales_usd",
+                    "previous": "online_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_aet_viewproduct_change": {
+            "key": "program_per_aet_viewproduct_change",
+            "selector": "(SUM(atr_data.program_per_aet_viewproduct) - SUM(atr_data.program_per_aet_viewproduct_prev))"
+        },
+        "program_per_lead_timestamp_add_to_cart_change": {
+            "key": "program_per_lead_timestamp_add_to_cart_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_add_to_cart) - SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev))"
+        },
+        "program_per_lead_timestamp_conversions_change": {
+            "key": "program_per_lead_timestamp_conversions_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_conversions) - SUM(atr_data.program_per_lead_timestamp_conversions_prev))"
+        },
+        "offline_program_per_lead_timestamp_conversions_change": {
+            "key": "offline_program_per_lead_timestamp_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_conversions",
+                    "previous": "offline_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_conversions_change": {
+            "key": "online_program_per_lead_timestamp_conversions_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_conversions",
+                    "previous": "online_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_change": {
+            "key": "program_per_lead_timestamp_sales_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_sales) - SUM(atr_data.program_per_lead_timestamp_sales_prev))"
+        },
+        "offline_program_per_lead_timestamp_sales_change": {
+            "key": "offline_program_per_lead_timestamp_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales",
+                    "previous": "offline_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_change": {
+            "key": "online_program_per_lead_timestamp_sales_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales",
+                    "previous": "online_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_usd_change": {
+            "key": "program_per_lead_timestamp_sales_usd_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_sales_usd) - SUM(atr_data.program_per_lead_timestamp_sales_usd_prev))"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_change": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales_usd",
+                    "previous": "offline_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_usd_change": {
+            "key": "online_program_per_lead_timestamp_sales_usd_change",
+            "function": {
+                "name": "change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales_usd",
+                    "previous": "online_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_viewproduct_change": {
+            "key": "program_per_lead_timestamp_viewproduct_change",
+            "selector": "(SUM(atr_data.program_per_lead_timestamp_viewproduct) - SUM(atr_data.program_per_lead_timestamp_viewproduct_prev))"
+        },
+        "campaign_count_change": {
+            "key": "campaign_count_change",
+            "selector": "(COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0) - COALESCE(COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0))"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)), 0)"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)), 0)"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)), 0)"
+        },
+        "program_per_aet_roi_change": {
+            "key": "program_per_aet_roi_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)), 0)"
+        },
+        "offline_program_per_aet_roi_change": {
+            "key": "offline_program_per_aet_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "offline_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_change": {
+            "key": "online_program_per_aet_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "online_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_change": {
+            "key": "program_per_lead_timestamp_roi_change",
+            "selector": "COALESCE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_change": {
+            "key": "offline_program_per_lead_timestamp_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "offline_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_change": {
+            "key": "online_program_per_lead_timestamp_roi_change",
+            "function": {
+                "name": "ratio_change",
+                "args": {
+                    "numerator_current": "online_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.clicks) - SUM(atr_data.clicks_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.clicks_prev), 0), 0)), 0)"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.cost) - SUM(atr_data.cost_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.cost_prev), 0), 0)), 0)"
+        },
+        "cost_usd_perc": {
+            "key": "cost_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.cost_usd) - SUM(atr_data.cost_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.cost_usd_prev), 0), 0)), 0)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.impressions) - SUM(atr_data.impressions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.impressions_prev), 0), 0)), 0)"
+        },
+        "program_per_aet_add_to_cart_perc": {
+            "key": "program_per_aet_add_to_cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_add_to_cart) - SUM(atr_data.program_per_aet_add_to_cart_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_add_to_cart_prev), 0), 0)), 0)"
+        },
+        "program_per_aet_conversions_perc": {
+            "key": "program_per_aet_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_conversions) - SUM(atr_data.program_per_aet_conversions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_conversions_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_conversions_perc": {
+            "key": "offline_program_per_aet_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_conversions",
+                    "previous": "offline_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_aet_conversions_perc": {
+            "key": "online_program_per_aet_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_conversions",
+                    "previous": "online_program_per_aet_conversions_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_perc": {
+            "key": "program_per_aet_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_sales) - SUM(atr_data.program_per_aet_sales_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_sales_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_sales_perc": {
+            "key": "offline_program_per_aet_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_sales",
+                    "previous": "offline_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_perc": {
+            "key": "online_program_per_aet_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_sales",
+                    "previous": "online_program_per_aet_sales_prev"
+                }
+            }
+        },
+        "program_per_aet_sales_usd_perc": {
+            "key": "program_per_aet_sales_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_sales_usd) - SUM(atr_data.program_per_aet_sales_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_sales_usd_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_sales_usd_perc": {
+            "key": "offline_program_per_aet_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_aet_sales_usd",
+                    "previous": "offline_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_aet_sales_usd_perc": {
+            "key": "online_program_per_aet_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_aet_sales_usd",
+                    "previous": "online_program_per_aet_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_aet_viewproduct_perc": {
+            "key": "program_per_aet_viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_aet_viewproduct) - SUM(atr_data.program_per_aet_viewproduct_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_aet_viewproduct_prev), 0), 0)), 0)"
+        },
+        "program_per_lead_timestamp_add_to_cart_perc": {
+            "key": "program_per_lead_timestamp_add_to_cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_add_to_cart) - SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_add_to_cart_prev), 0), 0)), 0)"
+        },
+        "program_per_lead_timestamp_conversions_perc": {
+            "key": "program_per_lead_timestamp_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_conversions) - SUM(atr_data.program_per_lead_timestamp_conversions_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_conversions_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_conversions_perc": {
+            "key": "offline_program_per_lead_timestamp_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_conversions",
+                    "previous": "offline_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_conversions_perc": {
+            "key": "online_program_per_lead_timestamp_conversions_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_conversions",
+                    "previous": "online_program_per_lead_timestamp_conversions_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_perc": {
+            "key": "program_per_lead_timestamp_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_sales) - SUM(atr_data.program_per_lead_timestamp_sales_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_sales_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_sales_perc": {
+            "key": "offline_program_per_lead_timestamp_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales",
+                    "previous": "offline_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_perc": {
+            "key": "online_program_per_lead_timestamp_sales_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales",
+                    "previous": "online_program_per_lead_timestamp_sales_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_sales_usd_perc": {
+            "key": "program_per_lead_timestamp_sales_usd_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_sales_usd) - SUM(atr_data.program_per_lead_timestamp_sales_usd_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_sales_usd_prev), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_sales_usd_perc": {
+            "key": "offline_program_per_lead_timestamp_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "offline_program_per_lead_timestamp_sales_usd",
+                    "previous": "offline_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_sales_usd_perc": {
+            "key": "online_program_per_lead_timestamp_sales_usd_perc",
+            "function": {
+                "name": "percentage_change",
+                "args": {
+                    "current": "online_program_per_lead_timestamp_sales_usd",
+                    "previous": "online_program_per_lead_timestamp_sales_usd_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_viewproduct_perc": {
+            "key": "program_per_lead_timestamp_viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(atr_data.program_per_lead_timestamp_viewproduct) - SUM(atr_data.program_per_lead_timestamp_viewproduct_prev)) * 100, COALESCE(NULLIF(SUM(atr_data.program_per_lead_timestamp_viewproduct_prev), 0), 0)), 0)"
+        },
+        "campaign_count_perc": {
+            "key": "campaign_count_perc",
+            "selector": "COALESCE( SAFE_DIVIDE ( ( ( COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_current), 0 ) - COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0 ) ) ) * 100, COALESCE( NULLIF( COALESCE( COUNT(DISTINCT atr_data.marketing_campaign_id_prev), 0 ), 0 ), 0 ) ), 0 )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks), SUM(atr_data.impressions)) * 100, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.clicks_prev), SUM(atr_data.impressions_prev)) * 100, 0), 0), 0)), 0)"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.clicks)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.clicks_prev)), 0), 0), 0)), 0)"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.cost), SUM(atr_data.impressions)) * 1000, 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.cost_prev), SUM(atr_data.impressions_prev)) * 1000, 0), 0), 0)), 0)"
+        },
+        "program_per_aet_roi_perc": {
+            "key": "program_per_aet_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_aet_sales_prev), SUM(atr_data.cost_prev)), 0), 0), 0)), 0)"
+        },
+        "offline_program_per_aet_roi_perc": {
+            "key": "offline_program_per_aet_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "offline_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_aet_roi_perc": {
+            "key": "online_program_per_aet_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "online_program_per_aet_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_aet_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "program_per_lead_timestamp_roi_perc": {
+            "key": "program_per_lead_timestamp_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales), SUM(atr_data.cost)), 0) - COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0)) * 100, COALESCE(NULLIF(COALESCE(SAFE_DIVIDE(SUM(atr_data.program_per_lead_timestamp_sales_prev), SUM(atr_data.cost_prev)), 0), 0), 0)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi_perc": {
+            "key": "offline_program_per_lead_timestamp_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "offline_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "offline_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi_perc": {
+            "key": "online_program_per_lead_timestamp_roi_perc",
+            "function": {
+                "name": "ratio_percentage_change",
+                "args": {
+                    "numerator_current": "online_program_per_lead_timestamp_sales",
+                    "denominator_current": "cost",
+                    "numerator_previous": "online_program_per_lead_timestamp_sales_prev",
+                    "denominator_previous": "cost_prev"
+                }
+            }
+        }
+    },
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 90
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Audience Targeting Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "WITH filtered_atr AS( SELECT date AS date, marketplace_client_id AS marketplace_client_id, merchant_id AS merchant_id, client_id AS client_id, campaign_id AS campaign_id, audience_cluster_id AS audience_cluster_id, currency AS currency, cpc_cost AS cpc_cost, cpc_cost_usd AS cpc_cost_usd, cpm_cost AS cpm_cost, cpm_cost_usd AS cpm_cost_usd, COALESCE(clicks, 0) AS clicks_coalesced, COALESCE(cost, 0) AS cost_coalesced, COALESCE(cost_usd, 0) AS cost_usd_coalesced, COALESCE(impressions, 0) AS impressions_coalesced, COALESCE(program_per_aet_add_to_cart, 0) AS program_per_aet_add_to_cart_coalesced, COALESCE(program_per_aet_conversions, 0) AS program_per_aet_conversions_coalesced, COALESCE( offline_program_per_aet_conversions, 0) AS offline_program_per_aet_conversions_coalesced, COALESCE(program_per_aet_sales, 0) AS program_per_aet_sales_coalesced, COALESCE( offline_program_per_aet_sales, 0 ) AS offline_program_per_aet_sales_coalesced, COALESCE(program_per_aet_sales_usd, 0) AS program_per_aet_sales_usd_coalesced, COALESCE( offline_program_per_aet_sales_usd, 0 ) AS offline_program_per_aet_sales_usd_coalesced, COALESCE(program_per_aet_viewproduct, 0) AS program_per_aet_viewproduct_coalesced, COALESCE( program_per_lead_timestamp_add_to_cart, 0 ) AS program_per_lead_timestamp_add_to_cart_coalesced, COALESCE( program_per_lead_timestamp_conversions, 0 ) AS program_per_lead_timestamp_conversions_coalesced, COALESCE( offline_program_per_lead_timestamp_conversions, 0 ) AS offline_program_per_lead_timestamp_conversions_coalesced, COALESCE( program_per_lead_timestamp_sales, 0 ) AS program_per_lead_timestamp_sales_coalesced, COALESCE( offline_program_per_lead_timestamp_sales, 0 ) AS offline_program_per_lead_timestamp_sales_coalesced, COALESCE( program_per_lead_timestamp_sales_usd, 0 ) AS program_per_lead_timestamp_sales_usd_coalesced, COALESCE( offline_program_per_lead_timestamp_sales_usd, 0 ) AS offline_program_per_lead_timestamp_sales_usd_coalesced, COALESCE( program_per_lead_timestamp_viewproduct, 0 ) AS program_per_lead_timestamp_viewproduct_coalesced FROM `prj-onlinesales-prod-01.reporting.os_audience_targeting_report` AS atr WHERE atr.client_id = '__CLIENT_ID__' AND((atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ), atr_data AS ( SELECT atr.date AS date, mcd.marketing_campaign_id AS marketing_campaign_id, ctd.vendor AS vendor, CASE WHEN ctd.vendor = 'os_ads' AND ctd.channel = 'os_product_ads' THEN 'Sponsored Product Ad' WHEN ctd.vendor = 'os_ads' AND ctd.channel IN ( 'os_brand_ads', 'guaranteed_display_ads', 'auction_display_ads' ) THEN 'Sponsored Display Ad' WHEN ctd.vendor = 'google' THEN 'Google Ad' WHEN ctd.vendor = 'facebook' THEN 'Facebook Ad' END AS channel, mcd.alias AS campaign_name, ad.alias AS audience_name, ( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN mcd.marketing_campaign_id ELSE NULL END ) AS marketing_campaign_id_current, ( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN mcd.marketing_campaign_id ELSE NULL END ) AS marketing_campaign_id_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.clicks_coalesced ELSE 0 END ) AS clicks, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.cost_coalesced ELSE 0 END ) AS cost, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.cost_usd_coalesced ELSE 0 END ) AS cost_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.impressions_coalesced ELSE 0 END ) AS impressions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_add_to_cart_coalesced ELSE 0 END ) AS program_per_aet_add_to_cart, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_conversions_coalesced ELSE 0 END ) AS program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_conversions_coalesced ELSE 0 END ) AS offline_program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_conversions_coalesced - atr.offline_program_per_aet_conversions_coalesced ) ELSE 0 END ) AS online_program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_sales_coalesced ELSE 0 END ) AS program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_sales_coalesced ELSE 0 END ) AS offline_program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_sales_coalesced - atr.offline_program_per_aet_sales_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_sales_usd_coalesced ELSE 0 END ) AS program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_sales_usd_coalesced - atr.offline_program_per_aet_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_viewproduct_coalesced ELSE 0 END ) AS program_per_aet_viewproduct, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_add_to_cart_coalesced ELSE 0 END ) AS program_per_lead_timestamp_add_to_cart, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_conversions_coalesced - atr.offline_program_per_lead_timestamp_conversions_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_sales_coalesced - atr.offline_program_per_lead_timestamp_sales_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_sales_usd_coalesced - atr.offline_program_per_lead_timestamp_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_viewproduct_coalesced ELSE 0 END ) AS program_per_lead_timestamp_viewproduct, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.clicks_coalesced ELSE 0 END ) AS clicks_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.cost_coalesced ELSE 0 END ) AS cost_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.cost_usd_coalesced ELSE 0 END ) AS cost_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.impressions_coalesced ELSE 0 END ) AS impressions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_add_to_cart_coalesced ELSE 0 END ) AS program_per_aet_add_to_cart_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_conversions_coalesced ELSE 0 END ) AS program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_conversions_coalesced ELSE 0 END ) AS offline_program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_conversions_coalesced - atr.offline_program_per_aet_conversions_coalesced ) ELSE 0 END ) AS online_program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_sales_coalesced ELSE 0 END ) AS program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_sales_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_sales_coalesced - atr.offline_program_per_aet_sales_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_sales_usd_coalesced ELSE 0 END ) AS program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_sales_usd_coalesced - atr.offline_program_per_aet_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_viewproduct_coalesced ELSE 0 END ) AS program_per_aet_viewproduct_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_add_to_cart_coalesced ELSE 0 END ) AS program_per_lead_timestamp_add_to_cart_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_conversions_coalesced - atr.offline_program_per_lead_timestamp_conversions_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_sales_coalesced - atr.offline_program_per_lead_timestamp_sales_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_sales_usd_coalesced - atr.offline_program_per_lead_timestamp_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_viewproduct_coalesced ELSE 0 END ) AS program_per_lead_timestamp_viewproduct_prev FROM filtered_atr AS atr JOIN `prj-onlinesales-prod-01.reporting.agencies` AS ag ON atr.marketplace_client_id = ag.marketplace_client_id JOIN `prj-onlinesales-prod-01.reporting.lss_db_audience_dimension` AS ad ON atr.audience_cluster_id = ad.audience_id JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS ctd ON atr.campaign_id = ctd.campaign_id AND atr.client_id = ctd.client_id JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS mcd ON ctd.marketing_campaign_id = mcd.marketing_campaign_id AND atr.client_id = mcd.client_id WHERE ag.agency_id = '__AGENCY_ID__' GROUP BY date, marketing_campaign_id, vendor, channel, campaign_name, audience_name, marketing_campaign_id_current, marketing_campaign_id_prev ORDER BY date, marketing_campaign_id, vendor, channel, campaign_name, audience_name ) SELECT __ATTRIBUTES__, __METRICS__ FROM atr_data WHERE marketing_campaign_id IS NOT NULL AND vendor IN ('os_ads', 'google', 'facebook') AND __FILTER__ AND __ADDITIONAL_FILTER_1__ AND __ADDITIONAL_FILTER_2__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "WITH filtered_atr AS( SELECT date AS date, marketplace_client_id AS marketplace_client_id, merchant_id AS merchant_id, client_id AS client_id, campaign_id AS campaign_id, audience_cluster_id AS audience_cluster_id, currency AS currency, cpc_cost AS cpc_cost, cpc_cost_usd AS cpc_cost_usd, cpm_cost AS cpm_cost, cpm_cost_usd AS cpm_cost_usd, COALESCE(clicks, 0) AS clicks_coalesced, COALESCE(cost, 0) AS cost_coalesced, COALESCE(cost_usd, 0) AS cost_usd_coalesced, COALESCE(impressions, 0) AS impressions_coalesced, COALESCE(program_per_aet_add_to_cart, 0) AS program_per_aet_add_to_cart_coalesced, COALESCE(program_per_aet_conversions, 0) AS program_per_aet_conversions_coalesced, COALESCE( offline_program_per_aet_conversions, 0) AS offline_program_per_aet_conversions_coalesced, COALESCE(program_per_aet_sales, 0) AS program_per_aet_sales_coalesced, COALESCE( offline_program_per_aet_sales, 0 ) AS offline_program_per_aet_sales_coalesced, COALESCE(program_per_aet_sales_usd, 0) AS program_per_aet_sales_usd_coalesced, COALESCE( offline_program_per_aet_sales_usd, 0 ) AS offline_program_per_aet_sales_usd_coalesced, COALESCE(program_per_aet_viewproduct, 0) AS program_per_aet_viewproduct_coalesced, COALESCE( program_per_lead_timestamp_add_to_cart, 0 ) AS program_per_lead_timestamp_add_to_cart_coalesced, COALESCE( program_per_lead_timestamp_conversions, 0 ) AS program_per_lead_timestamp_conversions_coalesced, COALESCE( offline_program_per_lead_timestamp_conversions, 0 ) AS offline_program_per_lead_timestamp_conversions_coalesced, COALESCE( program_per_lead_timestamp_sales, 0 ) AS program_per_lead_timestamp_sales_coalesced, COALESCE( offline_program_per_lead_timestamp_sales, 0 ) AS offline_program_per_lead_timestamp_sales_coalesced, COALESCE( program_per_lead_timestamp_sales_usd, 0 ) AS program_per_lead_timestamp_sales_usd_coalesced, COALESCE( offline_program_per_lead_timestamp_sales_usd, 0 ) AS offline_program_per_lead_timestamp_sales_usd_coalesced, COALESCE( program_per_lead_timestamp_viewproduct, 0 ) AS program_per_lead_timestamp_viewproduct_coalesced FROM `prj-onlinesales-prod-01.reporting.os_audience_targeting_report` AS atr WHERE atr.client_id = '__CLIENT_ID__' AND((atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ), atr_data AS ( SELECT atr.date AS date, mcd.marketing_campaign_id AS marketing_campaign_id, ctd.vendor AS vendor, CASE WHEN ctd.vendor = 'os_ads' AND ctd.channel = 'os_product_ads' THEN 'Sponsored Product Ad' WHEN ctd.vendor = 'os_ads' AND ctd.channel IN ( 'os_brand_ads', 'guaranteed_display_ads', 'auction_display_ads' ) THEN 'Sponsored Display Ad' WHEN ctd.vendor = 'google' THEN 'Google Ad' WHEN ctd.vendor = 'facebook' THEN 'Facebook Ad' END AS channel, mcd.alias AS campaign_name, ad.alias AS audience_name, ( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN mcd.marketing_campaign_id ELSE NULL END ) AS marketing_campaign_id_current, ( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN mcd.marketing_campaign_id ELSE NULL END ) AS marketing_campaign_id_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.clicks_coalesced ELSE 0 END ) AS clicks, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.cost_coalesced ELSE 0 END ) AS cost, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.cost_usd_coalesced ELSE 0 END ) AS cost_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.impressions_coalesced ELSE 0 END ) AS impressions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_add_to_cart_coalesced ELSE 0 END ) AS program_per_aet_add_to_cart, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_conversions_coalesced ELSE 0 END ) AS program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_conversions_coalesced ELSE 0 END ) AS offline_program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_conversions_coalesced - atr.offline_program_per_aet_conversions_coalesced ) ELSE 0 END ) AS online_program_per_aet_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_sales_coalesced ELSE 0 END ) AS program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_sales_coalesced ELSE 0 END ) AS offline_program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_sales_coalesced - atr.offline_program_per_aet_sales_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_sales_usd_coalesced ELSE 0 END ) AS program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_aet_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_aet_sales_usd_coalesced - atr.offline_program_per_aet_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_aet_viewproduct_coalesced ELSE 0 END ) AS program_per_aet_viewproduct, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_add_to_cart_coalesced ELSE 0 END ) AS program_per_lead_timestamp_add_to_cart, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_conversions_coalesced - atr.offline_program_per_lead_timestamp_conversions_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_conversions, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_sales_coalesced - atr.offline_program_per_lead_timestamp_sales_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.offline_program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN ( atr.program_per_lead_timestamp_sales_usd_coalesced - atr.offline_program_per_lead_timestamp_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_usd, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN atr.program_per_lead_timestamp_viewproduct_coalesced ELSE 0 END ) AS program_per_lead_timestamp_viewproduct, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.clicks_coalesced ELSE 0 END ) AS clicks_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.cost_coalesced ELSE 0 END ) AS cost_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.cost_usd_coalesced ELSE 0 END ) AS cost_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.impressions_coalesced ELSE 0 END ) AS impressions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_add_to_cart_coalesced ELSE 0 END ) AS program_per_aet_add_to_cart_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_conversions_coalesced ELSE 0 END ) AS program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_conversions_coalesced ELSE 0 END ) AS offline_program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_conversions_coalesced - atr.offline_program_per_aet_conversions_coalesced ) ELSE 0 END ) AS online_program_per_aet_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_sales_coalesced ELSE 0 END ) AS program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_sales_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_sales_coalesced - atr.offline_program_per_aet_sales_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_sales_usd_coalesced ELSE 0 END ) AS program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_aet_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_aet_sales_usd_coalesced - atr.offline_program_per_aet_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_aet_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_aet_viewproduct_coalesced ELSE 0 END ) AS program_per_aet_viewproduct_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_add_to_cart_coalesced ELSE 0 END ) AS program_per_lead_timestamp_add_to_cart_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_conversions_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_conversions_coalesced - atr.offline_program_per_lead_timestamp_conversions_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_conversions_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_sales_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_sales_coalesced - atr.offline_program_per_lead_timestamp_sales_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.offline_program_per_lead_timestamp_sales_usd_coalesced ELSE 0 END ) AS offline_program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN ( atr.program_per_lead_timestamp_sales_usd_coalesced - atr.offline_program_per_lead_timestamp_sales_usd_coalesced ) ELSE 0 END ) AS online_program_per_lead_timestamp_sales_usd_prev, SUM( CASE WHEN (atr.date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN atr.program_per_lead_timestamp_viewproduct_coalesced ELSE 0 END ) AS program_per_lead_timestamp_viewproduct_prev FROM filtered_atr AS atr JOIN `prj-onlinesales-prod-01.reporting.agencies` AS ag ON atr.marketplace_client_id = ag.marketplace_client_id JOIN `prj-onlinesales-prod-01.reporting.lss_db_audience_dimension` AS ad ON atr.audience_cluster_id = ad.audience_id JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS ctd ON atr.campaign_id = ctd.campaign_id AND atr.client_id = ctd.client_id JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS mcd ON ctd.marketing_campaign_id = mcd.marketing_campaign_id AND atr.client_id = mcd.client_id WHERE ag.agency_id = '__AGENCY_ID__' GROUP BY date, marketing_campaign_id, vendor, channel, campaign_name, audience_name, marketing_campaign_id_current, marketing_campaign_id_prev ORDER BY date, marketing_campaign_id, vendor, channel, campaign_name, audience_name ) SELECT __METRICS__ FROM atr_data WHERE marketing_campaign_id IS NOT NULL AND vendor IN ('os_ads', 'google', 'facebook') AND __FILTER__ AND __ADDITIONAL_FILTER_1__ AND __ADDITIONAL_FILTER_2__; "
+    },
+    "application": "irisTestApplication"
+}

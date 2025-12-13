@@ -1,0 +1,169 @@
+{
+    "reportType": "PULSE_PLA_CATEGORY_QUADRANT_REPORT_2",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "quadrant_data.category_l1"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "concat(quadrant_data.category_l1, concat(' > ', quadrant_data.category_l2))"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "concat(quadrant_data.category_l1, concat(' > ', concat(quadrant_data.category_l2, concat(' > ', quadrant_data.category_l3))))"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 60
+    },
+    "merchantAttributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "merchant_merchandise_product_dimensions.category_l1"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "concat(merchant_merchandise_product_dimensions.category_l1, concat(' > ', case when merchant_merchandise_product_dimensions.category_l2 is null or merchant_merchandise_product_dimensions.category_l2 = '' then 'na' else merchant_merchandise_product_dimensions.category_l2 end))"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "concat(merchant_merchandise_product_dimensions.category_l1, concat(' > ', concat(case when merchant_merchandise_product_dimensions.category_l2 is null or merchant_merchandise_product_dimensions.category_l2 = '' then 'na' else merchant_merchandise_product_dimensions.category_l2 end, concat(' > ', case when merchant_merchandise_product_dimensions.category_l3 is null or merchant_merchandise_product_dimensions.category_l3 = '' then 'na' else merchant_merchandise_product_dimensions.category_l3 end))))"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "Os Client Id",
+            "selector": "monetize_merchant_dimensions.client_id",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "case when round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 then 0 else round(monetize_merchant_dimensions.remaning_balance,0) end ",
+            "type": "STRING"
+        },
+        "tag": {
+            "key": "Merchant Tag",
+            "selector": "case when monetize_merchant_dimensions.client_id is not null then 'onboarded' else 'non_onboarded' end ",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "uniq_spending_merchant_count": {
+            "filter": "",
+            "having": "sum(merchant_category_data.cost) > 0"
+        }
+    },
+    "metrics": {
+        "request_count": {
+            "key": "request_count",
+            "selector": "AVG(quadrant_data.request_count)"
+        },
+        "response_count": {
+            "key": "response_count",
+            "selector": "AVG(quadrant_data.response_count)"
+        },
+        "response_rate": {
+            "key": "response_percentage",
+            "selector": "AVG(response_percentage)"
+        },
+        "spend": {
+            "key": "cost",
+            "selector": "AVG(cost)"
+        },
+        "daily_budget": {
+            "key": "daily_budget",
+            "selector": "AVG(daily_budget)"
+        },
+        "budget_utilisation_perc": {
+            "key": "budget_utilisation_perc",
+            "selector": "AVG(budget_utilisation_perc)"
+        },
+        "uniq_spending_campaigns_count": {
+            "key": "uniq_spending_campaigns_count",
+            "selector": "count(distinct case when spend > 0 then campaign_id end)"
+        },
+        "uniq_spending_merchant_count": {
+            "key": "uniq_spending_merchant_count",
+            "selector": "count(distinct case when spend > 0 then spends_data.merchant_id end)"
+        }
+    },
+    "merchantMetrics": {
+        "merchant_category_spend": {
+            "key": "merchant_category_spend",
+            "selector": "sum(merchant_category_data.cost)"
+        }
+    },
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "info": {
+            "headerMapping": {
+                "category_l1": "Category L1",
+                "category_l2": "Category L2",
+                "category_l3": "Category L3",
+                "category_level": "Category Level",
+                "request_count": "Request Count",
+                "response_count": "Response Count",
+                "response_rate": "Response Rate",
+                "spend": "Spend",
+                "daily_budget": "Daily Budget",
+                "budget_utilisation_perc": "Budget Utilization(%)",
+                "uniq_spending_campaigns_count": "Unique Spending Campaigns",
+                "uniq_spending_merchant_count": "Unique Spending Merchants"
+            },
+            "headersOrder": [
+                "Category L1",
+                "Category L2",
+                "Category L3",
+                "Category Level",
+                "Request Count",
+                "Response Count",
+                "Response Rate",
+                "Spend",
+                "Daily Budget",
+                "Budget Utilization(%)",
+                "Unique Spending Campaigns",
+                "Unique Spending Merchants"
+            ],
+            "excelProps": {
+                "sheetName": "Category Quadrant Report",
+                "headerProps": {
+                    "cellFormat": {
+                        "border": true,
+                        "locked": false
+                    },
+                    "height": 10,
+                    "options": null
+                }
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 150,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select category_l1, category_l2, category_l3, category_breadcrumb, SUM(quadrant_data.requests) as request_count, SUM(quadrant_data.responses) as response_count, CASE WHEN SUM(quadrant_data.responses) > 0 THEN SUM(quadrant_data.responses) * 100 / SUM(quadrant_data.requests) ELSE 0 END as response_percentage, SUM( quadrant_data.cost_usd * static_currency_conversion.conversion_factor ) as cost, SUM( quadrant_data.calculated_budget_usd * static_currency_conversion.conversion_factor ) as daily_budget, CASE WHEN SUM( quadrant_data.calculated_budget_usd ) > 0 THEN ( SUM(quadrant_data.cost_usd) * 100 / SUM( quadrant_data.calculated_budget_usd ) ) ELSE 0 END as budget_utilisation_perc from prj-onlinesales-prod-01.reporting.os_product_ads_daily_category_quadrant_report_v2 quadrant_data, prj-onlinesales-prod-01.reporting.agencies, prj-onlinesales-prod-01.reporting.static_currency_conversion where static_currency_conversion.from_currency = 'USD' and static_currency_conversion.to_currency = agencies.currency and agencies.marketplace_client_id = quadrant_data.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND quadrant_data.date >= '__START_DATE_1__' and quadrant_data.category_level = 'category_l3' AND quadrant_data.date <= '__END_DATE_1__' group by 1, 2, 3, 4 ) quadrant_data left join ( select category_l1, category_l2, category_l3, merchant_merchandise_product_dimensions.merchant_id, campaign_id, sum(cost) spend FROM prj-onlinesales-prod-01.reporting.os_ads_product_facts, prj-onlinesales-prod-01.reporting.merchant_merchandise_product_dimensions, prj-onlinesales-prod-01.reporting.agencies WHERE agencies.marketplace_client_id = merchant_merchandise_product_dimensions.marketplace_client_id and agencies.marketplace_client_id = os_ads_product_facts.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND os_ads_product_facts.date >= '__START_DATE_1__' AND os_ads_product_facts.date <= '__END_DATE_1__' AND merchant_merchandise_product_dimensions.client_id = os_ads_product_facts.client_id AND merchant_merchandise_product_dimensions.marketplace_client_id = os_ads_product_facts.marketplace_client_id AND merchant_merchandise_product_dimensions.merchant_id = os_ads_product_facts.merchant_id AND merchant_merchandise_product_dimensions.sku_id = os_ads_product_facts.sku_id and os_ads_product_facts.onsite_impressions > 0 GROUP BY 1, 2, 3, 4, 5 ) spends_data on lower(quadrant_data.category_l1) = lower(spends_data.category_l1) and lower(quadrant_data.category_l2) = lower(spends_data.category_l2) and lower(quadrant_data.category_l3) = lower(spends_data.category_l3) WHERE quadrant_data.category_l1 is not null AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from  `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions , (select  merchant_merchandise_product_dimensions.merchant_id, sum(cost) cost FROM prj-onlinesales-prod-01.reporting.os_ads_product_facts, prj-onlinesales-prod-01.reporting.merchant_merchandise_product_dimensions, prj-onlinesales-prod-01.reporting.agencies WHERE agencies.marketplace_client_id = merchant_merchandise_product_dimensions.marketplace_client_id and agencies.marketplace_client_id = os_ads_product_facts.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND os_ads_product_facts.date >= '__START_DATE_1__' AND os_ads_product_facts.date <= '__END_DATE_1__' AND merchant_merchandise_product_dimensions.client_id = os_ads_product_facts.client_id AND merchant_merchandise_product_dimensions.marketplace_client_id = os_ads_product_facts.marketplace_client_id AND merchant_merchandise_product_dimensions.merchant_id = os_ads_product_facts.merchant_id AND merchant_merchandise_product_dimensions.sku_id = os_ads_product_facts.sku_id and os_ads_product_facts.cost > 0 AND __FILTER__ GROUP BY 1 ) merchant_category_data where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' and monetize_merchant_dimensions.merchant_id = merchant_category_data.merchant_id   group by __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;"
+    },
+    "application": "irisTestApplication"
+}

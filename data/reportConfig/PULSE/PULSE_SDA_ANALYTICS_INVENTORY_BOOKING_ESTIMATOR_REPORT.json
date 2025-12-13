@@ -1,0 +1,100 @@
+{
+    "reportType": "PULSE_SDA_ANALYTICS_INVENTORY_BOOKING_ESTIMATOR_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "date"
+        },
+        "page_type": {
+            "key": "Page Type",
+            "selector": "page_type"
+        },
+        "ad_unit_name": {
+            "key": "Ad Unit Name",
+            "selector": "ad_unit_name"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "projected_ad_request": {
+            "key": "projected_ad_request",
+            "selector": "SUM(total_data.projected_ad_request)"
+        },
+        "current_booking_data": {
+            "key": "current_booking_data",
+            "selector": "SUM(total_data.current_booking_data)"
+        },
+        "total_available_for_sale": {
+            "key": "total_available_for_sale",
+            "selector": "SUM(total_data.projected_ad_request - total_data.current_booking_data)"
+        },
+        "available_inventory_cpm": {
+            "key": "available_inventory_cpm",
+            "selector": "MIN(total_data.inventory_cpm)"
+        },
+        "booked_campaign_cpm": {
+            "key": "booked_campaign_cpm",
+            "selector": "AVG(total_data.avg_campaign_cpm)"
+        },
+        "available_inventory_value": {
+            "key": "available_inventory_value",
+            "selector": "(SUM(total_data.projected_ad_request - total_data.current_booking_data) * MIN(total_data.inventory_cpm))/1000"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "projected_ad_request": {
+            "key": "projected_ad_request",
+            "selector": "SUM(total_data.projected_ad_request)"
+        },
+        "current_booking_data": {
+            "key": "current_booking_data",
+            "selector": "SUM(total_data.current_booking_data)"
+        },
+        "total_available_for_sale": {
+            "key": "total_available_for_sale",
+            "selector": "SUM(total_data.projected_ad_request - total_data.current_booking_data)"
+        },
+        "available_inventory_cpm": {
+            "key": "available_inventory_cpm",
+            "selector": "MIN(total_data.inventory_cpm)"
+        },
+        "booked_campaign_cpm": {
+            "key": "booked_campaign_cpm",
+            "selector": "AVG(total_data.avg_campaign_cpm)"
+        },
+        "available_inventory_value": {
+            "key": "available_inventory_value",
+            "selector": "(SUM(total_data.projected_ad_request - total_data.current_booking_data) * MIN(total_data.inventory_cpm))/1000"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "SDA Iventory Booking Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT marketplace_clients.agency_id as agency_id, inventory_dimension.ad_unit_name as ad_unit_name, inventory_dimension.page_type as page_type, SUM( inventory_forcast.estimated_impressions_avg ) as projected_ad_request, SUM( coalesce( case when booking_data.booked_impressions > inventory_forcast.estimated_impressions_avg then inventory_forcast.estimated_impressions_avg else booking_data.booked_impressions end, 0 ) ) as current_booking_data, min(inventory_dimension.max_cpc) as inventory_cpm, avg(booking_data.avg_campaign_cpm) avg_campaign_cpm FROM `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients INNER JOIN ( SELECT os_display_ads_inventory_dimensions.marketplace_client_id as marketplace_client_id, os_display_ads_inventory_dimensions.page_type as page_type, os_display_ads_inventory_dimensions.au_ad_server_name as ad_unit_name, max( CASE WHEN os_display_ads_inventory_dimensions.inventory_type = 'AUCTION_ONLY' THEN os_display_ads_inventory_dimensions.min_auction_cpm_usd * static_currency_conversion.conversion_factor WHEN os_display_ads_inventory_dimensions.inventory_type = 'BLOCK_BUY_ONLY' THEN os_display_ads_inventory_dimensions.default_cpm_value_usd * static_currency_conversion.conversion_factor ELSE 0 END ) as max_cpc FROM `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_dimensions` as os_display_ads_inventory_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion WHERE os_display_ads_inventory_dimensions.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3 HAVING max_cpc > 0 ) as inventory_dimension ON marketplace_clients.marketplace_client_id = inventory_dimension.marketplace_client_id LEFT JOIN ( select inventory_forcast.marketplace_client_id, inventory_forcast.page_type, inventory_forcast.ad_unit_name, sum(estimated_impressions_avg) as estimated_impressions_avg from `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_forecasts` as inventory_forcast, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients where inventory_forcast.date >= DATE_ADD( CURRENT_DATE(), INTERVAL 1 DAY ) AND inventory_forcast.date <= DATE_ADD( CURRENT_DATE(), INTERVAL 31 DAY ) AND inventory_forcast.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' group by 1, 2, 3 ) as inventory_forcast ON inventory_dimension.marketplace_client_id = inventory_forcast.marketplace_client_id and lower(inventory_dimension.page_type) = lower(inventory_forcast.page_type) and lower( inventory_dimension.ad_unit_name ) = lower(inventory_forcast.ad_unit_name) FULL OUTER JOIN ( select booking_data.marketplace_client_id, booking_data.page_type, booking_data.ad_unit_name, sum(booked_impressions) as booked_impressions, avg(booking_data.bid_value * static_currency_conversion.conversion_factor) as avg_campaign_cpm from `prj-onlinesales-prod-01.reporting.os_display_ads_campaign_ad_unit_booking_data` as booking_data, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion where booking_data.date >= DATE_ADD( CURRENT_DATE(), INTERVAL 1 DAY ) AND booking_data.date <= DATE_ADD( CURRENT_DATE(), INTERVAL 31 DAY ) AND booking_data.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency group by 1, 2, 3 ) booking_data ON inventory_dimension.marketplace_client_id = booking_data.marketplace_client_id and lower(inventory_dimension.page_type) = lower(booking_data.page_type) and lower( inventory_dimension.ad_unit_name ) = lower(booking_data.ad_unit_name) WHERE marketplace_clients.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3 ) as total_data WHERE agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT marketplace_clients.agency_id as agency_id, inventory_dimension.ad_unit_name as ad_unit_name, inventory_dimension.page_type as page_type, SUM( inventory_forcast.estimated_impressions_avg ) as projected_ad_request, SUM( coalesce(case when booking_data.booked_impressions > inventory_forcast.estimated_impressions_avg then inventory_forcast.estimated_impressions_avg else booking_data.booked_impressions end, 0) ) as current_booking_data, min(inventory_dimension.max_cpc) as inventory_cpm, avg(avg_campaign_cpm) avg_campaign_cpm FROM `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients INNER JOIN ( SELECT os_display_ads_inventory_dimensions.marketplace_client_id as marketplace_client_id, os_display_ads_inventory_dimensions.page_type as page_type, os_display_ads_inventory_dimensions.au_ad_server_name as ad_unit_name, max( CASE WHEN os_display_ads_inventory_dimensions.inventory_type = 'AUCTION_ONLY' THEN os_display_ads_inventory_dimensions.min_auction_cpm_usd * static_currency_conversion.conversion_factor WHEN os_display_ads_inventory_dimensions.inventory_type = 'BLOCK_BUY_ONLY' THEN os_display_ads_inventory_dimensions.default_cpm_value_usd * static_currency_conversion.conversion_factor ELSE 0 END ) as max_cpc FROM `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_dimensions` as os_display_ads_inventory_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion WHERE os_display_ads_inventory_dimensions.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3 HAVING max_cpc > 0 ) as inventory_dimension ON marketplace_clients.marketplace_client_id = inventory_dimension.marketplace_client_id LEFT JOIN ( select inventory_forcast.marketplace_client_id, inventory_forcast.page_type, inventory_forcast.ad_unit_name, sum(estimated_impressions_avg) as estimated_impressions_avg from `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_forecasts` as inventory_forcast ,`prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients where inventory_forcast.date >= DATE_ADD( CURRENT_DATE(), INTERVAL 1 DAY ) AND inventory_forcast.date <= DATE_ADD( CURRENT_DATE(), INTERVAL 31 DAY ) AND inventory_forcast.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' group by 1,2,3 ) as inventory_forcast ON inventory_dimension.marketplace_client_id = inventory_forcast.marketplace_client_id and lower(inventory_dimension.page_type) = lower(inventory_forcast.page_type) and lower( inventory_dimension.ad_unit_name ) = lower(inventory_forcast.ad_unit_name) FULL OUTER JOIN ( select booking_data.marketplace_client_id, booking_data.page_type, booking_data.ad_unit_name, sum(booked_impressions) as booked_impressions, avg(booking_data.bid_value * static_currency_conversion.conversion_factor) as avg_campaign_cpm from `prj-onlinesales-prod-01.reporting.os_display_ads_campaign_ad_unit_booking_data` as booking_data , `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion  where booking_data.date >= DATE_ADD( CURRENT_DATE(), INTERVAL 1 DAY ) AND booking_data.date <= DATE_ADD( CURRENT_DATE(), INTERVAL 31 DAY ) AND booking_data.marketplace_client_id = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency  group by 1,2,3 ) booking_data ON inventory_dimension.marketplace_client_id = booking_data.marketplace_client_id and lower(inventory_dimension.page_type) = lower(booking_data.page_type) and lower( inventory_dimension.ad_unit_name ) = lower(booking_data.ad_unit_name) WHERE marketplace_clients.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3) as total_data WHERE agency_id = '__AGENCY_ID__' AND __FILTER__ ;"
+    },
+    "application": "irisTestApplication"
+}

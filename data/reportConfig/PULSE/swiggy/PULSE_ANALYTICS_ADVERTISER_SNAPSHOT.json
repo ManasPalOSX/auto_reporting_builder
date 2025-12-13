@@ -1,0 +1,344 @@
+{
+    "reportType": "PULSE_ANALYTICS_ADVERTISER_SNAPSHOT",
+    "agencyId" : 413,
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "category_snapshot.category_l1",
+            "type": "STRING"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "category_snapshot.category_l2",
+            "type": "STRING"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "category_snapshot.category_l3",
+            "type": "STRING"
+        },
+        "category_l4": {
+            "key": "Category L4",
+            "selector": "category_snapshot.category_l4",
+            "type": "STRING"
+        },
+        "category_l5": {
+            "key": "Category L5",
+            "selector": "category_snapshot.category_l5",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others'  else monetize_merchant_dimensions.persona end ",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "parent_id": {
+            "key": "Parent Id",
+            "selector": "monetize_merchant_dimensions.os_custom_param_1",
+            "type": "STRING"
+        },
+        "parent_name": {
+            "key": "Parent Name",
+            "selector": "monetize_merchant_dimensions.os_custom_param_2",
+            "type": "STRING"
+        },
+        "area": {
+            "key": "Area",
+            "selector": "monetize_merchant_dimensions.os_custom_param_3",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "City",
+            "selector": "monetize_merchant_dimensions.os_custom_param_4",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "category_snapshot.category_l1",
+            "type": "STRING"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "category_snapshot.category_l2",
+            "type": "STRING"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "category_snapshot.category_l3",
+            "type": "STRING"
+        },
+        "category_l4": {
+            "key": "Category L4",
+            "selector": "category_snapshot.category_l4",
+            "type": "STRING"
+        },
+        "category_l5": {
+            "key": "Category L5",
+            "selector": "category_snapshot.category_l5",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "merchant_name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "persona",
+            "selector": "case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "merchant_remaining_balance",
+            "selector": "case when round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 then 0 else round(monetize_merchant_dimensions.remaning_balance * static_currency_conversion.conversion_factor,0) end ",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "merchant_type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "parent_id": {
+            "key": "Parent Id",
+            "selector": "monetize_merchant_dimensions.os_custom_param_1",
+            "type": "STRING"
+        },
+        "parent_name": {
+            "key": "Parent Name",
+            "selector": "monetize_merchant_dimensions.os_custom_param_2",
+            "type": "STRING"
+        },
+        "area": {
+            "key": "Area",
+            "selector": "monetize_merchant_dimensions.os_custom_param_3",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "City",
+            "selector": "monetize_merchant_dimensions.os_custom_param_4",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "yet_to_advertised": {
+            "filter": "",
+            "having": "count(distinct case when  monetize_merchant_dimensions.status = 'NON_ONBOARDED' then monetize_merchant_dimensions.merchant_id end ) > 0"
+        },
+        "yet_to_topup": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup <= 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "yet_to_activate_a_campaign": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_spend <= 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "no_recent_spend": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "merchant_active_campaigns_no_skus": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus <= 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "merchant_budget_no_active_campaigns": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "exhausted_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "lapsing_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "about_to_exhaust_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND monetize_merchant_dimensions.runway_day <= 3 AND monetize_merchant_dimensions.runway_day > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "about_to_churn_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "churned_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.client_status = 'INACTIVE' AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "spending_merchants": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end ) > 0"
+        },
+        "spending_merchants_pareto": {
+            "filter": "",
+            "having": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 AND monetize_merchant_dimensions.is_seller_pareto = true then monetize_merchant_dimensions.client_id end ) > 0"
+        }
+    },
+    "metrics": {
+        "yet_to_advertised": {
+            "key": "yet_to_advertised",
+            "selector": "count(distinct case when  monetize_merchant_dimensions.status = 'NON_ONBOARDED' then monetize_merchant_dimensions.merchant_id end )"
+        },
+        "yet_to_topup": {
+            "key": "yet_to_topup",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup <= 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) then monetize_merchant_dimensions.client_id end )"
+        },
+        "yet_to_activate_a_campaign": {
+            "key": "yet_to_activate_a_campaign",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_spend <= 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "no_recent_spend": {
+            "key": "no_recent_spend",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "merchant_active_campaigns_no_skus": {
+            "key": "merchant_active_campaigns_no_skus",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus <= 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "merchant_budget_no_active_campaigns": {
+            "key": "merchant_budget_no_active_campaigns",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "exhausted_merchants": {
+            "key": "exhausted_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "lapsing_merchants": {
+            "key": "lapsing_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "about_to_exhaust_merchants": {
+            "key": "about_to_exhaust_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND monetize_merchant_dimensions.runway_day <= 3 AND monetize_merchant_dimensions.runway_day > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "about_to_churn_merchants": {
+            "key": "about_to_churn_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "churned_merchants": {
+            "key": "churned_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.client_status = 'INACTIVE' AND COALESCE(category_snapshot.ad_spend_7_days, 0) <= 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "spending_merchants": {
+            "key": "spending_merchants",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "spending_merchants_pareto": {
+            "key": "spending_merchants_pareto",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus > 0 AND COALESCE(category_snapshot.ad_spend_7_days, 0) > 0 AND COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 AND monetize_merchant_dimensions.is_seller_pareto = 'true' then monetize_merchant_dimensions.client_id end )"
+        },
+        "spend_last_30_d": {
+            "key": "spend_last_30_d",
+            "selector": "(CASE WHEN COALESCE(SUM(category_snapshot.ad_spend_30_days), 0) > 0 THEN SUM(category_snapshot.ad_spend_30_days) ELSE 0 END)"
+        },
+        "advertising_site_gmv_30_d": {
+            "key": "advertising_site_gmv_30_d",
+            "selector": "sum(case when COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then category_snapshot.overall_gmv_last_30_days end)"
+        },
+        "non_advertising_site_gmv_30_d": {
+            "key": "non_advertising_site_gmv_30_d",
+            "selector": "sum(case when COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then category_snapshot.overall_gmv_last_30_days end)"
+        },
+        "total_site_gmv_30_d": {
+            "key": "total_site_gmv_30_d",
+            "selector": "sum(category_snapshot.overall_gmv_last_30_days)"
+        }
+    },
+    "merchantMetrics": {
+        "spend_last_30_d": {
+            "key": "spend_last_30_d",
+            "selector": "SUM(category_snapshot.ad_spend_30_days)"
+        },
+        "merchant_remaining_balance": {
+            "key": "merchant_remaining_balance",
+            "selector": "sum(round(monetize_merchant_dimensions.remaning_balance * static_currency_conversion.conversion_factor,0))"
+        },
+        "total_site_gmv_30_d": {
+            "key": "total_site_gmv_30_d",
+            "selector": "sum(category_snapshot.overall_gmv_last_30_days)"
+        },
+        "merchant_budget_no_active_campaigns": {
+            "key": "merchant_budget_no_active_campaigns",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "merchant_active_campaigns_no_skus": {
+            "key": "merchant_active_campaigns_no_skus",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus <= 0 then monetize_merchant_dimensions.client_id end )"
+        }
+    },
+    "groupedMetrics": {
+        "spend_last_30_d": {
+            "key": "spend_last_30_d",
+            "selector": "SUM(ad_spend_30_days)"
+        },
+        "merchant_budget_no_active_campaigns": {
+            "key": "merchant_budget_no_active_campaigns",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns <= 0 AND monetize_merchant_dimensions.total_skus > 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "merchant_active_campaigns_no_skus": {
+            "key": "merchant_active_campaigns_no_skus",
+            "selector": "count(distinct case when monetize_merchant_dimensions.total_topup > 0 AND round(monetize_merchant_dimensions.remaning_balance,0) > 0.01 AND (monetize_merchant_dimensions.client_id <> '' AND monetize_merchant_dimensions.client_id IS NOT NULL) AND monetize_merchant_dimensions.total_active_campaigns > 0 AND monetize_merchant_dimensions.total_skus <= 0 then monetize_merchant_dimensions.client_id end )"
+        },
+        "advertising_site_gmv_30_d": {
+            "key": "advertising_site_gmv_30_d",
+            "selector": "sum(case when COALESCE(category_snapshot.ad_spend_30_days, 0) > 0 then category_snapshot.overall_gmv_last_30_days end)"
+        },
+        "non_advertising_site_gmv_30_d": {
+            "key": "non_advertising_site_gmv_30_d",
+            "selector": "sum(case when COALESCE(category_snapshot.ad_spend_30_days, 0) <= 0 then category_snapshot.overall_gmv_last_30_days end)"
+        },
+        "total_site_gmv_30_d": {
+            "key": "total_site_gmv_30_d",
+            "selector": "sum(category_snapshot.overall_gmv_last_30_days)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Advertiser Snapshot Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions INNER JOIN ( WITH merch_dtl AS ( SELECT merchant_category_metrics_snapshot.merchant_id, CASE WHEN merchant_category_metrics_snapshot.category_l1 IS NULL or merchant_category_metrics_snapshot.category_l1 = '' or merchant_category_metrics_snapshot.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l1) END as category_l1, CASE WHEN merchant_category_metrics_snapshot.category_l2 IS NULL or merchant_category_metrics_snapshot.category_l2 = '' or merchant_category_metrics_snapshot.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l2) END as category_l2, CASE WHEN merchant_category_metrics_snapshot.category_l3 IS NULL or merchant_category_metrics_snapshot.category_l3 = '' or merchant_category_metrics_snapshot.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l3) END as category_l3, CASE WHEN merchant_category_metrics_snapshot.category_l4 IS NULL or merchant_category_metrics_snapshot.category_l4 = '' or merchant_category_metrics_snapshot.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l4) END as category_l4, CASE WHEN merchant_category_metrics_snapshot.category_l5 IS NULL or merchant_category_metrics_snapshot.category_l5 = '' or merchant_category_metrics_snapshot.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l5) END as category_l5, ( sok_sales_last_30_days_usd * static_currency_conversion.conversion_factor ) overall_gmv_last_30_days, ( spend_last_30_days_usd * static_currency_conversion.conversion_factor ) as spend_last_30_days_usd FROM `prj-onlinesales-prod-01.reporting.merchant_category_metrics_snapshot` merchant_category_metrics_snapshot, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients WHERE merchant_category_metrics_snapshot.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = merchant_category_metrics_snapshot.marketplace_client_id AND marketplace_clients.agency_id = merchant_category_metrics_snapshot.agency_id AND merchant_category_metrics_snapshot.sok_sales_last_30_days_usd > 0 AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency ), category_level_spend_dtl AS( SELECT marketplace_category_level_performance_facts.merchant_id AS merchant_id, CASE WHEN marketplace_category_level_performance_facts.category_l1 IS NULL or marketplace_category_level_performance_facts.category_l1 = '' or marketplace_category_level_performance_facts.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l1) END as category_l1, CASE WHEN marketplace_category_level_performance_facts.category_l2 IS NULL or marketplace_category_level_performance_facts.category_l2 = '' or marketplace_category_level_performance_facts.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l2) END as category_l2, CASE WHEN marketplace_category_level_performance_facts.category_l3 IS NULL or marketplace_category_level_performance_facts.category_l3 = '' or marketplace_category_level_performance_facts.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l3) END as category_l3, CASE WHEN marketplace_category_level_performance_facts.category_l4 IS NULL or marketplace_category_level_performance_facts.category_l4 = '' or marketplace_category_level_performance_facts.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l4) END as category_l4, CASE WHEN marketplace_category_level_performance_facts.category_l5 IS NULL or marketplace_category_level_performance_facts.category_l5 = '' or marketplace_category_level_performance_facts.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l5) END as category_l5, SUM( marketplace_category_level_performance_facts.pla_cost_usd * static_currency_conversion.conversion_factor ) AS ad_spend_30_days, SUM( CASE WHEN marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 6 DAY) THEN marketplace_category_level_performance_facts.pla_cost_usd ELSE 0 END ) as ad_spend_7_days, SUM( marketplace_category_level_performance_facts.site_revenue_usd * static_currency_conversion.conversion_factor ) AS overall_gmv_30_days, FROM `prj-onlinesales-prod-01.reporting.marketplace_category_level_performance_facts` AS marketplace_category_level_performance_facts, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE marketplace_category_level_performance_facts.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = marketplace_category_level_performance_facts.marketplace_client_id AND marketplace_clients.agency_id = marketplace_category_level_performance_facts.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 29 DAY) AND marketplace_category_level_performance_facts.date <= '__END_DATE_1__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency AND marketplace_category_level_performance_facts.pla_cost_usd > 0 GROUP BY 1, 2, 3, 4, 5, 6 ) SELECT merch_dtl.merchant_id AS merchant_id, merch_dtl.category_l1 AS category_l1, merch_dtl.category_l2 AS category_l2, merch_dtl.category_l3 AS category_l3, merch_dtl.category_l4 AS category_l4, merch_dtl.category_l5 AS category_l5, merch_dtl.overall_gmv_last_30_days AS overall_gmv_last_30_days, merch_dtl.spend_last_30_days_usd AS spend_last_30_days_usd, category_level_spend_dtl.ad_spend_30_days AS ad_spend_30_days, category_level_spend_dtl.ad_spend_7_days AS ad_spend_7_days, category_level_spend_dtl.overall_gmv_30_days AS overall_gmv_30_days FROM merch_dtl LEFT JOIN category_level_spend_dtl ON category_level_spend_dtl.merchant_id = merch_dtl.merchant_id AND LOWER(category_level_spend_dtl.category_l1) = LOWER(merch_dtl.category_l1) AND LOWER(category_level_spend_dtl.category_l2) = LOWER(merch_dtl.category_l2) AND LOWER(category_level_spend_dtl.category_l3) = LOWER(merch_dtl.category_l3) AND LOWER(category_level_spend_dtl.category_l4) = LOWER(merch_dtl.category_l4) AND LOWER(category_level_spend_dtl.category_l5) = LOWER(merch_dtl.category_l5) ) category_snapshot ON category_snapshot.merchant_id = monetize_merchant_dimensions.merchant_id, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = monetize_merchant_dimensions.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND monetize_merchant_dimensions.sok_sales_last_30_days > 0 AND __SEGMENT_FILTER__ AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions INNER JOIN ( WITH merch_dtl AS ( SELECT merchant_category_metrics_snapshot.merchant_id, CASE WHEN merchant_category_metrics_snapshot.category_l1 IS NULL or merchant_category_metrics_snapshot.category_l1 = '' or merchant_category_metrics_snapshot.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l1) END as category_l1, CASE WHEN merchant_category_metrics_snapshot.category_l2 IS NULL or merchant_category_metrics_snapshot.category_l2 = '' or merchant_category_metrics_snapshot.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l2) END as category_l2, CASE WHEN merchant_category_metrics_snapshot.category_l3 IS NULL or merchant_category_metrics_snapshot.category_l3 = '' or merchant_category_metrics_snapshot.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l3) END as category_l3, CASE WHEN merchant_category_metrics_snapshot.category_l4 IS NULL or merchant_category_metrics_snapshot.category_l4 = '' or merchant_category_metrics_snapshot.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l4) END as category_l4, CASE WHEN merchant_category_metrics_snapshot.category_l5 IS NULL or merchant_category_metrics_snapshot.category_l5 = '' or merchant_category_metrics_snapshot.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l5) END as category_l5, ( sok_sales_last_30_days_usd * static_currency_conversion.conversion_factor ) overall_gmv_last_30_days, ( spend_last_30_days_usd * static_currency_conversion.conversion_factor ) as spend_last_30_days_usd FROM `prj-onlinesales-prod-01.reporting.merchant_category_metrics_snapshot` merchant_category_metrics_snapshot, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients WHERE merchant_category_metrics_snapshot.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = merchant_category_metrics_snapshot.marketplace_client_id AND marketplace_clients.agency_id = merchant_category_metrics_snapshot.agency_id AND merchant_category_metrics_snapshot.sok_sales_last_30_days_usd > 0 AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency ), category_level_spend_dtl AS( SELECT marketplace_category_level_performance_facts.merchant_id AS merchant_id, CASE WHEN marketplace_category_level_performance_facts.category_l1 IS NULL or marketplace_category_level_performance_facts.category_l1 = '' or marketplace_category_level_performance_facts.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l1) END as category_l1, CASE WHEN marketplace_category_level_performance_facts.category_l2 IS NULL or marketplace_category_level_performance_facts.category_l2 = '' or marketplace_category_level_performance_facts.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l2) END as category_l2, CASE WHEN marketplace_category_level_performance_facts.category_l3 IS NULL or marketplace_category_level_performance_facts.category_l3 = '' or marketplace_category_level_performance_facts.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l3) END as category_l3, CASE WHEN marketplace_category_level_performance_facts.category_l4 IS NULL or marketplace_category_level_performance_facts.category_l4 = '' or marketplace_category_level_performance_facts.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l4) END as category_l4, CASE WHEN marketplace_category_level_performance_facts.category_l5 IS NULL or marketplace_category_level_performance_facts.category_l5 = '' or marketplace_category_level_performance_facts.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l5) END as category_l5, SUM( marketplace_category_level_performance_facts.pla_cost_usd * static_currency_conversion.conversion_factor ) AS ad_spend_30_days, SUM( CASE WHEN marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 6 DAY) THEN marketplace_category_level_performance_facts.pla_cost_usd ELSE 0 END ) as ad_spend_7_days, SUM( marketplace_category_level_performance_facts.site_revenue_usd * static_currency_conversion.conversion_factor ) AS overall_gmv_30_days, FROM `prj-onlinesales-prod-01.reporting.marketplace_category_level_performance_facts` AS marketplace_category_level_performance_facts, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE marketplace_category_level_performance_facts.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = marketplace_category_level_performance_facts.marketplace_client_id AND marketplace_clients.agency_id = marketplace_category_level_performance_facts.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 29 DAY) AND marketplace_category_level_performance_facts.date <= '__END_DATE_1__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency AND marketplace_category_level_performance_facts.pla_cost_usd > 0 GROUP BY 1, 2, 3, 4, 5, 6 ) SELECT merch_dtl.merchant_id AS merchant_id, merch_dtl.category_l1 AS category_l1, merch_dtl.category_l2 AS category_l2, merch_dtl.category_l3 AS category_l3, merch_dtl.category_l4 AS category_l4, merch_dtl.category_l5 AS category_l5, merch_dtl.overall_gmv_last_30_days AS overall_gmv_last_30_days, merch_dtl.spend_last_30_days_usd AS spend_last_30_days_usd, category_level_spend_dtl.ad_spend_30_days AS ad_spend_30_days, category_level_spend_dtl.ad_spend_7_days AS ad_spend_7_days, category_level_spend_dtl.overall_gmv_30_days AS overall_gmv_30_days FROM merch_dtl LEFT JOIN category_level_spend_dtl ON category_level_spend_dtl.merchant_id = merch_dtl.merchant_id AND LOWER(category_level_spend_dtl.category_l1) = LOWER(merch_dtl.category_l1) AND LOWER(category_level_spend_dtl.category_l2) = LOWER(merch_dtl.category_l2) AND LOWER(category_level_spend_dtl.category_l3) = LOWER(merch_dtl.category_l3) AND LOWER(category_level_spend_dtl.category_l4) = LOWER(merch_dtl.category_l4) AND LOWER(category_level_spend_dtl.category_l5) = LOWER(merch_dtl.category_l5) ) category_snapshot ON category_snapshot.merchant_id = monetize_merchant_dimensions.merchant_id, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = monetize_merchant_dimensions.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND monetize_merchant_dimensions.sok_sales_last_30_days > 0 AND __SEGMENT_FILTER__ AND __ADVANCED_FILTERS_WHERE__ AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions INNER JOIN ( WITH merch_dtl AS ( SELECT merchant_category_metrics_snapshot.merchant_id, CASE WHEN merchant_category_metrics_snapshot.category_l1 IS NULL or merchant_category_metrics_snapshot.category_l1 = '' or merchant_category_metrics_snapshot.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l1) END as category_l1, CASE WHEN merchant_category_metrics_snapshot.category_l2 IS NULL or merchant_category_metrics_snapshot.category_l2 = '' or merchant_category_metrics_snapshot.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l2) END as category_l2, CASE WHEN merchant_category_metrics_snapshot.category_l3 IS NULL or merchant_category_metrics_snapshot.category_l3 = '' or merchant_category_metrics_snapshot.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l3) END as category_l3, CASE WHEN merchant_category_metrics_snapshot.category_l4 IS NULL or merchant_category_metrics_snapshot.category_l4 = '' or merchant_category_metrics_snapshot.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l4) END as category_l4, CASE WHEN merchant_category_metrics_snapshot.category_l5 IS NULL or merchant_category_metrics_snapshot.category_l5 = '' or merchant_category_metrics_snapshot.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(merchant_category_metrics_snapshot.category_l5) END as category_l5, ( sok_sales_last_30_days_usd * static_currency_conversion.conversion_factor ) overall_gmv_last_30_days, ( spend_last_30_days_usd * static_currency_conversion.conversion_factor ) as spend_last_30_days_usd FROM `prj-onlinesales-prod-01.reporting.merchant_category_metrics_snapshot` merchant_category_metrics_snapshot, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients WHERE merchant_category_metrics_snapshot.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = merchant_category_metrics_snapshot.marketplace_client_id AND marketplace_clients.agency_id = merchant_category_metrics_snapshot.agency_id AND merchant_category_metrics_snapshot.sok_sales_last_30_days_usd > 0 AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency ), category_level_spend_dtl AS( SELECT marketplace_category_level_performance_facts.merchant_id AS merchant_id, CASE WHEN marketplace_category_level_performance_facts.category_l1 IS NULL or marketplace_category_level_performance_facts.category_l1 = '' or marketplace_category_level_performance_facts.category_l1 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l1) END as category_l1, CASE WHEN marketplace_category_level_performance_facts.category_l2 IS NULL or marketplace_category_level_performance_facts.category_l2 = '' or marketplace_category_level_performance_facts.category_l2 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l2) END as category_l2, CASE WHEN marketplace_category_level_performance_facts.category_l3 IS NULL or marketplace_category_level_performance_facts.category_l3 = '' or marketplace_category_level_performance_facts.category_l3 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l3) END as category_l3, CASE WHEN marketplace_category_level_performance_facts.category_l4 IS NULL or marketplace_category_level_performance_facts.category_l4 = '' or marketplace_category_level_performance_facts.category_l4 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l4) END as category_l4, CASE WHEN marketplace_category_level_performance_facts.category_l5 IS NULL or marketplace_category_level_performance_facts.category_l5 = '' or marketplace_category_level_performance_facts.category_l5 = 'NA' THEN 'Unknown' ELSE INITCAP(marketplace_category_level_performance_facts.category_l5) END as category_l5, SUM( marketplace_category_level_performance_facts.pla_cost_usd * static_currency_conversion.conversion_factor ) AS ad_spend_30_days, SUM( CASE WHEN marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 6 DAY) THEN marketplace_category_level_performance_facts.pla_cost_usd ELSE 0 END ) as ad_spend_7_days, SUM( marketplace_category_level_performance_facts.site_revenue_usd * static_currency_conversion.conversion_factor ) AS overall_gmv_30_days, FROM `prj-onlinesales-prod-01.reporting.marketplace_category_level_performance_facts` AS marketplace_category_level_performance_facts, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE marketplace_category_level_performance_facts.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = marketplace_category_level_performance_facts.marketplace_client_id AND marketplace_clients.agency_id = marketplace_category_level_performance_facts.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND marketplace_category_level_performance_facts.date >= DATE_SUB('__END_DATE_1__', INTERVAL 29 DAY) AND marketplace_category_level_performance_facts.date <= '__END_DATE_1__' AND static_currency_conversion.from_currency = 'USD' AND static_currency_conversion.to_currency = marketplace_clients.currency AND marketplace_category_level_performance_facts.pla_cost_usd > 0 GROUP BY 1, 2, 3, 4, 5, 6 ) SELECT merch_dtl.merchant_id AS merchant_id, merch_dtl.category_l1 AS category_l1, merch_dtl.category_l2 AS category_l2, merch_dtl.category_l3 AS category_l3, merch_dtl.category_l4 AS category_l4, merch_dtl.category_l5 AS category_l5, merch_dtl.overall_gmv_last_30_days AS overall_gmv_last_30_days, merch_dtl.spend_last_30_days_usd AS spend_last_30_days_usd, category_level_spend_dtl.ad_spend_30_days AS ad_spend_30_days, category_level_spend_dtl.ad_spend_7_days AS ad_spend_7_days, category_level_spend_dtl.overall_gmv_30_days AS overall_gmv_30_days FROM merch_dtl LEFT JOIN category_level_spend_dtl ON category_level_spend_dtl.merchant_id = merch_dtl.merchant_id AND LOWER(category_level_spend_dtl.category_l1) = LOWER(merch_dtl.category_l1) AND LOWER(category_level_spend_dtl.category_l2) = LOWER(merch_dtl.category_l2) AND LOWER(category_level_spend_dtl.category_l3) = LOWER(merch_dtl.category_l3) AND LOWER(category_level_spend_dtl.category_l4) = LOWER(merch_dtl.category_l4) AND LOWER(category_level_spend_dtl.category_l5) = LOWER(merch_dtl.category_l5) ) category_snapshot ON category_snapshot.merchant_id = monetize_merchant_dimensions.merchant_id, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = monetize_merchant_dimensions.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND monetize_merchant_dimensions.sok_sales_last_30_days > 0 AND __SEGMENT_FILTER__ AND __FILTER__ ;"
+    },
+    "application": "iristestapplication"
+}

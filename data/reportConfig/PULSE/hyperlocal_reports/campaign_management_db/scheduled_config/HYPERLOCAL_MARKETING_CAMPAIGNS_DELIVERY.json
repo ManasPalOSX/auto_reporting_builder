@@ -1,0 +1,82 @@
+{
+    "reportType": "HYPERLOCAL_MARKETING_CAMPAIGNS_DELIVERY",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "partner_id": {
+            "key": "partner_id",
+            "selector": "hem.partner_id"
+        },
+        "partner_name": {
+            "key": "partner_name",
+            "selector": "hem.partner_name"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "hem.client_id"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "mcd.marketing_campaign_id"
+        },
+        "marketing_campaign_name": {
+            "key": "marketing_campaign_name",
+            "selector": "mcd.marketing_campaign_name"
+        },
+        "effective_status": {
+            "key": "effective_status",
+            "selector": "mcd.effective_status"
+        },
+        "user_goal_identifier":{
+            "key": "user_goal_identifier",
+            "selector": "JSON_EXTRACT_SCALAR(mcd.metadata, '$.userGoalIdentifier')"
+        },
+        "total_template_count": {
+            "key": "total_template_count",
+            "selector": "mcdd.total_template_count"
+        },
+        "active_template_count": {
+            "key": "active_template_count",
+            "selector": "mcdd.active_template_count"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false
+       
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+       
+    },
+    "groupedMetrics": {
+       
+    },
+    "merchantMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Marketing campaigns",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 15,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` mcd INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaigns_delivery` mcdd ON mcd.marketing_campaign_id = mcdd.marketing_campaign_id AND mcd.client_id = mcdd.client_id AND mcdd.agency_id = '__AGENCY_ID__' INNER JOIN `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` uacm ON mcdd.agency_id = uacm.agency_id AND mcdd.client_id = uacm.client_id AND uacm.agency_id = '__AGENCY_ID__' INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` hem ON hem.agency_id = uacm.agency_id AND hem.client_id = uacm.client_id WHERE mcd.ATHENA_LAST_UPDATE < DATETIME_SUB(CURRENT_DATETIME(), INTERVAL 12 HOUR) AND hem.agency_id = '__AGENCY_ID__' AND uacm.status = 'GRANTED' AND uacm.user_id = '__USER_ID__' AND __FILTER__  ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    },
+    "application": "kamService",
+    "id": "67d268a288b9238b61d4942d"
+}
+

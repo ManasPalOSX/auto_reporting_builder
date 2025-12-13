@@ -1,0 +1,169 @@
+{
+    "reportType": "BULK_SCHEDULE_MONETIZE_ADMIN_MERCHANT_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "DATE(cvcpf.date)",
+            "type": "STRING"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "cvcpf.client_id",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "c.seller_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "merchant_name",
+            "selector": "c.alias",
+            "type": "STRING"
+        },
+        "channel": {
+            "key": "channel",
+            "selector": "IF(cvcpf.vendor = 'os_ads' AND cvcpf.channel IN ('guaranteed_display_ads', 'auction_display_ads'), 'Display Ads', 'PLA Ads')",
+            "type": "STRING"
+        }
+    },
+    "metrics": {
+        "impressions": {
+            "key": "impressions",
+            "selector": "COALESCE(SUM(cvcpf.impressions), 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "COALESCE(SUM(cvcpf.clicks), 0)"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "ROUND(COALESCE(SUM(cvcpf.cost * scc.conversion_factor), 0), 2)"
+        },
+        "program_cpc": {
+            "key": "program_cpc",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost * scc.conversion_factor), SUM(cvcpf.clicks)), 0), 2)"
+        },
+        "program_cpm": {
+            "key": "program_cpm",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost * scc.conversion_factor * 1000), SUM(cvcpf.impressions)), 0), 2)"
+        },
+        "avg_daily_spend": {
+            "key": "avg_daily_spend",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost * scc.conversion_factor), COUNT(DISTINCT IF(cvcpf.cost > 0, cvcpf.date, NULL))), 0), 0)"
+        },
+        "detail_page_views": {
+            "key": "detail_page_views",
+            "selector": "COALESCE(SUM(cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click), 0)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "COALESCE(SUM(cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click), 0)"
+        },
+        "offline_program_per_lead_timestamp_conversions": {
+            "key": "offline_program_per_lead_timestamp_conversions",
+            "selector": "COALESCE(SUM(cvcpf.offline_program_per_lead_timestamp_conversions), 0)"
+        },
+        "online_program_per_lead_timestamp_conversions": {
+            "key": "online_program_per_lead_timestamp_conversions",
+            "selector": "(COALESCE(SUM(cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click), 0) - COALESCE(SUM(cvcpf.offline_program_per_lead_timestamp_conversions), 0))"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "COALESCE(SUM(cvcpf.program_per_click_timestamp_conversions), 0)"
+        },
+        "offline_program_per_click_timestamp_conversions": {
+            "key": "offline_program_per_click_timestamp_conversions",
+            "selector": "COALESCE(SUM(cvcpf.offline_program_per_click_timestamp_conversions), 0)"
+        },
+        "online_program_per_click_timestamp_conversions": {
+            "key": "online_program_per_click_timestamp_conversions",
+            "selector": "(COALESCE(SUM(cvcpf.program_per_click_timestamp_conversions), 0) - COALESCE(SUM(cvcpf.offline_program_per_click_timestamp_conversions), 0))"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click) * scc.conversion_factor), 0), 2)"
+        },
+        "offline_program_per_lead_timestamp_sales": {
+            "key": "offline_program_per_lead_timestamp_sales",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.offline_program_per_lead_timestamp_sales) * scc.conversion_factor), 0), 2)"
+        },
+        "online_program_per_lead_timestamp_sales": {
+            "key": "online_program_per_lead_timestamp_sales",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click) * scc.conversion_factor), 0) - SUM((cvcpf.offline_program_per_lead_timestamp_sales) * scc.conversion_factor), 0)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.program_per_click_timestamp_sales) * scc.conversion_factor), 0), 2)"
+        },
+        "offline_program_per_click_timestamp_sales": {
+            "key": "offline_program_per_click_timestamp_sales",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.offline_program_per_click_timestamp_sales) * scc.conversion_factor), 0), 2)"
+        },
+        "online_program_per_click_timestamp_sales": {
+            "key": "online_program_per_click_timestamp_sales",
+            "selector": "ROUND(COALESCE(SUM((cvcpf.program_per_click_timestamp_sales) * scc.conversion_factor), 0) - SUM((cvcpf.offline_program_per_click_timestamp_sales) * scc.conversion_factor), 0)"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click), SUM(cvcpf.cost)), 0)"
+        },
+        "offline_program_per_lead_timestamp_roi": {
+            "key": "offline_program_per_lead_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.offline_program_per_lead_timestamp_sales), SUM(cvcpf.cost)), 0)"
+        },
+        "online_program_per_lead_timestamp_roi": {
+            "key": "online_program_per_lead_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click) - SUM(cvcpf.offline_program_per_lead_timestamp_sales)), SUM(cvcpf.cost)), 0)"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.program_per_click_timestamp_sales), SUM(cvcpf.cost)), 0)"
+        },
+        "offline_program_per_click_timestamp_roi": {
+            "key": "offline_program_per_click_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.offline_program_per_click_timestamp_sales), SUM(cvcpf.cost)), 0)"
+        },
+        "online_program_per_click_timestamp_roi": {
+            "key": "online_program_per_click_timestamp_roi",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(cvcpf.program_per_click_timestamp_sales) - SUM(cvcpf.offline_program_per_click_timestamp_sales)), SUM(cvcpf.cost)), 0)"
+        },
+        "ctr_pct": {
+            "key": "ctr_pct",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(cvcpf.clicks) * 100, SUM(cvcpf.impressions)), 0), 2)"
+        }
+    },
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 90
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Merchant Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` AS cvcpf JOIN `prj-onlinesales-prod-01.reporting.clients` AS c ON cvcpf.client_id = c.client_id JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS scc ON scc.from_currency = cvcpf.currency AND scc.to_currency = c.currency WHERE cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND c.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    }
+}

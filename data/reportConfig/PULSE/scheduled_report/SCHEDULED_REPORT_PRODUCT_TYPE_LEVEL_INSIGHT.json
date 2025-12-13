@@ -1,0 +1,197 @@
+{
+    "reportType": "SCHEDULED_REPORT_PRODUCT_TYPE_LEVEL_INSIGHT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "e_product_type": {
+            "key": "e_product_type",
+            "selector": "category_level_data.e_product_type",
+            "type": "STRING"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "category_level_data.clientId",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spending_merchants": {
+            "key": "spending_merchants",
+            "selector": "SUM(category_level_data.spending_merchants)"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(category_level_data.cost)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(category_level_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(category_level_data.clicks)"
+        },
+        "program_cpc": {
+            "key": "program_cpc",
+            "selector": "(CASE WHEN SUM(category_level_data.clicks) > 0 THEN (SUM(category_level_data.cost)/SUM(category_level_data.clicks)) ELSE 0 END)"
+        },
+        "program_cpm": {
+            "key": "program_cpm",
+            "selector": "( CASE WHEN SUM( category_level_data.impressions) > 0 THEN( (SUM(category_level_data.cost) * 1000)/ SUM( category_level_data.impressions ) ) ELSE 0 END )"
+        },
+        "program_ctr": {
+            "key": "program_ctr",
+            "selector": "(CASE WHEN SUM(category_level_data.impressions) > 0 THEN (SUM(category_level_data.clicks * 100)/SUM(category_level_data.impressions)) ELSE 0 END)"
+        },
+        "program_sov": {
+            "key": "program_sov",
+            "selector": "(CASE WHEN SUM(category_level_data.overall_impressions) > 0 THEN (SUM(category_level_data.impressions * 100)/SUM(category_level_data.overall_impressions)) ELSE 0 END)"
+        },
+        "program_viewproduct": {
+            "key": "program_viewproduct",
+            "selector": "SUM(category_level_data.program_viewproduct)"
+        },
+        "program_add_to_cart": {
+            "key": "program_add_to_cart",
+            "selector": "SUM(category_level_data.program_add_to_cart)"
+        },
+        "program_conversions": {
+            "key": "program_conversions",
+            "selector": "SUM(category_level_data.program_conversions)"
+        },
+        "offline_program_per_lead_timestamp_conversions": {
+            "key": "offline_program_per_lead_timestamp_conversions",
+            "selector": "SUM(category_level_data.offline_program_per_lead_timestamp_conversions)"
+        },
+        "online_program_per_lead_timestamp_conversions": {
+            "key": "online_program_per_lead_timestamp_conversions",
+            "selector": "SUM(category_level_data.online_program_per_lead_timestamp_conversions)"
+        },
+        "program_sales": {
+            "key": "program_sales",
+            "selector": "SUM(category_level_data.program_sales)"
+        },
+        "offline_program_per_lead_timestamp_sales": {
+            "key": "offline_program_per_lead_timestamp_sales",
+            "selector": "SUM(category_level_data.offline_program_per_lead_timestamp_sales)"
+        },
+        "online_program_per_lead_timestamp_sales": {
+            "key": "online_program_per_lead_timestamp_sales",
+            "selector": "SUM(category_level_data.online_program_per_lead_timestamp_sales)"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "(CASE WHEN SUM(category_level_data.cost) > 0 THEN (SUM(category_level_data.program_sales)/SUM(category_level_data.cost)) ELSE 0 END)"
+        },
+        "offline_program_per_lead_timestamp_roi":{
+            "key": "offline_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "category_level_data.offline_program_per_lead_timestamp_sales",
+                    "denominator": "category_level_data.cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi":{
+            "key": "online_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "category_level_data.online_program_per_lead_timestamp_sales",
+                    "denominator": "category_level_data.cost"
+                }
+            }
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "SUM(category_level_data.program_per_click_timestamp_viewproduct)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "SUM(category_level_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "SUM(category_level_data.program_per_click_timestamp_conversions)"
+        },
+        "offline_program_per_click_timestamp_conversions": {
+            "key": "offline_program_per_click_timestamp_conversions",
+            "selector": "SUM(category_level_data.offline_program_per_click_timestamp_conversions)"
+        },
+        "online_program_per_click_timestamp_conversions": {
+            "key": "online_program_per_click_timestamp_conversions",
+            "selector": "SUM(category_level_data.online_program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "SUM(category_level_data.program_per_click_timestamp_sales)"
+        },
+        "offline_program_per_click_timestamp_sales": {
+            "key": "offline_program_per_click_timestamp_sales",
+            "selector": "SUM(category_level_data.offline_program_per_click_timestamp_sales)"
+        },
+        "online_program_per_click_timestamp_sales": {
+            "key": "online_program_per_click_timestamp_sales",
+            "selector": "SUM(category_level_data.online_program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "(CASE WHEN SUM(category_level_data.cost) > 0 THEN (SUM(category_level_data.program_per_click_timestamp_sales)/SUM(category_level_data.cost)) ELSE 0 END)"
+        },
+        "offline_program_per_click_timestamp_roi":{
+            "key": "offline_program_per_click_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "category_level_data.offline_program_per_click_timestamp_sales",
+                    "denominator": "category_level_data.cost"
+                }
+            }
+        },
+        "online_program_per_click_timestamp_roi":{
+            "key": "online_program_per_click_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "category_level_data.online_program_per_click_timestamp_sales",
+                    "denominator": "category_level_data.cost"
+                }
+            }
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Product Type Level Insights",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM( SELECT merchant_merchandise_product_dimensions.e_product_type AS e_product_type, marketplace_clients.agency_id AS agency_id, marketplace_clients.marketplace_client_id AS clientId, COUNT( DISTINCT ( CASE WHEN os_product_ads_device_product_facts.cost > 0 THEN os_product_ads_device_product_facts.merchant_id END) ) AS spending_merchants, SUM( os_product_ads_device_product_facts.cost * static_currency_conversion.conversion_factor ) AS cost, SUM( os_product_ads_device_product_facts.impressions ) AS impressions, SUM( os_product_ads_device_product_facts.clicks ) AS clicks, SUM( os_product_ads_device_product_facts.program_viewproduct ) AS program_viewproduct, SUM( os_product_ads_device_product_facts.program_add_to_cart ) AS program_add_to_cart, SUM( os_product_ads_device_product_facts.program_conversions ) AS program_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_conversions ), 0 ) AS offline_program_per_lead_timestamp_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_conversions ) ), 0 ) AS online_program_per_lead_timestamp_conversions, SUM( os_product_ads_device_product_facts.program_sales * static_currency_conversion.conversion_factor ) AS program_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_sales ), 0 ) AS offline_program_per_lead_timestamp_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_sales ) ), 0 ) AS online_program_per_lead_timestamp_sales, SUM( os_product_ads_device_product_facts.program_same_sku_viewproduct ) AS program_same_sku_viewproduct, SUM( os_product_ads_device_product_facts.program_same_sku_add_to_cart ) AS program_same_sku_add_to_cart, SUM( os_product_ads_device_product_facts.program_same_sku_conversions ) AS program_same_sku_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_sku_conversions ), 0 ) AS offline_program_per_lead_timestamp_same_sku_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_same_sku_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_sku_conversions ) ), 0 ) AS online_program_per_lead_timestamp_same_sku_conversions, SUM( os_product_ads_device_product_facts.program_same_sku_sales * static_currency_conversion.conversion_factor ) AS program_same_sku_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_sku_sales ), 0 ) AS offline_program_per_lead_timestamp_same_sku_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_same_sku_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_sku_sales ) ), 0 ) AS online_program_per_lead_timestamp_same_sku_sales, SUM( os_product_ads_device_product_facts.program_same_category_viewproduct ) AS program_same_category_viewproduct, SUM( os_product_ads_device_product_facts.program_same_category_add_to_cart ) AS program_same_category_add_to_cart, SUM( os_product_ads_device_product_facts.program_same_category_conversions ) AS program_same_category_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_category_conversions ), 0 ) AS offline_program_per_lead_timestamp_same_category_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_same_category_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_category_conversions ) ), 0 ) AS online_program_per_lead_timestamp_same_category_conversions, SUM( os_product_ads_device_product_facts.program_same_category_sales * static_currency_conversion.conversion_factor ) AS program_same_category_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_category_sales ), 0 ) AS offline_program_per_lead_timestamp_same_category_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_same_category_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_lead_timestamp_same_category_sales ) ), 0 ) AS online_program_per_lead_timestamp_same_category_sales, SUM( os_product_ads_device_product_facts.other_skus_viewproduct ) AS other_skus_viewproduct, SUM( os_product_ads_device_product_facts.other_skus_add_to_cart ) AS other_skus_add_to_cart, SUM( os_product_ads_device_product_facts.other_skus_conversions ) AS other_skus_conversions, SUM( os_product_ads_device_product_facts.other_skus_sales * static_currency_conversion.conversion_factor ) AS other_skus_sales, SUM( os_product_ads_device_product_facts.other_category_viewproduct ) AS other_category_viewproduct, SUM( os_product_ads_device_product_facts.other_category_add_to_cart ) AS other_category_add_to_cart, SUM( os_product_ads_device_product_facts.other_category_conversions ) AS other_category_conversions, SUM( os_product_ads_device_product_facts.other_category_sales * static_currency_conversion.conversion_factor ) AS other_category_sales, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_viewproduct ) AS program_per_click_timestamp_viewproduct, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_add_to_cart ) AS program_per_click_timestamp_add_to_cart, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_conversions ), 0 ) AS offline_program_per_click_timestamp_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_conversions ) ), 0 ) AS online_program_per_click_timestamp_conversions, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_sales ), 0 ) AS offline_program_per_click_timestamp_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_sales ) ), 0 ) AS online_program_per_click_timestamp_sales, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_viewproduct ) AS program_per_click_timestamp_same_sku_viewproduct, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_add_to_cart ) AS program_per_click_timestamp_same_sku_add_to_cart, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_conversions ) AS program_per_click_timestamp_same_sku_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_sku_conversions ), 0 ) AS offline_program_per_click_timestamp_same_sku_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_sku_conversions ) ), 0 ) AS online_program_per_click_timestamp_same_sku_conversions, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_same_sku_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_sku_sales ), 0 ) AS offline_program_per_click_timestamp_same_sku_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_sku_sales ) ), 0 ) AS online_program_per_click_timestamp_same_sku_sales, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_viewproduct ) AS program_per_click_timestamp_same_category_viewproduct, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_add_to_cart ) AS program_per_click_timestamp_same_category_add_to_cart, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_conversions ) AS program_per_click_timestamp_same_category_conversions, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_category_conversions ), 0 ) AS offline_program_per_click_timestamp_same_category_conversions, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_conversions ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_category_conversions ) ), 0 ) AS online_program_per_click_timestamp_same_category_conversions, SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_same_category_sales, COALESCE( SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_category_sales ), 0 ) AS offline_program_per_click_timestamp_same_category_sales, COALESCE( ( SUM( os_product_ads_device_product_facts.program_per_click_timestamp_same_category_sales ) - SUM( os_product_ads_device_product_facts.offline_program_per_click_timestamp_same_category_sales ) ), 0 ) AS online_program_per_click_timestamp_same_category_sales, SUM( os_product_ads_device_product_facts.other_skus_per_click_timestamp_viewproduct ) AS other_skus_per_click_timestamp_viewproduct, SUM( os_product_ads_device_product_facts.other_skus_per_click_timestamp_add_to_cart ) AS other_skus_per_click_timestamp_add_to_cart, SUM( os_product_ads_device_product_facts.other_skus_per_click_timestamp_conversions ) AS other_skus_per_click_timestamp_conversions, SUM( os_product_ads_device_product_facts.other_skus_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS other_skus_per_click_timestamp_sales, SUM( os_product_ads_device_product_facts.other_category_per_click_timestamp_viewproduct ) AS other_category_per_click_timestamp_viewproduct, SUM( os_product_ads_device_product_facts.other_category_per_click_timestamp_add_to_cart ) AS other_category_per_click_timestamp_add_to_cart, SUM( os_product_ads_device_product_facts.other_category_per_click_timestamp_conversions ) AS other_category_per_click_timestamp_conversions, SUM( os_product_ads_device_product_facts.other_category_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS other_category_per_click_timestamp_sales FROM `prj-onlinesales-prod-01.reporting.os_product_ads_device_product_facts` os_product_ads_device_product_facts INNER JOIN `prj-onlinesales-prod-01.reporting.merchant_merchandise_product_dimensions` merchant_merchandise_product_dimensions ON os_product_ads_device_product_facts.marketplace_client_id = merchant_merchandise_product_dimensions.marketplace_client_id AND os_product_ads_device_product_facts.client_id = merchant_merchandise_product_dimensions.client_id AND os_product_ads_device_product_facts.sku_id = merchant_merchandise_product_dimensions.sku_id AND os_product_ads_device_product_facts.merchant_id = merchant_merchandise_product_dimensions.merchant_id INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data ON campaign_tagging_data.client_id = os_product_ads_device_product_facts.client_id AND campaign_tagging_data.campaign_id = os_product_ads_device_product_facts.campaign_id AND campaign_tagging_data.account_id = os_product_ads_device_product_facts.account_id AND campaign_tagging_data.client_id = merchant_merchandise_product_dimensions.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = os_product_ads_device_product_facts.client_id AND clients.client_id = campaign_tagging_data.client_id AND clients.client_id = merchant_merchandise_product_dimensions.client_id, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion WHERE marketplace_clients.marketplace_client_id = os_product_ads_device_product_facts.marketplace_client_id AND marketplace_clients.marketplace_client_id = merchant_merchandise_product_dimensions.marketplace_client_id AND clients.agency_id = marketplace_clients.agency_id AND clients.client_id != marketplace_clients.marketplace_client_id AND clients.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND os_product_ads_device_product_facts.date >= '__START_DATE_1__' AND os_product_ads_device_product_facts.date <= '__END_DATE_1__' AND static_currency_conversion.from_currency = clients.currency AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3 ) category_level_data WHERE category_level_data.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__; ",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

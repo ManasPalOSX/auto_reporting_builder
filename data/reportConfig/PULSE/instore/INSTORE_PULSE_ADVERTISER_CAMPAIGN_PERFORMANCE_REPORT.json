@@ -1,0 +1,1013 @@
+{
+  "reportType": "INSTORE_PULSE_ADVERTISER_CAMPAIGN_PERFORMANCE_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 900
+  },
+  "attributes": {
+    "date": {
+      "key": "date",
+      "selector": "EXTRACT(DATE FROM campaign_perf_data.date)",
+      "type": "STRING"
+    },
+    "week": {
+      "key": "week",
+      "selector": "DATETIME_TRUNC(campaign_perf_data.date, ISOWeek)",
+      "type": "STRING"
+    },
+    "month": {
+      "key": "month",
+      "selector": "DATETIME_TRUNC(campaign_perf_data.date, MONTH)",
+      "type": "STRING"
+    },
+    "year": {
+      "key": "year",
+      "selector": "DATETIME_TRUNC(campaign_perf_data.date, YEAR)",
+      "type": "STRING"
+    },
+    "clientId": {
+      "key": "clientId",
+      "selector": "campaign_perf_data.clientId",
+      "type": "STRING"
+    },
+    "client_name": {
+      "key": "client_name",
+      "selector": "campaign_perf_data.client_name",
+      "type": "STRING"
+    },
+    "campaign_id": {
+      "key": "campaign_id",
+      "selector": "campaign_perf_data.campaign_id",
+      "type": "STRING"
+    },
+    "marketing_campaign_id": {
+      "key": "marketing_campaign_id",
+      "selector": "campaign_perf_data.campaign_marketing_campaign_id",
+      "type": "STRING"
+    },
+    "campaign_name": {
+      "key": "campaign_name",
+      "selector": "campaign_perf_data.campaign_name",
+      "type": "STRING"
+    },
+    "campaign_alias": {
+      "key": "campaign_alias",
+      "selector": "campaign_perf_data.campaign_alias",
+      "type": "STRING"
+    },
+    "account_id": {
+      "key": "account_id",
+      "selector": "campaign_perf_data.account_id",
+      "type": "STRING"
+    },
+    "vendor": {
+      "key": "vendor",
+      "selector": "campaign_perf_data.vendor",
+      "type": "STRING"
+    },
+    "currency": {
+      "key": "currency",
+      "selector": "campaign_perf_data.currency",
+      "type": "STRING"
+    },
+    "campaign_status_type_name": {
+      "key": "campaign_status_type_name",
+      "selector": "campaign_perf_data.campaign_status_type_name",
+      "type": "STRING"
+    },
+    "campaign_effective_status_type_name": {
+      "key": "campaign_effective_status_type_name",
+      "selector": "campaign_perf_data.campaign_effective_status_type_name",
+      "type": "STRING"
+    },
+    "campaign_status_type_alias": {
+      "key": "campaign_status_type_alias",
+      "selector": "campaign_perf_data.campaign_status_type_alias",
+      "type": "STRING"
+    },
+    "campaign_effective_status_type_alias": {
+      "key": "campaign_effective_status_type_alias",
+      "selector": "campaign_perf_data.campaign_effective_status_type_alias",
+      "type": "STRING"
+    },
+    "campaign_start_date": {
+      "key": "campaign_start_date",
+      "selector": "campaign_perf_data.campaign_start_date",
+      "type": "STRING"
+    },
+    "campaign_end_date": {
+      "key": "campaign_end_date",
+      "selector": "campaign_perf_data.campaign_end_date",
+      "type": "STRING"
+    },
+    "campaign_creation_date": {
+      "key": "campaign_creation_date",
+      "selector": "campaign_perf_data.campaign_creation_date"
+    },
+    "serving_priority_alias": {
+      "key": "serving_priority_alias",
+      "selector": "campaign_perf_data.serving_priority_alias",
+      "type": "STRING"
+    },
+    "serving_priority_name": {
+      "key": "serving_priority_name",
+      "selector": "campaign_perf_data.serving_priority_name",
+      "type": "STRING"
+    },
+    "campaign_media_buying_type": {
+      "key": "campaign_media_buying_type",
+      "selector": "campaign_perf_data.campaign_media_buying_type",
+      "type": "STRING"
+    },
+    "campaign_bidding_type": {
+      "key": "campaign_bidding_type",
+      "selector": "campaign_perf_data.campaign_bidding_type",
+      "type": "STRING"
+    },
+    "agencyId": {
+      "key": "agencyId",
+      "selector": "campaign_perf_data.agencyId",
+      "type": "STRING"
+    },
+    "seller_id": {
+      "key": "seller_id",
+      "selector": "campaign_perf_data.seller_id",
+      "type": "STRING"
+    }
+  },
+  "metrics": {
+    "campaign_daily_budget": {
+      "key": "campaign_daily_budget",
+      "selector": "SUM(campaign_perf_data.campaign_daily_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_prev": {
+      "key": "campaign_daily_budget_prev",
+      "selector": "SUM(campaign_perf_data.campaign_daily_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_change": {
+      "key": "campaign_daily_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_daily_budget",
+          "previous": "campaign_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_daily_budget_perc": {
+      "key": "campaign_daily_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_daily_budget",
+          "previous": "campaign_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget": {
+      "key": "campaign_total_budget",
+      "selector": "SUM(campaign_perf_data.campaign_total_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_prev": {
+      "key": "campaign_total_budget_prev",
+      "selector": "SUM(campaign_perf_data.campaign_total_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_change": {
+      "key": "campaign_total_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_total_budget",
+          "previous": "campaign_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget_perc": {
+      "key": "campaign_total_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_total_budget",
+          "previous": "campaign_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(campaign_perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(campaign_perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.delivered_cost",
+          "previous": "campaign_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.delivered_cost",
+          "previous": "campaign_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "booked_cost": {
+      "key": "booked_cost",
+      "selector": "SUM(campaign_perf_data.booked_cost)",
+      "type": "FLOAT"
+    },
+    "booked_cost_prev": {
+      "key": "booked_cost_prev",
+      "selector": "SUM(campaign_perf_data.booked_cost_prev)",
+      "type": "FLOAT"
+    },
+    "booked_cost_change": {
+      "key": "booked_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_cost",
+          "previous": "campaign_perf_data.booked_cost_prev"
+        }
+      }
+    },
+    "booked_cost_perc": {
+      "key": "booked_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_cost",
+          "previous": "campaign_perf_data.booked_cost_prev"
+        }
+      }
+    },
+    "booked_slots": {
+      "key": "booked_slots",
+      "selector": "SUM(campaign_perf_data.booked_slots)",
+      "type": "INTEGER"
+    },
+    "booked_slots_prev": {
+      "key": "booked_slots_prev",
+      "selector": "SUM(campaign_perf_data.booked_slots_prev)",
+      "type": "INTEGER"
+    },
+    "booked_slots_change": {
+      "key": "booked_slots_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_slots",
+          "previous": "campaign_perf_data.booked_slots_prev"
+        }
+      }
+    },
+    "booked_slots_perc": {
+      "key": "booked_slots_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_slots",
+          "previous": "campaign_perf_data.booked_slots_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(campaign_perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(campaign_perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.plays",
+          "previous": "campaign_perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.plays",
+          "previous": "campaign_perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(campaign_perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(campaign_perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_starts",
+          "previous": "campaign_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_starts",
+          "previous": "campaign_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(campaign_perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(campaign_perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_ends",
+          "previous": "campaign_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_ends",
+          "previous": "campaign_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(campaign_perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(campaign_perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_errors",
+          "previous": "campaign_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_errors",
+          "previous": "campaign_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(campaign_perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(campaign_perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.gross_impressions",
+          "previous": "campaign_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.gross_impressions",
+          "previous": "campaign_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(campaign_perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(campaign_perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.opportunity_impressions",
+          "previous": "campaign_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.opportunity_impressions",
+          "previous": "campaign_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(campaign_perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(campaign_perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.impressions",
+          "previous": "campaign_perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.impressions",
+          "previous": "campaign_perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT campaign_perf_data.campaign_id)",
+      "type": "INTEGER"
+    }
+  },
+  "groupedMetrics": {
+    "campaign_daily_budget": {
+      "key": "campaign_daily_budget",
+      "selector": "sum(campaign_perf_data.campaign_daily_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_prev": {
+      "key": "campaign_daily_budget_prev",
+      "selector": "sum(campaign_perf_data.campaign_daily_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_change": {
+      "key": "campaign_daily_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_daily_budget",
+          "previous": "campaign_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_daily_budget_perc": {
+      "key": "campaign_daily_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_daily_budget",
+          "previous": "campaign_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget": {
+      "key": "campaign_total_budget",
+      "selector": "sum(campaign_perf_data.campaign_total_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_prev": {
+      "key": "campaign_total_budget_prev",
+      "selector": "sum(campaign_perf_data.campaign_total_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_change": {
+      "key": "campaign_total_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_total_budget",
+          "previous": "campaign_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget_perc": {
+      "key": "campaign_total_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.campaign_total_budget",
+          "previous": "campaign_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(campaign_perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(campaign_perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.delivered_cost",
+          "previous": "campaign_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.delivered_cost",
+          "previous": "campaign_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "booked_cost": {
+      "key": "booked_cost",
+      "selector": "SUM(campaign_perf_data.booked_cost)",
+      "type": "FLOAT"
+    },
+    "booked_cost_prev": {
+      "key": "booked_cost_prev",
+      "selector": "SUM(campaign_perf_data.booked_cost_prev)",
+      "type": "FLOAT"
+    },
+    "booked_cost_change": {
+      "key": "booked_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_cost",
+          "previous": "campaign_perf_data.booked_cost_prev"
+        }
+      }
+    },
+    "booked_cost_perc": {
+      "key": "booked_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_cost",
+          "previous": "campaign_perf_data.booked_cost_prev"
+        }
+      }
+    },
+    "booked_slots": {
+      "key": "booked_slots",
+      "selector": "SUM(campaign_perf_data.booked_slots)",
+      "type": "INTEGER"
+    },
+    "booked_slots_prev": {
+      "key": "booked_slots_prev",
+      "selector": "SUM(campaign_perf_data.booked_slots_prev)",
+      "type": "INTEGER"
+    },
+    "booked_slots_change": {
+      "key": "booked_slots_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_slots",
+          "previous": "campaign_perf_data.booked_slots_prev"
+        }
+      }
+    },
+    "booked_slots_perc": {
+      "key": "booked_slots_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.booked_slots",
+          "previous": "campaign_perf_data.booked_slots_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(campaign_perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(campaign_perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.plays",
+          "previous": "campaign_perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.plays",
+          "previous": "campaign_perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(campaign_perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(campaign_perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_starts",
+          "previous": "campaign_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_starts",
+          "previous": "campaign_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(campaign_perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(campaign_perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_ends",
+          "previous": "campaign_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_ends",
+          "previous": "campaign_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(campaign_perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(campaign_perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_errors",
+          "previous": "campaign_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.play_errors",
+          "previous": "campaign_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(campaign_perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(campaign_perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.gross_impressions",
+          "previous": "campaign_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.gross_impressions",
+          "previous": "campaign_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(campaign_perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(campaign_perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.opportunity_impressions",
+          "previous": "campaign_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.opportunity_impressions",
+          "previous": "campaign_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(campaign_perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(campaign_perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.impressions",
+          "previous": "campaign_perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "campaign_perf_data.impressions",
+          "previous": "campaign_perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost), SUM(campaign_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(campaign_perf_data.delivered_cost_prev), SUM(campaign_perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT campaign_perf_data.campaign_id)",
+      "type": "INTEGER"
+    }
+  },
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 90,
+    "maxDataFetchDaysDuration": 90
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Instore Campaign Perf Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH relevant_campaign_ids AS( SELECT DISTINCT campaign_id FROM reporting.campaign_performance_facts WHERE( date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') ), unique_campaign_dimensions AS ( SELECT dims.agency_id, dims.client_id, dims.campaign_id, dims.campaign_marketing_campaign_id, dims.campaign_name, dims.campaign_alias, dims.campaign_status_type_name, dims.campaign_effective_status_type_name, dims.campaign_status_type_alias, dims.campaign_effective_status_type_alias, dims.campaign_start_date, dims.campaign_end_date, dims.campaign_creation_date, dims.serving_priority_alias, dims.serving_priority_name, dims.campaign_media_buying_type, dims.campaign_bidding_type, dims.campaign_daily_budget, dims.campaign_total_budget FROM reporting.instore_campaign_digital_asset_dimensions AS dims INNER JOIN relevant_campaign_ids ON dims.campaign_id = relevant_campaign_ids.campaign_id WHERE dims.campaign_status_type_name NOT IN ('DRAFT') GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 ), campaign_perf_data AS( SELECT campaign_performance_facts.date, campaign_performance_facts.client_id as clientId, campaign_performance_facts.campaign_id, campaign_performance_facts.account_id, campaign_performance_facts.vendor, campaign_performance_facts.currency, instore_campaign_digital_asset_dimensions.campaign_marketing_campaign_id, instore_campaign_digital_asset_dimensions.campaign_name, instore_campaign_digital_asset_dimensions.campaign_alias, instore_campaign_digital_asset_dimensions.campaign_status_type_name, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_name, instore_campaign_digital_asset_dimensions.campaign_status_type_alias, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_alias, cast( instore_campaign_digital_asset_dimensions.campaign_start_date as string ) as campaign_start_date, cast( instore_campaign_digital_asset_dimensions.campaign_end_date as string ) as campaign_end_date, cast( instore_campaign_digital_asset_dimensions.campaign_creation_date as string ) as campaign_creation_date, instore_campaign_digital_asset_dimensions.serving_priority_alias, instore_campaign_digital_asset_dimensions.serving_priority_name, instore_campaign_digital_asset_dimensions.campaign_media_buying_type, instore_campaign_digital_asset_dimensions.campaign_bidding_type, agencies.agency_id as agencyId, clients.seller_id, clients.alias AS client_name, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN SAFE_CAST( instore_campaign_digital_asset_dimensions.campaign_daily_budget as FLOAT64 ) ELSE 0 END ) AS campaign_daily_budget, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.delivered_cost ELSE 0 END ) AS delivered_cost, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.instore_campaign_booked_cost ELSE 0 END ) AS booked_cost, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.instore_campaign_booked_slots ELSE 0 END ) AS booked_slots, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.plays ELSE 0 END ) AS plays, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_starts ELSE 0 END ) AS play_starts, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_ends ELSE 0 END ) AS play_ends, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_errors ELSE 0 END ) AS play_errors, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.gross_impressions ELSE 0 END ) AS gross_impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.opportunity_impressions ELSE 0 END ) AS opportunity_impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END ) AS impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN SAFE_CAST( instore_campaign_digital_asset_dimensions.campaign_daily_budget as FLOAT64 ) ELSE 0 END ) AS campaign_daily_budget_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.delivered_cost ELSE 0 END ) AS delivered_cost_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.instore_campaign_booked_cost ELSE 0 END ) AS booked_cost_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.instore_campaign_booked_slots ELSE 0 END ) AS booked_slots_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.plays ELSE 0 END ) AS plays_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_starts ELSE 0 END ) AS play_starts_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_ends ELSE 0 END ) AS play_ends_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_errors ELSE 0 END ) AS play_errors_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.gross_impressions ELSE 0 END ) AS gross_impressions_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.opportunity_impressions ELSE 0 END ) AS opportunity_impressions_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END ) AS impressions_prev FROM reporting.campaign_performance_facts AS campaign_performance_facts JOIN reporting.clients AS clients ON campaign_performance_facts.client_id = clients.client_id JOIN reporting.agencies AS agencies ON clients.agency_id = agencies.agency_id AND clients.client_id != agencies.marketplace_client_id JOIN unique_campaign_dimensions AS instore_campaign_digital_asset_dimensions ON instore_campaign_digital_asset_dimensions.agency_id = agencies.agency_id AND instore_campaign_digital_asset_dimensions.client_id = clients.client_id AND instore_campaign_digital_asset_dimensions.campaign_id = campaign_performance_facts.campaign_id WHERE agencies.agency_id = '__AGENCY_ID__' AND ( campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) AND instore_campaign_digital_asset_dimensions.campaign_status_type_name NOT IN ('DRAFT') GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 ) SELECT __ATTRIBUTES__, __METRICS__ FROM campaign_perf_data WHERE campaign_perf_data.campaign_id IS NOT NULL AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__; ",
+    "GROUPED": "WITH relevant_campaign_ids AS( SELECT DISTINCT campaign_id FROM reporting.campaign_performance_facts WHERE( date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') ), unique_campaign_dimensions AS ( SELECT dims.agency_id, dims.client_id, dims.campaign_id, dims.campaign_marketing_campaign_id, dims.campaign_name, dims.campaign_alias, dims.campaign_status_type_name, dims.campaign_effective_status_type_name, dims.campaign_status_type_alias, dims.campaign_effective_status_type_alias, dims.campaign_start_date, dims.campaign_end_date, dims.campaign_creation_date, dims.serving_priority_alias, dims.serving_priority_name, dims.campaign_media_buying_type, dims.campaign_bidding_type, dims.campaign_daily_budget, dims.campaign_total_budget FROM reporting.instore_campaign_digital_asset_dimensions AS dims INNER JOIN relevant_campaign_ids ON dims.campaign_id = relevant_campaign_ids.campaign_id WHERE dims.campaign_status_type_name NOT IN ('DRAFT') GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 ), campaign_perf_data AS( SELECT campaign_performance_facts.date, campaign_performance_facts.client_id as clientId, campaign_performance_facts.campaign_id, campaign_performance_facts.account_id, campaign_performance_facts.vendor, campaign_performance_facts.currency, instore_campaign_digital_asset_dimensions.campaign_marketing_campaign_id, instore_campaign_digital_asset_dimensions.campaign_name, instore_campaign_digital_asset_dimensions.campaign_alias, instore_campaign_digital_asset_dimensions.campaign_status_type_name, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_name, instore_campaign_digital_asset_dimensions.campaign_status_type_alias, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_alias, cast( instore_campaign_digital_asset_dimensions.campaign_start_date as string ) as campaign_start_date, cast( instore_campaign_digital_asset_dimensions.campaign_end_date as string ) as campaign_end_date, cast( instore_campaign_digital_asset_dimensions.campaign_creation_date as string ) as campaign_creation_date, instore_campaign_digital_asset_dimensions.serving_priority_alias, instore_campaign_digital_asset_dimensions.serving_priority_name, instore_campaign_digital_asset_dimensions.campaign_media_buying_type, instore_campaign_digital_asset_dimensions.campaign_bidding_type, agencies.agency_id as agencyId, clients.seller_id, clients.alias AS client_name, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN SAFE_CAST( instore_campaign_digital_asset_dimensions.campaign_daily_budget as FLOAT64 ) ELSE 0 END ) AS campaign_daily_budget, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.delivered_cost ELSE 0 END ) AS delivered_cost, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.instore_campaign_booked_cost ELSE 0 END ) AS booked_cost, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.instore_campaign_booked_slots ELSE 0 END ) AS booked_slots, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.plays ELSE 0 END ) AS plays, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_starts ELSE 0 END ) AS play_starts, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_ends ELSE 0 END ) AS play_ends, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.play_errors ELSE 0 END ) AS play_errors, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.gross_impressions ELSE 0 END ) AS gross_impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.opportunity_impressions ELSE 0 END ) AS opportunity_impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END ) AS impressions, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN SAFE_CAST( instore_campaign_digital_asset_dimensions.campaign_daily_budget as FLOAT64 ) ELSE 0 END ) AS campaign_daily_budget_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.delivered_cost ELSE 0 END ) AS delivered_cost_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.instore_campaign_booked_cost ELSE 0 END ) AS booked_cost_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.instore_campaign_booked_slots ELSE 0 END ) AS booked_slots_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.plays ELSE 0 END ) AS plays_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_starts ELSE 0 END ) AS play_starts_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_ends ELSE 0 END ) AS play_ends_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.play_errors ELSE 0 END ) AS play_errors_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.gross_impressions ELSE 0 END ) AS gross_impressions_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.opportunity_impressions ELSE 0 END ) AS opportunity_impressions_prev, SUM( CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END ) AS impressions_prev FROM reporting.campaign_performance_facts AS campaign_performance_facts JOIN reporting.clients AS clients ON campaign_performance_facts.client_id = clients.client_id JOIN reporting.agencies AS agencies ON clients.agency_id = agencies.agency_id AND clients.client_id != agencies.marketplace_client_id JOIN unique_campaign_dimensions AS instore_campaign_digital_asset_dimensions ON instore_campaign_digital_asset_dimensions.agency_id = agencies.agency_id AND instore_campaign_digital_asset_dimensions.client_id = clients.client_id AND instore_campaign_digital_asset_dimensions.campaign_id = campaign_performance_facts.campaign_id WHERE agencies.agency_id = '__AGENCY_ID__' AND ( campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) AND instore_campaign_digital_asset_dimensions.campaign_status_type_name NOT IN ('DRAFT') GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 ) SELECT __METRICS__ FROM campaign_perf_data WHERE campaign_perf_data.campaign_id IS NOT NULL AND __FILTER__;  "
+  }
+}

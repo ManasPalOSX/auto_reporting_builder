@@ -1,0 +1,203 @@
+{
+    "reportType": "IFTTT_RMN_ADS_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "ad_creative_id": {
+            "key": "ad_creative_id",
+            "selector": "brand_ads_dimensions.ad_creative_id"
+        },
+        "creative_template_id":{
+            "key": "creative_template_id",
+            "selector": "brand_ads_dimensions.creative_template_id"
+        },
+        "campaign_id":{
+            "key": "campaign_id",
+            "selector": "campaign_tagging_dimension.rmn_marketing_campaign_id"
+        },
+        "marketing_campaign_id":{
+            "key": "marketing_campaign_id",
+            "selector": "campaign_tagging_dimension.rmn_marketing_campaign_id"
+        },
+        "campaign_type": {
+            "key": "campaign_type",
+            "selector": "INITCAP(LOWER(brand_ads_dimensions.campaign_type))"
+        },
+        "creative_components": {
+            "key": "creative_components",
+            "selector": "brand_ads_dimensions.creative_components"
+        },
+        "ad_name": {
+            "key": "ad_name",
+            "selector": "brand_ads_dimensions.ad_name"
+        },
+        "campaign_name": {
+            "key": "campaign_name",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "creatives": {
+            "key": "creatives",
+            "selector": "brand_ads_dimensions.creatives"
+        },
+        "retailer_name": {
+            "key": "retailer_name",
+            "selector": "rmn_entity_flattern_dimensions.rmn_account_alias"
+        },
+        "inventory_name": {
+            "key": "inventory_name",
+            "selector": "brand_ads_dimensions.au_display_name"
+        },
+        "client_id":{
+            "key": "client_id",
+            "selector": "rmn_entity_flattern_dimensions.client_id"
+        },
+        "brand_id":{
+            "key": "brand_id",
+            "selector": "rmn_entity_flattern_dimensions.client_id"
+        },
+        "osmos_agency_id":{
+            "key": "osmos_agency_id",
+            "selector": "clients.agency_id"
+        },
+        "brand_name": {
+            "key": "brand_name",
+            "selector": "rmn_entity_flattern_dimensions.client_alias"
+        },
+        "marketing_campaign_alias":{
+            "key": "marketing_campaign_alias",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "advertiser_name": {
+            "key": "advertiser_name",
+            "selector": "rmn_entity_flattern_dimensions.mcc_advertiser_alias"
+        }
+    },
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)"
+        },
+        "add2cart": {
+            "key": "add2cart",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)"
+        },
+        "roi_click": {
+            "key": "roi_click",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_click_margin": {
+            "key": "roi_click_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "conversions":{
+            "key": "conversions",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.landing_page_per_click_timestamp_salecomplete, 0) END)"
+        }
+    },
+    "merchantAttributes": {},
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "advancedFilters": {},
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Ad Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.clients` AS clients, `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` AS os_brand_ad_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.entity_mapping_dimensions` AS entity_mapping_dimensions, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` AS brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.rmn_daily_margin` As rmn_daily_margin, `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS campaign_tagging_dimension, `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` As rmn_entity_flattern_dimensions WHERE entity_mapping_dimensions.entity_type = 'CLIENT' AND entity_mapping_dimensions.parent_id = '__ENTITY_ID__' AND entity_mapping_dimensions.parent_entity_type = '__ENTITY_TYPE__' AND entity_mapping_dimensions.agency_id = '__AGENCY_ID__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND rmn_entity_flattern_dimensions.client_id = entity_mapping_dimensions.entity_id AND rmn_entity_flattern_dimensions.client_entity_type = entity_mapping_dimensions.entity_type AND campaign_tagging_dimension.client_id = campaign_tagging_data.client_id AND campaign_tagging_dimension.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND campaign_tagging_dimension.client_id = marketing_campaign_dimensions.client_id AND campaign_tagging_dimension.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND brand_ads_dimensions.client_id = campaign_tagging_dimension.client_id AND brand_ads_dimensions.account_id = campaign_tagging_data.account_id AND clients.client_id = campaign_tagging_dimension.client_id AND os_brand_ad_facts.client_id = campaign_tagging_dimension.client_id AND os_brand_ad_facts.account_id = campaign_tagging_data.account_id AND os_brand_ad_facts.campaign_id = brand_ads_dimensions.campaign_id AND os_brand_ad_facts.campaign_id = campaign_tagging_data.campaign_id AND os_brand_ad_facts.inventory_ad_unit_id = brand_ads_dimensions.inventory_ad_unit_id AND brand_ads_dimensions.ad_id = os_brand_ad_facts.ad_id AND brand_ads_dimensions.ad_creative_id = os_brand_ad_facts.ad_creative_id AND rmn_entity_flattern_dimensions.ext_account_id = os_brand_ad_facts.client_id AND rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_brand_ad_facts.date AND ( ( os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__' ) OR ( os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__' ) ) AND ( ( rmn_daily_margin.date >= '__START_DATE_1__' AND rmn_daily_margin.date <= '__END_DATE_1__' ) OR ( rmn_daily_margin.date >= '__START_DATE_2__' AND rmn_daily_margin.date <= '__END_DATE_2__' ) ) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __METRICS_FILTERS__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

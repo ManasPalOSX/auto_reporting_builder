@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "description": "Common query templates for campaign performance analysis",
+  "last_updated": "2024-12-13",
+  
+  "templates": {
+    "campaign_performance_summary": {
+      "name": "Campaign Performance Summary",
+      "description": "Get key performance metrics for campaigns over a time period",
+      "parameters": ["agency_id", "start_date", "end_date"],
+      "query": "SELECT c.name as client_name, rccpf.campaign_id, rccpf.vendor, SUM(rccpf.impressions) as total_impressions, SUM(rccpf.clicks) as total_clicks, SUM(rccpf.cost_usd) as total_cost, SAFE_DIVIDE(SUM(rccpf.clicks), SUM(rccpf.impressions)) * 100 as ctr, SAFE_DIVIDE(SUM(rccpf.cost_usd), SUM(rccpf.clicks)) as cpc FROM `{project_id}.{dataset_id}.realtime_client_campaign_performance_facts` rccpf INNER JOIN `{project_id}.{dataset_id}.clients` c ON rccpf.client_id = c.client_id WHERE c.agency_id = '{agency_id}' AND DATE(rccpf.date_hour) BETWEEN '{start_date}' AND '{end_date}' GROUP BY c.name, rccpf.campaign_id, rccpf.vendor ORDER BY total_cost DESC"
+    },
+    
+    "active_merchants_analysis": {
+      "name": "Active Merchants Analysis",
+      "description": "Analyze active merchants with quality scores and spending",
+      "parameters": ["agency_id", "min_quality_score"],
+      "query": "SELECT mmd.merchant_id, mmd.merchant_status, mmd.quality_score, mmd.is_seller_pareto, mmd.total_spend, mmd.program_revenue_last_30_days_usd, c.name as client_name FROM `{project_id}.{dataset_id}.monetize_merchant_dimensions` mmd INNER JOIN `{project_id}.{dataset_id}.clients` c ON mmd.client_id = c.client_id AND mmd.agency_id = c.agency_id WHERE mmd.agency_id = '{agency_id}' AND mmd.merchant_status = 'ACTIVE' AND mmd.quality_score >= {min_quality_score} ORDER BY mmd.program_revenue_last_30_days_usd DESC"
+    },
+    
+    "budget_utilization": {
+      "name": "Budget Utilization Report",
+      "description": "Track budget utilization across active campaigns",
+      "parameters": ["agency_id", "date"],
+      "query": "SELECT mc.marketing_campaign_id, mc.marketing_campaign_name, mc.status, mc.daily_budget, mc.spend_cap, mc.spend, SAFE_DIVIDE(mc.spend, mc.spend_cap) * 100 as budget_utilization_pct, c.name as client_name, c.remaining_budget_amount_usd as client_remaining_budget FROM `{project_id}.{dataset_id}.marketing_campaign_dimensions` mc INNER JOIN `{project_id}.{dataset_id}.clients` c ON mc.client_id = c.client_id WHERE c.agency_id = '{agency_id}' AND mc.date = '{date}' AND mc.status = 'ACTIVE' ORDER BY budget_utilization_pct DESC"
+    },
+    
+    "cross_platform_performance": {
+      "name": "Cross-Platform Performance Comparison",
+      "description": "Compare performance across different advertising platforms",
+      "parameters": ["agency_id", "start_date", "end_date"],
+      "query": "SELECT rccpf.vendor, COUNT(DISTINCT rccpf.campaign_id) as campaign_count, SUM(rccpf.impressions) as total_impressions, SUM(rccpf.clicks) as total_clicks, SUM(rccpf.cost_usd) as total_cost, SAFE_DIVIDE(SUM(rccpf.clicks), SUM(rccpf.impressions)) * 100 as avg_ctr, SAFE_DIVIDE(SUM(rccpf.cost_usd), SUM(rccpf.clicks)) as avg_cpc FROM `{project_id}.{dataset_id}.realtime_client_campaign_performance_facts` rccpf INNER JOIN `{project_id}.{dataset_id}.clients` c ON rccpf.client_id = c.client_id WHERE c.agency_id = '{agency_id}' AND DATE(rccpf.date_hour) BETWEEN '{start_date}' AND '{end_date}' GROUP BY rccpf.vendor ORDER BY total_cost DESC"
+    },
+    
+    "top_performing_campaigns": {
+      "name": "Top Performing Campaigns",
+      "description": "Identify top campaigns by various metrics",
+      "parameters": ["agency_id", "metric", "limit"],
+      "query": "SELECT c.name as client_name, mc.marketing_campaign_id, mc.marketing_campaign_name, mc.status, perf.impressions, perf.clicks, perf.cost_usd, perf.ctr, perf.cpc FROM `{project_id}.{dataset_id}.marketing_campaign_dimensions` mc INNER JOIN `{project_id}.{dataset_id}.clients` c ON mc.client_id = c.client_id INNER JOIN (SELECT client_id, campaign_id, SUM(impressions) as impressions, SUM(clicks) as clicks, SUM(cost_usd) as cost_usd, SAFE_DIVIDE(SUM(clicks), SUM(impressions)) * 100 as ctr, SAFE_DIVIDE(SUM(cost_usd), SUM(clicks)) as cpc FROM `{project_id}.{dataset_id}.realtime_client_campaign_performance_facts` WHERE DATE(date_hour) >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY) GROUP BY client_id, campaign_id) perf ON mc.client_id = perf.client_id AND mc.marketing_campaign_id = perf.campaign_id WHERE c.agency_id = '{agency_id}' ORDER BY {metric} DESC LIMIT {limit}"
+    },
+    
+    "client_health_dashboard": {
+      "name": "Client Health Dashboard",
+      "description": "Overview of client account health and status",
+      "parameters": ["agency_id"],
+      "query": "SELECT c.client_id, c.name, c.status, c.client_status_on_ui, c.persona as client_tier, c.total_spend_amount_usd, c.remaining_budget_amount_usd, c.is_monetize_enabled, COUNT(DISTINCT mc.marketing_campaign_id) as active_campaigns, COUNT(DISTINCT mmd.merchant_id) as active_merchants FROM `{project_id}.{dataset_id}.clients` c LEFT JOIN `{project_id}.{dataset_id}.marketing_campaign_dimensions` mc ON c.client_id = mc.client_id AND mc.status = 'ACTIVE' AND mc.date = CURRENT_DATE() LEFT JOIN `{project_id}.{dataset_id}.monetize_merchant_dimensions` mmd ON c.client_id = mmd.client_id AND c.agency_id = mmd.agency_id AND mmd.merchant_status = 'ACTIVE' WHERE c.agency_id = '{agency_id}' GROUP BY c.client_id, c.name, c.status, c.client_status_on_ui, c.persona, c.total_spend_amount_usd, c.remaining_budget_amount_usd, c.is_monetize_enabled ORDER BY c.total_spend_amount_usd DESC"
+    }
+  }
+}

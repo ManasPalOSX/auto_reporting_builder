@@ -1,0 +1,214 @@
+{
+    "reportType": "KAM_DASHBOARD_HYPERLOCAL_PERFORMANCE_SUMMARY",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {},
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spends": { "key": "spends", "selector": "sum( cvcpf.cost )" },
+        "leads": {
+            "key": "leads",
+            "selector": "sum( cvcpf.attributed_lms_leads )"
+        },
+        "cpl": {
+            "key": "cpl",
+            "selector": "( COALESCE( SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.cost ELSE 0 END ) / SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.attributed_lms_leads ELSE 0 END ), 0 ) )"
+        },
+        "paid_cpl": {
+            "key": "paid_cpl",
+            "selector": "( COALESCE( SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.cost ELSE 0 END ) / SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.leads_generated ELSE 0 END ), 0 ) )"
+        },
+        "qualified_leads": {
+            "key": "qualified_leads",
+            "selector": "sum( cvcpf.qualified_leads )"
+        },
+        "non_rated_leads": {
+            "key": "non_rated_leads",
+            "selector": "sum(  cvcpf.non_rated_leads )"
+        },
+        "cold_rated_leads": {
+            "key": "cold_rated_leads",
+            "selector": "sum(  cvcpf.cold_rated_leads )"
+        },
+        "hot_rated_leads": {
+            "key": "hot_rated_leads",
+            "selector": "sum(  cvcpf.hot_rated_leads )"
+        },
+        "warm_rated_leads": {
+            "key": "warm_rated_leads",
+            "selector": "sum(  cvcpf.warm_rated_leads  )"
+        },
+        "leads_with_status": {
+            "key": "leads_with_status",
+            "selector": "( sum( cvcpf.attributed_lms_leads ) ) - ( sum( cvcpf.non_rated_leads ) )"
+        },
+        "other_rated_leads": {
+            "key": "other_rated_leads",
+            "selector": "sum(  cvcpf.other_rated_leads  )"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(  cvcpf.impressions  )"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.cost ELSE 0 END ) / SUM( CASE WHEN cvcpf.cost > 0 THEN cvcpf.clicks ELSE 0 END ), 0 ) )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN cvcpf.clicks > 0 THEN cvcpf.clicks END ) / SUM( CASE WHEN cvcpf.impressions > 0 THEN cvcpf.impressions END ), 0 ) * 100 )"
+        },
+        "conversion_rate": {
+            "key": "conversion_rate",
+            "selector": "COALESCE( ( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 THEN cvcpf.attributed_lms_leads END ) / SUM( CASE WHEN cvcpf.clicks > 0 THEN cvcpf.clicks END ) ), 0 ) * 100"
+        },
+        "clicks": { "key": "clicks", "selector": "sum(  cvcpf.clicks )" },
+        "google_spends": {
+            "key": "google_spends",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'google' then (( case when ( cvcpf.cost > 0 ) then cvcpf.cost end )) END))"
+        },
+        "google_impressions": {
+            "key": "google_impressions",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'google' then (( case when ( cvcpf.impressions > 0 ) then cvcpf.impressions end )) END))"
+        },
+        "google_clicks": {
+            "key": "google_clicks",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'google' then (( case when ( cvcpf.clicks > 0 ) then cvcpf.clicks end )) END))"
+        },
+        "google_leads": {
+            "key": "google_leads",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'google' then (( case when ( cvcpf.attributed_lms_leads > 0 ) then cvcpf.attributed_lms_leads end )) END))"
+        },
+        "google_cpl": {
+            "key": "google_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.attributed_lms_leads END ), 1 ) )"
+        },
+        "google_paid_cpl": {
+            "key": "google_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.leads_generated > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.leads_generated END ), 1 ) )"
+        },
+        "google_ctr": {
+            "key": "google_ctr",
+            "selector": "( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.clicks END ) / COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.impressions END ), 1 ) ) * 100"
+        },
+        "google_cpc": {
+            "key": "google_cpc",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.clicks END ), 1 ) )"
+        },
+        "google_conversion_rate": {
+            "key": "google_conversion_rate",
+            "selector": "( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.attributed_lms_leads END ) / COALESCE( SUM( CASE WHEN cvcpf.clicks > 0 AND LOWER(cvcpf.vendor) = 'google' THEN cvcpf.clicks END ), 1 ) ) * 100"
+        },
+        "google_leads_with_status": {
+            "key": "google_leads_with_status",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.attributed_lms_leads > 0) then cvcpf.attributed_lms_leads end ) ) END ) ) - ( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.non_rated_leads > 0) then cvcpf.non_rated_leads end ) ) END ) )"
+        },
+        "google_non_rated_leads": {
+            "key": "google_non_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.non_rated_leads > 0) then cvcpf.non_rated_leads end ) ) END ) )"
+        },
+        "google_cold_rated_leads": {
+            "key": "google_cold_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.cold_rated_leads > 0) then cvcpf.cold_rated_leads end ) ) END ) )"
+        },
+        "google_hot_rated_leads": {
+            "key": "google_hot_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.hot_rated_leads > 0) then cvcpf.hot_rated_leads end ) ) END ) )"
+        },
+        "google_warm_rated_leads": {
+            "key": "google_warm_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.warm_rated_leads > 0) then cvcpf.warm_rated_leads end ) ) END ) )"
+        },
+        "google_qualified_leads": {
+            "key": "google_qualified_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.qualified_leads > 0) then cvcpf.qualified_leads end ) ) END ) )"
+        },
+        "google_other_rated_leads": {
+            "key": "google_other_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'google' then ( ( case when (cvcpf.other_rated_leads > 0) then cvcpf.other_rated_leads end ) ) END ) )"
+        },
+        "facebook_spends": {
+            "key": "facebook_spends",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'facebook' then (( case when ( cvcpf.cost > 0 ) then cvcpf.cost end )) END))"
+        },
+        "facebook_impressions": {
+            "key": "facebook_impressions",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'facebook' then (( case when ( cvcpf.impressions > 0 ) then cvcpf.impressions end )) END))"
+        },
+        "facebook_clicks": {
+            "key": "facebook_clicks",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'facebook' then (( case when ( cvcpf.clicks > 0 ) then cvcpf.clicks end )) END))"
+        },
+        "facebook_leads": {
+            "key": "facebook_leads",
+            "selector": "(sum(case when LOWER(cvcpf.vendor) = 'facebook' then (( case when ( cvcpf.attributed_lms_leads > 0 ) then cvcpf.attributed_lms_leads end )) END))"
+        },
+        "facebook_cpl": {
+            "key": "facebook_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.attributed_lms_leads END ), 1 ) )"
+        },
+        "facebook_paid_cpl": {
+            "key": "facebook_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.leads_generated > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.leads_generated END ), 1 ) )"
+        },
+        "facebook_ctr": {
+            "key": "facebook_ctr",
+            "selector": "( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.clicks END ) / COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.impressions END ), 1 ) ) * 100"
+        },
+        "facebook_cpc": {
+            "key": "facebook_cpc",
+            "selector": "COALESCE( SUM( CASE WHEN cvcpf.cost > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.cost END ) /  COALESCE( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.clicks END ), 1 ) )"
+        },
+        "facebook_conversion_rate": {
+            "key": "facebook_conversion_rate",
+            "selector": "( SUM( CASE WHEN cvcpf.attributed_lms_leads > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.attributed_lms_leads END ) / COALESCE( SUM( CASE WHEN cvcpf.clicks > 0 AND LOWER(cvcpf.vendor) = 'facebook' THEN cvcpf.clicks END ), 1 ) ) * 100"
+        },
+        "facebook_leads_with_status": {
+            "key": "facebook_leads_with_status",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.attributed_lms_leads > 0) then cvcpf.attributed_lms_leads end ) ) END ) ) - ( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.non_rated_leads > 0) then cvcpf.non_rated_leads end ) ) END ) )"
+        },
+        "facebook_non_rated_leads": {
+            "key": "facebook_non_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.non_rated_leads > 0) then cvcpf.non_rated_leads end ) ) END ) )"
+        },
+        "facebook_cold_rated_leads": {
+            "key": "facebook_cold_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.cold_rated_leads > 0) then cvcpf.cold_rated_leads end ) ) END ) )"
+        },
+        "facebook_hot_rated_leads": {
+            "key": "facebook_hot_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.hot_rated_leads > 0) then cvcpf.hot_rated_leads end ) ) END ) )"
+        },
+        "facebook_warm_rated_leads": {
+            "key": "facebook_warm_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.warm_rated_leads > 0) then cvcpf.warm_rated_leads end ) ) END ) )"
+        },
+        "facebook_qualified_leads": {
+            "key": "facebook_qualified_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.qualified_leads > 0) then cvcpf.qualified_leads end ) ) END ) )"
+        },
+        "facebook_other_rated_leads": {
+            "key": "facebook_other_rated_leads",
+            "selector": "( sum( case when LOWER(cvcpf.vendor) = 'facebook' then ( ( case when (cvcpf.other_rated_leads > 0) then cvcpf.other_rated_leads end ) ) END ) )"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "query": {
+        "REPORTING": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.clients` c inner join `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf on c.client_id = cvcpf.client_id Right join `prj-onlinesales-prod-01.reporting.client_tagging_data` ctd on ctd.client_id = cvcpf.client_id WHERE c.agency_id = '__AGENCY_ID__' and ( cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' ) limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    }
+}

@@ -1,0 +1,63 @@
+{
+    "reportType": "LOCALIUM_ZONE_PRODUCT_SCORECARD_REPORT",
+    "id": "68c29e45af0eac68ee6e7606",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS_EXTERNAL_DATASET"
+    },
+    "attributes": {
+        "metric": {
+            "key": "metric",
+            "selector": "localium_zone_product_scoreboard.metric",
+            "type": "STRING"
+        },
+        "sub_metric": {
+            "key": "sub_metric",
+            "selector": "localium_zone_product_scoreboard.sub_metric",
+            "type": "STRING"
+        },
+        "south": {
+            "key": "south",
+            "selector": "localium_zone_product_scoreboard.south * 100",
+            "type": "INT"
+        },
+        "west": {
+            "key": "west",
+            "selector": "localium_zone_product_scoreboard.west * 100",
+            "type": "INT"
+        },
+        "central": {
+            "key": "central",
+            "selector": "localium_zone_product_scoreboard.central * 100",
+            "type": "INT"
+        },
+        "north": {
+            "key": "north",
+            "selector": "localium_zone_product_scoreboard.north * 100",
+            "type": "INT"
+        },
+        "east": {
+            "key": "east",
+            "selector": "localium_zone_product_scoreboard.east * 100",
+            "type": "INT"
+        },
+        "priority": {
+            "key": "priority",
+            "selector": "localium_zone_product_scoreboard.priority",
+            "type": "STRING"
+        }
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false,
+        "cachingExpiryInSec": 900
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {},
+    "merchantMetrics": {},
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__ FROM `prj-onlinesales-prod-01.localium_external_dataset.localium_zone_product_scoreboard` AS localium_zone_product_scoreboard WHERE __USER_ID__ = __USER_ID__ AND agency_id = '__AGENCY_ID__' AND __FILTER__ ORDER BY localium_zone_product_scoreboard.priority  LIMIT __LIMIT__ OFFSET __OFFSET__" 
+    },
+    "application": "kamService"
+}

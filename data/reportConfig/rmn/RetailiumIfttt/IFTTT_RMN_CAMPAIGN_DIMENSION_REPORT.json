@@ -1,0 +1,84 @@
+{
+    "reportType": "IFTTT_RMN_CAMPAIGN_DIMENSION_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "marketing_campaign_alias": {
+            "key": "marketing_campaign_alias",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "campaign_type": {
+            "key": "campaign_type",
+            "selector": "INITCAP(LOWER(marketing_campaign_dimensions.campaign_type))"
+        },
+        "brand_name": {
+            "key": "brand_name",
+            "selector": "rmn_entity_flattern_dimensions.client_alias"
+        },
+        "daily_budget": {
+            "key": "daily_budget",
+            "selector": "marketing_campaign_dimensions.daily_budget"
+        },
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "marketing_campaign_dimensions.marketing_campaign_id"
+        },
+        "advertiser_name": {
+            "key": "advertiser_name",
+            "selector": "rmn_entity_flattern_dimensions.mcc_advertiser_alias"
+        },
+        "retailer_name": {
+            "key": "retailer_name",
+            "selector": "rmn_entity_flattern_dimensions.rmn_account_alias"
+        },
+        "is_keyword_targeting_enabled": {
+            "key": "is_keyword_targeting_enabled",
+            "selector": "rmn_campaign_tagging_dimension.is_keyword_targeting_enabled"
+        },
+        "depth": {
+            "key": "depth",
+            "selector": "entity_mapping_dimensions.parent_depth"
+        },
+        "entity_alias":{
+            "key": "entity_alias",
+            "selector": "rmn_entity_flattern_dimensions.client_alias"
+        },
+        "brand_id":{
+            "key": "brand_id",
+            "selector": "rmn_entity_flattern_dimensions.client_id"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {},
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 2
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "ifttt rmn campaign dimension",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__ from `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.entity_mapping_dimensions` AS entity_mapping_dimensions, `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS rmn_campaign_tagging_dimension `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS rmn_entity_flattern_dimensions, where entity_mapping_dimensions.parent_id = '__ENTITY_ID__' AND entity_mapping_dimensions.parent_entity_type = '__ENTITY_TYPE__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND entity_mapping_dimensions.agency_id = '__AGENCY_ID__' AND rmn_entity_flattern_dimensions.client_entity_type = 'CLIENT' AND rmn_campaign_tagging_dimension.rmn_client_id = rmn_entity_flattern_dimensions.client_id AND rmn_campaign_tagging_dimension.client_id = rmn_entity_flattern_dimensions.ext_account_id AND rmn_entity_flattern_dimensions.client_id = entity_mapping_dimensions.entity_id AND rmn_entity_flattern_dimensions.client_entity_type = entity_mapping_dimensions.entity_type AND marketing_campaign_dimensions.client_id = entity_mapping_dimensions.entity_id AND rmn_campaign_tagging_dimension.rmn_marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND rmn_campaign_tagging_dimension.rmn_client_id = marketing_campaign_dimensions.client_id AND __ADDITIONAL_FILTER_1__ AND __FILTER__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

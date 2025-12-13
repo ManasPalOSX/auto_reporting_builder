@@ -1,0 +1,62 @@
+    {
+        "reportType": "DISPLAY_AD_UNIT_LEVEL_BOOKING_DATA",
+        "source": "GOOGLE_BIG_QUERY",
+        "cacheInfo": {
+            "isCachingEnabled": false,
+            "cachingExpiryInSec": 900
+        },
+        "sourceInfo": {
+            "appKey": "GCP_BQ_KAM_CREDENTIALS"
+        },
+        "attributes": {
+            "pageType": {
+                "key": "Page Type",
+                "selector": "os_ads_db_display_campaign_ad_unit_booking_data.page_type",
+                "type": "STRING"
+            },
+            "adUnitName": {
+                "key": "Ad Unit Name",
+                "selector": "os_ads_db_display_campaign_ad_unit_booking_data.ad_unit_name",
+                "type": "STRING"
+            },
+            "date": {
+                "key": "Date",
+                "selector": "os_ads_db_display_campaign_ad_unit_booking_data.date",
+                "type": "DATE"
+            },
+            "bid":{
+                "key":"Bid",
+                "selector":"os_ads_db_display_campaign_ad_unit_booking_data.bid_value",
+                "type": "NUMBER"
+            }
+        },
+        "merchantAttributes": {
+        },
+        "advancedFilters": {
+        },
+        "metrics": {
+            "bookedImpressions": {
+                "key": "bookedImpressions",
+                "selector": "sum(os_ads_db_display_campaign_ad_unit_booking_data.booked_impressions)"
+            },
+            "bidValue": {
+                "key": "bidValue",
+                "selector": "max(os_ads_db_display_campaign_ad_unit_booking_data.bid_value)"
+            }
+        },
+        "merchantMetrics": {
+        },
+        "groupedMetrics": {
+        },
+        "dateRanges": {
+            "count": 1,
+            "dataAvailabilityDays": 90,
+            "maxDataFetchDaysDuration": 30
+        },
+        "query": {
+            "REPORTING": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.os_ads_db_display_campaign_ad_unit_booking_data` as os_ads_db_display_campaign_ad_unit_booking_data, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients where os_ads_db_display_campaign_ad_unit_booking_data.date >= '__START_DATE_1__' and os_ads_db_display_campaign_ad_unit_booking_data.date <= '__END_DATE_1__' and CAST(os_ads_db_display_campaign_ad_unit_booking_data.marketplace_client_id AS STRING) = marketplace_clients.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND  __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+            "MERCHANT": "",
+            "GROUPED": ""
+        },
+        "application": "irisTestApplication"
+    }

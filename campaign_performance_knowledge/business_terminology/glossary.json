@@ -1,0 +1,135 @@
+{
+  "version": "1.0",
+  "description": "Business terms and acronyms used in campaign performance reporting",
+  "last_updated": "2024-12-13",
+  
+  "categories": {
+    "metrics": {
+      "ROI": {
+        "full_name": "Return on Investment",
+        "description": "The ratio of net profit to the cost of investment",
+        "formula": "(Revenue - Cost) / Cost * 100",
+        "unit": "percentage"
+      },
+      "CTR": {
+        "full_name": "Click-Through Rate",
+        "description": "The ratio of users who click on a specific link to the number of total users who view it",
+        "formula": "(Clicks / Impressions) * 100",
+        "unit": "percentage"
+      },
+      "CPM": {
+        "full_name": "Cost Per Mille",
+        "description": "Cost per thousand impressions",
+        "formula": "(Cost / Impressions) * 1000",
+        "unit": "currency"
+      },
+      "CPC": {
+        "full_name": "Cost Per Click",
+        "description": "The price paid for each click in pay-per-click marketing",
+        "formula": "Cost / Clicks",
+        "unit": "currency"
+      },
+      "CPA": {
+        "full_name": "Cost Per Acquisition",
+        "description": "The cost of acquiring one customer or conversion",
+        "formula": "Cost / Conversions",
+        "unit": "currency"
+      },
+      "ROAS": {
+        "full_name": "Return on Ad Spend",
+        "description": "Revenue generated for every dollar spent on advertising",
+        "formula": "Revenue / Ad Spend",
+        "unit": "ratio"
+      },
+      "CVR": {
+        "full_name": "Conversion Rate",
+        "description": "The percentage of visitors who complete a desired action",
+        "formula": "(Conversions / Clicks) * 100",
+        "unit": "percentage"
+      },
+      "AOV": {
+        "full_name": "Average Order Value",
+        "description": "The average dollar amount spent each time a customer places an order",
+        "formula": "Total Revenue / Number of Orders",
+        "unit": "currency"
+      },
+      "LTV": {
+        "full_name": "Lifetime Value",
+        "description": "The total revenue expected from a customer over their lifetime",
+        "unit": "currency"
+      }
+    },
+    
+    "ad_formats": {
+      "PLA": {
+        "full_name": "Product Listing Ads",
+        "description": "Shopping ads that include product information like image, price, and merchant name"
+      },
+      "SDA": {
+        "full_name": "Store Display Ads",
+        "description": "Display advertising shown on store or marketplace pages"
+      },
+      "SPA": {
+        "full_name": "Sponsored Product Ads",
+        "description": "Ads that promote individual product listings"
+      }
+    },
+    
+    "business_concepts": {
+      "Pareto": {
+        "full_name": "Pareto Principle",
+        "description": "Top performing merchants following the 80/20 rule - 20% of merchants generating 80% of revenue",
+        "related_field": "is_seller_pareto"
+      },
+      "Hygiene": {
+        "full_name": "Data Hygiene",
+        "description": "Data quality and completeness checks ensuring campaign readiness",
+        "related_fields": ["launch_hygiene", "hygiene_score"]
+      },
+      "Attribution Window": {
+        "description": "Time period for crediting conversions to ad interactions",
+        "common_values": ["1 day", "7 days", "30 days"]
+      },
+      "SOV": {
+        "full_name": "Share of Voice",
+        "description": "Brand's market presence compared to competitors"
+      },
+      "SKU": {
+        "full_name": "Stock Keeping Unit",
+        "description": "Unique identifier for each distinct product and service"
+      }
+    },
+    
+    "platforms": {
+      "TTYA": {
+        "full_name": "Take To Your Audience",
+        "description": "Platform for reaching specific audience segments"
+      },
+      "LMS": {
+        "full_name": "Lead Management System",
+        "description": "System for tracking and managing sales leads"
+      },
+      "RMN": {
+        "full_name": "Retail Media Network",
+        "description": "Advertising platform within retail environments"
+      }
+    },
+    
+    "status_values": {
+      "campaign_status": {
+        "ACTIVE": "Campaign is currently running and spending budget",
+        "PAUSED": "Campaign is temporarily stopped but can be reactivated",
+        "COMPLETED": "Campaign has finished its run or reached its goals",
+        "DRAFT": "Campaign is created but not yet launched",
+        "DELETED": "Campaign has been permanently removed"
+      },
+      "merchant_status": {
+        "ACTIVE": "Merchant account is active with positive balance",
+        "EXHAUSTED": "Merchant has depleted their budget",
+        "CHURNED": "Merchant account is inactive",
+        "NON_ONBOARDED": "Merchant has not completed onboarding",
+        "NOT_ACTIVATED": "Merchant account created but not activated"
+      }
+    }
+  }
+}

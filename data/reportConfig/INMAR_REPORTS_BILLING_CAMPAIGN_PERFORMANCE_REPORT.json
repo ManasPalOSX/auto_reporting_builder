@@ -1,0 +1,77 @@
+{
+    "application": "irisTestApplication",
+    "reportType": "INMAR_REPORTS_BILLING_CAMPAIGN_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "campaign_performance_facts.date"
+        },
+        "retailer_client_id": {
+            "key": "retailer_client_id",
+            "selector": " marketplace_clients.marketplace_client_id "
+        },
+        "os_advertiser_id": {
+            "key": "os_advertiser_id",
+            "selector": "campaign_performance_facts.client_id"
+        },
+        "inmar_advertiser_id": {
+            "key": "inmar_advertiser_id",
+            "selector": "clients.seller_id"
+        },
+        "retailer_advertiser_id": {
+            "key": "retailer_advertiser_id",
+            "selector": "''"
+        },
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "campaign_tagging_data.marketing_campaign_id"
+        },
+        "channel": {
+            "key": "channel",
+            "selector": "CASE WHEN campaign_performance_facts.vendor = 'os_ads' THEN 'SPA' WHEN campaign_performance_facts.vendor = 'os_brand_ads' THEN 'SDA' ELSE 'SOA' END"
+        },
+        "opportunity_id": {
+            "key": "opportunity_id",
+            "selector": "entity_level_custom_tagging_data.custom_label_1"
+        },
+        "self_service": {
+            "key": "self_service",
+            "selector": "entity_level_custom_tagging_data.custom_label_2"
+        },
+        "pli_id": {
+            "key": "pli_id",
+            "selector": "entity_level_custom_tagging_data.custom_label_3"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(campaign_performance_facts.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(campaign_performance_facts.clicks)"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "ROUND(sum(campaign_performance_facts.cost * static_currency_conversion.conversion_factor), 2)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 32
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.campaign_performance_facts` AS campaign_performance_facts JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON campaign_performance_facts.client_id = campaign_tagging_data.client_id AND campaign_performance_facts.account_id = campaign_tagging_data.account_id AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON campaign_performance_facts.client_id = clients.client_id AND campaign_tagging_data.client_id = clients.client_id JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON clients.agency_id = marketplace_clients.agency_id AND clients.client_id != marketplace_clients.marketplace_client_id JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion ON static_currency_conversion.from_currency = campaign_performance_facts.currency AND static_currency_conversion.to_currency = 'USD' JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON campaign_tagging_data.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND( marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' OR marketing_campaign_dimensions.campaign_origin IS NULL) LEFT JOIN `prj-onlinesales-prod-01.reporting.entity_level_custom_tagging_data` AS entity_level_custom_tagging_data ON marketing_campaign_dimensions.billing_profile_key = entity_level_custom_tagging_data.tagging_entity_id AND marketing_campaign_dimensions.client_id = entity_level_custom_tagging_data.entity_id WHERE marketplace_clients.marketplace_client_id IN ('395539', '10058372') AND clients.agency_id IN ('318', '390') AND campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date < '__END_DATE_1__' GROUP BY __ATTRIBUTES_GROUP_BY__ HAVING ROUND( SUM( campaign_performance_facts.cost * static_currency_conversion.conversion_factor ), 2 ) > 0 ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__" 
+    }
+}

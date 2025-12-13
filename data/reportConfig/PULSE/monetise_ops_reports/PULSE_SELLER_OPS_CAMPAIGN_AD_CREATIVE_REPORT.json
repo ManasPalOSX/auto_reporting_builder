@@ -1,0 +1,168 @@
+{
+  "reportType": "PULSE_SELLER_OPS_CAMPAIGN_AD_CREATIVE_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "date": {
+      "key": "date",
+      "selector": "ad_creative_level_data.date"
+    },
+    "marketing_campaign_alias": {
+      "key": "marketing_campaign_alias",
+      "selector": "ad_creative_level_data.marketing_campaign_alias"
+    },
+    "marketing_campaign_id": {
+      "key": "marketing_campaign_id",
+      "selector": "ad_creative_level_data.marketing_campaign_id"
+    },
+    "inventory_name": {
+      "key": "inventory_name",
+      "selector": "ad_creative_level_data.inventory_name"
+    },
+    "ad_name": {
+      "key": "ad_name",
+      "selector": "ad_creative_level_data.ad_name"
+    },
+    "ad_creative_id": {
+      "key": "ad_creative_id",
+      "selector": "ad_creative_level_data.ad_creative_id"
+    },
+    "daily_budget": {
+      "key": "daily_budget",
+      "selector": "ad_creative_level_data.daily_budget"
+    },
+    "bidding_strategy_type": {
+      "key": "bidding_strategy_type",
+      "selector": "ad_creative_level_data.bidding_strategy_type"
+    },
+    "target_value": {
+      "key": "target_value",
+      "selector": "ad_creative_level_data.target_value"
+    }
+  },
+  "metrics": {
+    "clicks": {
+      "key": "clicks",
+      "selector": "COALESCE(SUM(ad_creative_level_data.clicks), 0)"
+    },
+    "cost": {
+      "key": "cost",
+      "selector": "COALESCE(SUM(ad_creative_level_data.cost), 0)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "COALESCE(SUM(ad_creative_level_data.impressions), 0)"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.clicks) > 0 THEN (SUM(ad_creative_level_data.cost) / SUM(ad_creative_level_data.clicks)) ELSE 0 END )"
+    },
+    "program_cpm": {
+      "key": "program_cpm",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.impressions) > 0 THEN ( (SUM(ad_creative_level_data.cost) * 1000) / SUM(ad_creative_level_data.impressions) ) ELSE 0 END )"
+    },
+    "program_ctr": {
+      "key": "program_ctr",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.impressions) > 0 THEN  ( (SUM(ad_creative_level_data.clicks) * 100) / SUM(ad_creative_level_data.impressions) )  ELSE 0 END )"
+    },
+    "reach": {
+      "key": "reach",
+      "selector": "COALESCE(SUM(ad_creative_level_data.reach), 0)"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_lead_timestamp_sales",
+      "selector": "COALESCE(SUM(ad_creative_level_data.program_per_click_timestamp_sales), 0)"
+    },
+    "program_per_lead_timestamp_sales": {
+      "key": "program_per_lead_timestamp_sales",
+      "selector": "COALESCE(SUM(ad_creative_level_data.program_per_lead_timestamp_sales), 0)"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_click_timestamp_roi",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.cost) > 0 THEN ( SUM(ad_creative_level_data.program_per_click_timestamp_sales) / SUM(ad_creative_level_data.cost) ) ELSE 0 END )"
+    },
+    "program_per_lead_timestamp_roi": {
+      "key": "program_lead_timestamp_roi",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.cost) > 0 THEN ( SUM(ad_creative_level_data.program_per_lead_timestamp_sales) / SUM(ad_creative_level_data.cost) ) ELSE 0 END )"
+    }
+  },
+  "merchantAttributes": {},
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "advancedFilters": {},
+  "merchantMetrics": {},
+  "groupedMetrics": {
+    "clicks": {
+      "key": "clicks",
+      "selector": "COALESCE(SUM(ad_creative_level_data.clicks), 0)"
+    },
+    "cost": {
+      "key": "cost",
+      "selector": "COALESCE(SUM(ad_creative_level_data.cost), 0)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "COALESCE(SUM(ad_creative_level_data.impressions), 0)"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.clicks) > 0 THEN (SUM(ad_creative_level_data.cost) / SUM(ad_creative_level_data.clicks)) ELSE 0 END )"
+    },
+    "program_cpm": {
+      "key": "program_cpm",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.impressions) > 0 THEN ( (SUM(ad_creative_level_data.cost) * 1000) / SUM(ad_creative_level_data.impressions) ) ELSE 0 END )"
+    },
+    "program_ctr": {
+      "key": "program_ctr",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.impressions) > 0 THEN  ( (SUM(ad_creative_level_data.clicks) * 100) / SUM(ad_creative_level_data.impressions) )  ELSE 0 END )"
+    },
+    "reach": {
+      "key": "reach",
+      "selector": "COALESCE(SUM(ad_creative_level_data.reach), 0)"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_lead_timestamp_sales",
+      "selector": "COALESCE(SUM(ad_creative_level_data.program_per_click_timestamp_sales), 0)"
+    },
+    "program_per_lead_timestamp_sales": {
+      "key": "program_per_lead_timestamp_sales",
+      "selector": "COALESCE(SUM(ad_creative_level_data.program_per_lead_timestamp_sales), 0)"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_click_timestamp_roi",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.cost) > 0 THEN ( SUM(ad_creative_level_data.program_per_click_timestamp_sales) / SUM(ad_creative_level_data.cost) ) ELSE 0 END )"
+    },
+    "program_per_lead_timestamp_roi": {
+      "key": "program_lead_timestamp_roi",
+      "selector": "( CASE WHEN SUM(ad_creative_level_data.cost) > 0 THEN ( SUM(ad_creative_level_data.program_per_lead_timestamp_sales) / SUM(ad_creative_level_data.cost) ) ELSE 0 END )"
+    }
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Ad Creative Level Perf Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 180,
+    "maxDataFetchDaysDuration": 30
+  },
+  "query": {
+    "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( WITH campaign_ad_dimension AS ( SELECT marketing_campaign_dimensions.client_id AS client_id, marketing_campaign_dimensions.marketing_campaign_id AS marketing_campaign_id, marketing_campaign_dimensions.alias AS marketing_campaign_alias, brand_ads_dimensions.campaign_id AS campaign_id, brand_ads_dimensions.account_id AS account_id, clients.agency_id AS agency_id, brand_ads_dimensions.ad_id AS ad_id, brand_ads_dimensions.ad_creative_id AS ad_creative_id, brand_ads_dimensions.ad_name AS ad_name, clients.seller_id AS merchant_id, clients.alias AS merchant_name, brand_ads_dimensions.au_ad_server_name AS inventory_name, marketing_campaign_dimensions.daily_budget AS daily_budget, brand_ads_dimensions.campaign_bid_type AS bidding_strategy_type, brand_ads_dimensions.campaign_bid_value AS bidding_value FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.campaign_type IN ('AWARENESS', 'INVENTORY') INNER JOIN `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` AS brand_ads_dimensions ON campaign_tagging_data.campaign_id = brand_ads_dimensions.campaign_id AND campaign_tagging_data.client_id = brand_ads_dimensions.client_id AND brand_ads_dimensions.account_id = campaign_tagging_data.account_id AND marketing_campaign_dimensions.client_id = brand_ads_dimensions.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = marketing_campaign_dimensions.client_id AND clients.client_id = campaign_tagging_data.client_id AND clients.client_id = brand_ads_dimensions.client_id AND clients.agency_id = '__AGENCY_ID__', `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion_usd, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients WHERE marketplace_clients.agency_id = clients.agency_id AND marketplace_clients.marketplace_client_id != clients.client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion_usd.to_currency = marketing_campaign_dimensions.currency AND static_currency_conversion_usd.from_currency = 'USD' AND clients.client_id = '__CLIENT_ID__' ), ad_performance_data AS ( SELECT os_brand_ad_facts.date AS date, os_brand_ad_facts.client_id AS client_id, os_brand_ad_facts.campaign_id AS campaign_id, os_brand_ad_facts.ad_id AS ad_id, SUM(os_brand_ad_facts.reach) AS reach, SUM(os_brand_ad_facts.clicks) AS clicks, SUM( os_brand_ad_facts.cost * static_currency_conversion.conversion_factor ) AS cost, SUM(os_brand_ad_facts.onsite_impressions) AS impressions, SUM( os_brand_ad_facts.program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_sales, SUM( os_brand_ad_facts.program_sales * static_currency_conversion.conversion_factor ) AS program_per_lead_timestamp_sales FROM `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` AS os_brand_ad_facts, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion WHERE os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__' AND os_brand_ad_facts.date <= DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) AND os_brand_ad_facts.marketplace_client_id = marketplace_clients.marketplace_client_id AND os_brand_ad_facts.currency = static_currency_conversion.from_currency AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.to_currency = marketplace_clients.currency AND os_brand_ad_facts.client_id = '__CLIENT_ID__' GROUP BY 1, 2, 3, 4 ) SELECT ad_performance_data.date AS date, campaign_ad_dimension.client_id AS client_id, campaign_ad_dimension.marketing_campaign_id AS marketing_campaign_id, campaign_ad_dimension.marketing_campaign_alias AS marketing_campaign_alias, campaign_ad_dimension.campaign_id AS campaign_id, campaign_ad_dimension.account_id AS account_id, campaign_ad_dimension.agency_id AS agency_id, campaign_ad_dimension.ad_id AS ad_id, campaign_ad_dimension.ad_creative_id AS ad_creative_id, campaign_ad_dimension.ad_name AS ad_name, campaign_ad_dimension.merchant_id AS merchant_id, campaign_ad_dimension.merchant_name AS merchant_name, campaign_ad_dimension.inventory_name AS inventory_name, campaign_ad_dimension.daily_budget AS daily_budget, campaign_ad_dimension.bidding_strategy_type AS bidding_strategy_type, campaign_ad_dimension.bidding_value AS target_value, ad_performance_data.clicks AS clicks, ad_performance_data.cost AS cost, ad_performance_data.impressions AS impressions, ad_performance_data.reach AS reach, ad_performance_data.program_per_click_timestamp_sales AS program_per_click_timestamp_sales, ad_performance_data.program_per_lead_timestamp_sales AS program_per_lead_timestamp_sales FROM campaign_ad_dimension INNER JOIN ad_performance_data ON campaign_ad_dimension.client_id = ad_performance_data.client_id AND campaign_ad_dimension.campaign_id = ad_performance_data.campaign_id AND campaign_ad_dimension.ad_id = ad_performance_data.ad_id AND campaign_ad_dimension.agency_id = '__AGENCY_ID__' AND campaign_ad_dimension.client_id = '__CLIENT_ID__' ) ad_creative_level_data WHERE ad_creative_level_data.agency_id = '__AGENCY_ID__' AND ad_creative_level_data.client_id = '__CLIENT_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+    "MERCHANT": "",
+    "GROUPED": "SELECT __METRICS__ FROM ( WITH campaign_ad_dimension AS ( SELECT marketing_campaign_dimensions.client_id AS client_id, marketing_campaign_dimensions.marketing_campaign_id AS marketing_campaign_id, marketing_campaign_dimensions.alias AS marketing_campaign_alias, brand_ads_dimensions.campaign_id AS campaign_id, brand_ads_dimensions.account_id AS account_id, clients.agency_id AS agency_id, brand_ads_dimensions.ad_id AS ad_id, brand_ads_dimensions.ad_creative_id AS ad_creative_id, brand_ads_dimensions.ad_name AS ad_name, clients.seller_id AS merchant_id, clients.alias AS merchant_name, brand_ads_dimensions.au_ad_server_name AS inventory_name, marketing_campaign_dimensions.daily_budget AS daily_budget, brand_ads_dimensions.campaign_bid_type AS bidding_strategy_type, brand_ads_dimensions.campaign_bid_value AS bidding_value FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.campaign_type IN ('AWARENESS', 'INVENTORY') INNER JOIN `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` AS brand_ads_dimensions ON campaign_tagging_data.campaign_id = brand_ads_dimensions.campaign_id AND campaign_tagging_data.client_id = brand_ads_dimensions.client_id AND brand_ads_dimensions.account_id = campaign_tagging_data.account_id AND marketing_campaign_dimensions.client_id = brand_ads_dimensions.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = marketing_campaign_dimensions.client_id AND clients.client_id = campaign_tagging_data.client_id AND clients.client_id = brand_ads_dimensions.client_id AND clients.agency_id = '__AGENCY_ID__', `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion_usd, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients WHERE marketplace_clients.agency_id = clients.agency_id AND marketplace_clients.marketplace_client_id != clients.client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion_usd.to_currency = marketing_campaign_dimensions.currency AND static_currency_conversion_usd.from_currency = 'USD' AND clients.client_id = '__CLIENT_ID__' ), ad_performance_data AS ( SELECT os_brand_ad_facts.date AS date, os_brand_ad_facts.client_id AS client_id, os_brand_ad_facts.campaign_id AS campaign_id, os_brand_ad_facts.ad_id AS ad_id, SUM(os_brand_ad_facts.reach) AS reach, SUM(os_brand_ad_facts.clicks) AS clicks, SUM( os_brand_ad_facts.cost * static_currency_conversion.conversion_factor ) AS cost, SUM(os_brand_ad_facts.onsite_impressions) AS impressions, SUM( os_brand_ad_facts.program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_sales, SUM( os_brand_ad_facts.program_sales * static_currency_conversion.conversion_factor ) AS program_per_lead_timestamp_sales FROM `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` AS os_brand_ad_facts, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion WHERE os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__' AND os_brand_ad_facts.date <= DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) AND os_brand_ad_facts.marketplace_client_id = marketplace_clients.marketplace_client_id AND os_brand_ad_facts.currency = static_currency_conversion.from_currency AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.to_currency = marketplace_clients.currency AND os_brand_ad_facts.client_id = '__CLIENT_ID__' GROUP BY 1, 2, 3, 4 ) SELECT ad_performance_data.date AS date, campaign_ad_dimension.client_id AS client_id, campaign_ad_dimension.marketing_campaign_id AS marketing_campaign_id, campaign_ad_dimension.marketing_campaign_alias AS marketing_campaign_alias, campaign_ad_dimension.campaign_id AS campaign_id, campaign_ad_dimension.account_id AS account_id, campaign_ad_dimension.agency_id AS agency_id, campaign_ad_dimension.ad_id AS ad_id, campaign_ad_dimension.ad_creative_id AS ad_creative_id, campaign_ad_dimension.ad_name AS ad_name, campaign_ad_dimension.merchant_id AS merchant_id, campaign_ad_dimension.merchant_name AS merchant_name, campaign_ad_dimension.inventory_name AS inventory_name, campaign_ad_dimension.daily_budget AS daily_budget, campaign_ad_dimension.bidding_strategy_type AS bidding_strategy_type, campaign_ad_dimension.bidding_value AS target_value, ad_performance_data.clicks AS clicks, ad_performance_data.cost AS cost, ad_performance_data.impressions AS impressions, ad_performance_data.reach AS reach, ad_performance_data.program_per_click_timestamp_sales AS program_per_click_timestamp_sales, ad_performance_data.program_per_lead_timestamp_sales AS program_per_lead_timestamp_sales FROM campaign_ad_dimension INNER JOIN ad_performance_data ON campaign_ad_dimension.client_id = ad_performance_data.client_id AND campaign_ad_dimension.campaign_id = ad_performance_data.campaign_id AND campaign_ad_dimension.ad_id = ad_performance_data.ad_id AND campaign_ad_dimension.agency_id = '__AGENCY_ID__' AND campaign_ad_dimension.client_id = '__CLIENT_ID__' ) ad_creative_level_data WHERE ad_creative_level_data.agency_id = '__AGENCY_ID__' AND ad_creative_level_data.client_id = '__CLIENT_ID__' AND __FILTER__ ;"
+  },
+  "application": "irisTestApplication"
+}

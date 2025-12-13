@@ -1,0 +1,109 @@
+{
+    "reportType": "PULSE_MERCHANT_DIMENSION_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "merch_tbl.merchant_id",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "OS Client Id",
+            "selector": "merch_tbl.os_client_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "merch_tbl.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "merch_tbl.persona",
+            "type": "STRING"
+        },
+        "merchant_status": {
+            "key": "Status",
+            "selector": "merch_tbl.merchant_status",
+            "type": "STRING"
+        },
+        "last_spend_date": {
+            "key": "Last Spend Date",
+            "selector": "merch_tbl.last_spend_date",
+            "type": "STRING"
+        },
+        "onboarding_date": {
+            "key": "Onboarding Date",
+            "selector": "merch_tbl.onboarding_date",
+            "type": "STRING"
+        },
+        "first_topup_date": {
+            "key": "First Top-up Date",
+            "selector": "merch_tbl.first_topup_date",
+            "type": "STRING"
+        },
+        "last_topup_date": {
+            "key": "Last Top-up Date",
+            "selector": "merch_tbl.last_topup_date",
+            "type": "STRING"
+        },
+        "last_feed_sync_time": {
+            "key": "Last Feed Sync Time",
+            "selector": "merch_tbl.last_feed_sync_time",
+            "type": "STRING"
+        },
+        "last_feed_sync_count": {
+            "key": "Last Feed Sync Count",
+            "selector": "merch_tbl.last_feed_sync_count",
+            "type": "NUMBER"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "total_topup": {
+            "key": "total_topup",
+            "selector": "merch_tbl.total_topup",
+            "type": "NUMBER"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "merch_tbl.total_spend",
+            "type": "NUMBER"
+        },
+        "remaining_budget": {
+            "key": "remaining_budget",
+            "selector": "merch_tbl.remaining_budget",
+            "type": "NUMBER"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Merchant Dimension Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 0,
+        "maxDataFetchDaysDuration": 0
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM (SELECT clients.seller_id AS merchant_id, clients.alias AS merchant_name, clients.agency_id AS agency_id, case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end AS persona, CASE WHEN( clients.total_topup_amount_usd > 0 AND ( COALESCE( clients.remaining_budget_amount_usd, 0 ) <= 0.01 ) AND clients.status != 'INACTIVE' ) THEN 'Exhausted' WHEN(clients.status = 'INACTIVE') THEN 'Churned' WHEN( clients.status = 'ACTIVE' and clients.total_topup_amount_usd > 0.2 ) THEN 'Active' WHEN(clients.status = 'ACTIVE') THEN 'Not Activated' END AS merchant_status, round( ( clients.total_topup_amount_usd * static_currency_conversion.conversion_factor ), 2 ) AS total_topup, CAST( CASE when ( DATE(clients.last_spend_date) = '1970-01-01' ) then null else DATE(clients.last_spend_date) END AS STRING ) AS last_spend_date, round( ( clients.total_spend_amount_usd * static_currency_conversion.conversion_factor ), 2 ) AS total_spend, COALESCE( CASE WHEN clients.remaining_budget_amount_usd >= 0.01 THEN ( clients.remaining_budget_amount_usd * static_currency_conversion.conversion_factor ) ELSE 0 END, 0 ) as remaining_budget, CAST( DATE( TIMESTAMP( clients.shop_creation_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) AS onboarding_date, CAST( DATE(clients.first_topup_date) AS STRING ) AS first_topup_date, CAST( DATE(clients.last_topup_date) AS STRING ) AS last_topup_date, CAST( DATETIME( TIMESTAMP( clients.last_feed_sync_ts, 'UTC' ), marketplace_clients.timezone ) AS STRING ) as last_feed_sync_time, COALESCE(clients.last_feed_sync_count, 0) as last_feed_sync_count, clients.client_id as os_client_id FROM `prj-onlinesales-prod-01.reporting.clients` as clients, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` as monetize_merchant_dimensions WHERE marketplace_clients.agency_id = clients.agency_id AND monetize_merchant_dimensions.client_id = clients.client_id AND monetize_merchant_dimensions.agency_id = clients.agency_id AND monetize_merchant_dimensions.merchant_id = clients.seller_id AND monetize_merchant_dimensions.agency_id = marketplace_clients.agency_id AND marketplace_clients.marketplace_client_id != clients.client_id AND clients.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = 'USD' AND clients.seller_id != '' AND clients.seller_id IS NOT NULL AND static_currency_conversion.to_currency = marketplace_clients.currency AND __SEGMENT_FILTER__) as merch_tbl where merch_tbl.agency_id = '__AGENCY_ID__' AND __FILTER__ ORDER BY __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": ""
+    },
+    "application": "irisTestApplication"
+}

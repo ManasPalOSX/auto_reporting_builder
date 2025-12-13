@@ -1,0 +1,123 @@
+{
+  "reportType": "PULSE_CAMPAIGN_ANALYTICS_KEYWORD_PERF_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "matched_keyword": {
+      "key": "matched_keyword",
+      "selector": "keyword_perf_report.matched_keyword"
+    },
+    "keyword_match_type": {
+      "key": "keyword_match_type",
+      "selector": "keyword_perf_report.keyword_match_type"
+    },
+    "marketing_campaign_id": {
+      "key": "marketing_campaign_id",
+      "selector": "campaign_tagging_data.marketing_campaign_id"
+    }
+  },
+  "metrics": {
+    "cost": {
+      "key": "cost",
+      "selector": "SUM(keyword_perf_report.cost)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(keyword_perf_report.impressions)"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "SUM(keyword_perf_report.clicks)"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.clicks) > 0 THEN (SUM(keyword_perf_report.cost)/SUM(keyword_perf_report.clicks)) ELSE 0 END)"
+    },
+    "program_ctr": {
+      "key": "program_ctr",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.impressions) > 0 THEN (SUM(keyword_perf_report.clicks * 100)/SUM(keyword_perf_report.impressions)) ELSE 0 END)"
+    },
+    "program_cpm": {
+      "key": "program_cpm",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.impressions) > 0 THEN ((SUM(keyword_perf_report.cost) * 1000)/SUM(keyword_perf_report.impressions)) ELSE 0 END)"
+    },
+    "program_sov": {
+      "key": "program_sov",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.overall_impressions) > 0 THEN (SUM(keyword_perf_report.impressions * 100)/SUM(keyword_perf_report.overall_impressions)) ELSE 0 END)"
+    },
+    "program_viewproduct": {
+      "key": "program_viewproduct",
+      "selector": "SUM(keyword_perf_report.program_viewproduct)"
+    },
+    "program_add_to_cart": {
+      "key": "program_add_to_cart",
+      "selector": "SUM(keyword_perf_report.program_add_to_cart)"
+    },
+    "program_conversions": {
+      "key": "program_conversions",
+      "selector": "SUM(keyword_perf_report.program_conversions)"
+    },
+    "program_sales": {
+      "key": "program_sales",
+      "selector": "SUM(keyword_perf_report.program_sales)"
+    },
+    "program_roi": {
+      "key": "program_roi",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+    },
+    "program_per_click_timestamp_viewproduct": {
+      "key": "program_per_click_timestamp_viewproduct",
+      "selector": "SUM(keyword_perf_report.program_per_click_timestamp_viewproduct)"
+    },
+    "program_per_click_timestamp_add_to_cart": {
+      "key": "program_per_click_timestamp_add_to_cart",
+      "selector": "SUM(keyword_perf_report.program_per_click_timestamp_add_to_cart)"
+    },
+    "program_per_click_timestamp_conversions": {
+      "key": "program_per_click_timestamp_conversions",
+      "selector": "SUM(keyword_perf_report.program_per_click_timestamp_conversions)"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_click_timestamp_sales",
+      "selector": "SUM(keyword_perf_report.program_per_click_timestamp_sales)"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_per_click_timestamp_roi",
+      "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_per_click_timestamp_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+    }
+  },
+  "merchantAttributes": {},
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "advancedFilters": {},
+  "merchantMetrics": {},
+  "groupedMetrics": {},
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Keyword Perf Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 180,
+    "maxDataFetchDaysDuration": 30
+  },
+  "query": {
+    "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( WITH campaign_keyword_perf AS ( SELECT LOWER( os_ads_keyword_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_performance_report.keyword_match_type AS keyword_match_type, marketplace_clients.agency_id AS agency_id, SUM( os_ads_keyword_performance_report.cost * static_currency_conversion.conversion_factor ) AS cost, SUM(os_ads_keyword_performance_report.impressions) AS impressions, SUM(os_ads_keyword_performance_report.clicks) AS clicks, SUM( os_ads_keyword_performance_report.program_viewproduct ) AS program_viewproduct, SUM( os_ads_keyword_performance_report.program_add_to_cart ) AS program_add_to_cart, SUM( os_ads_keyword_performance_report.program_conversions ) AS program_conversions, SUM( os_ads_keyword_performance_report.program_sales * static_currency_conversion.conversion_factor ) AS program_sales, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct ) AS program_per_click_timestamp_viewproduct, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart ) AS program_per_click_timestamp_add_to_cart, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) AS program_per_click_timestamp_sales, FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` os_ads_keyword_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data ON campaign_tagging_data.account_id = os_ads_keyword_performance_report.account_id AND campaign_tagging_data.campaign_id = os_ads_keyword_performance_report.campaign_id AND campaign_tagging_data.client_id = os_ads_keyword_performance_report.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.marketplace_client_id = os_ads_keyword_performance_report.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__', `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__' AND os_ads_keyword_performance_report.client_id = '__CLIENT_ID__' AND campaign_tagging_data.client_id = '__CLIENT_ID__' AND __ADDITIONAL_FILTER_1__ AND static_currency_conversion.from_currency = os_ads_keyword_performance_report.currency AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3 ), overal_keyword_search_perf AS ( SELECT LOWER( os_ads_keyword_search_mapped_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_search_mapped_performance_report.keyword_match_type AS keyword_match_type, SUM( os_ads_keyword_search_mapped_performance_report.impressions ) AS impressions from `prj-onlinesales-prod-01.reporting.os_ads_keyword_search_mapped_performance_report` AS os_ads_keyword_search_mapped_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.marketplace_client_id = os_ads_keyword_search_mapped_performance_report.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' WHERE os_ads_keyword_search_mapped_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_search_mapped_performance_report.date <= '__END_DATE_1__' GROUP BY 1, 2 ) SELECT LOWER(campaign_keyword_perf.matched_keyword) AS matched_keyword, campaign_keyword_perf.keyword_match_type AS keyword_match_type, campaign_keyword_perf.agency_id AS agency_id, COALESCE(SUM(campaign_keyword_perf.cost), 0) AS cost, COALESCE(SUM(campaign_keyword_perf.impressions), 0) AS impressions, COALESCE(SUM(overal_keyword_search_perf.impressions), 0) AS overall_impressions, COALESCE(SUM(campaign_keyword_perf.clicks), 0) AS clicks, COALESCE( SUM(campaign_keyword_perf.program_viewproduct), 0 ) AS program_viewproduct, COALESCE( SUM(campaign_keyword_perf.program_add_to_cart), 0 ) AS program_add_to_cart, COALESCE( SUM(campaign_keyword_perf.program_conversions), 0 ) AS program_conversions, COALESCE(SUM(campaign_keyword_perf.program_sales), 0) AS program_sales, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_viewproduct ), 0 ) AS program_per_click_timestamp_viewproduct, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_add_to_cart ), 0 ) AS program_per_click_timestamp_add_to_cart, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_conversions ), 0 ) AS program_per_click_timestamp_conversions, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_sales ), 0 ) AS program_per_click_timestamp_sales FROM campaign_keyword_perf LEFT JOIN overal_keyword_search_perf ON LOWER(campaign_keyword_perf.matched_keyword) = LOWER(overal_keyword_search_perf.matched_keyword) AND campaign_keyword_perf.keyword_match_type = overal_keyword_search_perf.keyword_match_type GROUP BY 1, 2, 3 ) AS keyword_perf_report WHERE keyword_perf_report.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+    "MERCHANT": "",
+    "GROUPED": ""
+  },
+  "application": "irisTestApplication"
+}

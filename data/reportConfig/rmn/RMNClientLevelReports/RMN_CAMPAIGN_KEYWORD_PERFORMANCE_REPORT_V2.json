@@ -1,0 +1,350 @@
+{
+    "reportType": "RMN_CAMPAIGN_KEYWORD_PERFORMANCE_REPORT_V2",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "matched_keyword": {
+            "key": "matched_keyword",
+            "selector": "keyword_perf_report.matched_keyword"
+        },
+        "keyword_match_type": {
+            "key": "keyword_match_type",
+            "selector": "keyword_perf_report.keyword_match_type"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "campaign_tagging_dimension.rmn_marketing_campaign_id"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(keyword_perf_report.cost)"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "SUM(keyword_perf_report.spend_margin)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(keyword_perf_report.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(keyword_perf_report.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.clicks) > 0 THEN (SUM(keyword_perf_report.cost)/SUM(keyword_perf_report.clicks)) ELSE 0 END)"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "SUM(keyword_perf_report.cpc_margin)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(keyword_perf_report.cost) * 1000, SUM(keyword_perf_report.impressions)), 0)"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "SUM(keyword_perf_report.cpm_margin)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.impressions) > 0 THEN (SUM(keyword_perf_report.clicks * 100)/SUM(keyword_perf_report.impressions)) ELSE 0 END)"
+        },
+        "sov": {
+            "key": "sov",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.overall_impressions) > 0 THEN (SUM(keyword_perf_report.impressions * 100)/SUM(keyword_perf_report.overall_impressions)) ELSE 0 END)"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "SUM(keyword_perf_report.program_viewproduct)"
+        },
+        "add_to_cart": {
+            "key": "add_to_cart",
+            "selector": "SUM(keyword_perf_report.program_add_to_cart)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "SUM(keyword_perf_report.program_conversions)"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "SUM(keyword_perf_report.program_sales)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "SUM(keyword_perf_report.roi_margin)"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_viewproduct)"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_add_to_cart)"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_conversions)"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_sales)"
+        },
+        "roi_click": {
+            "key": "roi_click",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_per_click_timestamp_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+        },
+        "roi_click_margin": {
+            "key": "roi_click_margin",
+            "selector": "SUM(keyword_perf_report.roi_click_margin)"
+        },
+        "spend_margin_prev": {
+            "key": "spend_margin_prev",
+            "selector": "SUM(keyword_perf_report.spend_margin_prev)"
+        },
+        "spend_margin_change": {
+            "key": "spend_margin_change",
+            "selector": "SUM(keyword_perf_report.spend_margin_change)"
+        },
+        "spend_margin_perc": {
+            "key": "spend_margin_perc",
+            "selector": "SUM(keyword_perf_report.spend_margin_perc)"
+        },
+        "cpc_margin_prev": {
+            "key": "cpc_margin_prev",
+            "selector": "SUM(keyword_perf_report.cpc_margin_prev)"
+        },
+        "cpc_margin_change": {
+            "key": "cpc_margin_change",
+            "selector": "SUM(keyword_perf_report.cpc_margin_change)"
+        },
+        "cpc_margin_perc": {
+            "key": "cpc_margin_perc",
+            "selector": "SUM(keyword_perf_report.cpc_margin_perc)"
+        },
+        "cpm_margin_prev": {
+            "key": "cpm_margin_prev",
+            "selector": "SUM(keyword_perf_report.cpm_margin_prev)"
+        },
+        "cpm_margin_change": {
+            "key": "cpm_margin_change",
+            "selector": "SUM(keyword_perf_report.cpm_margin_change)"
+        },
+        "cpm_margin_perc": {
+            "key": "cpm_margin_perc",
+            "selector": "SUM(keyword_perf_report.cpm_margin_perc)"
+        },
+        "roi_margin_prev": {
+            "key": "roi_margin_prev",
+            "selector": "SUM(keyword_perf_report.roi_margin_prev)"
+        },
+        "roi_margin_change": {
+            "key": "roi_margin_change",
+            "selector": "SUM(keyword_perf_report.roi_margin_change)"
+        },
+        "roi_margin_perc": {
+            "key": "roi_margin_perc",
+            "selector": "SUM(keyword_perf_report.roi_margin_perc)"
+        },
+        "roi_click_margin_prev": {
+            "key": "roi_click_margin_prev",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_prev)"
+        },
+        "roi_click_margin_change": {
+            "key": "roi_click_margin_change",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_change)"
+        },
+        "roi_click_margin_perc": {
+            "key": "roi_click_margin_perc",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_perc)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(keyword_perf_report.cost)"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "spend_margin"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(keyword_perf_report.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(keyword_perf_report.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.clicks) > 0 THEN (SUM(keyword_perf_report.cost)/SUM(keyword_perf_report.clicks)) ELSE 0 END)"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "SUM(keyword_perf_report.cpc_margin)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(keyword_perf_report.cost) * 1000, SUM(keyword_perf_report.impressions)), 0)"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "SUM(keyword_perf_report.cpm_margin)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.impressions) > 0 THEN (SUM(keyword_perf_report.clicks * 100)/SUM(keyword_perf_report.impressions)) ELSE 0 END)"
+        },
+        "sov": {
+            "key": "sov",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.overall_impressions) > 0 THEN (SUM(keyword_perf_report.impressions * 100)/SUM(keyword_perf_report.overall_impressions)) ELSE 0 END)"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "SUM(keyword_perf_report.program_viewproduct)"
+        },
+        "add_to_cart": {
+            "key": "add_to_cart",
+            "selector": "SUM(keyword_perf_report.program_add_to_cart)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "SUM(keyword_perf_report.program_conversions)"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "SUM(keyword_perf_report.program_sales)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "SUM(keyword_perf_report.roi_margin)"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_viewproduct)"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_add_to_cart)"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_conversions)"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "SUM(keyword_perf_report.program_per_click_timestamp_sales)"
+        },
+        "roi_click": {
+            "key": "roi_click",
+            "selector": "(CASE WHEN SUM(keyword_perf_report.cost) > 0 THEN (SUM(keyword_perf_report.program_per_click_timestamp_sales)/SUM(keyword_perf_report.cost)) ELSE 0 END)"
+        },
+        "roi_click_margin": {
+            "key": "roi_click_margin",
+            "selector": "SUM(keyword_perf_report.roi_click_margin)"
+        },
+        "spend_margin_prev": {
+            "key": "spend_margin_prev",
+            "selector": "SUM(keyword_perf_report.spend_margin_prev)"
+        },
+        "spend_margin_change": {
+            "key": "spend_margin_change",
+            "selector": "SUM(keyword_perf_report.spend_margin_change)"
+        },
+        "spend_margin_perc": {
+            "key": "spend_margin_perc",
+            "selector": "SUM(keyword_perf_report.spend_margin_perc)"
+        },
+        "cpc_margin_prev": {
+            "key": "cpc_margin_prev",
+            "selector": "SUM(keyword_perf_report.cpc_margin_prev)"
+        },
+        "cpc_margin_change": {
+            "key": "cpc_margin_change",
+            "selector": "SUM(keyword_perf_report.cpc_margin_change)"
+        },
+        "cpc_margin_perc": {
+            "key": "cpc_margin_perc",
+            "selector": "SUM(keyword_perf_report.cpc_margin_perc)"
+        },
+        "cpm_margin_prev": {
+            "key": "cpm_margin_prev",
+            "selector": "SUM(keyword_perf_report.cpm_margin_prev)"
+        },
+        "cpm_margin_change": {
+            "key": "cpm_margin_change",
+            "selector": "SUM(keyword_perf_report.cpm_margin_change)"
+        },
+        "cpm_margin_perc": {
+            "key": "cpm_margin_perc",
+            "selector": "SUM(keyword_perf_report.cpm_margin_perc)"
+        },
+        "roi_margin_prev": {
+            "key": "roi_margin_prev",
+            "selector": "SUM(keyword_perf_report.roi_margin_prev)"
+        },
+        "roi_margin_change": {
+            "key": "roi_margin_change",
+            "selector": "SUM(keyword_perf_report.roi_margin_change)"
+        },
+        "roi_margin_perc": {
+            "key": "roi_margin_perc",
+            "selector": "SUM(keyword_perf_report.roi_margin_perc)"
+        },
+        "roi_click_margin_prev": {
+            "key": "roi_click_margin_prev",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_prev)"
+        },
+        "roi_click_margin_change": {
+            "key": "roi_click_margin_change",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_change)"
+        },
+        "roi_click_margin_perc": {
+            "key": "roi_click_margin_perc",
+            "selector": "SUM(keyword_perf_report.roi_click_margin_perc)"
+        }
+    },
+    "dateRanges": {
+        "count": 2
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Keyword Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( WITH campaign_keyword_perf AS ( SELECT LOWER( os_ads_keyword_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_performance_report.keyword_match_type AS keyword_match_type, rmn_entity_flattern_dimensions.agency_id AS agency_id, SUM( os_ads_keyword_performance_report.cost ) AS cost, SUM( os_ads_keyword_performance_report.impressions ) AS impressions, SUM( os_ads_keyword_performance_report.clicks ) AS clicks, SUM( os_ads_keyword_performance_report.program_viewproduct ) AS program_viewproduct, SUM( os_ads_keyword_performance_report.program_add_to_cart ) AS program_add_to_cart, SUM( os_ads_keyword_performance_report.program_conversions ) AS program_conversions, SUM( os_ads_keyword_performance_report.program_sales ) AS program_sales, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct ) AS program_per_click_timestamp_viewproduct, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart ) AS program_per_click_timestamp_add_to_cart, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_sales ) AS program_per_click_timestamp_sales, SUM(os_ads_keyword_performance_report.cost) + ( sum( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) ) AS spend_margin, COALESCE( SAFE_DIVIDE( SUM(os_ads_keyword_performance_report.cost) + ( sum( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) ), SUM(os_ads_keyword_performance_report.clicks) ), 0 ) AS cpc_margin, COALESCE( SAFE_DIVIDE( ( SUM(os_ads_keyword_performance_report.cost) + ( sum( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) ) ) * 1000, SUM( os_ads_keyword_performance_report.impressions ) ), 0 ) AS cpm_margin, COALESCE( SAFE_DIVIDE( SUM( os_ads_keyword_performance_report.program_sales ), SUM(os_ads_keyword_performance_report.cost) + ( sum( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) ) ), 0 ) AS roi_margin, COALESCE( SAFE_DIVIDE( SUM( os_ads_keyword_performance_report.program_per_click_timestamp_sales ), SUM(os_ads_keyword_performance_report.cost) + ( sum( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) ) ), 0 ) AS roi_click_margin, SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) AS spend_margin_prev, SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) - SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) AS spend_margin_change, COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) - SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) * 100 AS spend_margin_perc, COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) AS cpc_margin_prev, COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) - COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) AS cpc_margin_change, COALESCE( SAFE_DIVIDE( ( COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) - COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) ), COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.clicks end ) ), 0 ) ), 0 ) * 100 AS cpc_margin_perc, COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) AS cpm_margin_prev, COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) - COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) AS cpm_margin_change, COALESCE( SAFE_DIVIDE( ( COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) - COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) ), COALESCE( SAFE_DIVIDE( ( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) * 1000 ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.impressions end ) ), 0 ) ), 0 ) * 100 AS cpm_margin_perc, COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) AS roi_margin_prev, COALESCE( SAFE_DIVIDE( ( COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.program_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) - COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) ), COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) ), 0 ) * 100 AS roi_margin_perc, COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) AS roi_click_margin_prev, COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) - COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) AS roi_click_margin_change, COALESCE( SAFE_DIVIDE( ( COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) - COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) ), COALESCE( SAFE_DIVIDE( SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.program_per_click_timestamp_sales end ), SUM( case when ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) then os_ads_keyword_performance_report.cost + ( os_ads_keyword_performance_report.cost * rmn_daily_margin.margin ) end ) ), 0 ) ), 0 ) * 100 AS roi_click_margin_perc FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS os_ads_keyword_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON os_ads_keyword_performance_report.client_id = campaign_tagging_data.client_id AND os_ads_keyword_performance_report.account_id = campaign_tagging_data.account_id AND os_ads_keyword_performance_report.campaign_id = campaign_tagging_data.campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS campaign_tagging_dimension ON campaign_tagging_data.client_id = campaign_tagging_dimension.client_id AND campaign_tagging_data.marketing_campaign_id = campaign_tagging_dimension.marketing_campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS rmn_entity_flattern_dimensions ON rmn_entity_flattern_dimensions.ext_account_id = os_ads_keyword_performance_report.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_daily_margin` AS rmn_daily_margin ON rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_ads_keyword_performance_report.date WHERE rmn_entity_flattern_dimensions.client_id = '__CLIENT_ID__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND os_ads_keyword_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND rmn_daily_margin.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND __ADDITIONAL_FILTER_1__ GROUP BY 1, 2, 3 ), overal_keyword_search_perf AS ( SELECT LOWER( os_ads_keyword_search_mapped_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_search_mapped_performance_report.keyword_match_type AS keyword_match_type, SUM( os_ads_keyword_search_mapped_performance_report.impressions ) AS impressions FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_search_mapped_performance_report` AS os_ads_keyword_search_mapped_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.marketplace_client_id = os_ads_keyword_search_mapped_performance_report.marketplace_client_id WHERE os_ads_keyword_search_mapped_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND marketplace_clients.agency_id IN ( Select distinct clinets.agency_id from `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` campaign_tagging_dimension INNER JOIN `prj-onlinesales-prod-01.reporting.clients` as clinets ON campaign_tagging_dimension.client_id = clinets.client_id Where __ADDITIONAL_FILTER_1__ ) GROUP BY 1, 2 ) SELECT LOWER( campaign_keyword_perf.matched_keyword ) AS matched_keyword, campaign_keyword_perf.keyword_match_type AS keyword_match_type, campaign_keyword_perf.agency_id AS agency_id, COALESCE( SUM(campaign_keyword_perf.cost), 0 ) AS cost, COALESCE( SUM( campaign_keyword_perf.impressions ), 0 ) AS impressions, COALESCE( SUM( overal_keyword_search_perf.impressions ), 0 ) AS overall_impressions, COALESCE( SUM(campaign_keyword_perf.clicks), 0 ) AS clicks, COALESCE( SUM( campaign_keyword_perf.program_viewproduct ), 0 ) AS program_viewproduct, COALESCE( SUM( campaign_keyword_perf.program_add_to_cart ), 0 ) AS program_add_to_cart, COALESCE( SUM( campaign_keyword_perf.program_conversions ), 0 ) AS program_conversions, COALESCE( SUM( campaign_keyword_perf.program_sales ), 0 ) AS program_sales, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_viewproduct ), 0 ) AS program_per_click_timestamp_viewproduct, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_add_to_cart ), 0 ) AS program_per_click_timestamp_add_to_cart, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_conversions ), 0 ) AS program_per_click_timestamp_conversions, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_sales ), 0 ) AS program_per_click_timestamp_sales, COALESCE( SUM( campaign_keyword_perf.spend_margin ), 0 ) AS spend_margin, COALESCE( SUM( campaign_keyword_perf.cpc_margin ), 0 ) AS cpc_margin, COALESCE( SUM( campaign_keyword_perf.cpm_margin ), 0 ) AS cpm_margin, COALESCE( SUM( campaign_keyword_perf.roi_margin ), 0 ) AS roi_margin, COALESCE( SUM( campaign_keyword_perf.roi_click_margin ), 0 ) AS roi_click_margin, COALESCE( SUM( campaign_keyword_perf.spend_margin_prev ), 0 ) AS spend_margin_prev, COALESCE( SUM( campaign_keyword_perf.spend_margin_change ), 0 ) AS spend_margin_change, COALESCE( SUM( campaign_keyword_perf.spend_margin_perc ), 0 ) AS spend_margin_perc, COALESCE( SUM( campaign_keyword_perf.cpc_margin_prev ), 0 ) AS cpc_margin_prev, COALESCE( SUM( campaign_keyword_perf.cpc_margin_change ), 0 ) AS cpc_margin_change, COALESCE( SUM( campaign_keyword_perf.cpc_margin_perc ), 0 ) AS cpc_margin_perc, COALESCE( SUM( campaign_keyword_perf.cpm_margin_prev ), 0 ) AS cpm_margin_prev, COALESCE( SUM( campaign_keyword_perf.cpm_margin_change ), 0 ) AS cpm_margin_change, COALESCE( SUM( campaign_keyword_perf.cpm_margin_perc ), 0 ) AS cpm_margin_perc, COALESCE( SUM( campaign_keyword_perf.roi_margin_prev ), 0 ) AS roi_margin_prev, COALESCE( SUM( campaign_keyword_perf.roi_margin_perc ), 0 ) AS roi_margin_perc, COALESCE( SUM( campaign_keyword_perf.roi_click_margin_prev ), 0 ) AS roi_click_margin_prev, COALESCE( SUM( campaign_keyword_perf.roi_click_margin_change ), 0 ) AS roi_click_margin_change, COALESCE( SUM( campaign_keyword_perf.roi_click_margin_perc ), 0 ) AS roi_click_margin_perc FROM campaign_keyword_perf LEFT JOIN overal_keyword_search_perf ON LOWER( campaign_keyword_perf.matched_keyword ) = LOWER( overal_keyword_search_perf.matched_keyword ) AND campaign_keyword_perf.keyword_match_type = overal_keyword_search_perf.keyword_match_type GROUP BY 1, 2, 3 ) AS keyword_perf_report WHERE keyword_perf_report.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM ( WITH campaign_keyword_perf AS ( SELECT LOWER( os_ads_keyword_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_performance_report.keyword_match_type AS keyword_match_type, rmn_entity_flattern_dimensions.agency_id AS agency_id, SUM( os_ads_keyword_performance_report.cost ) AS cost, SUM( os_ads_keyword_performance_report.impressions ) AS impressions, SUM( os_ads_keyword_performance_report.clicks ) AS clicks, SUM( os_ads_keyword_performance_report.program_viewproduct ) AS program_viewproduct, SUM( os_ads_keyword_performance_report.program_add_to_cart ) AS program_add_to_cart, SUM( os_ads_keyword_performance_report.program_conversions ) AS program_conversions, SUM( os_ads_keyword_performance_report.program_sales ) AS program_sales, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct ) AS program_per_click_timestamp_viewproduct, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart ) AS program_per_click_timestamp_add_to_cart, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, SUM( os_ads_keyword_performance_report.program_per_click_timestamp_sales ) AS program_per_click_timestamp_sales FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS os_ads_keyword_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON os_ads_keyword_performance_report.client_id = campaign_tagging_data.client_id AND os_ads_keyword_performance_report.account_id = campaign_tagging_data.account_id AND os_ads_keyword_performance_report.campaign_id = campaign_tagging_data.campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS campaign_tagging_dimension ON campaign_tagging_data.client_id = campaign_tagging_dimension.client_id AND campaign_tagging_data.marketing_campaign_id = campaign_tagging_dimension.marketing_campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS rmn_entity_flattern_dimensions ON rmn_entity_flattern_dimensions.ext_account_id = os_ads_keyword_performance_report.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.rmn_daily_margin` AS rmn_daily_margin ON rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_ads_keyword_performance_report.date WHERE rmn_entity_flattern_dimensions.client_id = '__CLIENT_ID__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND os_ads_keyword_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND rmn_daily_margin.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND __ADDITIONAL_FILTER_1__ GROUP BY 1, 2, 3 ), overal_keyword_search_perf AS ( SELECT LOWER( os_ads_keyword_search_mapped_performance_report.matched_keyword ) AS matched_keyword, os_ads_keyword_search_mapped_performance_report.keyword_match_type AS keyword_match_type, SUM( os_ads_keyword_search_mapped_performance_report.impressions ) AS impressions FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_search_mapped_performance_report` AS os_ads_keyword_search_mapped_performance_report INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.marketplace_client_id = os_ads_keyword_search_mapped_performance_report.marketplace_client_id WHERE os_ads_keyword_search_mapped_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND marketplace_clients.agency_id IN ( Select distinct clinets.agency_id from `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` campaign_tagging_dimension INNER JOIN `prj-onlinesales-prod-01.reporting.clients` as clinets ON campaign_tagging_dimension.client_id = clinets.client_id Where __ADDITIONAL_FILTER_1__ ) GROUP BY 1, 2 ) SELECT LOWER( campaign_keyword_perf.matched_keyword ) AS matched_keyword, campaign_keyword_perf.keyword_match_type AS keyword_match_type, campaign_keyword_perf.agency_id AS agency_id, COALESCE( SUM(campaign_keyword_perf.cost), 0 ) AS cost, COALESCE( SUM( campaign_keyword_perf.impressions ), 0 ) AS impressions, COALESCE( SUM( overal_keyword_search_perf.impressions ), 0 ) AS overall_impressions, COALESCE( SUM(campaign_keyword_perf.clicks), 0 ) AS clicks, COALESCE( SUM( campaign_keyword_perf.program_viewproduct ), 0 ) AS program_viewproduct, COALESCE( SUM( campaign_keyword_perf.program_add_to_cart ), 0 ) AS program_add_to_cart, COALESCE( SUM( campaign_keyword_perf.program_conversions ), 0 ) AS program_conversions, COALESCE( SUM( campaign_keyword_perf.program_sales ), 0 ) AS program_sales, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_viewproduct ), 0 ) AS program_per_click_timestamp_viewproduct, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_add_to_cart ), 0 ) AS program_per_click_timestamp_add_to_cart, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_conversions ), 0 ) AS program_per_click_timestamp_conversions, COALESCE( SUM( campaign_keyword_perf.program_per_click_timestamp_sales ), 0 ) AS program_per_click_timestamp_sales FROM campaign_keyword_perf LEFT JOIN overal_keyword_search_perf ON LOWER( campaign_keyword_perf.matched_keyword ) = LOWER( overal_keyword_search_perf.matched_keyword ) AND campaign_keyword_perf.keyword_match_type = overal_keyword_search_perf.keyword_match_type GROUP BY 1, 2, 3 ) AS keyword_perf_report WHERE keyword_perf_report.agency_id = '__AGENCY_ID__' AND __FILTER__ ;"
+    },
+    "application": "irisTestApplication"
+}

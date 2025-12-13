@@ -1,0 +1,266 @@
+{
+    "reportType": "PULSE_ANALYTICS_CHANNEL_PERF_REPORT",
+    "agencyId" : 413,
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {
+        "channel": {
+            "key": "Channel",
+            "selector": "channel_perf_data.channel",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "parent_id": {
+            "key": "Parent Id",
+            "selector": "monetize_merchant_dimensions.os_custom_param_1",
+            "type": "STRING"
+        },
+        "parent_name": {
+            "key": "Parent Name",
+            "selector": "monetize_merchant_dimensions.os_custom_param_2",
+            "type": "STRING"
+        },
+        "area": {
+            "key": "Area",
+            "selector": "monetize_merchant_dimensions.os_custom_param_3",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "City",
+            "selector": "monetize_merchant_dimensions.os_custom_param_4",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "channel_perf_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "monetize_merchant_dimensions.persona",
+            "type": "STRING"
+        },
+        "channel": {
+            "key": "Channel",
+            "selector": "channel_perf_data.channel",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "(CASE WHEN monetize_merchant_dimensions.remaning_balance <= 0 THEN 0 ELSE monetize_merchant_dimensions.remaning_balance END)",
+            "type": "STRING"
+        },
+        "parent_id": {
+            "key": "Parent Id",
+            "selector": "monetize_merchant_dimensions.os_custom_param_1",
+            "type": "STRING"
+        },
+        "parent_name": {
+            "key": "Parent Name",
+            "selector": "monetize_merchant_dimensions.os_custom_param_2",
+            "type": "STRING"
+        },
+        "area": {
+            "key": "Area",
+            "selector": "monetize_merchant_dimensions.os_custom_param_3",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "City",
+            "selector": "monetize_merchant_dimensions.os_custom_param_4",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(channel_perf_data.spend)"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN channel_perf_data.spend >0 THEN monetize_merchant_dimensions.merchant_id END)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(channel_perf_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(channel_perf_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(channel_perf_data.clicks) > 0 THEN sum(channel_perf_data.spend) / sum(channel_perf_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(channel_perf_data.impressions) > 0 THEN sum(channel_perf_data.spend) * 1000 / sum(channel_perf_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(channel_perf_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(channel_perf_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(channel_perf_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(channel_perf_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "merchantMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(channel_perf_data.spend)"
+        }
+    },
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(channel_perf_data.spend)"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN channel_perf_data.spend >0 THEN monetize_merchant_dimensions.merchant_id END)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(channel_perf_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(channel_perf_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(channel_perf_data.clicks) > 0 THEN sum(channel_perf_data.spend) / sum(channel_perf_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(channel_perf_data.impressions) > 0 THEN sum(channel_perf_data.spend) * 1000 / sum(channel_perf_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(channel_perf_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(channel_perf_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(channel_perf_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(channel_perf_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(channel_perf_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Channel Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, cvcpf.client_id as client_id, CASE WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel = 'os_product_ads' then 'Sponsored Product Ad' WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel in ( 'guaranteed_display_ads', 'auction_display_ads') then 'Sponsored Display Ad' WHEN cvcpf.vendor = 'google' then 'Google Ad' WHEN cvcpf.vendor = 'facebook' then 'Facebook Ad' ELSE 'Offsite Ad' END as channel, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum( cvcpf.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, sum( cvcpf.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, sum( cvcpf.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, sum( cvcpf.program_per_click_timestamp_sales_usd ) as program_per_click_timestamp_sales_usd, sum( cvcpf.program_per_click_timestamp_viewproduct ) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency group by 1, 2, 3, 4 ) AS channel_perf_data INNER JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions ON channel_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND channel_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND channel_perf_data.client_id = monetize_merchant_dimensions.client_id where channel_perf_data.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, cvcpf.client_id as client_id, CASE WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel = 'os_product_ads' then 'Sponsored Product Ad' WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel in ( 'guaranteed_display_ads', 'auction_display_ads') then 'Sponsored Display Ad' WHEN cvcpf.vendor = 'google' then 'Google Ad' WHEN cvcpf.vendor = 'facebook' then 'Facebook Ad' ELSE 'Offsite Ad' END as channel, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum( cvcpf.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, sum( cvcpf.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, sum( cvcpf.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, sum( cvcpf.program_per_click_timestamp_sales_usd ) as program_per_click_timestamp_sales_usd, sum( cvcpf.program_per_click_timestamp_viewproduct ) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency group by 1, 2, 3, 4 ) AS channel_perf_data INNER JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions ON channel_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND channel_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND channel_perf_data.client_id = monetize_merchant_dimensions.client_id where channel_perf_data.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, cvcpf.client_id as client_id, CASE WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel = 'os_product_ads' then 'Sponsored Product Ad' WHEN cvcpf.vendor = 'os_ads' and cvcpf.channel in ( 'guaranteed_display_ads', 'auction_display_ads') then 'Sponsored Display Ad' WHEN cvcpf.vendor = 'google' then 'Google Ad' WHEN cvcpf.vendor = 'facebook' then 'Facebook Ad' ELSE 'Offsite Ad' END as channel, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum( cvcpf.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, sum( cvcpf.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, sum( cvcpf.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, sum( cvcpf.program_per_click_timestamp_sales_usd ) as program_per_click_timestamp_sales_usd, sum( cvcpf.program_per_click_timestamp_viewproduct ) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency group by 1, 2, 3, 4 ) AS channel_perf_data INNER JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions ON channel_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND channel_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND channel_perf_data.client_id = monetize_merchant_dimensions.client_id where channel_perf_data.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__"
+    },
+    "application": "irisTestApplication"
+}

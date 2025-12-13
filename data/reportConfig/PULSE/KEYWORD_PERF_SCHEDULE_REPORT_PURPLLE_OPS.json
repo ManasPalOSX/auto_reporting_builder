@@ -1,0 +1,109 @@
+{
+  "reportType": "KEYWORD_PERF_SCHEDULE_REPORT_PURPLLE_OPS",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "date": {
+      "key": "Date",
+      "selector": "DATE(keyword_perf_fact.date)"
+    },
+    "campaign_name": {
+      "key": "Campaign Name",
+      "selector": "keyword_perf_fact.campaign_name"
+    },
+    "matched_keyword": {
+      "key": "Matched Keyword",
+      "selector": "keyword_perf_fact.matched_keyword"
+    },
+    "match_type": {
+      "key": "Match Type",
+      "selector": "keyword_perf_fact.match_type"
+    },
+    "clientId": {
+      "key": "Os Client Id",
+      "selector": "CAST( keyword_perf_fact.client_id AS INT64 )"
+    },
+    "marketing_campaign_id": {
+      "key": "Marketing Campaign Id",
+      "selector": "keyword_perf_fact.marketing_campaign_id"
+    }
+  },
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "merchantAttributes": {},
+  "advancedFilters": {},
+  "metrics": {
+    "cost": {
+      "key": "cost",
+      "selector": "SUM(keyword_perf_fact.cost)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(keyword_perf_fact.impressions)"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "SUM(keyword_perf_fact.clicks)"
+    },
+    "orders": {
+      "key": "orders",
+      "selector": "SUM(keyword_perf_fact.program_conversions)"
+    },
+    "same_sku_orders": {
+      "key": "same_sku_orders",
+      "selector": "SUM(keyword_perf_fact.same_sku_conversions)"
+    },
+    "other_sku_orders": {
+      "key": "other_sku_orders",
+      "selector": "SUM(keyword_perf_fact.program_conversions - keyword_perf_fact.same_sku_conversions)"
+    },
+    "revenue": {
+      "key": "revenue",
+      "selector": "SUM(keyword_perf_fact.program_sales)"
+    },
+    "same_sku_revenue": {
+      "key": "same_sku_revenue",
+      "selector": "SUM(keyword_perf_fact.same_sku_sales)"
+    },
+    "other_sku_revenue": {
+      "key": "other_sku_revenue",
+      "selector": "SUM(keyword_perf_fact.program_sales - keyword_perf_fact.same_sku_sales)"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "SAFE_DIVIDE(SUM(keyword_perf_fact.cost), SUM(keyword_perf_fact.clicks))"
+    },
+    "roi": {
+      "key": "roi",
+      "selector": "SAFE_DIVIDE(SUM(keyword_perf_fact.program_sales), SUM(keyword_perf_fact.cost))"
+    }
+  },
+  "merchantMetrics": {},
+  "groupedMetrics": {},
+  "dateRanges": {
+    "count": 1
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Keyword Peformance Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH keyword_perf_fact AS ( SELECT keyword_perf_fact.date AS date, marketing_campaign.alias AS campaign_name, keyword_perf_fact.matched_keyword AS matched_keyword, keyword_perf_fact.keyword_match_type AS match_type, keyword_perf_fact.cost, keyword_perf_fact.impressions, keyword_perf_fact.clicks, CASE WHEN is_click_time_based_attribution_enabled = TRUE THEN keyword_perf_fact.program_per_click_timestamp_sales ELSE keyword_perf_fact.program_sales END AS program_sales, CASE WHEN is_click_time_based_attribution_enabled = TRUE THEN keyword_perf_fact.program_per_click_timestamp_conversions ELSE keyword_perf_fact.program_conversions END AS program_conversions, CASE WHEN is_click_time_based_attribution_enabled = TRUE THEN ( keyword_perf_fact.same_sku_direct_per_click_timestamp_conversions + keyword_perf_fact.same_sku_indirect_per_click_timestamp_conversions ) ELSE ( keyword_perf_fact.same_sku_direct_conversions + keyword_perf_fact.same_sku_indirect_conversions ) END AS same_sku_conversions, CASE WHEN is_click_time_based_attribution_enabled = TRUE THEN ( keyword_perf_fact.same_sku_direct_per_click_timestamp_sales + keyword_perf_fact.same_sku_indirect_per_click_timestamp_sales ) ELSE ( keyword_perf_fact.same_sku_direct_sales + keyword_perf_fact.same_sku_indirect_sales ) END AS same_sku_sales, campaign_tagging.marketing_campaign_id AS marketing_campaign_id, keyword_perf_fact.client_id AS client_id FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS keyword_perf_fact JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign ON marketing_campaign.client_id = keyword_perf_fact.client_id JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging ON campaign_tagging.account_id = keyword_perf_fact.account_id AND campaign_tagging.campaign_id = keyword_perf_fact.campaign_id AND campaign_tagging.client_id = marketing_campaign.client_id AND campaign_tagging.marketing_campaign_id = marketing_campaign.marketing_campaign_id JOIN `prj-onlinesales-prod-01.reporting.agencies` agencies ON agencies.marketplace_client_id = keyword_perf_fact.marketplace_client_id AND agencies.agency_id = '__AGENCY_ID__' WHERE marketing_campaign.campaign_type IN ('PERFORMANCE') AND keyword_perf_fact.cost <> 0 AND keyword_perf_fact.date >= '__START_DATE_1__' AND keyword_perf_fact.date <= '__END_DATE_1__' AND __FILTER__ ) SELECT __ATTRIBUTES__, __METRICS__ FROM keyword_perf_fact WHERE keyword_perf_fact.date >= '__START_DATE_1__' AND keyword_perf_fact.date <= '__END_DATE_1__' AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__",
+    "MERCHANT": "",
+    "GROUPED": ""
+  },
+  "application": "irisTestApplication"
+}

@@ -1,0 +1,106 @@
+{
+    "reportType": "BULK_SCHEDULE_MONETIZE_ADMIN_MERCHANT_DIMENSIONS_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "c.seller_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "merchant_name",
+            "selector": "c.alias",
+            "type": "STRING"
+        },
+        "onboard_date": {
+            "key": "onboard_date",
+            "selector": "CAST(DATE(c.shop_creation_date) AS STRING)",
+            "type": "STRING"
+        },
+        "last_feed_sync_time": {
+            "key": "last_feed_sync_time",
+            "selector": "CAST(c.last_feed_sync_ts AS STRING)",
+            "type": "STRING"
+        },
+        "qualification_score": {
+            "key": "qualification_score",
+            "selector": "c.qualification_score",
+            "type": "STRING"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "c.client_id",
+            "type": "STRING"
+        },
+        "status": {
+            "key": "status",
+            "selector": "CASE WHEN COALESCE(c.total_topup_amount_usd, 0) > 0 AND (COALESCE(c.total_topup_amount_usd, 0) - COALESCE(c.total_spend_amount_usd, 0)) <= 0 AND c.status != 'INACTIVE' THEN 'Exhausted' WHEN c.status = 'INACTIVE' THEN 'Churned' WHEN c.status = 'ACTIVE' AND COALESCE(c.total_topup_amount_usd, 0) > 0.2 THEN 'Active' WHEN c.status = 'ACTIVE' THEN 'Not Activated' END"
+        },
+        "lifetime_topup": {
+            "key": "lifetime_topup",
+            "selector": "ROUND(COALESCE(c.total_topup_amount_usd, 0) * scc.conversion_factor)",
+            "type": "STRING"
+        },
+        "last_spend_date": {
+            "key": "last_spend_date",
+            "selector": "CASE WHEN c.last_spend_date = DATE '1970-01-01' THEN NULL ELSE CAST(DATE(c.last_spend_date) AS STRING) END"
+        },
+        "lifetime_spend": {
+            "key": "lifetime_spend",
+            "selector": "ROUND(COALESCE(c.total_spend_amount_usd, 0) * scc.conversion_factor)"
+        },
+        "remaining_balance": {
+            "key": "remaining_balance",
+            "selector": "CASE WHEN ROUND((COALESCE(c.total_topup_amount_usd, 0) * scc.conversion_factor) - (COALESCE(c.total_spend_amount_usd, 0) * scc.conversion_factor)) > 0 THEN ROUND((COALESCE(c.total_topup_amount_usd, 0) * scc.conversion_factor) - (COALESCE(c.total_spend_amount_usd, 0) * scc.conversion_factor)) ELSE 0 END"
+        },
+        "first_topup_date": {
+            "key": "first_topup_date",
+            "selector": "CAST(DATE(c.first_topup_date) AS STRING)"
+        },
+        "last_topup_date": {
+            "key": "last_topup_date",
+            "selector": "CAST(DATE(c.recent_topup_date) AS STRING)"
+        },
+        "total_topups": {
+            "key": "total_topups",
+            "selector": "COALESCE(c.no_of_topups, 0)"
+        },
+        "last_feed_sync_count": {
+            "key": "last_feed_sync_count",
+            "selector": "COALESCE(c.last_feed_sync_count, 0)"
+        }
+    },
+    "metrics": {},
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 90
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Merchant Dimension Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__ FROM prj-onlinesales-prod-01.reporting.clients c JOIN prj-onlinesales-prod-01.reporting.static_currency_conversion scc ON scc.from_currency = 'USD' AND scc.to_currency = c.currency JOIN prj-onlinesales-prod-01.reporting.agencies ag ON ag.agency_id = c.agency_id AND ag.marketplace_client_id != c.client_id  WHERE c.agency_id = '__AGENCY_ID__' AND ag.agency_id = '__AGENCY_ID__' AND c.client_id NOT IN ('263611','258606') AND __FILTER__ AND __ADDITIONAL_FILTER_1__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    }
+}

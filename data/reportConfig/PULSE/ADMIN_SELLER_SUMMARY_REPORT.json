@@ -1,0 +1,60 @@
+{
+    "reportType": "ADMIN_SELLER_SUMMARY_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "agency_id": {
+            "key": "agency_id",
+            "selector": "clients.agency_id",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "client_id",
+            "selector": "clients.client_id",
+            "type": "STRING"
+        },
+        "client_name": {
+            "key": "client_name",
+            "selector": "clients.alias",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "persona",
+            "selector": "clients.persona",
+            "type": "STRING"
+        },
+        "status": {
+            "key": "status",
+            "selector": "clients.status",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "client_count": {
+            "key": "client_count",
+            "selector": "COUNT(clients.client_id)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "client_count": {
+            "key": "client_count",
+            "selector": "COUNT(clients.client_id)"
+        }
+    },
+    "dateRanges": {},
+    "downloadInfo": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__,__METRICS__ FROM `prj-onlinesales-prod-01.reporting.clients` as clients WHERE clients.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.clients` as clients WHERE clients.agency_id = '__AGENCY_ID__' AND __FILTER__;"
+    }
+}

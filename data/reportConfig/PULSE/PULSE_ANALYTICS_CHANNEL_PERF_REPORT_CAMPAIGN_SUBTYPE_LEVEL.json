@@ -1,0 +1,239 @@
+{
+    "reportType": "PULSE_ANALYTICS_CHANNEL_PERF_REPORT_CAMPAIGN_SUBTYPE_LEVEL",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "EXTRACT(DATE FROM campaign_perf_data.date)"
+        },
+        "campaign_subtype": {
+            "key": "Campaign Subtype",
+            "selector": "CASE WHEN campaign_perf_data.campaign_subtype = 'PRE_AUCTION' THEN 'Auction Packages' WHEN campaign_perf_data.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' WHEN campaign_perf_data.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN campaign_perf_data.campaign_subtype = 'SMART_SHOPPING' THEN 'Smart Shopping' WHEN campaign_perf_data.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' ELSE campaign_perf_data.campaign_subtype END",
+            "type": "STRING"
+        },
+        "campaign_type": {
+            "key": "Campaign Type",
+            "selector": "CASE WHEN campaign_perf_data.campaign_type = 'PERFORMANCE' THEN 'Sponsored Product Ad' WHEN campaign_perf_data.campaign_type = 'INVENTORY' THEN 'Sponsored Display Ad' ELSE campaign_perf_data.campaign_type END",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "monetize_merchant_dimensions.persona",
+            "type": "STRING"
+        },
+        "campaign_subtype": {
+            "key": "Campaign Subtype",
+            "selector": "CASE WHEN campaign_perf_data.campaign_subtype = 'PRE_AUCTION' THEN 'Auction Packages' WHEN campaign_perf_data.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' WHEN campaign_perf_data.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN campaign_perf_data.campaign_subtype = 'SMART_SHOPPING' THEN 'Smart Shopping' WHEN campaign_perf_data.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' ELSE campaign_perf_data.campaign_subtype END",
+            "type": "STRING"
+        },
+        "campaign_type": {
+            "key": "Campaign Type",
+            "selector": "CASE WHEN campaign_perf_data.campaign_type = 'PERFORMANCE' THEN 'Sponsored Product Ad' WHEN campaign_perf_data.campaign_type = 'INVENTORY' THEN 'Sponsored Display Ad' ELSE campaign_perf_data.campaign_type END",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "(CASE WHEN monetize_merchant_dimensions.remaning_balance <= 0 THEN 0 ELSE monetize_merchant_dimensions.remaning_balance END)",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(campaign_perf_data.spend)"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN campaign_perf_data.spend >0 THEN monetize_merchant_dimensions.merchant_id END)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(campaign_perf_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(campaign_perf_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(campaign_perf_data.clicks) > 0 THEN sum(campaign_perf_data.spend) / sum(campaign_perf_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(campaign_perf_data.impressions) > 0 THEN sum(campaign_perf_data.spend) * 1000 / sum(campaign_perf_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(campaign_perf_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(campaign_perf_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(campaign_perf_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(campaign_perf_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "merchantMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(campaign_perf_data.spend)"
+        }
+    },
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(campaign_perf_data.spend)"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN campaign_perf_data.spend >0 THEN monetize_merchant_dimensions.merchant_id END)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(campaign_perf_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(campaign_perf_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(campaign_perf_data.clicks) > 0 THEN sum(campaign_perf_data.spend) / sum(campaign_perf_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(campaign_perf_data.impressions) > 0 THEN sum(campaign_perf_data.spend) * 1000 / sum(campaign_perf_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(campaign_perf_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(campaign_perf_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(campaign_perf_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(campaign_perf_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(campaign_perf_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Subtype Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select campaign_performance_facts.date as date, clients.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, campaign_performance_facts.client_id as client_id, marketing_campaign_dimensions.campaign_subtype as campaign_subtype, marketing_campaign_dimensions.campaign_type as campaign_type, count(distinct monetize_merchant_dimensions.merchant_id) as merchant_count, sum(campaign_performance_facts.cost) as spend, sum(campaign_performance_facts.impressions) as impressions, sum(campaign_performance_facts.clicks) as clicks, sum( campaign_performance_facts.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( campaign_performance_facts.conversions ) as program_orders, sum(campaign_performance_facts.conversion_value) as program_revenue, sum(campaign_performance_facts.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(campaign_performance_facts.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(campaign_performance_facts.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(campaign_performance_facts.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(campaign_performance_facts.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND monetize_merchant_dimensions.client_id = campaign_performance_facts.client_id AND clients.client_id = campaign_performance_facts.client_id AND clients.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = campaign_performance_facts.client_id AND monetize_merchant_dimensions.agency_id = clients.agency_id group by 1, 2, 3, 4, 5, 6 ) AS campaign_perf_data, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_perf_data.agency_id = '__AGENCY_ID__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND campaign_perf_data.client_id = monetize_merchant_dimensions.client_id AND campaign_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND clients.client_id = campaign_perf_data.client_id AND clients.agency_id = campaign_perf_data.agency_id AND __FILTER__ AND __SEGMENT_FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from ( select campaign_performance_facts.date as date, clients.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, campaign_performance_facts.client_id as client_id, marketing_campaign_dimensions.campaign_subtype as campaign_subtype, marketing_campaign_dimensions.campaign_type as campaign_type, count(distinct monetize_merchant_dimensions.merchant_id) as merchant_count, sum(campaign_performance_facts.cost) as spend, sum(campaign_performance_facts.impressions) as impressions, sum(campaign_performance_facts.clicks) as clicks, sum( campaign_performance_facts.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( campaign_performance_facts.conversions ) as program_orders, sum(campaign_performance_facts.conversion_value) as program_revenue, sum(campaign_performance_facts.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(campaign_performance_facts.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(campaign_performance_facts.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(campaign_performance_facts.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(campaign_performance_facts.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND monetize_merchant_dimensions.client_id = campaign_performance_facts.client_id AND clients.client_id = campaign_performance_facts.client_id AND clients.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = campaign_performance_facts.client_id AND monetize_merchant_dimensions.agency_id = clients.agency_id group by 1, 2, 3, 4, 5, 6 ) AS campaign_perf_data, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_perf_data.agency_id = '__AGENCY_ID__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND campaign_perf_data.client_id = monetize_merchant_dimensions.client_id AND campaign_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND clients.client_id = campaign_perf_data.client_id AND clients.agency_id = campaign_perf_data.agency_id AND __FILTER__ AND __SEGMENT_FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from ( select campaign_performance_facts.date as date, clients.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, campaign_performance_facts.client_id as client_id, marketing_campaign_dimensions.campaign_subtype as campaign_subtype, marketing_campaign_dimensions.campaign_type as campaign_type, count(distinct monetize_merchant_dimensions.merchant_id) as merchant_count, sum(campaign_performance_facts.cost) as spend, sum(campaign_performance_facts.impressions) as impressions, sum(campaign_performance_facts.clicks) as clicks, sum( campaign_performance_facts.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( campaign_performance_facts.conversions ) as program_orders, sum(campaign_performance_facts.conversion_value) as program_revenue, sum(campaign_performance_facts.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(campaign_performance_facts.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(campaign_performance_facts.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(campaign_performance_facts.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(campaign_performance_facts.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND monetize_merchant_dimensions.client_id = campaign_performance_facts.client_id AND clients.client_id = campaign_performance_facts.client_id AND clients.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = campaign_performance_facts.client_id AND monetize_merchant_dimensions.agency_id = clients.agency_id group by 1, 2, 3, 4, 5, 6 ) AS campaign_perf_data, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients where campaign_perf_data.agency_id = '__AGENCY_ID__' AND clients.agency_id = '__AGENCY_ID__' AND campaign_perf_data.merchant_id = monetize_merchant_dimensions.merchant_id AND campaign_perf_data.client_id = monetize_merchant_dimensions.client_id AND campaign_perf_data.agency_id = monetize_merchant_dimensions.agency_id AND clients.client_id = campaign_perf_data.client_id AND clients.agency_id = campaign_perf_data.agency_id AND __FILTER__ AND __SEGMENT_FILTER__"
+    },
+    "application": "irisTestApplication"
+}

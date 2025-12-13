@@ -1,0 +1,480 @@
+{
+    "reportType": "KAM_DASHBOARD_SEGMENTS_CONFIGURATIONS",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {},
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "merchant_name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "merchant_name",
+            "selector": "monetize_merchant_dimensions.merchant_type",
+            "type": "STRING"
+        },
+        "merchant_status": {
+            "key": "merchant_status",
+            "selector": "monetize_merchant_dimensions.merchant_status",
+            "type": "STRING"
+        },
+        "quality_score": {
+            "key": "quality_score",
+            "selector": "monetize_merchant_dimensions.quality_score",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "client_id",
+            "selector": "monetize_merchant_dimensions.client_id",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "persona",
+            "selector": "monetize_merchant_dimensions.persona",
+            "type": "STRING"
+        },
+        "total_skus": {
+            "key": "total_skus",
+            "selector": "monetize_merchant_dimensions.total_skus",
+            "type": "STRING"
+        },
+        "in_stock_skus": {
+            "key": "in_stock_skus",
+            "selector": "monetize_merchant_dimensions.in_stock_skus",
+            "type": "STRING"
+        },
+        "dominant_category_l3_1": {
+            "key": "dominant_category_l3_1",
+            "selector": "monetize_merchant_dimensions.dominant_category_l3_1",
+            "type": "STRING"
+        },
+        "dominant_category_l1_1": {
+            "key": "dominant_category_l1_1",
+            "selector": "monetize_merchant_dimensions.dominant_category_l1_1",
+            "type": "STRING"
+        },
+        "dominant_category_l2_1": {
+            "key": "dominant_category_l2_1",
+            "selector": "monetize_merchant_dimensions.dominant_category_l2_1",
+            "type": "STRING"
+        },
+        "active_display_auction_campaigns": {
+            "key": "active_display_auction_campaigns",
+            "selector": "monetize_merchant_dimensions.active_display_auction_campaigns",
+            "type": "STRING"
+        },
+        "active_display_campaigns": {
+            "key": "active_display_campaigns",
+            "selector": "monetize_merchant_dimensions.active_display_campaigns",
+            "type": "STRING"
+        },
+        "active_display_guaranteed_campaigns": {
+            "key": "active_display_guaranteed_campaigns",
+            "selector": "monetize_merchant_dimensions.active_display_guaranteed_campaigns",
+            "type": "STRING"
+        },
+        "active_pla_campaigns": {
+            "key": "active_pla_campaigns",
+            "selector": "monetize_merchant_dimensions.active_pla_campaigns",
+            "type": "STRING"
+        },
+        "total_active_campaigns": {
+            "key": "total_active_campaigns",
+            "selector": "monetize_merchant_dimensions.total_active_campaigns",
+            "type": "STRING"
+        },
+        "total_campaigns": {
+            "key": "total_campaigns",
+            "selector": "monetize_merchant_dimensions.total_campaigns",
+            "type": "STRING"
+        },
+        "incentive_topup": {
+            "key": "incentive_topup",
+            "selector": "ROUND(monetize_merchant_dimensions.incentive_topup, 2)",
+            "type": "STRING"
+        },
+        "sov_revenue_score": {
+            "key": "sov_revenue_score",
+            "selector": "monetize_merchant_dimensions.sov_revenue_score",
+            "type": "STRING"
+        },
+        "remaning_balance": {
+            "key": "remaning_balance",
+            "selector": "ROUND(CASE WHEN monetize_merchant_dimensions.remaning_balance > 0.01 THEN monetize_merchant_dimensions.remaning_balance ELSE 0 END, 2)",
+            "type": "STRING"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "ROUND(monetize_merchant_dimensions.total_spend, 2)",
+            "type": "STRING"
+        },
+        "total_topup": {
+            "key": "total_topup",
+            "selector": "ROUND(monetize_merchant_dimensions.total_topup, 2)",
+            "type": "STRING"
+        },
+        "system_critical_hygiene_count": {
+            "key": "system_critical_hygiene_count",
+            "selector": "monetize_merchant_dimensions.system_critical_hygiene_count",
+            "type": "STRING"
+        },
+        "system_warning_hygiene_count": {
+            "key": "system_warning_hygiene_count",
+            "selector": "monetize_merchant_dimensions.system_warning_hygiene_count",
+            "type": "STRING"
+        },
+        "user_critical_hygiene_count": {
+            "key": "user_critical_hygiene_count",
+            "selector": "monetize_merchant_dimensions.user_critical_hygiene_count",
+            "type": "STRING"
+        },
+        "user_warning_hygiene_count": {
+            "key": "user_warning_hygiene_count",
+            "selector": "monetize_merchant_dimensions.user_warning_hygiene_count",
+            "type": "STRING"
+        },
+        "dominant_cat_l3_1": {
+            "key": "dominant_cat_l3_1",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l3_1",
+            "type": "STRING"
+        },
+        "dominant_cat_l3_2": {
+            "key": "dominant_cat_l3_2",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l3_2",
+            "type": "STRING"
+        },
+        "dominant_cat_l3_3": {
+            "key": "dominant_cat_l3_3",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l3_3",
+            "type": "STRING"
+        },
+        "dominant_cat_l1_1": {
+            "key": "dominant_cat_l1_1",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l1_1",
+            "type": "STRING"
+        },
+        "dominant_cat_l1_2": {
+            "key": "dominant_cat_l1_2",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l1_2",
+            "type": "STRING"
+        },
+        "dominant_cat_l1_3": {
+            "key": "dominant_cat_l1_3",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l1_3",
+            "type": "STRING"
+        },
+        "dominant_cat_l2_1": {
+            "key": "dominant_cat_l2_1",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l2_1",
+            "type": "STRING"
+        },
+        "dominant_cat_l2_2": {
+            "key": "dominant_cat_l2_2",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l2_2",
+            "type": "STRING"
+        },
+        "dominant_cat_l2_3": {
+            "key": "dominant_cat_l2_3",
+            "selector": "monetize_merchant_dimensions.dominant_cat_l2_3",
+            "type": "STRING"
+        },
+        "dominant_category_l1_quadrant": {
+            "key": "dominant_category_l1_quadrant",
+            "selector": "monetize_merchant_dimensions.dominant_category_l1_quadrant",
+            "type": "STRING"
+        },
+        "dominant_category_l2_quadrant": {
+            "key": "dominant_category_l2_quadrant",
+            "selector": "monetize_merchant_dimensions.dominant_category_l2_quadrant",
+            "type": "STRING"
+        },
+        "selected_skus": {
+            "key": "selected_skus",
+            "selector": "monetize_merchant_dimensions.selected_skus",
+            "type": "STRING"
+        },
+        "is_seller_pareto": {
+            "key": "is_seller_pareto",
+            "selector": "monetize_merchant_dimensions.is_seller_pareto",
+            "type": "STRING"
+        },
+        "sov_pageviews_score": {
+            "key": "sov_pageviews_score",
+            "selector": "monetize_merchant_dimensions.sov_pageviews_score",
+            "type": "STRING"
+        },
+        "avg_topup_value": {
+            "key": "avg_topup_value",
+            "selector": "monetize_merchant_dimensions.avg_topup_value",
+            "type": "STRING"
+        },
+        "client_status": {
+            "key": "client_status",
+            "selector": "monetize_merchant_dimensions.client_status",
+            "type": "STRING"
+        },
+        "merchant_topup": {
+            "key": "merchant_topup",
+            "selector": "monetize_merchant_dimensions.merchant_topup",
+            "type": "STRING"
+        },
+        "new_merchant_tag": {
+            "key": "new_merchant_tag",
+            "selector": "monetize_merchant_dimensions.new_merchant_tag",
+            "type": "STRING"
+        },
+        "out_of_stock_skus": {
+            "key": "out_of_stock_skus",
+            "selector": "monetize_merchant_dimensions.out_of_stock_skus",
+            "type": "STRING"
+        },
+        "currency": {
+            "key": "currency",
+            "selector": "monetize_merchant_dimensions.currency",
+            "type": "STRING"
+        },
+        "account_manager_user_name": {
+            "key": "account_manager_user_name",
+            "selector": "monetize_merchant_dimensions.account_manager_user_name",
+            "type": "STRING"
+        },
+        "account_manager_user_email": {
+            "key": "account_manager_user_email",
+            "selector": "monetize_merchant_dimensions.account_manager_user_email",
+            "type": "STRING"
+        },
+        "custom_label_1": {
+            "key": "custom_label_1",
+            "selector": "monetize_merchant_dimensions.custom_label_1",
+            "type": "STRING"
+        },
+        "custom_label_2": {
+            "key": "custom_label_2",
+            "selector": "monetize_merchant_dimensions.custom_label_2",
+            "type": "STRING"
+        },
+        "custom_label_3": {
+            "key": "custom_label_3",
+            "selector": "monetize_merchant_dimensions.custom_label_3",
+            "type": "STRING"
+        },
+        "last_spend_date": {
+            "key": "last_spend_date",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d',monetize_merchant_dimensions.last_spend_date)",
+            "type": "DATE"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {},
+    "groupedMetrics": {},
+    "merchantMetrics": {
+        "program_spend_last_30_days": {
+            "key": "program_spend_last_30_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_spend_last_30_days, 2)",
+            "type": "STRING"
+        },
+        "program_clicks_last_30_days": {
+            "key": "program_clicks_last_30_days",
+            "selector": "monetize_merchant_dimensions.program_clicks_last_30_days",
+            "type": "STRING"
+        },
+        "program_impressions_last_30_days": {
+            "key": "program_impressions_last_30_days",
+            "selector": "monetize_merchant_dimensions.program_impressions_last_30_days",
+            "type": "STRING"
+        },
+        "program_pageviews_last_30_days": {
+            "key": "program_pageviews_last_30_days",
+            "selector": "monetize_merchant_dimensions.program_pageviews_last_30_days",
+            "type": "STRING"
+        },
+        "program_revenue_last_30_days": {
+            "key": "program_revenue_last_30_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_revenue_last_30_days, 2)",
+            "type": "STRING"
+        },
+        "program_conversions_last_30_days": {
+            "key": "program_conversions_last_30_days",
+            "selector": "monetize_merchant_dimensions.program_conversions_last_30_days",
+            "type": "STRING"
+        },
+        "program_clicks_last_14_days": {
+            "key": "program_clicks_last_14_days",
+            "selector": "monetize_merchant_dimensions.program_clicks_last_14_days",
+            "type": "STRING"
+        },
+        "program_conversions_last_14_days": {
+            "key": "program_conversions_last_14_days",
+            "selector": "monetize_merchant_dimensions.program_conversions_last_14_days",
+            "type": "STRING"
+        },
+        "program_pageviews_last_14_days": {
+            "key": "program_pageviews_last_14_days",
+            "selector": "monetize_merchant_dimensions.program_pageviews_last_14_days",
+            "type": "STRING"
+        },
+        "program_revenue_last_14_days": {
+            "key": "program_revenue_last_14_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_revenue_last_14_days, 2)",
+            "type": "STRING"
+        },
+        "program_spend_last_14_days": {
+            "key": "program_spend_last_14_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_spend_last_14_days, 2)",
+            "type": "STRING"
+        },
+        "program_impressions_last_14_days": {
+            "key": "program_impressions_last_14_days",
+            "selector": "monetize_merchant_dimensions.program_impressions_last_14_days",
+            "type": "STRING"
+        },
+        "program_clicks_last_7_days": {
+            "key": "program_clicks_last_7_days",
+            "selector": "monetize_merchant_dimensions.program_clicks_last_7_days",
+            "type": "STRING"
+        },
+        "program_conversions_last_7_days": {
+            "key": "program_conversions_last_7_days",
+            "selector": "monetize_merchant_dimensions.program_conversions_last_7_days",
+            "type": "STRING"
+        },
+        "program_impressions_last_7_days": {
+            "key": "program_impressions_last_7_days",
+            "selector": "monetize_merchant_dimensions.program_impressions_last_7_days",
+            "type": "STRING"
+        },
+        "program_pageviews_last_7_days": {
+            "key": "program_pageviews_last_7_days",
+            "selector": "monetize_merchant_dimensions.program_pageviews_last_7_days",
+            "type": "STRING"
+        },
+        "program_revenue_last_7_days": {
+            "key": "program_revenue_last_7_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_revenue_last_7_days, 2)",
+            "type": "STRING"
+        },
+        "program_spend_last_7_days": {
+            "key": "program_spend_last_7_days",
+            "selector": "ROUND(monetize_merchant_dimensions.program_spend_last_7_days, 2)",
+            "type": "STRING"
+        },
+        "sok_add2carts_last_14_days": {
+            "key": "sok_add2carts_last_14_days",
+            "selector": "monetize_merchant_dimensions.sok_add2carts_last_14_days",
+            "type": "STRING"
+        },
+        "sok_add2carts_last_30_days": {
+            "key": "sok_add2carts_last_30_days",
+            "selector": "monetize_merchant_dimensions.sok_add2carts_last_30_days",
+            "type": "STRING"
+        },
+        "sok_add2carts_last_7_days": {
+            "key": "sok_add2carts_last_7_days",
+            "selector": "monetize_merchant_dimensions.sok_add2carts_last_7_days",
+            "type": "STRING"
+        },
+        "sok_orders_last_14_days": {
+            "key": "sok_orders_last_14_days",
+            "selector": "monetize_merchant_dimensions.sok_orders_last_14_days",
+            "type": "STRING"
+        },
+        "sok_orders_last_30_days": {
+            "key": "sok_orders_last_30_days",
+            "selector": "monetize_merchant_dimensions.sok_orders_last_30_days",
+            "type": "STRING"
+        },
+        "sok_orders_last_7_days": {
+            "key": "sok_orders_last_7_days",
+            "selector": "monetize_merchant_dimensions.sok_orders_last_7_days",
+            "type": "STRING"
+        },
+        "sok_salecompletes_last_14_days": {
+            "key": "sok_salecompletes_last_14_days",
+            "selector": "monetize_merchant_dimensions.sok_salecompletes_last_14_days",
+            "type": "STRING"
+        },
+        "sok_salecompletes_last_30_days": {
+            "key": "sok_salecompletes_last_30_days",
+            "selector": "monetize_merchant_dimensions.sok_salecompletes_last_30_days",
+            "type": "STRING"
+        },
+        "sok_salecompletes_last_7_days": {
+            "key": "sok_salecompletes_last_7_days",
+            "selector": "monetize_merchant_dimensions.sok_salecompletes_last_7_days",
+            "type": "STRING"
+        },
+        "sok_sales_last_14_days": {
+            "key": "sok_sales_last_14_days",
+            "selector": "ROUND(monetize_merchant_dimensions.sok_sales_last_14_days, 2)",
+            "type": "STRING"
+        },
+        "sok_sales_last_30_days": {
+            "key": "sok_sales_last_30_days",
+            "selector": "ROUND(monetize_merchant_dimensions.sok_sales_last_30_days, 2)",
+            "type": "STRING"
+        },
+        "sok_sales_last_7_days": {
+            "key": "sok_sales_last_7_days",
+            "selector": "ROUND(monetize_merchant_dimensions.sok_sales_last_7_days, 2)",
+            "type": "STRING"
+        },
+        "sok_viewproducts_last_14_days": {
+            "key": "sok_viewproducts_last_14_days",
+            "selector": "monetize_merchant_dimensions.sok_viewproducts_last_14_days",
+            "type": "STRING"
+        },
+        "sok_viewproducts_last_30_days": {
+            "key": "sok_viewproducts_last_30_days",
+            "selector": "monetize_merchant_dimensions.sok_viewproducts_last_30_days",
+            "type": "STRING"
+        },
+        "sok_viewproducts_last_7_days": {
+            "key": "sok_viewproducts_last_7_days",
+            "selector": "monetize_merchant_dimensions.sok_viewproducts_last_7_days",
+            "type": "STRING"
+        },
+        "runway_day": {
+            "key": "runway_day",
+            "selector": "monetize_merchant_dimensions.runway_day",
+            "type": "STRING"
+        },
+       "last_7_days_program_roi": {
+            "key": "last_7_days_program_roi",
+            "selector": "COALESCE(ROUND(monetize_merchant_dimensions.program_revenue_last_7_days / NULLIF(monetize_merchant_dimensions.program_spend_last_7_days, 0), 2), 0)",
+            "type": "STRING"
+        },
+        "last_14_days_program_roi": {
+            "key": "last_14_days_program_roi",
+            "selector": "COALESCE(ROUND(monetize_merchant_dimensions.program_revenue_last_14_days /     NULLIF(monetize_merchant_dimensions.program_spend_last_14_days, 0), 2), 0)",
+            "type": "STRING"
+        },
+        "last_30_days_program_roi": {
+            "key": "last_30_days_program_roi",
+            "selector": "COALESCE(ROUND(monetize_merchant_dimensions.program_revenue_last_30_days /     NULLIF(monetize_merchant_dimensions.program_spend_last_30_days, 0), 2), 0)",
+            "type": "STRING"
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` as monetize_merchant_dimensions where  monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' and monetize_merchant_dimensions.merchant_id <> '' and monetize_merchant_dimensions.merchant_id IS NOT NULL AND __SEGMENT_FILTER__ AND __FILTER__ AND __ADVANCED_FILTERS_WHERE__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__ ",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

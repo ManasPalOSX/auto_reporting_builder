@@ -1,0 +1,593 @@
+{
+    "reportType": "PULSE_SPA_ANALYTICS_DEVICE_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "date"
+        },
+        "device": {
+            "key": "Device",
+            "selector": "device"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "total_data.spend"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "total_data.spend_prev"
+        },
+        "spend_change": {
+            "key": "spend_change",
+            "selector": "total_data.spend - total_data.spend_prev"
+        },
+        "spend_perc": {
+            "key": "spend_perc",
+            "selector": "CASE WHEN total_data.spend_prev > 0 THEN (total_data.spend - total_data.spend_prev) * 100 / total_data.spend_prev ELSE 0 END"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "total_data.cpc"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "total_data.cpc_prev"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "total_data.cpc - total_data.cpc_prev"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "CASE WHEN total_data.cpc > 0 THEN (total_data.cpc - total_data.cpc_prev) * 100 / total_data.cpc ELSE 0 END"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "total_data.cpm"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "total_data.cpm_prev"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "total_data.cpm - total_data.cpm_prev"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "CASE WHEN total_data.cpm > 0 THEN (total_data.cpm - total_data.cpm_prev) * 100 / total_data.cpm ELSE 0 END"
+        },
+        "avg_daily_spend": {
+            "key": "avg_daily_spend",
+            "selector": "total_data.avg_daily_spend"
+        },
+        "avg_daily_spend_prev": {
+            "key": "avg_daily_spend_prev",
+            "selector": "total_data.avg_daily_spend_prev"
+        },
+        "avg_daily_spend_change": {
+            "key": "avg_daily_spend_change",
+            "selector": "total_data.avg_daily_spend - total_data.avg_daily_spend_prev"
+        },
+        "avg_daily_spend_perc": {
+            "key": "avg_daily_spend_perc",
+            "selector": "CASE WHEN total_data.avg_daily_spend > 0 THEN (total_data.avg_daily_spend - total_data.avg_daily_spend_prev) * 100 / total_data.avg_daily_spend ELSE 0 END"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "total_data.impressions"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "total_data.impressions_prev"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "total_data.impressions - total_data.impressions_prev"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "CASE WHEN total_data.impressions > 0 THEN (total_data.impressions - total_data.impressions_prev) * 100 / total_data.impressions ELSE 0 END"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "total_data.clicks"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "total_data.clicks_prev"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "total_data.clicks - total_data.clicks_prev"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "CASE WHEN total_data.clicks > 0 THEN (total_data.clicks - total_data.clicks_prev) * 100 / total_data.clicks ELSE 0 END"
+        },
+        "detail_page_views": {
+            "key": "detail_page_views",
+            "selector": "total_data.detail_page_views"
+        },
+        "detail_page_views_prev": {
+            "key": "detail_page_views_prev",
+            "selector": "total_data.detail_page_views_prev"
+        },
+        "detail_page_views_change": {
+            "key": "detail_page_views_change",
+            "selector": "total_data.detail_page_views - total_data.detail_page_views_prev"
+        },
+        "detail_page_views_perc": {
+            "key": "detail_page_views_perc",
+            "selector": "CASE WHEN total_data.detail_page_views > 0 THEN (total_data.detail_page_views - total_data.detail_page_views_prev) * 100 / total_data.detail_page_views ELSE 0 END"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "total_data.program_per_click_timestamp_viewproduct"
+        },
+        "program_per_click_timestamp_viewproduct_prev": {
+            "key": "program_per_click_timestamp_viewproduct_prev",
+            "selector": "total_data.program_per_click_timestamp_viewproduct_prev"
+        },
+        "program_per_click_timestamp_viewproduct_change": {
+            "key": "program_per_click_timestamp_viewproduct_change",
+            "selector": "total_data.program_per_click_timestamp_viewproduct - total_data.program_per_click_timestamp_viewproduct_prev"
+        },
+        "program_per_click_timestamp_viewproduct_perc": {
+            "key": "program_per_click_timestamp_viewproduct_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_viewproduct > 0 THEN (total_data.program_per_click_timestamp_viewproduct - total_data.program_per_click_timestamp_viewproduct_prev) * 100 / total_data.program_per_click_timestamp_viewproduct ELSE 0 END"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "total_data.program_add2carts"
+        },
+        "program_add2carts_prev": {
+            "key": "program_add2carts_prev",
+            "selector": "total_data.program_add2carts_prev"
+        },
+        "program_add2carts_change": {
+            "key": "program_add2carts_change",
+            "selector": "total_data.program_add2carts - total_data.program_add2carts_prev"
+        },
+        "program_add2carts_perc": {
+            "key": "program_add2carts_perc",
+            "selector": "CASE WHEN total_data.program_add2carts > 0 THEN (total_data.program_add2carts - total_data.program_add2carts_prev) * 100 / total_data.program_add2carts ELSE 0 END"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart"
+        },
+        "program_per_click_timestamp_add_to_cart_prev": {
+            "key": "program_per_click_timestamp_add_to_cart_prev",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart_prev"
+        },
+        "program_per_click_timestamp_add_to_cart_change": {
+            "key": "program_per_click_timestamp_add_to_cart_change",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart - total_data.program_per_click_timestamp_add_to_cart_prev"
+        },
+        "program_per_click_timestamp_add_to_cart_perc": {
+            "key": "program_per_click_timestamp_add_to_cart_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_add_to_cart > 0 THEN (total_data.program_per_click_timestamp_add_to_cart - total_data.program_per_click_timestamp_add_to_cart_prev) * 100 / total_data.program_per_click_timestamp_add_to_cart ELSE 0 END"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "total_data.program_orders"
+        },
+        "program_orders_prev": {
+            "key": "program_orders_prev",
+            "selector": "total_data.program_orders_prev"
+        },
+        "program_orders_change": {
+            "key": "program_orders_change",
+            "selector": "total_data.program_orders - total_data.program_orders_prev"
+        },
+        "program_orders_perc": {
+            "key": "program_orders_perc",
+            "selector": "CASE WHEN total_data.program_orders > 0 THEN (total_data.program_orders - total_data.program_orders_prev) * 100 / total_data.program_orders ELSE 0 END"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "total_data.program_per_click_timestamp_conversions"
+        },
+        "program_per_click_timestamp_conversions_prev": {
+            "key": "program_per_click_timestamp_conversions_prev",
+            "selector": "total_data.program_per_click_timestamp_conversions_prev"
+        },
+        "program_per_click_timestamp_conversions_change": {
+            "key": "program_per_click_timestamp_conversions_change",
+            "selector": "total_data.program_per_click_timestamp_conversions - total_data.program_per_click_timestamp_conversions_prev"
+        },
+        "program_per_click_timestamp_conversions_perc": {
+            "key": "program_per_click_timestamp_conversions_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_conversions > 0 THEN (total_data.program_per_click_timestamp_conversions - total_data.program_per_click_timestamp_conversions_prev) * 100 / total_data.program_per_click_timestamp_conversions ELSE 0 END"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "total_data.program_revenue"
+        },
+        "program_revenue_prev": {
+            "key": "program_revenue_prev",
+            "selector": "total_data.program_revenue_prev"
+        },
+        "program_revenue_change": {
+            "key": "program_revenue_change",
+            "selector": "total_data.program_revenue - total_data.program_revenue_prev"
+        },
+        "program_revenue_perc": {
+            "key": "program_revenue_perc",
+            "selector": "CASE WHEN total_data.program_revenue > 0 THEN (total_data.program_revenue - total_data.program_revenue_prev) * 100 / total_data.program_revenue ELSE 0 END"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "total_data.program_per_click_timestamp_sales"
+        },
+        "program_per_click_timestamp_sales_prev": {
+            "key": "program_per_click_timestamp_sales_prev",
+            "selector": "total_data.program_per_click_timestamp_sales_prev"
+        },
+        "program_per_click_timestamp_sales_change": {
+            "key": "program_per_click_timestamp_sales_change",
+            "selector": "total_data.program_per_click_timestamp_sales - total_data.program_per_click_timestamp_sales_prev"
+        },
+        "program_per_click_timestamp_sales_perc": {
+            "key": "program_per_click_timestamp_sales_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_sales > 0 THEN (total_data.program_per_click_timestamp_sales - total_data.program_per_click_timestamp_sales_prev) * 100 / total_data.program_per_click_timestamp_sales ELSE 0 END"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "total_data.ctr"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "total_data.ctr_prev"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "total_data.ctr - total_data.ctr_prev"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "CASE WHEN total_data.ctr > 0 THEN (total_data.ctr - total_data.ctr_prev) * 100 / total_data.ctr ELSE 0 END"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "total_data.program_roi"
+        },
+        "program_roi_prev": {
+            "key": "program_roi_prev",
+            "selector": "total_data.program_roi_prev"
+        },
+        "program_roi_change": {
+            "key": "program_roi_change",
+            "selector": "total_data.program_roi - total_data.program_roi_prev"
+        },
+        "program_roi_perc": {
+            "key": "program_roi_perc",
+            "selector": "CASE WHEN total_data.program_roi > 0 THEN (total_data.program_roi - total_data.program_roi_prev) * 100 / total_data.program_roi ELSE 0 END"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "total_data.program_per_click_timestamp_roi"
+        },
+        "program_per_click_timestamp_roi_prev": {
+            "key": "program_per_click_timestamp_roi_prev",
+            "selector": "total_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_change": {
+            "key": "program_per_click_timestamp_roi_change",
+            "selector": "total_data.program_per_click_timestamp_roi - total_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_perc": {
+            "key": "program_per_click_timestamp_roi_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_roi > 0 THEN (total_data.program_per_click_timestamp_roi - total_data.program_per_click_timestamp_roi_prev) * 100 / total_data.program_per_click_timestamp_roi ELSE 0 END"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "total_data.spend"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "total_data.spend_prev"
+        },
+        "spend_change": {
+            "key": "spend_change",
+            "selector": "total_data.spend - total_data.spend_prev"
+        },
+        "spend_perc": {
+            "key": "spend_perc",
+            "selector": "CASE WHEN total_data.spend > 0 THEN (total_data.spend - total_data.spend_prev) * 100 / total_data.spend ELSE 0 END"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "total_data.cpc"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "total_data.cpc_prev"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "total_data.cpc - total_data.cpc_prev"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "CASE WHEN total_data.cpc > 0 THEN (total_data.cpc - total_data.cpc_prev) * 100 / total_data.cpc ELSE 0 END"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "total_data.cpm"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "total_data.cpm_prev"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "total_data.cpm - total_data.cpm_prev"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "CASE WHEN total_data.cpm > 0 THEN (total_data.cpm - total_data.cpm_prev) * 100 / total_data.cpm ELSE 0 END"
+        },
+        "avg_daily_spend": {
+            "key": "avg_daily_spend",
+            "selector": "total_data.avg_daily_spend"
+        },
+        "avg_daily_spend_prev": {
+            "key": "avg_daily_spend_prev",
+            "selector": "total_data.avg_daily_spend_prev"
+        },
+        "avg_daily_spend_change": {
+            "key": "avg_daily_spend_change",
+            "selector": "total_data.avg_daily_spend - total_data.avg_daily_spend_prev"
+        },
+        "avg_daily_spend_perc": {
+            "key": "avg_daily_spend_perc",
+            "selector": "CASE WHEN total_data.avg_daily_spend > 0 THEN (total_data.avg_daily_spend - total_data.avg_daily_spend_prev) * 100 / total_data.avg_daily_spend ELSE 0 END"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "total_data.impressions"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "total_data.impressions_prev"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "total_data.impressions - total_data.impressions_prev"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "CASE WHEN total_data.impressions > 0 THEN (total_data.impressions - total_data.impressions_prev) * 100 / total_data.impressions ELSE 0 END"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "total_data.clicks"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "total_data.clicks_prev"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "total_data.clicks - total_data.clicks_prev"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "CASE WHEN total_data.clicks > 0 THEN (total_data.clicks - total_data.clicks_prev) * 100 / total_data.clicks ELSE 0 END"
+        },
+        "detail_page_views": {
+            "key": "detail_page_views",
+            "selector": "total_data.detail_page_views"
+        },
+        "detail_page_views_prev": {
+            "key": "detail_page_views_prev",
+            "selector": "total_data.detail_page_views_prev"
+        },
+        "detail_page_views_change": {
+            "key": "detail_page_views_change",
+            "selector": "total_data.detail_page_views - total_data.detail_page_views_prev"
+        },
+        "detail_page_views_perc": {
+            "key": "detail_page_views_perc",
+            "selector": "CASE WHEN total_data.detail_page_views > 0 THEN (total_data.detail_page_views - total_data.detail_page_views_prev) * 100 / total_data.detail_page_views ELSE 0 END"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "total_data.program_per_click_timestamp_viewproduct"
+        },
+        "program_per_click_timestamp_viewproduct_prev": {
+            "key": "program_per_click_timestamp_viewproduct_prev",
+            "selector": "total_data.program_per_click_timestamp_viewproduct_prev"
+        },
+        "program_per_click_timestamp_viewproduct_change": {
+            "key": "program_per_click_timestamp_viewproduct_change",
+            "selector": "total_data.program_per_click_timestamp_viewproduct - total_data.program_per_click_timestamp_viewproduct_prev"
+        },
+        "program_per_click_timestamp_viewproduct_perc": {
+            "key": "program_per_click_timestamp_viewproduct_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_viewproduct > 0 THEN (total_data.program_per_click_timestamp_viewproduct - total_data.program_per_click_timestamp_viewproduct_prev) * 100 / total_data.program_per_click_timestamp_viewproduct ELSE 0 END"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "total_data.program_add2carts"
+        },
+        "program_add2carts_prev": {
+            "key": "program_add2carts_prev",
+            "selector": "total_data.program_add2carts_prev"
+        },
+        "program_add2carts_change": {
+            "key": "program_add2carts_change",
+            "selector": "total_data.program_add2carts - total_data.program_add2carts_prev"
+        },
+        "program_add2carts_perc": {
+            "key": "program_add2carts_perc",
+            "selector": "CASE WHEN total_data.program_add2carts > 0 THEN (total_data.program_add2carts - total_data.program_add2carts_prev) * 100 / total_data.program_add2carts ELSE 0 END"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart"
+        },
+        "program_per_click_timestamp_add_to_cart_prev": {
+            "key": "program_per_click_timestamp_add_to_cart_prev",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart_prev"
+        },
+        "program_per_click_timestamp_add_to_cart_change": {
+            "key": "program_per_click_timestamp_add_to_cart_change",
+            "selector": "total_data.program_per_click_timestamp_add_to_cart - total_data.program_per_click_timestamp_add_to_cart_prev"
+        },
+        "program_per_click_timestamp_add_to_cart_perc": {
+            "key": "program_per_click_timestamp_add_to_cart_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_add_to_cart > 0 THEN (total_data.program_per_click_timestamp_add_to_cart - total_data.program_per_click_timestamp_add_to_cart_prev) * 100 / total_data.program_per_click_timestamp_add_to_cart ELSE 0 END"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "total_data.program_orders"
+        },
+        "program_orders_prev": {
+            "key": "program_orders_prev",
+            "selector": "total_data.program_orders_prev"
+        },
+        "program_orders_change": {
+            "key": "program_orders_change",
+            "selector": "total_data.program_orders - total_data.program_orders_prev"
+        },
+        "program_orders_perc": {
+            "key": "program_orders_perc",
+            "selector": "CASE WHEN total_data.program_orders > 0 THEN (total_data.program_orders - total_data.program_orders_prev) * 100 / total_data.program_orders ELSE 0 END"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "total_data.program_per_click_timestamp_conversions"
+        },
+        "program_per_click_timestamp_conversions_prev": {
+            "key": "program_per_click_timestamp_conversions_prev",
+            "selector": "total_data.program_per_click_timestamp_conversions_prev"
+        },
+        "program_per_click_timestamp_conversions_change": {
+            "key": "program_per_click_timestamp_conversions_change",
+            "selector": "total_data.program_per_click_timestamp_conversions - total_data.program_per_click_timestamp_conversions_prev"
+        },
+        "program_per_click_timestamp_conversions_perc": {
+            "key": "program_per_click_timestamp_conversions_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_conversions > 0 THEN (total_data.program_per_click_timestamp_conversions - total_data.program_per_click_timestamp_conversions_prev) * 100 / total_data.program_per_click_timestamp_conversions ELSE 0 END"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "total_data.program_revenue"
+        },
+        "program_revenue_prev": {
+            "key": "program_revenue_prev",
+            "selector": "total_data.program_revenue_prev"
+        },
+        "program_revenue_change": {
+            "key": "program_revenue_change",
+            "selector": "total_data.program_revenue - total_data.program_revenue_prev"
+        },
+        "program_revenue_perc": {
+            "key": "program_revenue_perc",
+            "selector": "CASE WHEN total_data.program_revenue > 0 THEN (total_data.program_revenue - total_data.program_revenue_prev) * 100 / total_data.program_revenue ELSE 0 END"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "total_data.program_per_click_timestamp_sales"
+        },
+        "program_per_click_timestamp_sales_prev": {
+            "key": "program_per_click_timestamp_sales_prev",
+            "selector": "total_data.program_per_click_timestamp_sales_prev"
+        },
+        "program_per_click_timestamp_sales_change": {
+            "key": "program_per_click_timestamp_sales_change",
+            "selector": "total_data.program_per_click_timestamp_sales - total_data.program_per_click_timestamp_sales_prev"
+        },
+        "program_per_click_timestamp_sales_perc": {
+            "key": "program_per_click_timestamp_sales_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_sales > 0 THEN (total_data.program_per_click_timestamp_sales - total_data.program_per_click_timestamp_sales_prev) * 100 / total_data.program_per_click_timestamp_sales ELSE 0 END"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "total_data.ctr"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "total_data.ctr_prev"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "total_data.ctr - total_data.ctr_prev"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "CASE WHEN total_data.ctr > 0 THEN (total_data.ctr - total_data.ctr_prev) * 100 / total_data.ctr ELSE 0 END"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "total_data.program_roi"
+        },
+        "program_roi_prev": {
+            "key": "program_roi_prev",
+            "selector": "total_data.program_roi_prev"
+        },
+        "program_roi_change": {
+            "key": "program_roi_change",
+            "selector": "total_data.program_roi - total_data.program_roi_prev"
+        },
+        "program_roi_perc": {
+            "key": "program_roi_perc",
+            "selector": "CASE WHEN total_data.program_roi > 0 THEN (total_data.program_roi - total_data.program_roi_prev) * 100 / total_data.program_roi ELSE 0 END"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "total_data.program_per_click_timestamp_roi"
+        },
+        "program_per_click_timestamp_roi_prev": {
+            "key": "program_per_click_timestamp_roi_prev",
+            "selector": "total_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_change": {
+            "key": "program_per_click_timestamp_roi_change",
+            "selector": "total_data.program_per_click_timestamp_roi - total_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_perc": {
+            "key": "program_per_click_timestamp_roi_perc",
+            "selector": "CASE WHEN total_data.program_per_click_timestamp_roi > 0 THEN (total_data.program_per_click_timestamp_roi - total_data.program_per_click_timestamp_roi_prev) * 100 / total_data.program_per_click_timestamp_roi ELSE 0 END"
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 150,
+        "maxDataFetchDaysDuration": 30
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Device Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT __ATTRIBUTES__, device_data.agency_id as agency_id, SUM(device_data.spend) as spend, SUM(device_data.spend_prev) as spend_prev, SUM(device_data.clicks) as clicks, SUM(device_data.clicks_prev) as clicks_prev, SUM(device_data.impressions) as impressions, SUM(device_data.impressions_prev) as impressions_prev, SUM(device_data.detail_page_views) as detail_page_views, SUM( device_data.detail_page_views_prev ) as detail_page_views_prev, SUM(device_data.program_add2carts) as program_add2carts, SUM( device_data.program_add2carts_prev ) as program_add2carts_prev, SUM(device_data.program_orders) as program_orders, SUM( device_data.program_orders_prev ) as program_orders_prev, SUM(device_data.program_revenue) as program_revenue, SUM( device_data.program_revenue_prev ) as program_revenue_prev, SUM( device_data.program_per_click_timestamp_viewproduct ) as program_per_click_timestamp_viewproduct, SUM( device_data.program_per_click_timestamp_viewproduct_prev ) as program_per_click_timestamp_viewproduct_prev, SUM( device_data.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, SUM( device_data.program_per_click_timestamp_add_to_cart_prev ) as program_per_click_timestamp_add_to_cart_prev, SUM( device_data.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, SUM( device_data.program_per_click_timestamp_conversions_prev ) as program_per_click_timestamp_conversions_prev, SUM( device_data.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, SUM( device_data.program_per_click_timestamp_sales_prev ) as program_per_click_timestamp_sales_prev, case when COALESCE( SUM(device_data.clicks), 0 ) > 0 then COALESCE( SUM(device_data.spend), 0 ) / COALESCE( SUM(device_data.clicks), 0 ) else 0 end as cpc, case when COALESCE( SUM(device_data.clicks_prev), 0 ) > 0 then COALESCE( SUM(device_data.spend_prev), 0 ) / COALESCE( SUM(device_data.clicks_prev), 0 ) else 0 end as cpc_prev, case when COALESCE( SUM(device_data.impressions), 0 ) > 0 then COALESCE( SUM(device_data.spend) * 1000 ) / COALESCE( SUM(device_data.impressions), 0 ) else 0 end as cpm, case when COALESCE( SUM(device_data.impressions_prev), 0 ) > 0 then COALESCE( SUM(device_data.spend_prev) * 1000 ) / COALESCE( SUM(device_data.impressions_prev), 0 ) else 0 end as cpm_prev, case when COALESCE( SUM(device_data.impressions), 0 ) > 0 then coalesce( SUM(device_data.clicks), 0 ) * 100 / coalesce( SUM(device_data.impressions), 0 ) else 0 end as ctr, case when COALESCE( SUM(device_data.impressions_prev), 0 ) > 0 then coalesce( SUM(device_data.clicks_prev), 0 ) * 100 / coalesce( SUM(device_data.impressions_prev), 0 ) else 0 end as ctr_prev, case when COALESCE( SUM(device_data.spend), 0 ) > 0 then ( coalesce( SUM(device_data.program_revenue), 0 ) / coalesce( SUM(device_data.spend), 0 ) ) else 0 end as program_roi, case when COALESCE( SUM(device_data.spend_prev) ) > 0 then ( coalesce( SUM( device_data.program_revenue_prev ), 0 ) / coalesce( SUM(device_data.spend_prev), 0 ) ) else 0 end as program_roi_prev, case when COALESCE( SUM(device_data.spend) ) > 0 then ( coalesce( SUM( device_data.program_per_click_timestamp_sales ), 0 ) / coalesce( SUM(device_data.spend), 0 ) ) else 0 end as program_per_click_timestamp_roi, case when COALESCE( SUM(device_data.spend_prev) ) > 0 then ( coalesce( SUM( device_data.program_per_click_timestamp_sales_prev ), 0 ) / coalesce( SUM(device_data.spend_prev), 0 ) ) else 0 end as program_per_click_timestamp_roi_prev FROM ( SELECT EXTRACT(DATE FROM os_ads_device_performance_report.date) as date, ( case when ( os_ads_device_performance_report.device = 'Smartphone' and os_ads_device_performance_report.os_name = 'iOS' ) then 'iOS' when ( ( os_ads_device_performance_report.device = 'Smartphone' and os_ads_device_performance_report.os_name = 'Android' ) or os_ads_device_performance_report.os_name in ('unknown', 'mweb') ) then 'Android' when os_ads_device_performance_report.device != 'Smartphone' then 'Mweb and Web' else 'Unknown' end ) as device, '__AGENCY_ID__' as agency_id, coalesce( SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.cost_usd * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as spend, coalesce( SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.cost_usd * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as spend_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.impressions ) ELSE 0 END ) as impressions, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.impressions ) ELSE 0 END ) as impressions_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.clicks ) ELSE 0 END ) as clicks, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.clicks ) ELSE 0 END ) as clicks_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_viewproduct ) ELSE 0 END ) as detail_page_views, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_viewproduct ) ELSE 0 END ) as detail_page_views_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_add_to_cart ) ELSE 0 END ) as program_add2carts, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_add_to_cart ) ELSE 0 END ) as program_add2carts_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_conversions ) ELSE 0 END ) as program_orders, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_conversions ) ELSE 0 END ) as program_orders_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_sales ) ELSE 0 END ) as program_revenue, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_sales ) ELSE 0 END ) as program_revenue_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_viewproduct ) ELSE 0 END ) as program_per_click_timestamp_viewproduct, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_viewproduct ) ELSE 0 END ) as program_per_click_timestamp_viewproduct_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_add_to_cart ) ELSE 0 END ) as program_per_click_timestamp_add_to_cart, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_add_to_cart ) ELSE 0 END ) as program_per_click_timestamp_add_to_cart_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_conversions ) ELSE 0 END ) as program_per_click_timestamp_conversions, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_conversions ) ELSE 0 END ) as program_per_click_timestamp_conversions_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_sales ) ELSE 0 END ) as program_per_click_timestamp_sales, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_sales ) ELSE 0 END ) as program_per_click_timestamp_sales_prev FROM `prj-onlinesales-prod-01.reporting.os_product_ads_device_product_facts` as os_ads_device_performance_report, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion WHERE marketplace_clients.marketplace_client_id = os_ads_device_performance_report.marketplace_client_id AND static_currency_conversion.from_currency = 'USD' and static_currency_conversion.to_currency = marketplace_clients.currency AND ( ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) OR ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) ) AND marketplace_clients.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3 ) device_data GROUP BY device_data.agency_id, __ATTRIBUTES_GROUP_BY__ ) total_data where total_data.agency_id = '__AGENCY_ID__' AND __FILTER__ order by __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM( SELECT device_data.agency_id as agency_id, SUM(device_data.spend) as spend, SUM(device_data.spend_prev) as spend_prev, SUM(device_data.clicks) as clicks, SUM(device_data.clicks_prev) as clicks_prev, SUM(device_data.impressions) as impressions, SUM(device_data.impressions_prev) as impressions_prev, SUM(device_data.detail_page_views) as detail_page_views, SUM(device_data.detail_page_views_prev) as detail_page_views_prev, SUM(device_data.program_add2carts) as program_add2carts, SUM(device_data.program_add2carts_prev) as program_add2carts_prev, SUM(device_data.program_orders) as program_orders, SUM(device_data.program_orders_prev) as program_orders_prev, SUM(device_data.program_revenue) as program_revenue, SUM(device_data.program_revenue_prev) as program_revenue_prev, SUM( device_data.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct, SUM( device_data.program_per_click_timestamp_viewproduct_prev ) as program_per_click_timestamp_viewproduct_prev, SUM( device_data.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, SUM( device_data.program_per_click_timestamp_add_to_cart_prev ) as program_per_click_timestamp_add_to_cart_prev, SUM( device_data.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, SUM( device_data.program_per_click_timestamp_conversions_prev ) as program_per_click_timestamp_conversions_prev, SUM(device_data.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, SUM( device_data.program_per_click_timestamp_sales_prev ) as program_per_click_timestamp_sales_prev, case when (SUM(device_data.clicks) > 0) then SUM(device_data.spend) / SUM(device_data.clicks) else 0 end as cpc, case when (SUM(device_data.clicks_prev) > 0) then SUM(device_data.spend_prev) / SUM(device_data.clicks_prev) else 0 end as cpc_prev, case when (SUM(device_data.impressions) > 0) then (SUM(device_data.spend) * 1000) / SUM(device_data.impressions) else 0 end as cpm, case when (SUM(device_data.impressions_prev) > 0) then (SUM(device_data.spend_prev) * 1000)/ SUM(device_data.impressions_prev) else 0 end as cpm_prev, case when (SUM(device_data.impressions)) > 0 then coalesce(SUM(device_data.clicks), 0) * 100 / coalesce(SUM(device_data.impressions), 0) else 0 end as ctr, case when (SUM(device_data.impressions_prev)) > 0 then coalesce(SUM(device_data.clicks_prev), 0) * 100 / coalesce(SUM(device_data.impressions_prev), 0) else 0 end as ctr_prev, case when (SUM(device_data.spend)) > 0 then ( coalesce(SUM(device_data.program_revenue), 0) / coalesce(SUM(device_data.spend), 0) ) else 0 end as program_roi, case when (SUM(device_data.spend_prev)) > 0 then ( coalesce(SUM(device_data.program_revenue_prev), 0) / coalesce(SUM(device_data.spend_prev), 0) ) else 0 end as program_roi_prev, case when (SUM(device_data.spend)) > 0 then ( coalesce( SUM(device_data.program_per_click_timestamp_sales), 0 ) / coalesce(SUM(device_data.spend), 0) ) else 0 end as program_per_click_timestamp_roi, case when (SUM(device_data.spend_prev)) > 0 then ( coalesce( SUM( device_data.program_per_click_timestamp_sales_prev ), 0 ) / coalesce(SUM(device_data.spend_prev), 0) ) else 0 end as program_per_click_timestamp_roi_prev FROM ( SELECT ( case when ( os_ads_device_performance_report.device = 'Smartphone' and os_ads_device_performance_report.os_name = 'iOS' ) then 'iOS' when ( ( os_ads_device_performance_report.device = 'Smartphone' and os_ads_device_performance_report.os_name = 'Android' ) or os_ads_device_performance_report.os_name in ('unknown', 'mweb') ) then 'Android' when os_ads_device_performance_report.device != 'Smartphone' then 'Mweb and Web' else 'Unknown' end ) as device, '__AGENCY_ID__' as agency_id, coalesce( SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.cost_usd * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as spend, coalesce( SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.cost_usd * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as spend_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN (os_ads_device_performance_report.impressions) ELSE 0 END ) as impressions, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN (os_ads_device_performance_report.impressions) ELSE 0 END ) as impressions_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN (os_ads_device_performance_report.clicks) ELSE 0 END ) as clicks, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN (os_ads_device_performance_report.clicks) ELSE 0 END ) as clicks_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_viewproduct ) ELSE 0 END ) as detail_page_views, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_viewproduct ) ELSE 0 END ) as detail_page_views_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_add_to_cart ) ELSE 0 END ) as program_add2carts, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_add_to_cart ) ELSE 0 END ) as program_add2carts_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_conversions ) ELSE 0 END ) as program_orders, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_conversions ) ELSE 0 END ) as program_orders_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN (os_ads_device_performance_report.program_sales) ELSE 0 END ) as program_revenue, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN (os_ads_device_performance_report.program_sales) ELSE 0 END ) as program_revenue_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_viewproduct ) ELSE 0 END ) as program_per_click_timestamp_viewproduct, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_viewproduct ) ELSE 0 END ) as program_per_click_timestamp_viewproduct_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_add_to_cart ) ELSE 0 END ) as program_per_click_timestamp_add_to_cart, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_add_to_cart ) ELSE 0 END ) as program_per_click_timestamp_add_to_cart_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_conversions ) ELSE 0 END ) as program_per_click_timestamp_conversions, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_conversions ) ELSE 0 END ) as program_per_click_timestamp_conversions_prev, SUM( CASE WHEN ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_sales ) ELSE 0 END ) as program_per_click_timestamp_sales, SUM( CASE WHEN ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) THEN ( os_ads_device_performance_report.program_per_click_timestamp_sales ) ELSE 0 END ) as program_per_click_timestamp_sales_prev FROM `prj-onlinesales-prod-01.reporting.os_product_ads_device_product_facts` as os_ads_device_performance_report, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` as static_currency_conversion WHERE marketplace_clients.marketplace_client_id = os_ads_device_performance_report.marketplace_client_id AND static_currency_conversion.from_currency = 'USD' and static_currency_conversion.to_currency = marketplace_clients.currency AND ( ( date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' ) OR ( date >= '__START_DATE_2__' AND date <= '__END_DATE_2__' ) ) AND marketplace_clients.agency_id = '__AGENCY_ID__' GROUP BY 1, 2 ) device_data where device_data.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY 1 ) total_data where total_data.agency_id = '__AGENCY_ID__';"
+    },
+    "application": "irisTestApplication"
+}

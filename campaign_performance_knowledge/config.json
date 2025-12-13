@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "last_updated": "2024-12-13",
+  "environment": {
+    "project_id": "osmos-ops",
+    "dataset_id": "reporting",
+    "default_date_range_days": 30,
+    "max_query_results": 10000,
+    "timeout_seconds": 120
+  },
+  "features": {
+    "enable_real_time_data": true,
+    "enable_save_report": true,
+    "enable_agency_filtering": true,
+    "enable_query_logging": true
+  },
+  "defaults": {
+    "currency": "USD",
+    "timezone": "UTC",
+    "date_format": "YYYY-MM-DD",
+    "number_format": {
+      "decimal_places": 2,
+      "thousands_separator": ",",
+      "currency_symbol": "$"
+    }
+  }
+}

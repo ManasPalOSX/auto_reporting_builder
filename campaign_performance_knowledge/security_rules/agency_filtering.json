@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "description": "Agency-level data filtering requirements for multi-tenant security",
+  "last_updated": "2024-12-13",
+  
+  "filtering_rules": {
+    "mandatory": true,
+    "enforcement": "ALL_QUERIES",
+    "exception": "NONE",
+    
+    "tables_with_direct_agency_id": [
+      {
+        "table": "monetize_merchant_dimensions",
+        "column": "agency_id",
+        "filter_pattern": "WHERE [table_alias].agency_id = '[agency_id_value]'"
+      },
+      {
+        "table": "clients",
+        "column": "agency_id",
+        "filter_pattern": "WHERE [table_alias].agency_id = '[agency_id_value]'"
+      }
+    ],
+    
+    "tables_requiring_join": [
+      {
+        "table": "marketing_campaign_dimensions",
+        "join_table": "clients",
+        "join_condition": "{mcd}.client_id = {c}.client_id",
+        "filter_pattern": "WHERE {c}.agency_id = '{agency_id}'"
+      },
+      {
+        "table": "realtime_client_campaign_performance_facts",
+        "join_table": "clients",
+        "join_condition": "{rccpf}.client_id = {c}.client_id",
+        "filter_pattern": "WHERE {c}.agency_id = '{agency_id}'"
+      },
+      {
+        "table": "campaign_tagging_data",
+        "join_table": "clients",
+        "join_condition": "{ctd}.client_id = {c}.client_id",
+        "filter_pattern": "WHERE {c}.agency_id = '{agency_id}'"
+      }
+    ]
+  },
+  
+  "query_patterns": {
+    "single_table_direct": {
+      "description": "Query from table with direct agency_id column",
+      "example": "SELECT * FROM monetize_merchant_dimensions WHERE agency_id = '{agency_id}'"
+    },
+    "single_table_with_join": {
+      "description": "Query from table requiring join for agency filtering",
+      "example": "SELECT mcd.* FROM marketing_campaign_dimensions mcd INNER JOIN clients c ON mcd.client_id = c.client_id WHERE c.agency_id = '{agency_id}'"
+    },
+    "multi_table_query": {
+      "description": "Query joining multiple tables with agency filtering",
+      "example": "SELECT * FROM realtime_client_campaign_performance_facts rccpf INNER JOIN clients c ON rccpf.client_id = c.client_id INNER JOIN marketing_campaign_dimensions mcd ON rccpf.campaign_id = mcd.marketing_campaign_id AND rccpf.client_id = mcd.client_id WHERE c.agency_id = '{agency_id}'"
+    }
+  },
+  
+  "validation_rules": {
+    "check_agency_filter": {
+      "description": "Validate that agency_id filter is present",
+      "regex_patterns": [
+        "agency_id\\s*=\\s*['\"]\\w+['\"]",
+        "\\w+\\.agency_id\\s*=\\s*['\"]\\w+['\"]"
+      ]
+    },
+    "prevent_cross_agency": {
+      "description": "Ensure queries cannot access data from other agencies",
+      "forbidden_patterns": [
+        "agency_id\\s*!=",
+        "agency_id\\s*<>",
+        "agency_id\\s+IN\\s*\\(",
+        "agency_id\\s+NOT\\s+IN"
+      ]
+    }
+  },
+  
+  "error_messages": {
+    "missing_filter": "SECURITY ERROR: Query must include agency_id filter",
+    "invalid_filter": "SECURITY ERROR: Invalid agency_id filter pattern",
+    "cross_agency_attempt": "SECURITY ERROR: Cross-agency data access not permitted"
+  }
+}

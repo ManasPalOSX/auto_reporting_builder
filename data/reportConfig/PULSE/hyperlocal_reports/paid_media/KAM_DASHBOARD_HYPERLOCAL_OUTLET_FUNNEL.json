@@ -1,0 +1,636 @@
+{
+    "reportType": "KAM_DASHBOARD_HYPERLOCAL_OUTLET_FUNNEL",
+    "id": "64a808562f81ee269a838a62",
+    "application":"kamService",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "dealer_code": {
+            "key": "Dealer Code",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "dealer_name": {
+            "key": "Dealer Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "Client Id",
+            "selector": "client_id",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "Client Id",
+            "selector": "client_id",
+            "type": "STRING"
+        }
+        
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "merchantAttributes": {
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "Client Id",
+            "selector": "client_id",
+            "type": "STRING"
+        },
+        "dealer_code": {
+            "key": "Dealer Code",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "dealer_name": {
+            "key": "Dealer Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "Client Id",
+            "selector": "client_id",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "total_onboarded_dealers": {
+            "filter": "",
+            "having": "COUNT(DISTINCT client_id) > 0"
+        },
+        "retainer_active_once": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN first_topup_date is not NULL THEN client_id END ) > 0"
+        },
+        "retainer_not_active_once": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN first_topup_date is NULL THEN client_id END ) > 0"
+        },
+        "retainer_not_active_due_15_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count > 0 and first_topup_date is not NULL then retainer_stats_client_id end) > 0"
+        },
+        "retainer_not_active_due_more_than_15_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count = 0 and first_topup_date is not NULL then retainer_stats_client_id end) > 0"
+        },
+        "retainer_active": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND retainer_status = 'ACTIVE' and first_topup_date is not NULL then client_id end) > 0"
+        },
+        "retainer_expired": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND (retainer_status != 'ACTIVE' OR retainer_status IS NULL) then client_id end) > 0"
+        },
+        "wallet_balance_sufficient": {
+            "filter": "",
+            "having": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance >= 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance >= 500 THEN client_id END ) END ) > 0"
+        },
+        "wallet_balance_exhausted": {
+            "filter": "",
+            "having": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance < 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance < 500 THEN client_id END ) END ) > 0"
+        },
+        "yet_to_do_first_wallet_topup": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN client_id is not null and remaining_wallet_balance = 0 and lifetime_spend_amount = 0 THEN client_id END) > 0"
+        },
+        "yet_to_activate_marketing_campaign": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count = 0 THEN client_id END ) > 0"
+        },
+        "yet_to_activate_google_marketing_campaign": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_google = 0 THEN client_id END ) > 0"
+        },
+        "yet_to_activate_facebook_marketing_campaign": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_facebook = 0 THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_7_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_7d <= 0.0 or cost_7d is null) THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_7_days_on_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_7d <= 0.0 or google_cost_7d is null) THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_7_days_on_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_7d <= 0.0 or facebook_cost_7d is null) THEN client_id END ) > 0"
+        },
+        "no_spends_yesterday": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_yesterday <= 0.0 or cost_yesterday is null) THEN client_id END ) > 0"
+        },
+        "no_spends_yesterday_on_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_yesterday <= 0.0 or google_cost_yesterday is null) THEN client_id END ) > 0"
+        },
+        "no_spends_yesterday_on_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_yesterday <= 0.0 or facebook_cost_yesterday is null) THEN client_id END ) > 0"
+        },
+        "no_leads_yesterday": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_yesterday > 0.0 and leads_yesterday = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_yesterday_from_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_yesterday > 0.0 and google_leads_yesterday = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_yesterday_from_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_yesterday > 0.0 and facebook_leads_yesterday = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_7_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_7d > 0.0 and leads_7d = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_7_days_from_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_7d > 0.0 and google_leads_7d = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_7_days_from_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_7d > 0.0 and facebook_leads_7d = 0 THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_15_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_15_client_id is null or cost_15d <= 0.0 or cost_15d is null) THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_15_days_on_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_15_client_id is null or google_cost_15d <= 0.0 or google_cost_15d is null) THEN client_id END ) > 0"
+        },
+        "no_spends_in_last_15_days_on_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_15_client_id is null or facebook_cost_15d <= 0.0 or facebook_cost_15d is null) THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_15_days": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_15_client_id is not null and cost_15d > 0.0 and leads_15d = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_15_days_from_google": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_15_client_id is not null and google_cost_15d > 0.0 and google_leads_15d = 0 THEN client_id END ) > 0"
+        },
+        "no_leads_in_last_15_days_from_facebook": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_15_client_id is not null and facebook_cost_15d > 0.0 and facebook_leads_15d = 0 THEN client_id END ) > 0"
+        }
+    },
+    "metrics": {
+        "total_onboarded_dealers": {
+            "key": "total_onboarded_dealers",
+            "selector": "COUNT(DISTINCT client_id)"
+        },
+        "retainer_active_once": {
+            "key": "retainer_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is not NULL THEN client_id END )"
+        },
+        "retainer_not_active_once": {
+            "key": "retainer_not_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is NULL THEN client_id END )"
+        },
+        "retainer_not_active_due_15_days": {
+            "key": "retainer_not_active_due_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count > 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_not_active_due_more_than_15_days": {
+            "key": "retainer_not_active_due_more_than_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count = 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_active": {
+            "key": "retainer_active",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND retainer_status = 'ACTIVE' and first_topup_date is not NULL then client_id end)"
+        },
+        "retainer_expired": {
+            "key": "retainer_expired",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND (retainer_status != 'ACTIVE' OR retainer_status IS NULL) then client_id end)"
+        },
+        "wallet_balance_sufficient": {
+            "key": "wallet_balance_sufficient",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance >= 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance >= 500 THEN client_id END ) END )"
+        },
+        "wallet_balance_exhausted": {
+            "key": "wallet_balance_exhausted",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance < 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance < 500 THEN client_id END ) END )"
+        },
+        "yet_to_do_first_wallet_topup": {
+            "key": "yet_to_do_first_wallet_topup",
+            "selector": "COUNT(DISTINCT CASE WHEN client_id is not null and remaining_wallet_balance = 0 and lifetime_spend_amount = 0 THEN client_id END)"
+        },
+        "yet_to_activate_marketing_campaign": {
+            "key": "yet_to_activate_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count = 0 THEN client_id END )"
+        },
+        "yet_to_activate_google_marketing_campaign": {
+            "key": "yet_to_activate_google_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_google = 0 THEN client_id END )"
+        },
+        "yet_to_activate_facebook_marketing_campaign": {
+            "key": "yet_to_activate_facebook_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_facebook = 0 THEN client_id END )"
+        },
+        "no_spends_yesterday": {
+            "key": "no_spends_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_yesterday <= 0.0 or cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_google": {
+            "key": "no_spends_yesterday_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_yesterday <= 0.0 or google_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_facebook": {
+            "key": "no_spends_yesterday_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_yesterday <= 0.0 or facebook_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_leads_yesterday": {
+            "key": "no_leads_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_yesterday > 0.0 and leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_google": {
+            "key": "no_leads_yesterday_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_yesterday > 0.0 and google_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_facebook": {
+            "key": "no_leads_yesterday_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_yesterday > 0.0 and facebook_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_7_days": {
+            "key": "no_spends_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_7d <= 0.0 or cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_google": {
+            "key": "no_spends_in_last_7_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_7d <= 0.0 or google_cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_facebook": {
+            "key": "no_spends_in_last_7_days_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_7d <= 0.0 or facebook_cost_7d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_7_days": {
+            "key": "no_leads_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_7d > 0.0 and leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_google": {
+            "key": "no_leads_in_last_7_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_7d > 0.0 and google_leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_facebook": {
+            "key": "no_leads_in_last_7_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_7d > 0.0 and facebook_leads_7d = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_15_days": {
+            "key": "no_spends_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_15_client_id is null or cost_15d <= 0.0 or cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_google": {
+            "key": "no_spends_in_last_15_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_15_client_id is null or google_cost_15d <= 0.0 or google_cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_facebook": {
+            "key": "no_spends_in_last_15_days_on_facebook",
+            "selector": "COUNT( CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_15_client_id is null or facebook_cost_15d <= 0.0 or facebook_cost_15d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_15_days": {
+            "key": "no_leads_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_15_client_id is not null and cost_15d > 0.0 and leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_google": {
+            "key": "no_leads_in_last_15_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_15_client_id is not null and google_cost_15d > 0.0 and google_leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_facebook": {
+            "key": "no_leads_in_last_15_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_15_client_id is not null and facebook_cost_15d > 0.0 and facebook_leads_15d = 0 THEN client_id END )"
+        }
+    },
+    "merchantMetrics": {
+        "total_onboarded_dealers": {
+            "key": "total_onboarded_dealers",
+            "selector": "COUNT(DISTINCT client_id)"
+        },
+        "retainer_active_once": {
+            "key": "retainer_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is not NULL THEN client_id END )"
+        },
+        "retainer_not_active_once": {
+            "key": "retainer_not_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is NULL THEN client_id END )"
+        },
+        "retainer_not_active_due_15_days": {
+            "key": "retainer_not_active_due_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count > 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_not_active_due_more_than_15_days": {
+            "key": "retainer_not_active_due_more_than_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count = 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_active": {
+            "key": "retainer_active",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND retainer_status = 'ACTIVE' and first_topup_date is not NULL then client_id end)"
+        },
+        "retainer_expired": {
+            "key": "retainer_expired",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND (retainer_status != 'ACTIVE' OR retainer_status IS NULL) then client_id end)"
+        },
+        "wallet_balance_sufficient": {
+            "key": "wallet_balance_sufficient",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance >= 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance >= 500 THEN client_id END ) END )"
+        },
+        "wallet_balance_exhausted": {
+            "key": "wallet_balance_exhausted",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance < 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance < 500 THEN client_id END ) END )"
+        },
+        "yet_to_do_first_wallet_topup": {
+            "key": "yet_to_do_first_wallet_topup",
+            "selector": "COUNT(DISTINCT CASE WHEN client_id is not null and remaining_wallet_balance = 0 and lifetime_spend_amount = 0 THEN client_id END)"
+        },
+        "yet_to_activate_marketing_campaign": {
+            "key": "yet_to_activate_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count = 0 THEN client_id END )"
+        },
+        "yet_to_activate_google_marketing_campaign": {
+            "key": "yet_to_activate_google_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_google = 0 THEN client_id END )"
+        },
+        "yet_to_activate_facebook_marketing_campaign": {
+            "key": "yet_to_activate_facebook_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_facebook = 0 THEN client_id END )"
+        },
+        "no_spends_yesterday": {
+            "key": "no_spends_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_yesterday <= 0.0 or cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_google": {
+            "key": "no_spends_yesterday_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_yesterday <= 0.0 or google_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_facebook": {
+            "key": "no_spends_yesterday_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_yesterday <= 0.0 or facebook_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_leads_yesterday": {
+            "key": "no_leads_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_yesterday > 0.0 and leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_google": {
+            "key": "no_leads_yesterday_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_yesterday > 0.0 and google_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_facebook": {
+            "key": "no_leads_yesterday_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_yesterday > 0.0 and facebook_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_7_days": {
+            "key": "no_spends_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_7d <= 0.0 or cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_google": {
+            "key": "no_spends_in_last_7_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_7d <= 0.0 or google_cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_facebook": {
+            "key": "no_spends_in_last_7_days_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_7d <= 0.0 or facebook_cost_7d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_7_days": {
+            "key": "no_leads_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_7d > 0.0 and leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_google": {
+            "key": "no_leads_in_last_7_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_7d > 0.0 and google_leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_facebook": {
+            "key": "no_leads_in_last_7_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_7d > 0.0 and facebook_leads_7d = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_15_days": {
+            "key": "no_spends_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_15_client_id is null or cost_15d <= 0.0 or cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_google": {
+            "key": "no_spends_in_last_15_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_15_client_id is null or google_cost_15d <= 0.0 or google_cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_facebook": {
+            "key": "no_spends_in_last_15_days_on_facebook",
+            "selector": "COUNT( CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_15_client_id is null or facebook_cost_15d <= 0.0 or facebook_cost_15d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_15_days": {
+            "key": "no_leads_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_15_client_id is not null and cost_15d > 0.0 and leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_google": {
+            "key": "no_leads_in_last_15_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_15_client_id is not null and google_cost_15d > 0.0 and google_leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_facebook": {
+            "key": "no_leads_in_last_15_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_15_client_id is not null and facebook_cost_15d > 0.0 and facebook_leads_15d = 0 THEN client_id END )"
+        }
+    },
+    "groupedMetrics": {
+        "total_onboarded_dealers": {
+            "key": "total_onboarded_dealers",
+            "selector": "COUNT(DISTINCT client_id)"
+        },
+        "retainer_active_once": {
+            "key": "retainer_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is not NULL THEN client_id END )"
+        },
+        "retainer_not_active_once": {
+            "key": "retainer_not_active_once",
+            "selector": "COUNT(DISTINCT  CASE WHEN first_topup_date is NULL THEN client_id END )"
+        },
+        "retainer_not_active_due_15_days": {
+            "key": "retainer_not_active_due_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count > 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_not_active_due_more_than_15_days": {
+            "key": "retainer_not_active_due_more_than_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is not null and retainer_stats_count = 0 and first_topup_date is not NULL then retainer_stats_client_id end)"
+        },
+        "retainer_active": {
+            "key": "retainer_active",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND retainer_status = 'ACTIVE' and first_topup_date is not NULL then client_id end)"
+        },
+        "retainer_expired": {
+            "key": "retainer_expired",
+            "selector": "COUNT(DISTINCT CASE WHEN agency_id in ('152','342','546') AND (retainer_status != 'ACTIVE' OR retainer_status IS NULL) then client_id end)"
+        },
+        "wallet_balance_sufficient": {
+            "key": "wallet_balance_sufficient",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance >= 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance >= 500 THEN client_id END ) END )"
+        },
+        "wallet_balance_exhausted": {
+            "key": "wallet_balance_exhausted",
+            "selector": "COUNT( DISTINCT CASE WHEN agency_id in ('152', '342','546') THEN ( CASE WHEN retainer_status = 'ACTIVE' AND remaining_wallet_balance < 500 THEN client_id END ) ELSE ( CASE WHEN remaining_wallet_balance < 500 THEN client_id END ) END )"
+        },
+        "yet_to_do_first_wallet_topup": {
+            "key": "yet_to_do_first_wallet_topup",
+            "selector": "COUNT(DISTINCT CASE WHEN client_id is not null and remaining_wallet_balance = 0 and lifetime_spend_amount = 0 THEN client_id END)"
+        },
+        "yet_to_activate_marketing_campaign": {
+            "key": "yet_to_activate_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count = 0 THEN client_id END )"
+        },
+        "yet_to_activate_google_marketing_campaign": {
+            "key": "yet_to_activate_google_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_google = 0 THEN client_id END )"
+        },
+        "yet_to_activate_facebook_marketing_campaign": {
+            "key": "yet_to_activate_facebook_marketing_campaign",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and mccd_client_id is not null and active_campaign_count_facebook = 0 THEN client_id END )"
+        },
+        "no_spends_yesterday": {
+            "key": "no_spends_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_yesterday <= 0.0 or cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_google": {
+            "key": "no_spends_yesterday_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_yesterday <= 0.0 or google_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_spends_yesterday_on_facebook": {
+            "key": "no_spends_yesterday_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_yesterday <= 0.0 or facebook_cost_yesterday is null) THEN client_id END )"
+        },
+        "no_leads_yesterday": {
+            "key": "no_leads_yesterday",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_yesterday > 0.0 and leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_google": {
+            "key": "no_leads_yesterday_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_yesterday > 0.0 and google_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_leads_yesterday_from_facebook": {
+            "key": "no_leads_yesterday_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_yesterday > 0.0 and facebook_leads_yesterday = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_7_days": {
+            "key": "no_spends_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_client_id is null or cost_7d <= 0.0 or cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_google": {
+            "key": "no_spends_in_last_7_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_client_id is null or google_cost_7d <= 0.0 or google_cost_7d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_7_days_on_facebook": {
+            "key": "no_spends_in_last_7_days_on_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_client_id is null or facebook_cost_7d <= 0.0 or facebook_cost_7d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_7_days": {
+            "key": "no_leads_in_last_7_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_client_id is not null and cost_7d > 0.0 and leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_google": {
+            "key": "no_leads_in_last_7_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_client_id is not null and google_cost_7d > 0.0 and google_leads_7d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_7_days_from_facebook": {
+            "key": "no_leads_in_last_7_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_client_id is not null and facebook_cost_7d > 0.0 and facebook_leads_7d = 0 THEN client_id END )"
+        },
+        "no_spends_in_last_15_days": {
+            "key": "no_spends_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and (cvpf_15_client_id is null or cost_15d <= 0.0 or cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_google": {
+            "key": "no_spends_in_last_15_days_on_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and (cvpf_15_client_id is null or google_cost_15d <= 0.0 or google_cost_15d is null) THEN client_id END )"
+        },
+        "no_spends_in_last_15_days_on_facebook": {
+            "key": "no_spends_in_last_15_days_on_facebook",
+            "selector": "COUNT( CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and (cvpf_15_client_id is null or facebook_cost_15d <= 0.0 or facebook_cost_15d is null) THEN client_id END )"
+        },
+        "no_leads_in_last_15_days": {
+            "key": "no_leads_in_last_15_days",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count > 0 and cvpf_15_client_id is not null and cost_15d > 0.0 and leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_google": {
+            "key": "no_leads_in_last_15_days_from_google",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_google > 0 and cvpf_15_client_id is not null and google_cost_15d > 0.0 and google_leads_15d = 0 THEN client_id END )"
+        },
+        "no_leads_in_last_15_days_from_facebook": {
+            "key": "no_leads_in_last_15_days_from_facebook",
+            "selector": "COUNT(DISTINCT CASE WHEN retainer_stats_client_id is null and remaining_wallet_balance >= 500 and active_campaign_count_facebook > 0 and cvpf_15_client_id is not null and facebook_cost_15d > 0.0 and facebook_leads_15d = 0 THEN client_id END )"
+        }
+    },
+    "dateRanges": {
+        "count": 0
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT hyperlocal_entity_metadata.client_id as client_id, hyperlocal_entity_metadata.partner_id as partner_id, hyperlocal_entity_metadata.partner_name as partner_name, hyperlocal_entity_metadata.region as region, hyperlocal_entity_metadata.zone as zone, hyperlocal_entity_metadata.city as city, hyperlocal_entity_metadata.state as state, hyperlocal_entity_metadata.agency_id AS agency_id, hyperlocal_entity_metadata.status AS account_status, hyperlocal_entity_metadata.is_active_subscription,hyperlocal_entity_metadata.retainer_status, hyperlocal_entity_metadata.first_topup_date as first_topup_date, hyperlocal_entity_metadata.remaining_wallet_balance as remaining_wallet_balance, hyperlocal_entity_metadata.lifetime_spend_amount as lifetime_spend_amount, retainer_metrics.client_id as retainer_stats_client_id, retainer_metrics.retainer_stats_count as retainer_stats_count, mccd.client_id as mccd_client_id, mccd.active_campaign_count as active_campaign_count, mccd.active_campaign_count_google as active_campaign_count_google, mccd.active_campaign_count_facebook as active_campaign_count_facebook, cvpf.client_id as cvpf_client_id, cvpf.cost_7d as cost_7d, cvpf.attributed_lms_leads_7d as leads_7d, cvpf.google_cost_7d as google_cost_7d, cvpf.google_leads_7d as google_leads_7d, cvpf.facebook_cost_7d as facebook_cost_7d, cvpf.facebook_leads_7d as facebook_leads_7d, cvpf_15.client_id as cvpf_15_client_id, cvpf_15.cost_15d as cost_15d, cvpf_15.attributed_lms_leads_15d as leads_15d, cvpf_15.google_cost_15d as google_cost_15d, cvpf_15.google_leads_15d as google_leads_15d, cvpf_15.facebook_cost_15d as facebook_cost_15d, cvpf_15.facebook_leads_15d as facebook_leads_15d, cvpf_yesterday.cost_yesterday as cost_yesterday, cvpf_yesterday.leads_yesterday as leads_yesterday, cvpf_yesterday.google_cost_yesterday as google_cost_yesterday, cvpf_yesterday.google_leads_yesterday as google_leads_yesterday, cvpf_yesterday.facebook_cost_yesterday as facebook_cost_yesterday, cvpf_yesterday.facebook_leads_yesterday as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' ) LEFT JOIN ( SELECT csd1.client_id as client_id, SUM( case when csd1.is_active_subscription is true then 1 else 0 end ) as retainer_stats_count FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` csd1, ( SELECT client_id, is_active_subscription as last_day_status FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` WHERE DATE (date) = DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) and is_active_subscription is false ) csd2 WHERE csd1.client_id = csd2.client_id and DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) GROUP BY 1 ) retainer_metrics ON ( retainer_metrics.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, COUNT( CASE WHEN effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count, COUNT( CASE WHEN vendor = 'google' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_google, COUNT( CASE WHEN vendor = 'facebook' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_facebook FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_channel_dimensions` GROUP BY 1 ) mccd ON ( mccd.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_7d, sum(leads_generated) as attributed_lms_leads_7d, sum( case when vendor = 'google' then cost end ) as google_cost_7d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_7d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_7d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_7d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 7 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf ON ( cvpf.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_yesterday, sum(leads_generated) as leads_yesterday, sum( case when vendor = 'google' then cost end ) as google_cost_yesterday, sum( case when vendor = 'google' then leads_generated end ) as google_leads_yesterday, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_yesterday, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_yesterday ON ( cvpf_yesterday.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_15d, sum(leads_generated) as attributed_lms_leads_15d, sum( case when vendor = 'google' then cost end ) as google_cost_15d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_15d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_15d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_15d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_15 ON ( cvpf_15.client_id = hyperlocal_entity_metadata.client_id ) WHERE hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) WHERE agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT hyperlocal_entity_metadata.client_id as client_id, hyperlocal_entity_metadata.partner_id as partner_id, hyperlocal_entity_metadata.partner_name as partner_name, hyperlocal_entity_metadata.region as region, hyperlocal_entity_metadata.zone as zone, hyperlocal_entity_metadata.city as city, hyperlocal_entity_metadata.state as state, hyperlocal_entity_metadata.agency_id AS agency_id, hyperlocal_entity_metadata.status AS account_status, hyperlocal_entity_metadata.is_active_subscription,hyperlocal_entity_metadata.retainer_status, hyperlocal_entity_metadata.first_topup_date as first_topup_date, hyperlocal_entity_metadata.remaining_wallet_balance as remaining_wallet_balance, hyperlocal_entity_metadata.lifetime_spend_amount as lifetime_spend_amount, retainer_metrics.client_id as retainer_stats_client_id, retainer_metrics.retainer_stats_count as retainer_stats_count, mccd.client_id as mccd_client_id, mccd.active_campaign_count as active_campaign_count, mccd.active_campaign_count_google as active_campaign_count_google, mccd.active_campaign_count_facebook as active_campaign_count_facebook, cvpf.client_id as cvpf_client_id, cvpf.cost_7d as cost_7d, cvpf.attributed_lms_leads_7d as leads_7d, cvpf.google_cost_7d as google_cost_7d, cvpf.google_leads_7d as google_leads_7d, cvpf.facebook_cost_7d as facebook_cost_7d, cvpf.facebook_leads_7d as facebook_leads_7d, cvpf_15.client_id as cvpf_15_client_id, cvpf_15.cost_15d as cost_15d, cvpf_15.attributed_lms_leads_15d as leads_15d, cvpf_15.google_cost_15d as google_cost_15d, cvpf_15.google_leads_15d as google_leads_15d, cvpf_15.facebook_cost_15d as facebook_cost_15d, cvpf_15.facebook_leads_15d as facebook_leads_15d, cvpf_yesterday.cost_yesterday as cost_yesterday, cvpf_yesterday.leads_yesterday as leads_yesterday, cvpf_yesterday.google_cost_yesterday as google_cost_yesterday, cvpf_yesterday.google_leads_yesterday as google_leads_yesterday, cvpf_yesterday.facebook_cost_yesterday as facebook_cost_yesterday, cvpf_yesterday.facebook_leads_yesterday as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' ) LEFT JOIN ( SELECT csd1.client_id as client_id, SUM( case when csd1.is_active_subscription is true then 1 else 0 end ) as retainer_stats_count FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` csd1, ( SELECT client_id, is_active_subscription as last_day_status FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` WHERE DATE (date) = DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) and is_active_subscription is false ) csd2 WHERE csd1.client_id = csd2.client_id and DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) GROUP BY 1 ) retainer_metrics ON ( retainer_metrics.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, COUNT( CASE WHEN effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count, COUNT( CASE WHEN vendor = 'google' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_google, COUNT( CASE WHEN vendor = 'facebook' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_facebook FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_channel_dimensions` GROUP BY 1 ) mccd ON ( mccd.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_7d, sum(leads_generated) as attributed_lms_leads_7d, sum( case when vendor = 'google' then cost end ) as google_cost_7d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_7d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_7d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_7d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 7 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf ON ( cvpf.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_yesterday, sum(leads_generated) as leads_yesterday, sum( case when vendor = 'google' then cost end ) as google_cost_yesterday, sum( case when vendor = 'google' then leads_generated end ) as google_leads_yesterday, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_yesterday, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_yesterday ON ( cvpf_yesterday.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_15d, sum(leads_generated) as attributed_lms_leads_15d, sum( case when vendor = 'google' then cost end ) as google_cost_15d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_15d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_15d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_15d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_15 ON ( cvpf_15.client_id = hyperlocal_entity_metadata.client_id ) WHERE hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) WHERE agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT hyperlocal_entity_metadata.client_id as client_id, hyperlocal_entity_metadata.partner_id as partner_id, hyperlocal_entity_metadata.partner_name as partner_name, hyperlocal_entity_metadata.region as region, hyperlocal_entity_metadata.zone as zone, hyperlocal_entity_metadata.city as city, hyperlocal_entity_metadata.state as state, hyperlocal_entity_metadata.agency_id AS agency_id, hyperlocal_entity_metadata.status AS account_status, hyperlocal_entity_metadata.is_active_subscription,hyperlocal_entity_metadata.retainer_status, hyperlocal_entity_metadata.first_topup_date as first_topup_date, hyperlocal_entity_metadata.remaining_wallet_balance as remaining_wallet_balance, hyperlocal_entity_metadata.lifetime_spend_amount as lifetime_spend_amount, retainer_metrics.client_id as retainer_stats_client_id, retainer_metrics.retainer_stats_count as retainer_stats_count, mccd.client_id as mccd_client_id, mccd.active_campaign_count as active_campaign_count, mccd.active_campaign_count_google as active_campaign_count_google, mccd.active_campaign_count_facebook as active_campaign_count_facebook, cvpf.client_id as cvpf_client_id, cvpf.cost_7d as cost_7d, cvpf.attributed_lms_leads_7d as leads_7d, cvpf.google_cost_7d as google_cost_7d, cvpf.google_leads_7d as google_leads_7d, cvpf.facebook_cost_7d as facebook_cost_7d, cvpf.facebook_leads_7d as facebook_leads_7d, cvpf_15.client_id as cvpf_15_client_id, cvpf_15.cost_15d as cost_15d, cvpf_15.attributed_lms_leads_15d as leads_15d, cvpf_15.google_cost_15d as google_cost_15d, cvpf_15.google_leads_15d as google_leads_15d, cvpf_15.facebook_cost_15d as facebook_cost_15d, cvpf_15.facebook_leads_15d as facebook_leads_15d, cvpf_yesterday.cost_yesterday as cost_yesterday, cvpf_yesterday.leads_yesterday as leads_yesterday, cvpf_yesterday.google_cost_yesterday as google_cost_yesterday, cvpf_yesterday.google_leads_yesterday as google_leads_yesterday, cvpf_yesterday.facebook_cost_yesterday as facebook_cost_yesterday, cvpf_yesterday.facebook_leads_yesterday as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' ) LEFT JOIN ( SELECT csd1.client_id as client_id, SUM( case when csd1.is_active_subscription is true then 1 else 0 end ) as retainer_stats_count FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` csd1, ( SELECT client_id, is_active_subscription as last_day_status FROM `prj-onlinesales-prod-01.reporting.client_subscriptions_daily` WHERE DATE (date) = DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) and is_active_subscription is false ) csd2 WHERE csd1.client_id = csd2.client_id and DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) GROUP BY 1 ) retainer_metrics ON ( retainer_metrics.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, COUNT( CASE WHEN effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count, COUNT( CASE WHEN vendor = 'google' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_google, COUNT( CASE WHEN vendor = 'facebook' AND effective_status = 'ACTIVE' THEN client_id END ) as active_campaign_count_facebook FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_channel_dimensions` GROUP BY 1 ) mccd ON ( mccd.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_7d, sum(leads_generated) as attributed_lms_leads_7d, sum( case when vendor = 'google' then cost end ) as google_cost_7d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_7d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_7d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_7d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 7 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf ON ( cvpf.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_yesterday, sum(leads_generated) as leads_yesterday, sum( case when vendor = 'google' then cost end ) as google_cost_yesterday, sum( case when vendor = 'google' then leads_generated end ) as google_leads_yesterday, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_yesterday, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_yesterday FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 1 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_yesterday ON ( cvpf_yesterday.client_id = hyperlocal_entity_metadata.client_id ) LEFT JOIN ( SELECT client_id, sum(cost) as cost_15d, sum(leads_generated) as attributed_lms_leads_15d, sum( case when vendor = 'google' then cost end ) as google_cost_15d, sum( case when vendor = 'google' then leads_generated end ) as google_leads_15d, sum( case when vendor = 'facebook' then cost end ) as facebook_cost_15d, sum( case when vendor = 'facebook' then leads_generated end ) as facebook_leads_15d FROM `prj-onlinesales-prod-01.reporting.hyperlocal_client_performance_facts` WHERE DATE (date) >= DATE_SUB (CURRENT_DATE(), INTERVAL 15 DAY) AND agency_id = '__AGENCY_ID__' GROUP BY 1 ) cvpf_15 ON ( cvpf_15.client_id = hyperlocal_entity_metadata.client_id ) WHERE hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) WHERE agency_id = '__AGENCY_ID__' AND __FILTER__;"
+    }
+}

@@ -1,0 +1,105 @@
+{
+    "reportType": "OS_PACKAGES_TVING_BOOKING_CAMPAIGN_TEMPLATES_INFO",
+    "source": "MYSQL",
+    "sourceInfo": {
+        "appKey": "MYSQL_OMS_OS_PACKAGE_DB_KAM"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false
+    },
+    "attributes": {
+        "id": {
+            "key": "id",
+            "selector": "`ct`.`id`",
+            "type": "STRING"
+        },
+        "name": {
+            "key": "name",
+            "selector": "`ct`.`name`",
+            "type": "STRING"
+        },
+        "currency": {
+            "key": "name",
+            "selector": "`ct`.`currency`",
+            "type": "STRING"
+        },
+        "inventoryType": {
+            "key": "inventoryType",
+            "selector": "`ct`.`inventory_type`",
+            "type": "STRING"
+        },
+        "targetingConfigurations": {
+            "key": "targetingConfigurations",
+            "selector": "`ct`.`targeting_configurations`",
+            "type": "STRING"
+        },
+        "campaignType": {
+            "key": "campaignType",
+            "selector": "`ct`.`campaign_type`",
+            "type": "STRING"
+        },
+        "pricingType": {
+            "key": "pricingType",
+            "selector": "`ct`.`budget_configurations`->>'$.costMetric'",
+            "type": "STRING"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "`ct`.`budget_configurations`->>'$.originalBudget'",
+            "type": "STRING"
+        },
+        "budgetConfigurations": {
+            "key": "budgetConfigurations",
+            "selector": "`ct`.`budget_configurations`",
+            "type": "STRING"
+        },
+        "customConfigurations": {
+            "key": "customConfigurations",
+            "selector": "`ct`.`custom_configurations`",
+            "type": "STRING"
+        },
+        "campaignTemplateStatus": {
+            "key": "campaignTemplateStatus",
+            "selector": "`st`.`name`",
+            "type": "STRING"
+        },
+        "campaignTemplateStatusPriority": {
+            "key": "campaignTemplateStatusPriority",
+            "selector": "`st`.`priority`",
+            "type": "STRING"
+        },
+        "bookingId": {
+            "key": "bookingId",
+            "selector": "`btp`.`booking_id`"
+        },
+        "countOfTargets": {
+            "key": "countOfTargets",
+            "selector": "JSON_LENGTH(`ct`.`targeting_configurations`->'$.audienceTargeting')",
+            "type": "STRING"
+        },
+        "creationDate": {
+            "key": "creationDate",
+            "selector": "`ct`.`creation_date`",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "countOfProductTemplates": {
+            "key": "countOfProductTemplates",
+            "selector": "COUNT(DISTINCT `ptm1`.`package_id`)"
+        },
+        "noOfOrders": {
+            "key": "noOfOrders",
+            "selector": "COUNT(DISTINCT `btp1`.`booking_id`)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT   __ATTRIBUTES__, __METRICS__  FROM   campaign_templates ct   JOIN packages_to_campaign_template_mapping ptm ON ct.id = ptm.campaign_template_id   AND ct.agency_id = ptm.agency_id   AND ptm.is_active = 1   AND ptm.is_deleted = 0   INNER JOIN packages_to_campaign_template_mapping ptm1 ON ct.id = ptm1.campaign_template_id   AND ptm1.is_active = 1   AND ptm1.is_deleted = 0   LEFT JOIN bookings_to_packages_mapping btp ON btp.package_id = ptm.package_id   AND btp.agency_id = ptm1.agency_id   AND btp.is_active = 1   AND btp.is_deleted = 0 LEFT JOIN bookings_to_packages_mapping btp1 ON btp1.package_id = ptm1.package_id AND btp1.agency_id = btp.agency_id AND btp1.is_active = 1 AND btp1.is_deleted = 0  JOIN status_types st ON ct.status_type_id = st.id WHERE   ct.agency_id = __AGENCY_ID__   AND ct.is_deleted = 0    AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__"
+    },
+    "downloadInfo": {}
+}

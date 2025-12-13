@@ -1,0 +1,214 @@
+{
+    "reportType": "TTYA_CAMPAIGN_FACTS",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 3600
+    },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "DATE(launch_date)",
+            "type": "STRING"
+        },
+        "agency_id": {
+            "key": "agency_id",
+            "selector": "agency_id",
+            "type": "STRING"
+        },
+        "entity_id": {
+            "key": "entity_id",
+            "selector": "entity_id",
+            "type": "STRING"
+        },
+        "entity_type": {
+            "key": "entity_type",
+            "selector": "entity_type",
+            "type": "STRING"
+        },
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "campaign_id",
+            "type": "STRING"
+        },
+        "campaign_name": {
+            "key": "campaign_name",
+            "selector": "campaign_name",
+            "type": "STRING"
+        },
+        "audience_id": {
+            "key": "audience_id",
+            "selector": "audience_id",
+            "type": "STRING"
+        },
+        "audience_name": {
+            "key": "audience_name",
+            "selector": "audience_name",
+            "type": "STRING"
+        },
+        "template_id": {
+            "key": "template_id",
+            "selector": "template_id",
+            "type": "STRING"
+        },
+        "template_name": {
+            "key": "template_name",
+            "selector": "template_name",
+            "type": "STRING"
+        },
+        "account_id": {
+            "key": "account_id",
+            "selector": "account_id",
+            "type": "STRING"
+        },
+        "channel_type": {
+            "key": "channel_type",
+            "selector": "channel_type",
+            "type": "STRING"
+        }
+    },
+    "metrics": {
+        "opened": {
+            "key": "opened",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN opened_notifications ELSE 0 END)"
+        },
+        "delivered": {
+            "key": "delivered",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END)"
+        },
+        "not_delivered": {
+            "key": "not_delivered",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN (total_notifications - sent_notifications) ELSE 0 END)"
+        },
+        "sent": {
+            "key": "sent",
+            "selector": "SUM(CASE WHEN ( DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN total_notifications ELSE 0 END)"
+        },
+        "engagement": {
+            "key": "engagement",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN delivered_notifications ELSE 0 END)"
+        },
+        "engagement_rate": {
+            "key": "engagement_rate",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__')THEN delivered_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_rate": {
+            "key": "opened_rate",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__')THEN opened_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_prev": {
+            "key": "opened_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN opened_notifications ELSE 0 END)"
+        },
+        "delivered_prev": {
+            "key": "delivered_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END)"
+        },
+        "not_delivered_prev": {
+            "key": "not_delivered_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN (total_notifications - sent_notifications) ELSE 0 END)"
+        },
+        "sent_prev": {
+            "key": "sent_prev",
+            "selector": "SUM(CASE WHEN ( DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN total_notifications ELSE 0 END)"
+        },
+        "engagement_prev": {
+            "key": "engagement_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN delivered_notifications ELSE 0 END)"
+        },
+        "engagement_rate_prev": {
+            "key": "engagement_rate_prev",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')THEN delivered_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_rate_prev": {
+            "key": "opened_rate_prev",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')THEN opened_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) END"
+        }
+    },
+    "groupedMetrics": {
+        "opened": {
+            "key": "opened",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN opened_notifications ELSE 0 END)"
+        },
+        "delivered": {
+            "key": "delivered",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END)"
+        },
+        "not_delivered": {
+            "key": "not_delivered",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN (total_notifications - sent_notifications) ELSE 0 END)"
+        },
+        "sent": {
+            "key": "sent",
+            "selector": "SUM(CASE WHEN ( DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN total_notifications ELSE 0 END)"
+        },
+        "engagement": {
+            "key": "engagement",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN delivered_notifications ELSE 0 END)"
+        },
+        "engagement_rate": {
+            "key": "engagement_rate",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__')THEN delivered_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_rate": {
+            "key": "opened_rate",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__')THEN opened_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_prev": {
+            "key": "opened_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN opened_notifications ELSE 0 END)"
+        },
+        "delivered_prev": {
+            "key": "delivered_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END)"
+        },
+        "not_delivered_prev": {
+            "key": "not_delivered_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN (total_notifications - sent_notifications) ELSE 0 END)"
+        },
+        "sent_prev": {
+            "key": "sent_prev",
+            "selector": "SUM(CASE WHEN ( DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN total_notifications ELSE 0 END)"
+        },
+        "engagement_prev": {
+            "key": "engagement_prev",
+            "selector": "SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN delivered_notifications ELSE 0 END)"
+        },
+        "engagement_rate_prev": {
+            "key": "engagement_rate_prev",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')THEN delivered_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) END"
+        },
+        "opened_rate_prev": {
+            "key": "opened_rate_prev",
+            "selector": "CASE WHEN SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) = 0 THEN 0 ELSE SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')THEN opened_notifications ELSE 0 END) * 100.0 / SUM(CASE WHEN (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN sent_notifications ELSE 0 END) END"
+        }
+    },
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 32
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Facts Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.ttya_campaign_notification_report` AS ttya_campaign_notification_report  WHERE agency_id = '__AGENCY_ID__' AND ((DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') OR (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.ttya_campaign_notification_report` AS ttya_campaign_notification_report  WHERE agency_id = '__AGENCY_ID__'   AND ((DATE(launch_date) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') OR (DATE(launch_date) BETWEEN '__START_DATE_2__' AND '__END_DATE_2__'))   AND __FILTER__;"
+    }
+}

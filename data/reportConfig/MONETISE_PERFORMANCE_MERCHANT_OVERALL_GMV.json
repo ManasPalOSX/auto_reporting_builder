@@ -1,0 +1,141 @@
+{
+    "reportType": "MONETISE_PERFORMANCE_MERCHANT_OVERALL_GMV",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "gmv_data.category_l1",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "gmv_data.persona",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "gmv_data.category_l1",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "gmv_data.persona",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "gmv_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "gmv_data.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "merchant_remaining_balance",
+            "selector": "gmv_data.remaning_balance",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "advertising_site_gmv": {
+            "filter": "",
+            "having": "sum(averitising_site_gmv) > 0"
+        },
+        "non_advertising_site_gmv": {
+            "filter": "",
+            "having": "sum(non_advertising_site_gmv) > 0"
+        },
+        "total_site_gmv": {
+            "filter": "",
+            "having": "sum(total_site_gmv) > 0"
+        },
+        "advertising_merchant": {
+            "filter": "",
+            "having": "sum(advertising_merchant_count) > 0"
+        },
+        "non_advertising_merchant": {
+            "filter": "",
+            "having": "sum(non_advertising_merchant_count) > 0"
+        },
+        "total_merchant": {
+            "filter": "",
+            "having": "sum(total_merchant_count) > 0"
+        }
+    },
+    "metrics": {
+        "advertising_site_gmv": {
+            "key": "advertising_site_gmv",
+            "selector": "sum(advertising_site_gmv)"
+        },
+        "non_advertising_site_gmv": {
+            "key": "non_advertising_site_gmv",
+            "selector": "sum(non_advertising_site_gmv)"
+        },
+        "total_site_gmv": {
+            "key": "total_site_gmv",
+            "selector": "sum(category_total_gmv)"
+        },
+        "advertising_merchant_count": {
+            "key": "advertising_merchant_count",
+            "selector": "sum(advertising_merchant_count)"
+        },
+        "non_advertising_merchant_count": {
+            "key": "non_advertising_merchant_count",
+            "selector": "sum(non_advertising_merchant_count)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_merchant_count)"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "sum(category_spend)"
+        },
+        "spend_per_gmv": {
+            "key": "spend",
+            "selector": "case when sum(total_site_gmv) > 0 then sum(category_spend) *100/ sum(total_site_gmv) else 0 end"
+        }
+    },
+    "merchantMetrics": {
+        "total_site_gmv": {
+            "key": "total_site_gmv",
+            "selector": "sum(total_site_gmv)"
+        },
+        "category_total_gmv": {
+            "key": "category_total_gmv",
+            "selector": "sum(category_total_gmv)"
+        },
+        "merchant_total_gmv": {
+            "key": "merchant_total_gmv",
+            "selector": "sum(merchant_total_gmv)"
+        }
+    },
+    "groupedMetrics": {
+        "advertising_site_gmv": {
+            "key": "advertising_site_gmv_1",
+            "selector": "sum(averitising_site_gmv)"
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( SELECT merch_dtl.category_l1, ( case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ) as persona, SUM( CASE WHEN category_perf.pla_spend > 0 THEN 1 ELSE 0 END ) as advertising_merchant_count, count(distinct merch_dtl.merchant_id) AS total_merchant_count, SUM( CASE WHEN category_perf.pla_spend <= 0 THEN 1 ELSE 0 END ) as non_advertising_merchant_count, SUM( CASE WHEN category_perf.pla_spend > 0 THEN category_perf.overall_gmv ELSE 0 END ) as advertising_site_gmv, SUM( CASE WHEN category_perf.pla_spend <= 0 THEN category_perf.overall_gmv ELSE 0 END ) as non_advertising_site_gmv, SUM(category_perf.pla_spend) AS category_spend, SUM(category_perf.overall_gmv) AS category_total_gmv, SUM(merch_dtl.overall_gmv_30_days) AS merchant_total_gmv, SUM( monetize_merchant_dimensions.sok_sales_last_30_days ) AS total_site_gmv FROM ( SELECT merchant_id, category_l1, sum(pla_cost) as pla_spend, sum(site_revenue) as overall_gmv, FROM `prj-onlinesales-prod-01.reporting.marketplace_category_level_performance_facts` marketplace_category_level_performance_facts WHERE agency_id = '__AGENCY_ID__' and date >= '__START_DATE_1__' and date <= '__END_DATE_1__' and site_revenue > 0 group by 1, 2 ) category_perf INNER JOIN ( SELECT merchant_id, CASE WHEN category_l1 IS NULL or category_l1 = '' THEN 'NA' ELSE category_l1 END as category_l1, SUM(sok_sales_last_30_days) overall_gmv_30_days FROM `prj-onlinesales-prod-01.reporting.merchant_category_metrics_snapshot` merchant_category_metrics_snapshot WHERE agency_id = '__AGENCY_ID__' group by 1, 2 ) merch_dtl on merch_dtl.merchant_id = category_perf.merchant_id and lower(merch_dtl.category_l1) = lower(category_perf.category_l1) LEFT JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions ON monetize_merchant_dimensions.merchant_id = merch_dtl.merchant_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' where merch_dtl.category_l1 != 'NA' and ( monetize_merchant_dimensions.merchant_type is null or lower(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND __SEGMENT_FILTER__ and monetize_merchant_dimensions.sok_sales_last_30_days > 0 group by 1, 2 order by 1 ) gmv_data group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from ( SELECT merch_dtl.category_l1, ( case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ) as persona, monetize_merchant_dimensions.merchant_name, monetize_merchant_dimensions.merchant_id, case when remaning_balance <= 0.01 then 0 else remaning_balance end as remaning_balance, SUM( CASE WHEN category_perf.pla_spend > 0 THEN 1 ELSE 0 END ) as advertising_merchant_count, count(distinct merch_dtl.merchant_id) AS total_merchant_count, SUM( CASE WHEN category_perf.pla_spend <= 0 THEN 1 ELSE 0 END ) as non_advertising_merchant_count, SUM( CASE WHEN category_perf.pla_spend > 0 THEN category_perf.overall_gmv ELSE 0 END ) as advertising_site_gmv, SUM( CASE WHEN category_perf.pla_spend <= 0 THEN category_perf.overall_gmv ELSE 0 END ) as non_advertising_site_gmv, SUM(category_perf.pla_spend) AS category_spend, SUM(category_perf.overall_gmv) AS category_total_gmv, SUM(merch_dtl.overall_gmv_30_days) AS merchant_total_gmv, SUM( monetize_merchant_dimensions.sok_sales_last_30_days ) AS total_site_gmv FROM ( SELECT merchant_id, category_l1, sum(pla_cost) as pla_spend, sum(site_revenue) as overall_gmv, FROM `prj-onlinesales-prod-01.reporting.marketplace_category_level_performance_facts` marketplace_category_level_performance_facts WHERE agency_id = '__AGENCY_ID__' and date >= '__START_DATE_1__' and date <= '__END_DATE_1__' and site_revenue > 0 group by 1, 2 ) category_perf INNER JOIN ( SELECT merchant_id, CASE WHEN category_l1 IS NULL or category_l1 = '' THEN 'NA' ELSE category_l1 END as category_l1, SUM(sok_sales_last_30_days) overall_gmv_30_days FROM `prj-onlinesales-prod-01.reporting.merchant_category_metrics_snapshot` merchant_category_metrics_snapshot WHERE agency_id = '__AGENCY_ID__' group by 1, 2 ) merch_dtl on merch_dtl.merchant_id = category_perf.merchant_id and lower(merch_dtl.category_l1) = lower(category_perf.category_l1) LEFT JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions ON monetize_merchant_dimensions.merchant_id = merch_dtl.merchant_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' where merch_dtl.category_l1 != 'NA' and ( monetize_merchant_dimensions.merchant_type is null or lower(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND __SEGMENT_FILTER__ and monetize_merchant_dimensions.sok_sales_last_30_days > 0 group by 1, 2, 3, 4, 5 ) gmv_data WHERE __FILTER__ AND __ADVANCED_FILTERS_WHERE__ group by __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

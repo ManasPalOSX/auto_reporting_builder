@@ -1,0 +1,766 @@
+{
+  "reportType": "INSTORE_PULSE_ADVERTISER_AD_PERFORMANCE_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 900
+  },
+  "attributes": {
+    "date": {
+      "key": "date",
+      "selector": "EXTRACT(DATE from perf_data.date)",
+      "type": "STRING"
+    },
+    "clientId": {
+      "key": "client_id",
+      "selector": "perf_data.clientId",
+      "type": "STRING"
+    },
+    "agencyId": {
+      "key": "agencyId",
+      "selector": "perf_data.agencyId",
+      "type": "STRING"
+    },
+    "client_name": {
+      "key": "client_name",
+      "selector": "perf_data.client_name",
+      "type": "STRING"
+    },
+    "currency": {
+      "key": "currency",
+      "selector": "perf_data.currency",
+      "type": "STRING"
+    },
+    "campaign_id": {
+      "key": "campaign_id",
+      "selector": "perf_data.campaign_id",
+      "type": "STRING"
+    },
+    "digital_asset_id": {
+      "key": "digital_asset_id",
+      "selector": "perf_data.digital_asset_id",
+      "type": "STRING"
+    },
+    "digital_asset_type_id": {
+      "key": "digital_asset_type_id",
+      "selector": "perf_data.digital_asset_type_id",
+      "type": "STRING"
+    },
+    "campaign_name": {
+      "key": "campaign_name",
+      "selector": "perf_data.campaign_name",
+      "type": "STRING"
+    },
+    "campaign_alias": {
+      "key": "campaign_alias",
+      "selector": "perf_data.campaign_alias",
+      "type": "STRING"
+    },
+    "campaign_status_type_name": {
+      "key": "campaign_status_type_name",
+      "selector": "perf_data.campaign_status_type_name",
+      "type": "STRING"
+    },
+    "campaign_status_type_alias": {
+      "key": "campaign_status_type_alias",
+      "selector": "perf_data.campaign_status_type_alias",
+      "type": "STRING"
+    },
+    "merchant_id": {
+      "key": "merchant_id",
+      "selector": "perf_data.merchant_id",
+      "type": "STRING"
+    },
+    "ad_id": {
+      "key": "ad_id",
+      "selector": "perf_data.ad_id",
+      "type": "STRING"
+    },
+    "ad_name": {
+      "key": "ad_name",
+      "selector": "perf_data.ad_name",
+      "type": "STRING"
+    },
+    "ad_alias": {
+      "key": "ad_alias",
+      "selector": "perf_data.ad_alias",
+      "type": "STRING"
+    },
+    "ad_status_type_name": {
+      "key": "ad_status_type_name",
+      "selector": "perf_data.ad_status_type_name",
+      "type": "STRING"
+    },
+    "ad_creative_template_id": {
+      "key": "ad_creative_template_id",
+      "selector": "perf_data.ad_creative_template_id",
+      "type": "STRING"
+    },
+    "ad_creative_type_id": {
+      "key": "ad_creative_type_id",
+      "selector": "perf_data.ad_creative_template_ad_type_id",
+      "type": "STRING"
+    },
+    "ad_creative_template_status_type_name": {
+      "key": "ad_creative_template_status_type_name",
+      "selector": "perf_data.ad_creative_template_status_type_name",
+      "type": "STRING"
+    },
+    "ad_creative_template_status_type_alias": {
+      "key": "ad_creative_template_status_type_alias",
+      "selector": "perf_data.ad_creative_template_status_type_alias",
+      "type": "STRING"
+    },
+    "ad_creative_template_name": {
+      "key": "ad_creative_template_name",
+      "selector": "perf_data.ad_creative_template_name",
+      "type": "STRING"
+    },
+    "ad_creative_template_alias": {
+      "key": "ad_creative_template_alias",
+      "selector": "perf_data.ad_creative_template_alias",
+      "type": "STRING"
+    },
+    "ad_creative_template_description": {
+      "key": "ad_creative_template_description",
+      "selector": "perf_data.ad_creative_template_description",
+      "type": "STRING"
+    },
+    "ad_creative_template_identifier_key": {
+      "key": "ad_creative_template_identifier_key",
+      "selector": "perf_data.ad_creative_template_identifier_key",
+      "type": "STRING"
+    },
+    "ad_creative_type_name": {
+      "key": "ad_creative_type_name",
+      "selector": "perf_data.ad_creative_type_name",
+      "type": "STRING"
+    },
+    "ad_creative_type_alias": {
+      "key": "ad_creative_type_alias",
+      "selector": "perf_data.ad_creative_type_alias",
+      "type": "STRING"
+    },
+    "ad_creative_type_media_buying_type": {
+      "key": "ad_creative_type_media_buying_type",
+      "selector": "perf_data.ad_creative_type_media_buying_type",
+      "type": "STRING"
+    },
+    "ad_creative_type_status_type_name": {
+      "key": "ad_creative_type_status_type_name",
+      "selector": "perf_data.ad_creative_type_status_type_name",
+      "type": "STRING"
+    },
+    "ad_creative_type_status_type_alias": {
+      "key": "ad_creative_type_status_type_alias",
+      "selector": "perf_data.ad_creative_type_status_type_alias",
+      "type": "STRING"
+    }
+  },
+  "metrics": {
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.delivered_cost",
+          "previous": "perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.delivered_cost",
+          "previous": "perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.plays",
+          "previous": "perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.plays",
+          "previous": "perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_starts",
+          "previous": "perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_starts",
+          "previous": "perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_ends",
+          "previous": "perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_ends",
+          "previous": "perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_errors",
+          "previous": "perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_errors",
+          "previous": "perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.gross_impressions",
+          "previous": "perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.gross_impressions",
+          "previous": "perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.opportunity_impressions",
+          "previous": "perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.opportunity_impressions",
+          "previous": "perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.impressions",
+          "previous": "perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.impressions",
+          "previous": "perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT perf_data.campaign_id)",
+      "type": "INTEGER"
+    },
+    "ad_count": {
+      "key": "ad_count",
+      "selector": "COUNT(DISTINCT perf_data.ad_id)",
+      "type": "INTEGER"
+    },
+    "digital_asset_count": {
+      "key": "digital_asset_count",
+      "selector":"COUNT(DISTINCT perf_data.digital_asset_id)",
+      "type": "INTEGER"
+    }
+  },
+  "groupedMetrics": {
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.delivered_cost",
+          "previous": "perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.delivered_cost",
+          "previous": "perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.plays",
+          "previous": "perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.plays",
+          "previous": "perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_starts",
+          "previous": "perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_starts",
+          "previous": "perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_ends",
+          "previous": "perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_ends",
+          "previous": "perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.play_errors",
+          "previous": "perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.play_errors",
+          "previous": "perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.gross_impressions",
+          "previous": "perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.gross_impressions",
+          "previous": "perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.opportunity_impressions",
+          "previous": "perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.opportunity_impressions",
+          "previous": "perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "args": {
+          "current": "perf_data.impressions",
+          "previous": "perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "args": {
+          "current": "perf_data.impressions",
+          "previous": "perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(perf_data.delivered_cost), SUM(perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(perf_data.delivered_cost_prev), SUM(perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT perf_data.campaign_id)",
+      "type": "INTEGER"
+    },
+    "ad_count": {
+      "key": "ad_count",
+      "selector": "COUNT(DISTINCT perf_data.ad_id)",
+      "type": "INTEGER"
+    },
+    "digital_asset_count": {
+      "key": "digital_asset_count",
+      "selector":"COUNT(DISTINCT perf_data.digital_asset_id)",
+      "type": "INTEGER"
+    }
+  },
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 40,
+    "maxDataFetchDaysDuration": 40
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Instore Ad Perf Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH perf_data AS( SELECT instore_digital_asset_ad_performance_report.date AS date, agencies.agency_id AS agencyId, instore_digital_asset_ad_performance_report.client_id AS clientId, instore_digital_asset_ad_performance_report.digital_asset_id, digital_assets.digital_asset_type_id, clients.alias AS client_name, clients.currency AS currency, instore_digital_asset_ad_performance_report.campaign_id AS campaign_id, instore_campaign_ad_dimensions.campaign_name AS campaign_name, instore_campaign_ad_dimensions.campaign_alias AS campaign_alias, instore_campaign_ad_dimensions.campaign_status_type_name AS campaign_status_type_name, instore_campaign_ad_dimensions.campaign_status_type_alias AS campaign_status_type_alias, clients.seller_id AS merchant_id, instore_campaign_ad_dimensions.ad_id AS ad_id, instore_campaign_ad_dimensions.ad_name AS ad_name, instore_campaign_ad_dimensions.ad_alias AS ad_alias, instore_campaign_ad_dimensions.ad_status AS ad_status_type_name, instore_campaign_ad_dimensions.ad_creative_template_id AS ad_creative_template_id, instore_campaign_ad_dimensions.ad_creative_template_ad_creative_type_id AS ad_creative_template_ad_type_id, instore_campaign_ad_dimensions.ad_creative_template_status_type_name AS ad_creative_template_status_type_name, instore_campaign_ad_dimensions.ad_creative_template_status_type_alias AS ad_creative_template_status_type_alias, instore_campaign_ad_dimensions.ad_creative_template_name AS ad_creative_template_name, instore_campaign_ad_dimensions.ad_creative_template_alias AS ad_creative_template_alias, instore_campaign_ad_dimensions.ad_creative_template_description AS ad_creative_template_description, instore_campaign_ad_dimensions.ad_creative_template_identifier_key AS ad_creative_template_identifier_key, ad_creative_types.name AS ad_creative_type_name, ad_creative_types.alias AS ad_creative_type_alias, ad_creative_types.media_buying_type AS ad_creative_type_media_buying_type, ad_creatives_type_status_types.name AS ad_creative_type_status_type_name, ad_creatives_type_status_types.alias AS ad_creative_type_status_type_alias, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ), 0 ) AS delivered_cost, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ), 0 ) AS plays, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ), 0 ) AS play_starts, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ), 0 ) AS play_ends, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ), 0 ) AS play_errors, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ), 0 ) AS gross_impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ), 0 ) AS opportunity_impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ), 0 ) AS impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ), 0 ) AS delivered_cost_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ), 0 ) AS plays_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ), 0 ) AS play_starts_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ), 0 ) AS play_ends_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ), 0 ) AS play_errors_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ), 0 ) AS gross_impressions_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ), 0 ) AS opportunity_impressions_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ), 0 ) AS impressions_prev FROM reporting.instore_digital_asset_ad_performance_report AS instore_digital_asset_ad_performance_report JOIN reporting.instore_campaign_ad_dimensions AS instore_campaign_ad_dimensions ON instore_digital_asset_ad_performance_report.client_id = instore_campaign_ad_dimensions.client_id AND instore_digital_asset_ad_performance_report.ad_id = instore_campaign_ad_dimensions.ad_id AND instore_digital_asset_ad_performance_report.campaign_id = instore_campaign_ad_dimensions.campaign_id AND instore_digital_asset_ad_performance_report.playlist_id = instore_campaign_ad_dimensions.playlist_id JOIN instore_db.ad_creative_types AS ad_creative_types ON instore_campaign_ad_dimensions.ad_creative_template_ad_creative_type_id = SAFE_CAST(ad_creative_types.id AS STRING) AND instore_campaign_ad_dimensions.agency_id = SAFE_CAST(ad_creative_types.agency_id AS STRING) JOIN reporting.clients AS clients ON instore_digital_asset_ad_performance_report.client_id = clients.client_id AND instore_campaign_ad_dimensions.client_id = clients.client_id JOIN reporting.agencies ON agencies.agency_id = instore_campaign_ad_dimensions.agency_id AND agencies.marketplace_client_id != clients.client_id JOIN instore_db.status_types AS ad_creatives_type_status_types ON ad_creative_types.status_type_id = ad_creatives_type_status_types.id JOIN instore_db.digital_assets as digital_assets on instore_digital_asset_ad_performance_report.digital_asset_id = cast(digital_assets.id as string) AND agencies.agency_id = cast(digital_assets.agency_id as string) WHERE agencies.agency_id = '__AGENCY_ID__' AND( ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 ) SELECT __ATTRIBUTES__, __METRICS__ FROM perf_data WHERE perf_data.agencyId = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__; ",
+    "GROUPED": "WITH perf_data AS( SELECT instore_digital_asset_ad_performance_report.date AS date, agencies.agency_id AS agencyId, instore_digital_asset_ad_performance_report.client_id AS clientId, instore_digital_asset_ad_performance_report.digital_asset_id, digital_assets.digital_asset_type_id, clients.alias AS client_name, clients.currency AS currency, instore_digital_asset_ad_performance_report.campaign_id AS campaign_id, instore_campaign_ad_dimensions.campaign_name AS campaign_name, instore_campaign_ad_dimensions.campaign_alias AS campaign_alias, instore_campaign_ad_dimensions.campaign_status_type_name AS campaign_status_type_name, instore_campaign_ad_dimensions.campaign_status_type_alias AS campaign_status_type_alias, clients.seller_id AS merchant_id, instore_campaign_ad_dimensions.ad_id AS ad_id, instore_campaign_ad_dimensions.ad_name AS ad_name, instore_campaign_ad_dimensions.ad_alias AS ad_alias, instore_campaign_ad_dimensions.ad_status AS ad_status_type_name, instore_campaign_ad_dimensions.ad_creative_template_id AS ad_creative_template_id, instore_campaign_ad_dimensions.ad_creative_template_ad_creative_type_id AS ad_creative_template_ad_type_id, instore_campaign_ad_dimensions.ad_creative_template_status_type_name AS ad_creative_template_status_type_name, instore_campaign_ad_dimensions.ad_creative_template_status_type_alias AS ad_creative_template_status_type_alias, instore_campaign_ad_dimensions.ad_creative_template_name AS ad_creative_template_name, instore_campaign_ad_dimensions.ad_creative_template_alias AS ad_creative_template_alias, instore_campaign_ad_dimensions.ad_creative_template_description AS ad_creative_template_description, instore_campaign_ad_dimensions.ad_creative_template_identifier_key AS ad_creative_template_identifier_key, ad_creative_types.name AS ad_creative_type_name, ad_creative_types.alias AS ad_creative_type_alias, ad_creative_types.media_buying_type AS ad_creative_type_media_buying_type, ad_creatives_type_status_types.name AS ad_creative_type_status_type_name, ad_creatives_type_status_types.alias AS ad_creative_type_status_type_alias, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ), 0 ) AS delivered_cost, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ), 0 ) AS plays, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ), 0 ) AS play_starts, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ), 0 ) AS play_ends, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ), 0 ) AS play_errors, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ), 0 ) AS gross_impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ), 0 ) AS opportunity_impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ), 0 ) AS impressions, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ), 0 ) AS delivered_cost_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ), 0 ) AS plays_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ), 0 ) AS play_starts_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ), 0 ) AS play_ends_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ), 0 ) AS play_errors_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ), 0 ) AS gross_impressions_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ), 0 ) AS opportunity_impressions_prev, COALESCE( SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ), 0 ) AS impressions_prev FROM reporting.instore_digital_asset_ad_performance_report AS instore_digital_asset_ad_performance_report JOIN reporting.instore_campaign_ad_dimensions AS instore_campaign_ad_dimensions ON instore_digital_asset_ad_performance_report.client_id = instore_campaign_ad_dimensions.client_id AND instore_digital_asset_ad_performance_report.ad_id = instore_campaign_ad_dimensions.ad_id AND instore_digital_asset_ad_performance_report.campaign_id = instore_campaign_ad_dimensions.campaign_id AND instore_digital_asset_ad_performance_report.playlist_id = instore_campaign_ad_dimensions.playlist_id JOIN instore_db.ad_creative_types AS ad_creative_types ON instore_campaign_ad_dimensions.ad_creative_template_ad_creative_type_id = SAFE_CAST(ad_creative_types.id AS STRING) AND instore_campaign_ad_dimensions.agency_id = SAFE_CAST(ad_creative_types.agency_id AS STRING) JOIN reporting.clients AS clients ON instore_digital_asset_ad_performance_report.client_id = clients.client_id AND instore_campaign_ad_dimensions.client_id = clients.client_id JOIN reporting.agencies ON agencies.agency_id = instore_campaign_ad_dimensions.agency_id AND agencies.marketplace_client_id != clients.client_id JOIN instore_db.status_types AS ad_creatives_type_status_types ON ad_creative_types.status_type_id = ad_creatives_type_status_types.id JOIN instore_db.digital_assets as digital_assets on instore_digital_asset_ad_performance_report.digital_asset_id = cast(digital_assets.id as string) AND agencies.agency_id = cast(digital_assets.agency_id as string) WHERE agencies.agency_id = '__AGENCY_ID__' AND( ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 ) SELECT __METRICS__ FROM perf_data WHERE perf_data.agencyId = '__AGENCY_ID__' AND __FILTER__; "
+  }
+}

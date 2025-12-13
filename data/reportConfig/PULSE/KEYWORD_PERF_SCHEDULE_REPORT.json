@@ -1,0 +1,425 @@
+{
+    "reportType": "KEYWORD_PERF_SCHEDULE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "DATE(keyword_perf_fact.date)"
+        },
+        "campaign_name": {
+            "key": "Campaign Name",
+            "selector": "keyword_perf_fact.campaign_name"
+        },
+        "matched_keyword": {
+            "key": "Matched Keyword",
+            "selector": "keyword_perf_fact.matched_keyword"
+        },
+        "match_type": {
+            "key": "Match Type",
+            "selector": "keyword_perf_fact.match_type"
+        },
+        "keyword_id": {
+            "key": "Keyword Id",
+            "selector": "keyword_perf_fact.keyword_id"
+        },
+        "clientId": {
+            "key": "Client Id",
+            "selector": "keyword_perf_fact.client_id"
+        },
+        "merchant_id" : {
+            "key": "Merchant Id",
+            "selector": "keyword_perf_fact.merchant_id"
+        },
+        "merchant_name" : {
+            "key": "Merchant Name",
+            "selector": "keyword_perf_fact.merchant_name"
+        },
+        "marketing_campaign_id": {
+            "key": "Marketing Campaign Id",
+            "selector": "keyword_perf_fact.marketing_campaign_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(keyword_perf_fact.cost)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(keyword_perf_fact.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(keyword_perf_fact.clicks)"
+        },
+        "program_cpc": {
+            "key": "program_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(keyword_perf_fact.cost), SUM(keyword_perf_fact.clicks)),0)"
+        },
+        "program_cpm": {
+            "key": "program_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(keyword_perf_fact.cost), SUM(keyword_perf_fact.impressions)),0)"
+        },
+        "program_per_lead_timestamp_viewproduct": {
+            "key": "program_per_lead_timestamp_viewproduct",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_viewproduct)"
+        },
+        "program_per_lead_timestamp_sales": {
+            "key": "program_per_lead_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_sales)"
+        },
+        "program_per_lead_timestamp_conversions": {
+            "key": "program_per_lead_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_conversions)"
+        },
+        "program_per_lead_timestamp_same_sku_sales": {
+            "key": "program_per_lead_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_same_sku_sales)"
+        },
+        "program_per_lead_timestamp_same_sku_conversions": {
+            "key": "program_per_lead_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_same_sku_conversions)"
+        },
+        "program_per_lead_timestamp_other_sku_sales": {
+            "key": "program_per_lead_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_other_sku_sales)"
+        },
+        "program_per_lead_timestamp_other_sku_conversions": {
+            "key": "program_per_lead_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_lead_timestamp_other_sku_conversions)"
+        },
+        "offline_program_per_lead_timestamp_sales": {
+            "key": "offline_program_per_lead_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_sales)"
+        },
+        "offline_program_per_lead_timestamp_conversions": {
+            "key": "offline_program_per_lead_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_conversions)"
+        },
+        "offline_program_per_lead_timestamp_same_sku_sales": {
+            "key": "offline_program_per_lead_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales)"
+        },
+        "offline_program_per_lead_timestamp_same_sku_conversions": {
+            "key": "offline_program_per_lead_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_conversions)"
+        },
+        "offline_program_per_lead_timestamp_other_sku_sales": {
+            "key": "offline_program_per_lead_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_other_sku_sales)"
+        },
+        "offline_program_per_lead_timestamp_other_sku_conversions": {
+            "key": "offline_program_per_lead_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_lead_timestamp_other_sku_conversions)"
+        },
+        "online_program_per_lead_timestamp_sales": {
+            "key": "online_program_per_lead_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_sales)"
+        },
+        "online_program_per_lead_timestamp_conversions": {
+            "key": "online_program_per_lead_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_conversions)"
+        },
+        "online_program_per_lead_timestamp_same_sku_sales": {
+            "key": "online_program_per_lead_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_same_sku_sales)"
+        },
+        "online_program_per_lead_timestamp_same_sku_conversions": {
+            "key": "online_program_per_lead_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_same_sku_conversions)"
+        },
+        "online_program_per_lead_timestamp_other_sku_sales": {
+            "key": "online_program_per_lead_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_other_sku_sales)"
+        },
+        "online_program_per_lead_timestamp_other_sku_conversions": {
+            "key": "online_program_per_lead_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_lead_timestamp_other_sku_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_same_sku_sales": {
+            "key": "program_per_click_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_same_sku_sales)"
+        },
+        "program_per_click_timestamp_same_sku_conversions": {
+            "key": "program_per_click_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_same_sku_conversions)"
+        },
+        "program_per_click_timestamp_other_sku_sales": {
+            "key": "program_per_click_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_other_sku_sales)"
+        },
+        "program_per_click_timestamp_other_sku_conversions": {
+            "key": "program_per_click_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.program_per_click_timestamp_other_sku_conversions)"
+        },
+        "offline_program_per_click_timestamp_sales": {
+            "key": "offline_program_per_click_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_sales)"
+        },
+        "offline_program_per_click_timestamp_conversions": {
+            "key": "offline_program_per_click_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_conversions)"
+        },
+        "offline_program_per_click_timestamp_same_sku_sales": {
+            "key": "offline_program_per_click_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales)"
+        },
+        "offline_program_per_click_timestamp_same_sku_conversions": {
+            "key": "offline_program_per_click_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_same_sku_conversions)"
+        },
+        "offline_program_per_click_timestamp_other_sku_sales": {
+            "key": "offline_program_per_click_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_other_sku_sales)"
+        },
+        "offline_program_per_click_timestamp_other_sku_conversions": {
+            "key": "offline_program_per_click_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.offline_program_per_click_timestamp_other_sku_conversions)"
+        },
+        "online_program_per_click_timestamp_sales": {
+            "key": "online_program_per_click_timestamp_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_sales)"
+        },
+        "online_program_per_click_timestamp_conversions": {
+            "key": "online_program_per_click_timestamp_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_conversions)"
+        },
+        "online_program_per_click_timestamp_same_sku_sales": {
+            "key": "online_program_per_click_timestamp_same_sku_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_same_sku_sales)"
+        },
+        "online_program_per_click_timestamp_same_sku_conversions": {
+            "key": "online_program_per_click_timestamp_same_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_same_sku_conversions)"
+        },
+        "online_program_per_click_timestamp_other_sku_sales": {
+            "key": "online_program_per_click_timestamp_other_sku_sales",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_other_sku_sales)"
+        },
+        "online_program_per_click_timestamp_other_sku_conversions": {
+            "key": "online_program_per_click_timestamp_other_sku_conversions",
+            "selector": "SUM(keyword_perf_fact.online_program_per_click_timestamp_other_sku_conversions)"
+        },
+       "program_per_lead_timestamp_roi": {
+            "key": "program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_lead_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "program_per_lead_timestamp_same_sku_roi": {
+            "key": "program_per_lead_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_lead_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "program_per_lead_timestamp_other_sku_roi": {
+            "key": "program_per_lead_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_lead_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_lead_timestamp_roi": {
+            "key": "offline_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_lead_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_lead_timestamp_same_sku_roi": {
+            "key": "offline_program_per_lead_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_lead_timestamp_other_sku_roi": {
+            "key": "offline_program_per_lead_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_lead_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_roi": {
+            "key": "online_program_per_lead_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_lead_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_same_sku_roi": {
+            "key": "online_program_per_lead_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_lead_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_lead_timestamp_other_sku_roi": {
+            "key": "online_program_per_lead_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_lead_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_click_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "program_per_click_timestamp_same_sku_roi": {
+            "key": "program_per_click_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_click_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "program_per_click_timestamp_other_sku_roi": {
+            "key": "program_per_click_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.program_per_click_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_click_timestamp_roi": {
+            "key": "offline_program_per_click_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_click_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_click_timestamp_same_sku_roi": {
+            "key": "offline_program_per_click_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "offline_program_per_click_timestamp_other_sku_roi": {
+            "key": "offline_program_per_click_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.offline_program_per_click_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_click_timestamp_roi": {
+            "key": "online_program_per_click_timestamp_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_click_timestamp_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_click_timestamp_same_sku_roi": {
+            "key": "online_program_per_click_timestamp_same_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_click_timestamp_same_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        },
+        "online_program_per_click_timestamp_other_sku_roi": {
+            "key": "online_program_per_click_timestamp_other_sku_roi",
+            "function": {
+                "name": "ratio",
+                "args": {
+                    "numerator": "keyword_perf_fact.online_program_per_click_timestamp_other_sku_sales",
+                    "denominator": "keyword_perf_fact.cost"
+                }
+            }
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Keyword Peformance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "WITH keyword_perf_fact AS( SELECT keyword_perf_fact.date AS date, marketing_campaign_dimensions.alias AS campaign_name, keyword_perf_fact.matched_keyword AS matched_keyword, keyword_perf_fact.keyword_match_type AS match_type, keyword_perf_fact.keyword_id AS keyword_id, campaign_tagging_data.marketing_campaign_id AS marketing_campaign_id, keyword_perf_fact.client_id AS client_id, clients.seller_id AS merchant_id, clients.alias AS merchant_name, COALESCE(keyword_perf_fact.cost, 0) AS cost, COALESCE( keyword_perf_fact.impressions, 0) AS impressions, COALESCE(keyword_perf_fact.clicks, 0) AS clicks, COALESCE( keyword_perf_fact.program_viewproduct, 0 ) AS program_per_lead_timestamp_viewproduct, COALESCE( keyword_perf_fact.program_sales, 0 ) AS program_per_lead_timestamp_sales, COALESCE( keyword_perf_fact.program_conversions, 0 ) AS program_per_lead_timestamp_conversions, COALESCE( keyword_perf_fact.program_per_lead_timestamp_same_sku_sales, 0 ) AS program_per_lead_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.program_per_lead_timestamp_same_sku_conversions, 0 ) AS program_per_lead_timestamp_same_sku_conversions, COALESCE( keyword_perf_fact.program_sales - keyword_perf_fact.program_per_lead_timestamp_same_sku_sales, 0 ) AS program_per_lead_timestamp_other_sku_sales, COALESCE( keyword_perf_fact.program_conversions - keyword_perf_fact.program_per_lead_timestamp_same_sku_conversions, 0 ) AS program_per_lead_timestamp_other_sku_conversions, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_sales, 0 ) AS offline_program_per_lead_timestamp_sales, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_conversions, 0 ) AS offline_program_per_lead_timestamp_conversions, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales, 0 ) AS offline_program_per_lead_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_conversions, 0 ) AS offline_program_per_lead_timestamp_same_sku_conversions, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_sales - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales, 0 ) AS offline_program_per_lead_timestamp_other_sku_sales, COALESCE( keyword_perf_fact.offline_program_per_lead_timestamp_conversions - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_conversions, 0 ) AS offline_program_per_lead_timestamp_other_sku_conversions, COALESCE( keyword_perf_fact.program_sales - keyword_perf_fact.offline_program_per_lead_timestamp_sales, 0 ) AS online_program_per_lead_timestamp_sales, COALESCE( keyword_perf_fact.program_conversions - keyword_perf_fact.offline_program_per_lead_timestamp_conversions, 0 ) AS online_program_per_lead_timestamp_conversions, COALESCE( keyword_perf_fact.program_per_lead_timestamp_same_sku_sales - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales, 0 ) AS online_program_per_lead_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.program_per_lead_timestamp_same_sku_conversions - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_conversions, 0 ) AS online_program_per_lead_timestamp_same_sku_conversions, COALESCE(( keyword_perf_fact.program_sales - keyword_perf_fact.offline_program_per_lead_timestamp_sales ) - ( keyword_perf_fact.program_per_lead_timestamp_same_sku_sales - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_sales ), 0 ) AS online_program_per_lead_timestamp_other_sku_sales, COALESCE( ( keyword_perf_fact.program_conversions - keyword_perf_fact.offline_program_per_lead_timestamp_conversions ) - ( keyword_perf_fact.program_per_lead_timestamp_same_sku_conversions - keyword_perf_fact.offline_program_per_lead_timestamp_same_sku_conversions ), 0 ) AS online_program_per_lead_timestamp_other_sku_conversions, COALESCE( keyword_perf_fact.program_per_click_timestamp_sales, 0 ) AS program_per_click_timestamp_sales, COALESCE( keyword_perf_fact.program_per_click_timestamp_conversions, 0 ) AS program_per_click_timestamp_conversions, COALESCE( keyword_perf_fact.program_per_click_timestamp_same_sku_sales, 0 ) AS program_per_click_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.program_per_click_timestamp_same_sku_conversions, 0 ) AS program_per_click_timestamp_same_sku_conversions, COALESCE( keyword_perf_fact.program_per_click_timestamp_sales - keyword_perf_fact.program_per_click_timestamp_same_sku_sales, 0 ) AS program_per_click_timestamp_other_sku_sales, COALESCE( keyword_perf_fact.program_per_click_timestamp_conversions - keyword_perf_fact.program_per_click_timestamp_same_sku_conversions, 0 ) AS program_per_click_timestamp_other_sku_conversions, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_sales, 0 ) AS offline_program_per_click_timestamp_sales, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_conversions, 0 ) AS offline_program_per_click_timestamp_conversions, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales, 0 ) AS offline_program_per_click_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_same_sku_conversions, 0 ) AS offline_program_per_click_timestamp_same_sku_conversions, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_sales - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales, 0 ) AS offline_program_per_click_timestamp_other_sku_sales, COALESCE( keyword_perf_fact.offline_program_per_click_timestamp_conversions - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_conversions, 0 ) AS offline_program_per_click_timestamp_other_sku_conversions, COALESCE( keyword_perf_fact.program_per_click_timestamp_sales - keyword_perf_fact.offline_program_per_click_timestamp_sales, 0 ) AS online_program_per_click_timestamp_sales, COALESCE( keyword_perf_fact.program_per_click_timestamp_conversions - keyword_perf_fact.offline_program_per_click_timestamp_conversions, 0 ) AS online_program_per_click_timestamp_conversions, COALESCE( keyword_perf_fact.program_per_click_timestamp_same_sku_sales - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales, 0 ) AS online_program_per_click_timestamp_same_sku_sales, COALESCE( keyword_perf_fact.program_per_click_timestamp_same_sku_conversions - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_conversions, 0 ) AS online_program_per_click_timestamp_same_sku_conversions, COALESCE( ( keyword_perf_fact.program_per_click_timestamp_sales - keyword_perf_fact.offline_program_per_click_timestamp_sales ) - ( keyword_perf_fact.program_per_click_timestamp_same_sku_sales - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_sales ), 0 ) AS online_program_per_click_timestamp_other_sku_sales, COALESCE( ( keyword_perf_fact.program_per_click_timestamp_conversions - keyword_perf_fact.offline_program_per_click_timestamp_conversions ) - ( keyword_perf_fact.program_per_click_timestamp_same_sku_conversions - keyword_perf_fact.offline_program_per_click_timestamp_same_sku_conversions ), 0 ) AS online_program_per_click_timestamp_other_sku_conversions FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS keyword_perf_fact JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = keyword_perf_fact.client_id JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON marketing_campaign_dimensions.client_id = keyword_perf_fact.client_id JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON campaign_tagging_data.account_id = keyword_perf_fact.account_id AND campaign_tagging_data.campaign_id = keyword_perf_fact.campaign_id AND campaign_tagging_data.client_id = marketing_campaign_dimensions.client_id AND campaign_tagging_data.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id JOIN `prj-onlinesales-prod-01.reporting.agencies` AS agencies ON keyword_perf_fact.marketplace_client_id = agencies.marketplace_client_id WHERE agencies.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.campaign_type IN ('PERFORMANCE') AND keyword_perf_fact.date >= '__START_DATE_1__' AND keyword_perf_fact.date <= '__END_DATE_1__' AND __FILTER__ ) SELECT __ATTRIBUTES__, __METRICS__ FROM keyword_perf_fact WHERE keyword_perf_fact.date >= '__START_DATE_1__' AND keyword_perf_fact.date <= '__END_DATE_1__' AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ ",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

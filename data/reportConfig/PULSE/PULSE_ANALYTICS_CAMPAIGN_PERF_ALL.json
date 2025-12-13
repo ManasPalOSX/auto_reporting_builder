@@ -1,0 +1,47 @@
+{
+    "reportType": "PULSE_ANALYTICS_CAMPAIGN_PERF_ALL",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributesClasses": [
+        "CampaignPerformanceFacts",
+        "MonetizeMerchantDimensions",
+        "MarketingCampaignDimensions",
+        "FinanceBillingProfileDimension"
+    ],
+    "metricsClasses": [
+        "CampaignPerformanceFacts",
+        "OsAdsCampaignDailyBudgetExhaustLog"
+    ],
+
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "advancedFilters": {},
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Peformance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "WITH Campaign_Budget_Stats AS( select EXTRACT( DATE FROM oacdel.date) as date, oacdel.client_id as client_id, oacdel.marketing_campaign_id as campaign_id,( CASE WHEN ( oacdel.date >= '__START_DATE_1__' AND oacdel.date <= '__END_DATE_1__' ) THEN ( UNIX_SECONDS( ( ( case when oacdel.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( oacdel.daily_budget_exhausted_timestamp_utc, 'UTC' ), mc.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time, ( CASE WHEN ( oacdel.date >= '__START_DATE_2__' AND oacdel.date <= '__END_DATE_2__' ) THEN ( UNIX_SECONDS( ( ( case when oacdel.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( oacdel.daily_budget_exhausted_timestamp_utc, 'UTC' ), mc.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time_prev from `prj-onlinesales-prod-01.reporting.os_ads_campaign_daily_budget_exhaust_log` AS oacdel, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS mmd, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS mc where oacdel.client_id = mmd.client_id AND mc.agency_id = mmd.agency_id AND ( ( oacdel.date >= '__START_DATE_1__' AND oacdel.date <= '__END_DATE_1__' ) OR ( oacdel.date >= '__START_DATE_2__' AND oacdel.date <= '__END_DATE_2__' ) ) AND mmd.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS mcd JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS ctd ON mcd.marketing_campaign_id = ctd.marketing_campaign_id AND mcd.client_id = ctd.client_id JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS mmd ON mcd.client_id = mmd.client_id JOIN `prj-onlinesales-prod-01.reporting.campaign_performance_facts` AS cpf ON cpf.client_id = mcd.client_id AND cpf.campaign_id = ctd.campaign_id JOIN `prj-onlinesales-prod-01.reporting.finance_billing_profile_dimension` AS fbpd ON fbpd.entity_id = mcd.client_id AND fbpd.billing_profile_key = mcd.billing_profile_key LEFT JOIN Campaign_Budget_Stats AS oacdel ON oacdel.client_id = mcd.client_id AND oacdel.campaign_id = mcd.marketing_campaign_id AND DATE(oacdel.date) = DATE(cpf.date) JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS mc ON mc.agency_id = mmd.agency_id AND mc.agency_id = fbpd.agency_id JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS scc ON scc.from_currency = cpf.currency AND scc.to_currency = mc.currency JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS scc_usd ON scc_usd.to_currency = mc.currency WHERE scc_usd.from_currency = 'USD' AND mc.marketplace_type = 'monetize' AND mmd.merchant_id not like 'NULL' AND mcd.campaign_type IN ( 'PERFORMANCE', 'INVENTORY', 'OFFSITE' ) AND (mcd.campaign_origin != 'PACKAGE_BASED' OR mcd.campaign_origin is null) AND mc.agency_id = '__AGENCY_ID__' AND mmd.agency_id = '__AGENCY_ID__' AND ( ( cpf.date >= '__START_DATE_1__' AND cpf.date <= '__END_DATE_1__' ) OR ( cpf.date >= '__START_DATE_2__' AND cpf.date <= '__END_DATE_2__' ) ) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__; ",
+        "MERCHANT": "",
+        "GROUPED": "WITH Campaign_Budget_Stats AS( select EXTRACT( DATE FROM oacdel.date) as date, oacdel.client_id as client_id, oacdel.marketing_campaign_id as campaign_id,( CASE WHEN ( oacdel.date >= '__START_DATE_1__' AND oacdel.date <= '__END_DATE_1__' ) THEN ( UNIX_SECONDS( ( ( case when oacdel.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( oacdel.daily_budget_exhausted_timestamp_utc, 'UTC' ), mc.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time, ( CASE WHEN ( oacdel.date >= '__START_DATE_2__' AND oacdel.date <= '__END_DATE_2__' ) THEN ( UNIX_SECONDS( ( ( case when oacdel.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( oacdel.daily_budget_exhausted_timestamp_utc, 'UTC' ), mc.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time_prev from `prj-onlinesales-prod-01.reporting.os_ads_campaign_daily_budget_exhaust_log` AS oacdel, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS mmd, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS mc where oacdel.client_id = mmd.client_id AND mc.agency_id = mmd.agency_id AND ( ( oacdel.date >= '__START_DATE_1__' AND oacdel.date <= '__END_DATE_1__' ) OR ( oacdel.date >= '__START_DATE_2__' AND oacdel.date <= '__END_DATE_2__' ) ) AND mmd.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS mcd JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS ctd ON mcd.marketing_campaign_id = ctd.marketing_campaign_id AND mcd.client_id = ctd.client_id JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS mmd ON mcd.client_id = mmd.client_id JOIN `prj-onlinesales-prod-01.reporting.campaign_performance_facts` AS cpf ON cpf.client_id = mcd.client_id AND cpf.campaign_id = ctd.campaign_id JOIN `prj-onlinesales-prod-01.reporting.finance_billing_profile_dimension` AS fbpd ON fbpd.entity_id = mcd.client_id AND fbpd.billing_profile_key = mcd.billing_profile_key LEFT JOIN Campaign_Budget_Stats AS oacdel ON oacdel.client_id = mcd.client_id AND oacdel.campaign_id = mcd.marketing_campaign_id AND DATE(oacdel.date) = DATE(cpf.date) JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS mc ON mc.agency_id = mmd.agency_id AND mc.agency_id = fbpd.agency_id JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS scc ON scc.from_currency = cpf.currency AND scc.to_currency = mc.currency JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS scc_usd ON scc_usd.to_currency = mc.currency WHERE scc_usd.from_currency = 'USD' AND mc.marketplace_type = 'monetize' AND mmd.merchant_id not like 'NULL' AND mcd.campaign_type IN ( 'PERFORMANCE', 'INVENTORY', 'OFFSITE' ) AND (mcd.campaign_origin != 'PACKAGE_BASED' OR mcd.campaign_origin is null) AND mc.agency_id = '__AGENCY_ID__' AND mmd.agency_id = '__AGENCY_ID__' AND ( ( cpf.date >= '__START_DATE_1__' AND cpf.date <= '__END_DATE_1__' ) OR ( cpf.date >= '__START_DATE_2__' AND cpf.date <= '__END_DATE_2__' ) ) AND __FILTER__;"
+    },
+    "application": "irisTestApplication"
+}

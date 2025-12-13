@@ -1,0 +1,187 @@
+{
+    "reportType": "KAM_DASHBOARD_PERFORMANCE_DATE_WISE_SUMMARY",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "program_data.date",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "program_data.spend"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "program_data.impressions"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "program_data.clicks"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "program_data.program_viewproducts"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "program_data.program_add2carts"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "program_data.program_orders"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "program_data.program_revenue"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "program_data.ctr"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "program_data.cpm"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "program_data.cpc"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "program_data.roi"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "program_data.roi"
+        },
+        "pla_spend": {
+            "key": "pla_spend",
+            "selector": "program_data.pla_spend"
+        },
+        "pla_impressions": {
+            "key": "pla_impressions",
+            "selector": "program_data.pla_impressions"
+        },
+        "pla_clicks": {
+            "key": "pla_clicks",
+            "selector": "program_data.pla_clicks"
+        },
+        "pla_program_viewproducts": {
+            "key": "pla_program_viewproducts",
+            "selector": "program_data.pla_program_viewproducts"
+        },
+        "pla_program_add2carts": {
+            "key": "pla_program_add2carts",
+            "selector": "program_data.pla_program_add2carts"
+        },
+        "pla_program_orders": {
+            "key": "pla_program_orders",
+            "selector": "program_data.pla_program_orders"
+        },
+        "pla_program_revenue": {
+            "key": "pla_program_revenue",
+            "selector": "program_data.pla_program_revenue"
+        },
+        "pla_ctr": {
+            "key": "pla_ctr",
+            "selector": "program_data.pla_ctr"
+        },
+        "pla_cpm": {
+            "key": "pla_cpm",
+            "selector": "program_data.pla_cpm"
+        },
+        "pla_cpc": {
+            "key": "pla_cpc",
+            "selector": "program_data.pla_cpc"
+        },
+        "pla_roi": {
+            "key": "pla_roi",
+            "selector": "program_data.pla_roi"
+        },
+        "display_spend": {
+            "key": "display_spend",
+            "selector": "program_data.display_spend"
+        },
+        "display_impressions": {
+            "key": "display_impressions",
+            "selector": "program_data.display_impressions"
+        },
+        "display_clicks": {
+            "key": "display_clicks",
+            "selector": "program_data.display_clicks"
+        },
+        "display_program_viewproducts": {
+            "key": "display_program_viewproducts",
+            "selector": "program_data.display_program_viewproducts"
+        },
+        "display_program_add2carts": {
+            "key": "display_program_add2carts",
+            "selector": "program_data.display_program_add2carts"
+        },
+        "display_program_orders": {
+            "key": "display_program_orders",
+            "selector": "program_data.display_program_orders"
+        },
+        "display_program_revenue": {
+            "key": "display_program_revenue",
+            "selector": "program_data.display_program_revenue"
+        },
+        "display_cpm": {
+            "key": "display_cpm",
+            "selector": "program_data.display_cpm"
+        },
+        "display_ctr": {
+            "key": "display_ctr",
+            "selector": "program_data.display_ctr"
+        },
+        "display_cpc": {
+            "key": "display_cpc",
+            "selector": "program_data.display_cpc"
+        },
+        "display_roi": {
+            "key": "display_roi",
+            "selector": "program_data.display_roi"
+        },
+        "site_viewproducts": {
+            "key": "site_viewproducts",
+            "selector": "site_data.site_viewproducts"
+        },
+        "site_add2carts": {
+            "key": "site_add2carts",
+            "selector": "site_data.site_add2carts"
+        },
+        "site_orders": {
+            "key": "site_orders",
+            "selector": "site_data.site_orders"
+        },
+        "site_sales": {
+            "key": "site_sales",
+            "selector": "site_data.site_sales"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select cvcpf.date, '__AGENCY_ID__' as agency_id, sum(cost) as spend, sum(impressions) as impressions, sum(clicks) as clicks, sum( sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( sok_lead_funnel_sales_program_per_lead_timestamp_last_click ) as program_revenue, case when sum(impressions) > 0 then sum(clicks) / sum(impressions) else 0 end as ctr, case when sum(impressions) > 0 then sum(cost) * 1000 / sum(impressions) else 0 end as cpm, case when sum(clicks) > 0 then sum(cost) / sum(clicks) else 0 end as cpc, case when sum(cost) > 0 then sum( sok_lead_funnel_sales_program_per_lead_timestamp_last_click ) / sum(cost) else 0 end as roi, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then cost else 0 end ) as pla_spend, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then impressions else 0 end ) as pla_impressions, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then clicks else 0 end ) as pla_clicks, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then sok_lead_viewproduct_per_lead_timestamp_last_click else 0 end ) as pla_program_viewproducts, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then sok_lead_funnel_add2cart_per_lead_timestamp_last_click else 0 end ) as pla_program_add2carts, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click else 0 end ) as pla_program_orders, sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then sok_lead_funnel_sales_program_per_lead_timestamp_last_click else 0 end ) as pla_program_revenue, case when sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then impressions else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then clicks else 0 end ) / sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then impressions else 0 end ) else 0 end as pla_ctr, case when sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then impressions else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then cost else 0 end ) * 1000 / sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then impressions else 0 end ) else 0 end as pla_cpm, case when sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then clicks else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then cost else 0 end ) / sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then clicks else 0 end ) else 0 end as pla_cpc, case when sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then cost else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then sok_lead_funnel_sales_program_per_lead_timestamp_last_click else 0 end ) / sum( case when vendor = 'os_ads' and channel = 'os_product_ads' then cost else 0 end ) else 0 end as pla_roi, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then cost else 0 end ) as display_spend, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then impressions else 0 end ) as display_impressions, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then clicks else 0 end ) as display_clicks, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then sok_lead_viewproduct_per_lead_timestamp_last_click else 0 end ) as display_program_viewproducts, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then sok_lead_funnel_add2cart_per_lead_timestamp_last_click else 0 end ) as display_program_add2carts, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click else 0 end ) as display_program_orders, sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then sok_lead_funnel_sales_program_per_lead_timestamp_last_click else 0 end ) as display_program_revenue, case when sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then impressions else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then clicks else 0 end ) / sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then impressions else 0 end ) else 0 end as display_ctr, case when sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then impressions else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then cost else 0 end ) * 1000 / sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then impressions else 0 end ) else 0 end as display_cpm, case when sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then clicks else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then cost else 0 end ) / sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then clicks else 0 end ) else 0 end as display_cpc, case when sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then cost else 0 end ) > 0 then sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then sok_lead_funnel_sales_program_per_lead_timestamp_last_click else 0 end ) / sum( case when vendor = 'os_ads' and channel in ( 'guaranteed_display_ads', 'auction_display_ads' ) then cost else 0 end ) else 0 end as display_roi from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients where clients.client_id = cvcpf.client_id and ( clients.merchant_type is null or lower(clients.merchant_type) = 'seller' ) and clients.agency_id = '__AGENCY_ID__' and cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' group by 1, 2 ) program_data right join ( select mmf.date, mmd.agency_id, sum(total_sok_viewproducts) as site_viewproducts, sum(total_sok_add2carts) as site_add2carts, sum(total_sok_salecompletes) as site_orders, sum(total_sok_sales) as site_sales from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd, `prj-onlinesales-prod-01.reporting.monetize_merchant_facts` mmf where mmf.date >= '__START_DATE_1__' and mmf.date <= '__END_DATE_1__' and mmd.agency_id = '__AGENCY_ID__' and mmf.merchant_id = mmd.merchant_id and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) and mmd.agency_id = mmf.agency_id and mmf.agency_id = '__AGENCY_ID__' group by 1, 2 ) site_data on program_data.agency_id = site_data.agency_id and program_data.date = site_data.date order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

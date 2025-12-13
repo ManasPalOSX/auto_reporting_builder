@@ -1,0 +1,219 @@
+{
+    "id": "65d6dd780ab1e7f8f3d3f41e",
+    "reportType": "HYPERLOCAL_DEALER_DIMENSION",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "os_client_id": {
+            "key": "Client Id",
+            "selector": "hyperlocal_entity_metadata.client_id",
+            "type": "STRING"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_code": {
+            "key": "Partner Id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "hyperlocal_entity_metadata.partner_name",
+            "type": "STRING"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(hyperlocal_entity_metadata.zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(hyperlocal_entity_metadata.region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(hyperlocal_entity_metadata.state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(hyperlocal_entity_metadata.city,'NA')"
+        },
+        "retainer_status": {
+            "key": "retainer_status",
+            "selector": "hyperlocal_entity_metadata.retainer_status",
+            "type": "STRING"
+        },
+        "onboarding_date": {
+            "key": "Onboarding Date",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d',hyperlocal_entity_metadata.onboarding_date)",
+            "type": "DATE"
+        },
+        "recent_incentive_date": {
+            "key": "Recent Incentive Date",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d',hyperlocal_entity_metadata.recent_incentive_date)",
+            "type": "DATE"
+        },
+        "recent_incentive_value": {
+            "key": "Recent Incentive Value",
+            "selector": "hyperlocal_entity_metadata.recent_incentive_value",
+            "type": "NUMBER"
+        },
+        "recent_topup_date": {
+            "key": "Recent Topup Date",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d',hyperlocal_entity_metadata.recent_topup_date)",
+            "type": "DATE"
+        },
+        "recent_topup_value": {
+            "key": "Recent Topup Value",
+            "selector": "hyperlocal_entity_metadata.recent_topup_value",
+            "type": "NUMBER"
+        },
+        "mtd_spend": {
+            "key": "MTD Spend",
+            "selector": "hyperlocal_entity_metadata.mtd_spend",
+            "type": "NUMBER"
+        },
+        "ytd_spend": {
+            "key": "YTD Spend",
+            "selector": "hyperlocal_entity_metadata.ytd_spend",
+            "type": "NUMBER"
+        },
+        "remaining_wallet_balance": {
+            "key": "Remaining Wallet Balance",
+            "selector": "hyperlocal_entity_metadata.remaining_wallet_balance",
+            "type": "NUMBER"
+        },
+        "lifetime_topup_amount": {
+            "key": "Lifetime Topup Amount",
+            "selector": "hyperlocal_entity_metadata.lifetime_topup_amount",
+            "type": "NUMBER"
+        },
+        "lifetime_spend_amount": {
+            "key": "Lifetime Spend Amount",
+            "selector": "hyperlocal_entity_metadata.lifetime_spend_amount",
+            "type": "NUMBER"
+        },
+        "last_spend_date": {
+            "key": "Last Spend Date",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d',hyperlocal_entity_metadata.last_spend_date)",
+            "type": "DATE"
+        },
+        "targeting_type": {
+            "key": "Targeting Type",
+            "selector": "hyperlocal_entity_metadata.targeting_type"
+        },
+        "targeting_value": {
+            "key": "Targeting Value",
+            "selector": "COALESCE( ARRAY_TO_STRING ( ARRAY ( SELECT COALESCE(JSON_VALUE(element, '$.radius'),(JSON_VALUE(element, '$.pincode'))) FROM UNNEST ( JSON_EXTRACT_ARRAY (CAST(targeting_value AS STRING)) ) AS element ), ',' ))"
+        },
+        "reach" : {
+            "key": "Reach",
+            "selector": "hyperlocal_entity_metadata.estimated_reach",
+            "type": "NUMBER"
+        },
+        "reach_bucket": {
+            "key": "Reach Bucket",
+            "selector": "INITCAP(hyperlocal_entity_metadata.estimated_reach_bucket)",
+            "type": "STRING"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {
+        "WALLET_BALANCE_LESS_THAN_5000":{
+            "filter": "",
+            "having":"round(sum(hyperlocal_entity_metadata.remaining_wallet_balance),2) < 5000"
+        },
+        "low_wallet_balance": {
+            "filter": "",
+            "having": "remaining_wallet_balance < total_active_daily_budget * 7"
+        }
+    },
+    "metrics": {
+        "rough": {
+            "key": "rough",
+            "selector": "sum(1)"
+        },
+        "recent_incentive_date": {
+            "key": "recent_incentive_date",
+            "selector": "max(FORMAT_TIMESTAMP('%Y-%m-%d', hyperlocal_entity_metadata.recent_incentive_date))"
+        },
+        "recent_incentive_value": {
+            "key": "recent_incentive_value",
+            "selector": "SUM(hyperlocal_entity_metadata.recent_incentive_value)",
+            "type": "NUMBER"
+        },
+        "recent_topup_date": {
+            "key": "recent_topup_date",
+            "selector": "max(FORMAT_TIMESTAMP('%Y-%m-%d', hyperlocal_entity_metadata.recent_topup_date))"
+        },
+        "recent_topup_value": {
+            "key": "recent_topup_value",
+            "selector": "SUM(hyperlocal_entity_metadata.recent_topup_value)",
+            "type": "NUMBER"
+        },
+        "mtd_spend": {
+            "key": "mtd_spend",
+            "selector": "round(sum(hyperlocal_entity_metadata.mtd_spend),2)"
+        },
+        "ytd_spend": {
+            "key": "ytd_spend",
+            "selector": "round(sum(hyperlocal_entity_metadata.ytd_spend),2)"
+        },
+        "remaining_wallet_balance": {
+            "key": "remaining_wallet_balance",
+            "selector": "round(sum(hyperlocal_entity_metadata.remaining_wallet_balance),2)"
+        },
+        "total_active_daily_budget": {
+            "key": "total_active_daily_budget",
+            "selector": "round(sum(hyperlocal_entity_metadata.total_active_daily_budget),2)"
+        },
+        "lifetime_topup_amount": {
+            "key":"lifetime_topup_amount",
+            "selector": "round(sum(hyperlocal_entity_metadata.total_topup_amount_usd * static_currency_conversion.conversion_factor),2)"
+        },
+        "lifetime_spend_amount": {
+            "key":"lifetime_spend_amount",
+            "selector": "round(sum(hyperlocal_entity_metadata.total_spend_amount_usd * static_currency_conversion.conversion_factor),2)"
+        },
+        "last_spend_date": {
+            "key": "last_spend_date",
+            "selector": "max(FORMAT_TIMESTAMP('%Y-%m-%d', hyperlocal_entity_metadata.last_spend_date))"
+        },
+        "onboarding_date":{
+            "key":"onboarding_date",
+            "selector": "max(FORMAT_TIMESTAMP('%Y-%m-%d', hyperlocal_entity_metadata.shop_creation_date))"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Partner Snapshot",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__,__METRICS__ FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id ) WHERE user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id AND hyperlocal_entity_metadata.status = 'ACTIVE' AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' AND hyperlocal_entity_metadata.client_id != hyperlocal_entity_metadata.marketplace_client_id ) WHERE user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__"
+    },
+    "application": "kamService"
+}

@@ -1,0 +1,89 @@
+{
+    "reportType": "MONETIZE_INVENTORY_PAGETYPE_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "b.date"
+        },
+        "page_type": {
+            "key": "page_type",
+            "selector": "b.page_type"
+        },
+        "inventory_name": {
+            "key": "inventory_name",
+            "selector": "b.inventory_name"
+        },
+        "marketing_campaign_name": {
+            "key": "marketing_campaign_name",
+            "selector": "b.marketing_campaign_name"
+        },
+        "campaign_priority": {
+            "key": "campaign_priority",
+            "selector": "b.campaign_priority"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "b.client_id"
+        },
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "b.merchant_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "ROUND(COALESCE(SUM(b.cost), 0), 0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "ROUND(COALESCE(SUM(b.impressions), 0), 2)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "ROUND(COALESCE(SUM(b.clicks), 0), 2)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(b.cost) * 1000, NULLIF(SUM(b.impressions), 0)), 0), 2)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "ROUND(COALESCE(SAFE_DIVIDE(SUM(b.clicks) * 100, NULLIF(SUM(b.impressions), 0)), 0), 2)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Ad Inventory Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "WITH campaign_priority_lookup AS ( SELECT marketing_campaign_id, client_id, CASE WHEN SAFE.PARSE_JSON (campaign_setting_metadata) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR (campaign_setting_metadata, '$.campaign_priority') AS FLOAT64 ) <= 100 THEN 'House Priority' WHEN SAFE.PARSE_JSON (campaign_setting_metadata) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR (campaign_setting_metadata, '$.campaign_priority') AS FLOAT64 ) <= 500 THEN 'Price Priority' WHEN SAFE.PARSE_JSON (campaign_setting_metadata) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR (campaign_setting_metadata, '$.campaign_priority') AS FLOAT64 ) <= 1000 THEN 'Network Priority' ELSE 'Auto' END AS campaign_priority, alias AS marketing_campaign_name FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions ), brand_data_perf AS ( SELECT f.date, f.marketplace_client_id, f.inventory_ad_unit_id, d.au_display_name AS inventory_name, d.au_page_type AS page_type, cp.marketing_campaign_name, cp.campaign_priority, f.client_id, c.seller_id AS merchant_id, SUM(f.clicks) AS clicks, SUM(f.cost) AS cost, SUM(f.onsite_impressions) AS impressions FROM `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` f INNER JOIN `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` d USING ( client_id, campaign_id, marketplace_client_id, inventory_ad_unit_id, ad_creative_id, ad_id, account_id ) INNER JOIN `prj-onlinesales-prod-01.reporting.clients` c USING (client_id) INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` a ON a.marketplace_client_id = f.marketplace_client_id AND a.agency_id = c.agency_id INNER JOIN `prj-onlinesales-prod-01.reporting.os_ads_db_campaign_level_tags` t ON ( CAST(t.campaign_id AS STRING) = f.campaign_id AND CAST(t.client_id AS STRING) = f.client_id AND CAST(t.marketplace_client_id AS STRING) = f.marketplace_client_id ) INNER JOIN campaign_priority_lookup cp ON ( CAST(t.marketing_campaign_id AS STRING) = cp.marketing_campaign_id AND cp.client_id = f.client_id ) WHERE f.date >= '__START_DATE_1__' AND f.date <= '__END_DATE_1__' AND a.agency_id = '__AGENCY_ID__' AND c.client_id != f.marketplace_client_id GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9 ), inventory_req AS ( SELECT date, os_display_ads_inventory_facts.marketplace_client_id, inventory_ad_unit_id, SUM(requests) AS requests FROM `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_facts` os_display_ads_inventory_facts INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` agencies ON ( agencies.marketplace_client_id = os_display_ads_inventory_facts.marketplace_client_id ) WHERE date >= '__START_DATE_1__' AND date <= '__END_DATE_1__' AND agencies.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3 ) SELECT __ATTRIBUTES__, __METRICS__ FROM brand_data_perf b INNER JOIN inventory_req i USING (date, marketplace_client_id, inventory_ad_unit_id) GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY 2, 1;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "kamService"
+}

@@ -1,0 +1,328 @@
+{
+  "reportType": "PACKAGE_ANALYTICS_BOOKING_PERFORMANCE_SNAPSHOT",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 3600
+  },
+  "attributes": {
+    "booking_name": {
+      "key": "booking_name",
+      "selector": "campaign_ad_packages_dimensions.booking_name",
+      "type": "STRING"
+    },
+    "package_name": {
+      "key": "package_name",
+      "selector": "campaign_ad_packages_dimensions.package_name",
+      "type": "STRING"
+    },
+    "advertiser_name": {
+      "key": "advertiser_name",
+      "selector": "campaign_ad_packages_dimensions.advertiser_name",
+      "type": "STRING"
+    },
+    "flight_start_date": {
+      "key": "flight_start_date",
+      "selector": "CAST(DATE(campaign_ad_packages_dimensions.package_start_date) AS STRING)",
+      "type": "DATE"
+    },
+    "flight_end_date": {
+      "key": "flight_end_date",
+      "selector": "CAST(DATE(campaign_ad_packages_dimensions.package_end_date) AS STRING)",
+      "type": "DATE"
+    },
+    "last_updated_by": {
+      "key": "last_updated_by",
+      "selector": "campaign_ad_packages_dimensions.purchased_by",
+      "type": "STRING"
+    },
+    "booking_id": {
+      "key": "booking_id",
+      "selector": "campaign_ad_packages_dimensions.booking_id",
+      "type": "STRING"
+    },
+    "package_id": {
+      "key": "package_id",
+      "selector": "campaign_ad_packages_dimensions.package_id",
+      "type": "STRING"
+    }
+  },
+  "metrics": {
+    "last_update": {
+      "key": "last_update",
+      "selector": "CAST(MAX(campaign_ad_packages_dimensions.purchased_date) AS STRING)"
+    },
+    "line_items_count": {
+      "key": "line_items_count",
+      "selector": "COUNT(DISTINCT campaign_ad_packages_dimensions.marketing_campaign_id)"
+    },
+    "booking_cost": {
+      "key": "booking_cost",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0)"
+    },
+    "booking_cost_prev": {
+      "key": "booking_cost_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0)"
+    },
+    "booking_cost_change": {
+      "key": "booking_cost_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0)"
+    },
+    "booking_cost_perc": {
+      "key": "booking_cost_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_ad_packages_dimensions.booking_cost ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END), 0)"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END), 0)"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END), 0)"
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END), 0)"
+    },
+    "clicks_prev": {
+      "key": "clicks_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END), 0)"
+    },
+    "clicks_change": {
+      "key": "clicks_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END), 0)"
+    },
+    "clicks_perc": {
+      "key": "clicks_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "ctr": {
+      "key": "ctr",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "ctr_prev": {
+      "key": "ctr_prev",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "ctr_change": {
+      "key": "ctr_change",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "ctr_perc": {
+      "key": "ctr_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)), COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END) * 100.0, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)) * 100, 2), 0)"
+    },
+    "add_to_cart": {
+      "key": "add_to_cart",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "add_to_cart_prev": {
+      "key": "add_to_cart_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "add_to_cart_change": {
+      "key": "add_to_cart_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "add_to_cart_perc": {
+      "key": "add_to_cart_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "attributed_orders": {
+      "key": "attributed_orders",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_orders_prev": {
+      "key": "attributed_orders_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_orders_change": {
+      "key": "attributed_orders_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_orders_perc": {
+      "key": "attributed_orders_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "attributed_gmv": {
+      "key": "attributed_gmv",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_gmv_prev": {
+      "key": "attributed_gmv_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_gmv_change": {
+      "key": "attributed_gmv_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0)"
+    },
+    "attributed_gmv_perc": {
+      "key": "attributed_gmv_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "program_per_click_timestamp_add_to_cart": {
+      "key": "program_per_click_timestamp_add_to_cart",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_add_to_cart_prev": {
+      "key": "program_per_click_timestamp_add_to_cart_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_add_to_cart_change": {
+      "key": "program_per_click_timestamp_add_to_cart_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_add_to_cart_perc": {
+      "key": "program_per_click_timestamp_add_to_cart_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_add_to_cart ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "program_per_click_timestamp_conversions": {
+      "key": "program_per_click_timestamp_conversions",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_conversions_prev": {
+      "key": "program_per_click_timestamp_conversions_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_conversions_change": {
+      "key": "program_per_click_timestamp_conversions_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_conversions_perc": {
+      "key": "program_per_click_timestamp_conversions_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_conversions ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_click_timestamp_sales",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_sales_prev": {
+      "key": "program_per_click_timestamp_sales_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_sales_change": {
+      "key": "program_per_click_timestamp_sales_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0)"
+    },
+    "program_per_click_timestamp_sales_perc": {
+      "key": "program_per_click_timestamp_sales_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "cost": {
+      "key": "cost",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), 0)"
+    },
+    "cost_prev": {
+      "key": "cost_prev",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), 0)"
+    },
+    "cost_change": {
+      "key": "cost_change",
+      "selector": "COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), 0)"
+    },
+    "cost_perc": {
+      "key": "cost_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), 0)), COALESCE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), 0)) * 100, 2), 0)"
+    },
+    "cpc": {
+      "key": "cpc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0)"
+    },
+    "cpc_prev": {
+      "key": "cpc_prev",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0)"
+    },
+    "cpc_change": {
+      "key": "cpc_change",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0)"
+    },
+    "cpc_perc": {
+      "key": "cpc_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0)), COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.clicks ELSE 0 END)), 2), 0)) * 100, 2), 0)"
+    },
+    "cpm": {
+      "key": "cpm",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "cpm_prev": {
+      "key": "cpm_prev",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "cpm_change": {
+      "key": "cpm_change",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)"
+    },
+    "cpm_perc": {
+      "key": "cpm_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)), COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END) * 1000, SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.impressions ELSE 0 END)), 2), 0)) * 100, 2), 0)"
+    },
+    "roas": {
+      "key": "roas",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "roas_prev": {
+      "key": "roas_prev",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "roas_change": {
+      "key": "roas_change",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "roas_perc": {
+      "key": "roas_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)), COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.program_per_click_timestamp_sales ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)) * 100, 2), 0)"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_per_click_timestamp_roi",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "program_per_click_timestamp_roi_prev": {
+      "key": "program_per_click_timestamp_roi_prev",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "program_per_click_timestamp_roi_change": {
+      "key": "program_per_click_timestamp_roi_change",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)"
+    },
+    "program_per_click_timestamp_roi_perc": {
+      "key": "program_per_click_timestamp_roi_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0) - COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)), COALESCE(ROUND(SAFE_DIVIDE(SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click ELSE 0 END), SUM(CASE WHEN campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN campaign_performance_facts.cost ELSE 0 END)), 2), 0)) * 100, 2), 0)"
+    }
+  },
+  "groupedMetrics": {},
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 365,
+    "maxDataFetchDaysDuration": 90
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Booking Performance Snapshot",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.flexi_campaign_ad_packages_dimensions` AS campaign_ad_packages_dimensions INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` AS agencies ON campaign_ad_packages_dimensions.agency_id = agencies.agency_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON campaign_ad_packages_dimensions.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND campaign_ad_packages_dimensions.client_id = marketing_campaign_dimensions.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON campaign_ad_packages_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND campaign_ad_packages_dimensions.client_id = campaign_tagging_data.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_performance_facts` AS campaign_performance_facts ON campaign_tagging_data.campaign_id = campaign_performance_facts.campaign_id AND campaign_tagging_data.client_id = campaign_performance_facts.client_id WHERE campaign_ad_packages_dimensions.agency_id = '__AGENCY_ID__' AND ((campaign_performance_facts.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') OR (campaign_performance_facts.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__')) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __METRICS_FILTERS__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__"
+  }
+}

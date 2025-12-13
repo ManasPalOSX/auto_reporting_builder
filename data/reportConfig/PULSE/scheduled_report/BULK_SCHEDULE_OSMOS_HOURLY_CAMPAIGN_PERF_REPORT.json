@@ -1,0 +1,88 @@
+{
+    "reportType": "BULK_SCHEDULE_OSMOS_HOURLY_CAMPAIGN_PERF_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "hourly_campaign_performance_facts.date"
+        },
+        "date_hour": {
+            "key": "date_hour",
+            "selector": "CAST(hourly_campaign_performance_facts.date_hour AS STRING)"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "marketing_campaign_dimensions.marketing_campaign_id"
+        },
+        "marketing_campaign_name": {
+            "key": "marketing_campaign_name",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "clients.client_id"
+        },
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "clients.seller_id"
+        },
+        "merchant_name": {
+            "key": "merchant_name",
+            "selector": "clients.alias"
+        }
+    },
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "COALESCE(ROUND(SUM(hourly_campaign_performance_facts.cost * static_currency_conversion.conversion_factor), 2), 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "COALESCE(SUM(hourly_campaign_performance_facts.clicks), 0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "COALESCE(SUM(hourly_campaign_performance_facts.impressions), 0)"
+        },
+        "program_cpc": {
+            "key": "program_cpc",
+            "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(hourly_campaign_performance_facts.cost * static_currency_conversion.conversion_factor, SUM(hourly_campaign_performance_facts.clicks)), 2),0)"
+        },
+        "program_cpm": {
+            "key": "program_cpm",
+            "selector": "COALESCE(ROUND(SAFE_DIVIDE(SUM(hourly_campaign_performance_facts.cost * static_currency_conversion.conversion_factor) * 1000, SUM(hourly_campaign_performance_facts.impressions)), 2),0)"
+        }
+    },
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 90
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Perf Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.hourly_campaign_performance_facts` AS hourly_campaign_performance_facts INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON hourly_campaign_performance_facts.client_id = campaign_tagging_data.client_id AND hourly_campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND hourly_campaign_performance_facts.date >= '__START_DATE_1__' AND hourly_campaign_performance_facts.date <= '__END_DATE_1__' INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON marketing_campaign_dimensions.client_id = hourly_campaign_performance_facts.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.campaign_type = 'INVENTORY' AND( marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' OR marketing_campaign_dimensions.campaign_origin IS NULL) INNER JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = hourly_campaign_performance_facts.client_id AND clients.agency_id = '__AGENCY_ID__' AND clients.client_id = marketing_campaign_dimensions.client_id AND clients.client_id = campaign_tagging_data.client_id, `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion, `prj-onlinesales-prod-01.reporting.agencies` AS agencies WHERE static_currency_conversion.from_currency = hourly_campaign_performance_facts.currency AND static_currency_conversion.to_currency = agencies.currency AND agencies.agency_id = clients.agency_id AND agencies.marketplace_client_id != clients.client_id AND agencies.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.client_id = hourly_campaign_performance_facts.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.campaign_type = 'INVENTORY' AND hourly_campaign_performance_facts.date >= '__START_DATE_1__' AND hourly_campaign_performance_facts.date <= '__END_DATE_1__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__;"
+    }
+}

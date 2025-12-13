@@ -1,0 +1,60 @@
+{
+    "reportType": "ADMIN_ADV_SKU_AVAILABILITY_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "timestamp":{
+            "key":"timestamp",
+            "selector": "CASE WHEN cc = 0 THEN '00:00 - 04:00' WHEN cc = 1 THEN '04:00 - 08:00' WHEN cc = 2 THEN '08:00 - 12:00' WHEN cc = 3 THEN '12:00 - 16:00' WHEN cc = 4 THEN '16:00 - 20:00' WHEN cc = 5 THEN '20:00 - 24:00' END"
+        },
+        "date_hour_bucket": {
+            "key": "date_hour_bucket",
+            "selector": "FORMAT_DATE('%b %d, %Y', a.timestamp)"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "a.marketplace_client_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "product_count": {
+            "key": "product_count",
+            "selector": "CEIL(AVG(a.product_count))"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Admin Sku Availability Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT marketplace_clients.agency_id as agency_id, os_product_ads_marketplace_sku_availability.marketplace_client_id as marketplace_client_id, FLOOR(EXTRACT(HOUR FROM DATETIME(TIMESTAMP(os_product_ads_marketplace_sku_availability.timestamp_utc), marketplace_clients.timezone)) / 4) as cc, DATE(DATETIME(TIMESTAMP(os_product_ads_marketplace_sku_availability.timestamp_utc), marketplace_clients.timezone)) as timestamp, os_product_ads_marketplace_sku_availability.product_count FROM `prj-onlinesales-prod-01.reporting.os_product_ads_marketplace_sku_availability` os_product_ads_marketplace_sku_availability JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients ON os_product_ads_marketplace_sku_availability.marketplace_client_id = marketplace_clients.marketplace_client_id WHERE marketplace_clients.agency_id = '__AGENCY_ID__' ) a WHERE a.timestamp >= '__START_DATE_1__' AND a.timestamp <= '__END_DATE_1__' GROUP BY a.marketplace_client_id, FORMAT_DATE('%b %d, %Y', a.timestamp), cc ORDER BY a.marketplace_client_id DESC, FORMAT_DATE('%b %d, %Y', a.timestamp)",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

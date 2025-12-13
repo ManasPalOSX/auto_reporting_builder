@@ -1,0 +1,238 @@
+{
+    "reportType": "OS_PACKAGES_TVING_BOOKINGS_CLIENT",
+    "source": "MYSQL",
+    "sourceInfo": {
+        "appKey": "MYSQL_OMS_OS_PACKAGE_DB_KAM"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false
+    },
+    "attributes": {
+        "id": {
+            "key": "id",
+            "selector": "data.id",
+            "type": "STRING"
+        },
+        "name": {
+            "key": "name",
+            "selector": "data.name",
+            "type": "STRING"
+        },
+        "brand": {
+            "key": "brand",
+            "selector": "data.brand",
+            "type": "STRING"
+        },
+        "cost": {
+            "key": "cost",
+            "selector": "data.cost",
+            "type": "STRING"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "data.clientId",
+            "type": "STRING"
+        },
+        "bookingStatus": {
+            "key": "bookingStatus",
+            "selector": "data.bookingStatus",
+            "type": "STRING"
+        },
+        "approvalStatus": {
+            "key": "approvalStatus",
+            "selector": "data.approvalStatus",
+            "type": "STRING"
+        },
+        "deliveryStatus": {
+            "key": "deliveryStatus",
+            "selector": "data.deliveryStatus",
+            "type": "STRING"
+        },
+        "bookingStatusPriority": {
+            "key": "bookingStatusPriority",
+            "selector": "data.bookingStatusPriority",
+            "type": "STRING"
+        },
+        "deliveryStatusPriority": {
+            "key": "deliveryStatusPriority",
+            "selector": "data.deliveryStatusPriority",
+            "type": "STRING"
+        },
+        "approvalStatusPriority": {
+            "key": "approvalStatusPriority",
+            "selector": "data.approvalStatusPriority",
+            "type": "STRING"
+        },
+        "creationDate": {
+            "key": "creationDate",
+            "selector": "data.creationDate",
+            "type": "STRING"
+        },
+        "lastUpdated": {
+            "key": "lastUpdated",
+            "selector": "`data`.`lastUpdated`",
+            "type": "STRING"
+        },
+        "startDate": {
+            "key": "startDate",
+            "selector": "data.startDate",
+            "type": "STRING"
+        },
+        "endDate": {
+            "key": "endDate",
+            "selector": "data.endDate",
+            "type": "STRING"
+        },
+        "startDateFormattedUtc": {
+            "key": "startDateFormattedUtc",
+            "selector": "DATE_FORMAT(data.startDate, '%Y-%m-%d %H:%i:%s')",
+            "type": "STRING"
+        },
+        "endDateFormattedUtc": {
+            "key": "endDateFormattedUtc",
+            "selector": "DATE_FORMAT(data.endDate, '%Y-%m-%d %H:%i:%s')",
+            "type": "STRING"
+        },
+        "metadata": {
+            "key": "metadata",
+            "selector": "`data`.`metadata`",
+            "type": "STRING"
+        },
+        "commentedFrom": {
+            "key": "commentedFrom",
+            "selector": "data.commentedFrom",
+            "type": "STRING"
+        },
+        "lastCommentTime": {
+            "key": "lastCommentTime",
+            "selector": "data.lastCommentTime",
+            "type": "STRING"
+        },
+        "commentedBy": {
+            "key": "commentedBy",
+            "selector": "data.commentedBy",
+            "type": "STRING"
+        },
+        "numberOfPackages": {
+            "key": "numberOfPackages",
+            "selector": "data.numberOfPackages",
+            "type": "STRING"
+        },
+        "numberOfCampaignTemplates": {
+            "key": "numberOfCampaignTemplates",
+            "selector": "data.numberOfCampaignTemplates",
+            "type": "STRING"
+        },
+        "totalNumberOfCampaignTemplates": {
+            "key": "totalNumberOfCampaignTemplates",
+            "selector": "COUNT(`ptctm`.`campaign_template_id`)"
+        },
+        "reviewDetails": {
+            "key": "reviewDetails",
+            "selector": "data.reviewDetails",
+            "type": "STRING"
+        },
+        "reviewTimeStamp": {
+            "key": "reviewTimeStamp",
+            "selector": "data.reviewTimeStamp",
+            "type": "STRING"
+        },
+        "reviewTimeStampFormattedUtc": {
+            "key": "reviewTimeStampFormattedUtc",
+            "selector": "DATE_FORMAT(data.reviewTimeStamp, '%Y-%m-%d %H:%i:%s')",
+            "type": "STRING"
+        },
+        "reviewStatus": {
+            "key": "reviewStatus",
+            "selector": "data.reviewStatus",
+            "type": "STRING"
+        },
+        "reviewedBy": {
+            "key": "reviewedBy",
+            "selector": "data.reviewedBy",
+            "type": "STRING"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "data.impressions",
+            "type": "STRING"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "data.clicks",
+            "type": "STRING"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "ROUND(data.spend)",
+            "type": "STRING"
+        },
+        "revenue": {
+            "key": "revenue",
+            "selector": "data.revenue",
+            "type": "STRING"
+        },
+        "conversions": {
+            "key": "conversions",
+            "selector": "data.conversions",
+            "type": "STRING"
+        },
+        "videoPlayStart": {
+            "key": "videoPlayStart",
+            "selector": "data.videoPlayStart",
+            "type": "STRING"
+        },
+        "videoPlay1q": {
+            "key": "videoPlay1q",
+            "selector": "data.videoPlay1q",
+            "type": "STRING"
+        },
+        "videoPlay2q": {
+            "key": "videoPlay2q",
+            "selector": "data.videoPlay2q",
+            "type": "STRING"
+        },
+        "videoPlay3q": {
+            "key": "videoPlay3q",
+            "selector": "data.videoPlay3q",
+            "type": "STRING"
+        },
+        "videoPlay4q": {
+            "key": "videoPlay4q",
+            "selector": "data.videoPlay4q",
+            "type": "STRING"
+        },
+        "payoutViews": {
+            "key": "payoutViews",
+            "selector": "data.payoutViews",
+            "type": "STRING"
+        },
+        "midFlightStatus":{
+            "key": "midFlightStatus",
+            "selector": "CONCAT(data.bookingStatus, '__', data.approvalStatus)",
+            "type": "STRING"
+        }
+    },
+    "metrics": {},
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Order list",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT bookings.agency_id AS agencyId, bookings.id AS id, bookings.custom_configuration ->> '$.brand.title' AS brand, bookings.budget_configuration ->> '$.budget' AS cost, bookings.name AS name, st1.name AS bookingStatus, st2.name AS approvalStatus, st3.name AS deliveryStatus, st1.priority AS bookingStatusPriority, st2.priority AS approvalStatusPriority, st3.priority AS deliveryStatusPriority, bookings.client_id AS clientId, bookings.last_update AS lastUpdated, bookings.creation_date AS creationDate, bookings.metadata AS metadata, bookings.metadata ->> '$.commented_from' AS commentedFrom, bookings.metadata ->> '$.last_comment_time' AS lastCommentTime, bookings.metadata ->> '$.user_id' AS commentedBy, bookings.review_details AS reviewDetails, FROM_UNIXTIME( bookings.review_details ->> '$.reviewedTime' / 1000 ) AS reviewTimeStamp, bookings.review_details ->> '$.reviewStatus' AS reviewStatus, bookings.review_details ->> '$.user.name' AS reviewedBy, oms_creative_facts.impressions AS impressions, oms_creative_facts.clicks AS clicks, oms_creative_facts.spend AS spend, oms_creative_facts.revenue AS revenue, oms_creative_facts.conversions AS conversions, oms_creative_facts.video_play_start AS videoPlayStart, oms_creative_facts.video_play_1q AS videoPlay1q, oms_creative_facts.video_play_2q AS videoPlay2q, oms_creative_facts.video_play_3q AS videoPlay3q, oms_creative_facts.video_play_4q AS videoPlay4q, oms_creative_facts.payout_views AS payoutViews, COUNT(DISTINCT btp.package_id) AS numberOfPackages, COUNT( DISTINCT ptctm.campaign_template_id ) AS numberOfCampaignTemplates, COUNT(ptctm.campaign_template_id) AS totalNumberOfCampaignTemplates, MIN(btp.package_start_date) AS startDate, MAX(btp.package_end_date) AS endDate FROM os_package_db.bookings LEFT JOIN os_package_db.bookings_to_packages_mapping btp ON bookings.id = btp.booking_id AND bookings.agency_id = btp.agency_id AND btp.is_deleted = 0 AND btp.is_active = 1 LEFT JOIN os_package_db.packages_to_campaign_template_mapping ptctm ON ptctm.package_id = btp.package_id AND ptctm.agency_id = btp.agency_id AND ptctm.is_active = 1 AND ptctm.is_deleted = 0 LEFT JOIN os_package_db.creatives creatives ON creatives.booking_id = bookings.id AND creatives.is_deleted = 0 AND creatives.agency_id = bookings.agency_id JOIN os_package_db.status_types st1 ON bookings.status_type_id = st1.id JOIN os_package_db.approval_status_types st2 ON bookings.approval_status_type_id = st2.id JOIN os_package_db.delivery_status_types st3 ON bookings.delivery_status_type_id = st3.id LEFT JOIN ( SELECT booking_id, SUM(impressions) as impressions, SUM(clicks) as clicks, SUM(spend) as spend, SUM(revenue) as revenue, SUM(conversions) as conversions, SUM(video_play_start) as video_play_start, SUM(video_play_1q) as video_play_1q, SUM(video_play_2q) as video_play_2q, SUM(video_play_3q) as video_play_3q, SUM(video_play_4q) as video_play_4q, SUM(payout_views) as payout_views FROM os_package_db.oms_creative_facts WHERE is_deleted = 0 AND agency_id = __AGENCY_ID__ GROUP BY 1 ) oms_creative_facts on oms_creative_facts.booking_id = bookings.id WHERE bookings.agency_id = __AGENCY_ID__ AND bookings.is_deleted = 0 GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31) as data WHERE data.agencyId = __AGENCY_ID__ AND data.clientId = __CLIENT_ID__ AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__"
+    }
+}

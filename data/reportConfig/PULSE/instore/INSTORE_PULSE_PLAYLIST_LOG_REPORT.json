@@ -1,0 +1,284 @@
+{
+  "reportType": "INSTORE_PULSE_PLAYLIST_LOG_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 60
+  },
+  "attributes": {
+    "event_timestamp": {
+      "key": "event_timestamp",
+      "selector": "REPLACE(SAFE_CAST(DATETIME(TIMESTAMP(instore_play_events_data.timestamp_utc, 'UTC'), playlogDimData.timezone) AS STRING), ' ', 'T')",
+      "type": "STRING"
+    },
+    "agencyId": {
+      "key": "agencyId",
+      "selector": "agencies.agency_id",
+      "type": "STRING"
+    },
+    "event_type": {
+      "key": "event_type",
+      "selector": "instore_play_events_data.et",
+      "type": "STRING"
+    },
+    "digital_asset_id": {
+      "key": "digital_asset_id",
+      "selector": "instore_play_events_data.daid",
+      "type": "STRING"
+    },
+    "digital_asset_screen_identifier": {
+      "key": "digital_asset_screen_identifier",
+      "selector": "digital_assets.screen_identifier",
+      "type": "STRING"
+    },
+    "digital_asset_type_id": {
+      "key": "digital_asset_type_id",
+      "selector": "digital_assets.digital_asset_type_id",
+      "type": "STRING"
+    },
+    "ad_id": {
+      "key": "ad_id",
+      "selector": "instore_play_events_data.adid",
+      "type": "STRING"
+    },
+    "campaign_id": {
+      "key": "campaign_id",
+      "selector": "instore_play_events_data.camid",
+      "type": "STRING"
+    },
+    "seller_id": {
+      "key": "seller_id",
+      "selector": "instore_play_events_data.sid",
+      "type": "STRING"
+    },
+    "store_id": {
+      "key": "store_id",
+      "selector": "instore_play_events_data.stid",
+      "type": "STRING"
+    },
+    "store_identifier": {
+      "key": "store_identifier",
+      "selector": "stores.store_identifier",
+      "type": "STRING"
+    },
+    "playlist_id": {
+      "key": "playlist_id",
+      "selector": "instore_play_events_data.plid",
+      "type": "STRING"
+    },
+    "ad_creative_id": {
+      "key": "ad_creative_id",
+      "selector": "instore_play_events_data.adcrid",
+      "type": "STRING"
+    },
+    "marketing_campaign_id": {
+      "key": "marketing_campaign_id",
+      "selector": "instore_play_events_data.mcamid",
+      "type": "STRING"
+    },
+    "client_id": {
+      "key": "client_id",
+      "selector": "playlogDimData.client_id",
+      "type": "STRING"
+    },
+    "digital_asset_alias": {
+      "key": "digital_asset_alias",
+      "selector": "digital_assets.alias",
+      "type": "STRING"
+    },
+    "digital_asset_name": {
+      "key": "digital_asset_name",
+      "selector": "digital_assets.name",
+      "type": "STRING"
+    },
+    "campaign_alias": {
+      "key": "campaign_alias",
+      "selector": "playlogDimData.campaign_alias",
+      "type": "STRING"
+    },
+    "campaign_name": {
+      "key": "campaign_name",
+      "selector": "playlogDimData.campaign_name",
+      "type": "STRING"
+    },
+    "placement_alias": {
+      "key": "placement_alias",
+      "selector": "placements.alias",
+      "type": "STRING"
+    },
+    "placement_name": {
+      "key": "placement_name",
+      "selector": "placements.name",
+      "type": "STRING"
+    },
+    "advertiser_name": {
+      "key": "advertiser_name",
+      "selector": "playlogDimData.client_alias",
+      "type": "STRING"
+    },
+    "store_alias": {
+      "key": "store_alias",
+      "selector": "stores.alias",
+      "type": "STRING"
+    },
+    "store_name": {
+      "key": "store_name",
+      "selector": "stores.name",
+      "type": "STRING"
+    },
+    "store_country": {
+      "key": "store_country",
+      "selector": "stores.country",
+      "type": "STRING"
+    },
+    "store_state": {
+      "key": "store_state",
+      "selector": "stores.state",
+      "type": "STRING"
+    },
+    "store_city": {
+      "key": "store_city",
+      "selector": "stores.city",
+      "type": "STRING"
+    },
+    "store_zone": {
+      "key": "store_zone",
+      "selector": "stores.zone",
+      "type": "STRING"
+    },
+    "store_region": {
+      "key": "store_region",
+      "selector": "stores.region",
+      "type": "STRING"
+    },
+    "store_postal_code": {
+      "key": "store_postal_code",
+      "selector": "stores.postal_code",
+      "type": "STRING"
+    },
+    "store_model": {
+      "key": "store_model",
+      "selector": "stores.store_model",
+      "type": "STRING"
+    },
+    "ad_creative_template_id": {
+      "key": "ad_creative_template_id",
+      "selector": "ad_creative_templates.id",
+      "type": "STRING"
+    },
+    "ad_creative_template_name": {
+      "key": "ad_creative_template_name",
+      "selector": "ad_creative_templates.name",
+      "type": "STRING"
+    },
+    "ad_creative_template_alias": {
+      "key": "ad_creative_template_alias",
+      "selector": "ad_creative_templates.alias",
+      "type": "STRING"
+    },
+    "ad_creative_template_description": {
+      "key": "ad_creative_template_description",
+      "selector": "ad_creative_templates.description",
+      "type": "STRING"
+    },
+    "ad_creative_template_identifier_key": {
+      "key": "ad_creative_template_identifier_key",
+      "selector": "ad_creative_templates.identifier_key",
+      "type": "STRING"
+    },
+    "ad_creative_type_id": {
+      "key": "ad_creative_type_id",
+      "selector": "ad_creative_types.id",
+      "type": "STRING"
+    },
+    "ad_creative_type_name": {
+      "key": "ad_creative_type_name",
+      "selector": "ad_creative_types.name",
+      "type": "STRING"
+    },
+    "ad_creative_type_alias": {
+      "key": "ad_creative_type_alias",
+      "selector": "ad_creative_types.alias",
+      "type": "STRING"
+    },
+    "ad_creative_type_media_buying_type": {
+      "key": "ad_creative_type_media_buying_type",
+      "selector": "ad_creative_types.media_buying_type",
+      "type": "STRING"
+    },
+    "content_type_name": {
+      "key": "content_type_name",
+      "selector": "playlogDimData.content_type_name",
+      "type": "STRING"
+    },
+    "content_type_alias": {
+      "key": "content_type_alias",
+      "selector": "playlogDimData.content_type_alias",
+      "type": "STRING"
+    },
+    "ad_name": {
+      "key": "ad_name",
+      "selector": "playlogDimData.ad_name",
+      "type": "STRING"
+    },
+    "ad_creative_type": {
+      "key": "ad_creative_type",
+      "selector": "playlogDimData.ad_creative_type",
+      "type": "STRING"
+    },
+    "ad_creative_url": {
+      "key": "ad_creative_url",
+      "selector": "playlogDimData.ad_creative_url",
+      "type": "STRING"
+    },
+    "placement_category_name": {
+      "key": "placement_category_name",
+      "selector": "placement_categories.name",
+      "type": "STRING"
+    },
+    "placement_category_alias": {
+      "key": "placement_category_alias",
+      "selector": "placement_categories.alias",
+      "type": "STRING"
+    },
+    "sub_placement_alias": {
+      "key": "sub_placement_alias",
+      "selector": "sub_placements .alias",
+      "type": "STRING"
+    },
+    "sub_placement_name": {
+      "key": "sub_placement_name",
+      "selector": "sub_placements .name",
+      "type": "STRING"
+    }
+  },
+  "metrics": {},
+  "groupedMetrics": {},
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 1,
+    "dataAvailabilityDays": 40,
+    "maxDataFetchDaysDuration": 40
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Instore Playlist Log Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH defaultContentPlaylogData AS( SELECT playlist_default_creative_template_mapping.agency_id AS agency_id, marketplace_clients.timezone AS timezone, NULL as client_id, 'DEFAULT' AS client_alias, playlist_default_creative_template_mapping.id AS ad_id, playlist_default_creative_template_mapping.ad_creative_template_id, 'dcid' AS campaign_id, 'DEFAULT' AS content_type_name, 'DEFAULT_CAMPAIGN' AS content_type_alias, playlist_default_creative_template_mapping.ad_name AS ad_name, CASE WHEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.image_url.url') IS NOT NULL THEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.image_url.url' ) WHEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.video_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.video_url.url' ) ELSE NULL END AS ad_creative_url, CASE WHEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.image_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.image_url.type' ) WHEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.video_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( playlist_default_creative_template_mapping.elements, '$.video_url.type' ) ELSE NULL END AS ad_creative_type, 'DEFAULT_CAMPAIGN' as campaign_name, 'DEFAULT_CAMPAIGN' as campaign_alias FROM instore_db.playlist_default_creative_template_mapping JOIN reporting.marketplace_clients ON marketplace_clients.agency_id = SAFE_CAST(playlist_default_creative_template_mapping.agency_id AS STRING) WHERE playlist_default_creative_template_mapping.agency_id = __AGENCY_ID__ ), nonDefaultContentPlaylogData AS( SELECT campaigns.agency_id, clients.timezone AS timezone, campaigns.client_id, clients.alias AS client_alias, campaign_ad_mapping.id AS ad_id, ad_creative_templates.id AS ad_creative_template_id, SAFE_CAST(campaigns.id AS string) AS campaign_id, campaign_serving_priority.name AS content_type_name, campaign_serving_priority.alias AS content_type_alias, campaign_ad_mapping.ad_name AS ad_name, CASE WHEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.image_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.image_url.url' ) WHEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.video_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.video_url.url' ) ELSE NULL END AS ad_creative_url, CASE WHEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.image_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.image_url.type' ) WHEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.video_url.url' ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( campaign_ad_mapping.elements, '$.video_url.type' ) ELSE NULL END AS ad_creative_type, campaigns.name as campaign_name, campaigns.alias as campaign_alias FROM instore_db.campaigns JOIN instore_db.campaign_ad_mapping ON campaigns.id = campaign_ad_mapping.campaign_id AND campaigns.agency_id = campaign_ad_mapping.agency_id JOIN instore_db.campaign_serving_priority ON campaigns.serving_priority_id = campaign_serving_priority.id JOIN instore_db.ad_creative_templates ON ad_creative_templates.id = campaign_ad_mapping.ad_creative_template_id AND ad_creative_templates.agency_id = campaign_ad_mapping.agency_id JOIN reporting.clients ON clients.client_id = SAFE_CAST(campaigns.client_id AS STRING) AND clients.agency_id = SAFE_CAST(campaigns.agency_id AS STRING) WHERE campaigns.agency_id = __AGENCY_ID__ ), playlogDimData AS( SELECT * FROM defaultContentPlaylogData UNION ALL SELECT * FROM nonDefaultContentPlaylogData ) SELECT __ATTRIBUTES__ FROM playlogDimData AS playlogDimData JOIN reporting.instore_play_events_data AS instore_play_events_data ON instore_play_events_data.adid = SAFE_CAST(playlogDimData.ad_id AS STRING) AND instore_play_events_data.camid = SAFE_CAST( playlogDimData.campaign_id AS STRING ) JOIN reporting.agencies ON instore_play_events_data.clid = agencies.marketplace_client_id AND agencies.agency_id = SAFE_CAST( playlogDimData.agency_id AS STRING ) JOIN instore_db.digital_assets ON instore_play_events_data.daid = SAFE_CAST(digital_assets.id AS STRING) AND instore_play_events_data.stid = SAFE_CAST( digital_assets.store_id AS STRING ) AND agencies.agency_id = SAFE_CAST( digital_assets.agency_id AS STRING ) JOIN instore_db.stores ON instore_play_events_data.stid = SAFE_CAST(stores.id AS STRING) AND agencies.agency_id = SAFE_CAST(stores.agency_id AS STRING) AND stores.id = digital_assets.store_id JOIN instore_db.placements ON digital_assets.placement_id = placements.id AND agencies.agency_id = SAFE_CAST(placements.agency_id AS STRING) JOIN instore_db.ad_creative_templates ON ad_creative_templates.id = playlogDimData.ad_creative_template_id AND ad_creative_templates.agency_id = playlogDimData.agency_id JOIN instore_db.ad_creative_types ON ad_creative_types.id = ad_creative_templates.ad_creative_type_id AND ad_creative_types.agency_id = playlogDimData.agency_id JOIN instore_db.placement_categories ON placement_categories.id = digital_assets.placement_category_id AND placement_categories.agency_id = placements.agency_id JOIN instore_db.sub_placements ON sub_placements.id = digital_assets.sub_placement_id AND sub_placements.agency_id = placements.agency_id WHERE agencies.agency_id = '__AGENCY_ID__' AND instore_play_events_data.timestamp_utc BETWEEN DATETIME(TIMESTAMP_SUB(TIMESTAMP('__START_DATE_1__'), INTERVAL 18 HOUR)) AND DATETIME(TIMESTAMP_ADD(TIMESTAMP('__END_DATE_1__'), INTERVAL 18 HOUR)) AND DATE ( DATETIME ( TIMESTAMP( instore_play_events_data.timestamp_utc, 'UTC' ), playlogDimData.timezone ) ) BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__; "
+  }
+}

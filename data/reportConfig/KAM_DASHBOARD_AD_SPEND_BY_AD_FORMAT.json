@@ -1,0 +1,95 @@
+{
+    "reportType": "KAM_DASHBOARD_AD_SPEND_BY_AD_FORMAT",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "ad_format": {
+            "key": "Ad Format",
+            "selector": "ad_format_data.ad_format",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "ad_format_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "ad_format_data.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "ad_format_data.persona",
+            "type": "STRING"
+        },
+        "ad_format": {
+            "key": "Ad Format",
+            "selector": "ad_format_data.ad_format",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "merchant_remaining_balance",
+            "selector": "ad_format_data.remaning_balance",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(ad_format_data.spend)"
+        },
+        "spend_in_percentage": {
+            "key": "spend_in_percentage",
+            "selector": "case when sum(total_data.spend) > 0 then sum(ad_format_data.spend)*100/sum(total_data.spend) else 0 end"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "sum(ad_format_data.merchant_count)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        }
+    },
+    "merchantMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(ad_format_data.spend)"
+        }
+    },
+    "groupedMetrics": {
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "count(distinct clients.seller_id)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum( cvcpf.cost ) "
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select merchant_perf.agency_id, merchant_perf.ad_format, sum(merchant_perf.merchant_count) as merchant_count, sum(spend) as spend from ( select mmd.agency_id, mmd.merchant_id as merchant_id, mmd.merchant_name as merchant_name, mmd.persona, 'PLA Ad' as ad_format, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and channel = 'os_product_ads' and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by 1, 2, 3, 4, 5 UNION ALL select mmd.agency_id, mmd.merchant_id as merchant_id, mmd.merchant_name as merchant_name, mmd.persona, case when creative_type is null or creative_type = '' then 'Others' else creative_type end as ad_format, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` cvcpf, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and brand_ads_dimensions.client_id = cvcpf.client_id and brand_ads_dimensions.ad_id = cvcpf.ad_id and brand_ads_dimensions.campaign_id = cvcpf.campaign_id and brand_ads_dimensions.account_id = cvcpf.account_id and brand_ads_dimensions.ad_creative_id = cvcpf.ad_creative_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by 1, 2, 3, 4, 5 ) merchant_perf group by 1, 2 ) ad_format_data LEFT JOIN ( select clients.agency_id, count(distinct clients.seller_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and clients.client_id = cvcpf.client_id and clients.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( clients.merchant_type is null or lower(clients.merchant_type) = 'seller' ) group by 1 ) total_data ON ad_format_data.agency_id = total_data.agency_id group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from ( select mmd.agency_id, mmd.merchant_id as merchant_id, mmd.merchant_name as merchant_name, mmd.persona, 'PLA Ad' as ad_format, case when mmd.remaning_balance <= 0.01 then 0 else mmd.remaning_balance end as remaning_balance, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and channel = 'os_product_ads' and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by 1, 2, 3, 4, 5, 6 UNION ALL select mmd.agency_id, mmd.merchant_id as merchant_id, mmd.merchant_name as merchant_name, mmd.persona, case when creative_type is null or creative_type = '' then 'Others' else creative_type end as ad_format, case when mmd.remaning_balance <= 0.01 then 0 else mmd.remaning_balance end as remaning_balance, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` cvcpf, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and brand_ads_dimensions.client_id = cvcpf.client_id and brand_ads_dimensions.ad_id = cvcpf.ad_id and brand_ads_dimensions.campaign_id = cvcpf.campaign_id and brand_ads_dimensions.account_id = cvcpf.account_id and brand_ads_dimensions.ad_creative_id = cvcpf.ad_creative_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by 1, 2, 3, 4, 5, 6 ) ad_format_data WHERE ad_format_data.agency_id = '__AGENCY_ID__' AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and clients.client_id = cvcpf.client_id and clients.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( clients.merchant_type is null or lower(clients.merchant_type) = 'seller' );"
+    },
+    "application": "irisTestApplication"
+}

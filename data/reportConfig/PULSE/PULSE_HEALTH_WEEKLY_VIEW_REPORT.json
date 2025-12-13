@@ -1,0 +1,82 @@
+{
+    "reportType": "PULSE_HEALTH_WEEKLY_VIEW_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "metric_label": {
+            "key": "Metric Label",
+            "selector": "pulse_health_snapshot.metric_label",
+            "type": "STRING"
+        },
+        "metric_value": {
+            "key": "Metric Value",
+            "selector": "pulse_health_snapshot.metric_value",
+            "type": "STRING"
+        },
+        "type": {
+            "key": "Type",
+            "selector": "pulse_health_snapshot.type",
+            "type": "STRING"
+        },
+        "trend_value": {
+            "key": "Trend Value",
+            "selector": "pulse_health_snapshot.trend_value",
+            "type": "STRING"
+        },
+        "trend_indicator": {
+            "key": "Trend Indicator",
+            "selector": "pulse_health_snapshot.trend_indicator",
+            "type": "STRING"
+        },
+        "impact": {
+            "key": "Impact",
+            "selector": "pulse_health_snapshot.impact",
+            "type": "STRING"
+        },
+        "report_type": {
+            "key": "Report Type",
+            "selector": "pulse_health_snapshot.report_type",
+            "type": "STRING"
+        },
+        "currency": {
+            "key": "Currency",
+            "selector": "pulse_health_snapshot.currency",
+            "type": "STRING"
+        },
+        "order_column": {
+            "key": "order_column",
+            "selector": "pulse_health_snapshot.order_column",
+            "type": "STRING"
+        },
+        "description": {
+            "key": "description",
+            "selector": "pulse_health_snapshot.description",
+            "type": "STRING"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "metric_data": {
+            "key": "metric_data",
+            "selector": "pulse_health_snapshot.metadata",
+            "type": "STRING"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {},
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 0,
+        "maxDataFetchDaysDuration": 0
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.pulse_health_view_snapshot` as pulse_health_snapshot where report_type = 'weekly' AND agency_id = '__AGENCY_ID__' AND __FILTER__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__",
+        "MERCHANT": ""
+    },
+    "application": "irisTestApplication"
+}

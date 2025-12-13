@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2025-12-12",
+    "database": "reporting",
+    "description": "Data dictionary for reporting framework tables"
+  },
+  "tables": [
+    {
+      "table_name": "monetize_merchant_dimensions",
+      "description": "Central merchant dimension table containing comprehensive merchant information including performance metrics, demographics, and categorization data",
+      "primary_keys": ["agency_id", "marketplace_client_id", "merchant_id"],
+      "search_keywords": ["merchant", "seller", "monetize", "performance", "category", "quality", "hygiene", "campaign", "spend", "revenue", "pareto"],
+      "columns": [
+        {
+          "name": "agency_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Unique identifier for the agency managing the merchant",
+          "category": "identification"
+        },
+        {
+          "name": "marketplace_client_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Client identifier within the marketplace system",
+          "category": "identification"
+        },
+        {
+          "name": "merchant_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Unique merchant identifier, typically prefixed with 'M' followed by numbers",
+          "category": "identification"
+        },
+        {
+          "name": "merchant_status",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Calculated status: Non Onboarded, Exhausted, Churned, ACTIVE, Not Activated",
+          "category": "status",
+          "business_logic": "CASE WHEN status = 'NON_ONBOARDED' THEN 'Non Onboarded' WHEN remaning_balance <= 0.01 AND total_topup > 0 AND client_status = 'ACTIVE' THEN 'Exhausted' WHEN client_status = 'INACTIVE' THEN 'Churned' WHEN remaning_balance > 0.01 AND client_status = 'ACTIVE' THEN 'ACTIVE' WHEN client_status = 'ACTIVE' THEN 'Not Activated' END",
+          "derived": true
+        },
+        {
+          "name": "total_spend",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Cumulative amount spent by the merchant",
+          "category": "financial",
+          "unit": "local_currency"
+        },
+        {
+          "name": "is_seller_pareto",
+          "data_type": "BOOLEAN",
+          "nullable": true,
+          "description": "Whether merchant is in the Pareto set (top performers)",
+          "category": "classification"
+        },
+        {
+          "name": "quality_score",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Overall merchant quality score (0-100)",
+          "category": "quality",
+          "range": [0, 100]
+        },
+        {
+          "name": "program_revenue_last_30_days_usd",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Revenue in USD for last 30 days",
+          "category": "performance",
+          "unit": "USD",
+          "time_window": "30_days"
+        }
+      ],
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id", "agency_id"],
+          "relationship_type": "many-to-one"
+        }
+      ],
+      "common_queries": [
+        "Find active merchants with high spend",
+        "Get pareto merchants by category",
+        "Calculate merchant quality scores",
+        "Track merchant performance over time"
+      ]
+    },
+    {
+      "table_name": "realtime_client_campaign_performance_facts",
+      "description": "Real-time hourly performance metrics for client campaigns across different vendors and channels",
+      "primary_keys": ["marketplace_client_id", "client_id", "campaign_id", "date_hour"],
+      "search_keywords": ["realtime", "performance", "campaign", "clicks", "impressions", "cost", "hourly", "vendor", "channel"],
+      "columns": [
+        {
+          "name": "marketplace_client_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Marketplace client identifier",
+          "category": "identification"
+        },
+        {
+          "name": "campaign_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Unique campaign identifier",
+          "category": "identification"
+        },
+        {
+          "name": "vendor",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Advertising platform (os_ads, google, facebook, amazon, etc.)",
+          "category": "dimension",
+          "allowed_values": ["os_ads", "google", "facebook", "amazon", "bing"]
+        },
+        {
+          "name": "channel",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Marketing channel (os_product_ads, search, display, shopping, etc.)",
+          "category": "dimension",
+          "allowed_values": ["os_product_ads", "search", "display", "shopping", "video"]
+        },
+        {
+          "name": "date_hour",
+          "data_type": "DATETIME",
+          "nullable": false,
+          "description": "Hour timestamp in client's timezone",
+          "category": "time"
+        },
+        {
+          "name": "clicks",
+          "data_type": "NUMBER",
+          "nullable": false,
+          "description": "Number of ad clicks in the hour",
+          "category": "metric"
+        },
+        {
+          "name": "impressions",
+          "data_type": "NUMBER",
+          "nullable": false,
+          "description": "Number of ad impressions served",
+          "category": "metric"
+        },
+        {
+          "name": "cost_usd",
+          "data_type": "NUMBER",
+          "nullable": false,
+          "description": "Advertising cost converted to USD",
+          "category": "financial",
+          "unit": "USD"
+        }
+      ],
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one"
+        },
+        {
+          "related_table": "marketing_campaign_dimensions",
+          "join_keys": ["campaign_id", "client_id"],
+          "relationship_type": "many-to-one"
+        }
+      ],
+      "common_queries": [
+        "Real-time campaign performance monitoring",
+        "Hourly budget pacing",
+        "Vendor performance comparison",
+        "Click-through rate calculation"
+      ]
+    },
+    {
+      "table_name": "clients",
+      "description": "Core client dimension table containing comprehensive client account information, subscription details, and financial metrics",
+      "primary_keys": ["client_id"],
+      "search_keywords": ["client", "account", "subscription", "budget", "topup", "spend", "agency", "shop", "seller", "merchant"],
+      "columns": [
+        {
+          "name": "client_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Unique client identifier",
+          "category": "identification"
+        },
+        {
+          "name": "name",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Client business name",
+          "category": "identification"
+        },
+        {
+          "name": "status",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Account status (ACTIVE, INACTIVE, etc.)",
+          "category": "status",
+          "allowed_values": ["ACTIVE", "INACTIVE", "PAUSED", "CHURNED"]
+        },
+        {
+          "name": "client_status_on_ui",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Display status: EXHAUSTED when balance<=0, CHURNED when inactive, else current status",
+          "category": "status",
+          "business_logic": "CASE WHEN (COALESCE(aggregated_topup_amount, 0) - COALESCE(total_amount_spent, 0) <= 0 AND status != 'INACTIVE') THEN 'EXHAUSTED' WHEN status = 'INACTIVE' THEN 'CHURNED' ELSE status END",
+          "derived": true
+        },
+        {
+          "name": "total_spend_amount_usd",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Total spend in USD",
+          "category": "financial",
+          "unit": "USD"
+        },
+        {
+          "name": "remaining_budget_amount_usd",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Available balance in USD",
+          "category": "financial",
+          "unit": "USD"
+        },
+        {
+          "name": "persona",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Client tier (SILVER, GOLD, PLATINUM)",
+          "category": "classification",
+          "allowed_values": ["SILVER", "GOLD", "PLATINUM"]
+        },
+        {
+          "name": "is_monetize_enabled",
+          "data_type": "BOOLEAN",
+          "nullable": true,
+          "description": "Monetization features enabled",
+          "category": "feature_flag"
+        }
+      ],
+      "relationships": [
+        {
+          "related_table": "monetize_merchant_dimensions",
+          "join_keys": ["client_id", "agency_id"],
+          "relationship_type": "one-to-many"
+        },
+        {
+          "related_table": "campaign_tagging_data",
+          "join_keys": ["client_id"],
+          "relationship_type": "one-to-many"
+        }
+      ],
+      "common_queries": [
+        "Active clients with positive balance",
+        "Client budget utilization",
+        "Churned client analysis",
+        "Client tier distribution"
+      ]
+    },
+    {
+      "table_name": "campaign_tagging_data",
+      "description": "Contains campaign-level tagging and classification data for marketing campaigns across different advertising platforms",
+      "primary_keys": ["account_id", "campaign_id", "vendor"],
+      "search_keywords": ["campaign", "tagging", "vendor", "channel", "objective", "strategy", "facebook", "google"],
+      "columns": [
+        {
+          "name": "account_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Advertising account identifier",
+          "category": "identification"
+        },
+        {
+          "name": "campaign_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Campaign identifier within the vendor platform",
+          "category": "identification"
+        },
+        {
+          "name": "vendor",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Advertising platform (google, facebook, amazon, etc.)",
+          "category": "dimension",
+          "allowed_values": ["google", "facebook", "amazon", "bing", "twitter"]
+        },
+        {
+          "name": "objective_type",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Campaign objective (OUTCOME_SALES, OUTCOME_ENGAGEMENT, OUTCOME_AWARENESS, CONVERSIONS, etc.)",
+          "category": "strategy",
+          "allowed_values": ["OUTCOME_SALES", "OUTCOME_ENGAGEMENT", "OUTCOME_AWARENESS", "CONVERSIONS", "TRAFFIC", "LEADS"]
+        },
+        {
+          "name": "strategy_id",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Marketing strategy identifier",
+          "category": "strategy"
+        }
+      ],
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one"
+        },
+        {
+          "related_table": "marketing_campaign_dimensions",
+          "join_keys": ["marketing_campaign_id"],
+          "relationship_type": "many-to-one"
+        }
+      ],
+      "common_queries": [
+        "Campaigns by objective type",
+        "Cross-platform campaign mapping",
+        "Strategy performance analysis",
+        "Vendor distribution"
+      ]
+    },
+    {
+      "table_name": "marketing_campaign_dimensions",
+      "description": "Daily snapshot of marketing campaign configuration and metadata. Tracks campaign settings, budgets, and performance goals over time",
+      "primary_keys": ["client_id", "date", "marketing_campaign_id"],
+      "search_keywords": ["marketing", "campaign", "budget", "goal", "status", "bidding", "spend", "daily"],
+      "columns": [
+        {
+          "name": "marketing_campaign_id",
+          "data_type": "STRING",
+          "nullable": false,
+          "description": "Unique marketing campaign ID",
+          "category": "identification"
+        },
+        {
+          "name": "status",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Current campaign status (ACTIVE, PAUSED, COMPLETED, etc.)",
+          "category": "status",
+          "allowed_values": ["ACTIVE", "PAUSED", "COMPLETED", "DRAFT", "DELETED"]
+        },
+        {
+          "name": "spend_cap",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Total budget limit",
+          "category": "budget"
+        },
+        {
+          "name": "daily_budget",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Daily spending limit",
+          "category": "budget"
+        },
+        {
+          "name": "bidding_strategy",
+          "data_type": "STRING",
+          "nullable": true,
+          "description": "Bidding approach (CPC, CPM, CPA, etc.)",
+          "category": "strategy",
+          "allowed_values": ["CPC", "CPM", "CPA", "ROAS", "MAX_CLICKS", "MAX_CONVERSIONS"]
+        },
+        {
+          "name": "spend",
+          "data_type": "NUMBER",
+          "nullable": true,
+          "description": "Cumulative campaign spend",
+          "category": "financial"
+        },
+        {
+          "name": "launch_hygiene",
+          "data_type": "BOOLEAN",
+          "nullable": true,
+          "description": "Passed pre-launch quality checks",
+          "category": "quality"
+        }
+      ],
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one"
+        },
+        {
+          "related_table": "campaign_tagging_data",
+          "join_keys": ["marketing_campaign_id"],
+          "relationship_type": "one-to-many"
+        }
+      ],
+      "common_queries": [
+        "Active campaigns with budget",
+        "Campaign budget pacing",
+        "Campaign status distribution",
+        "Bidding strategy performance"
+      ]
+    }
+  ],
+  "common_patterns": {
+    "currency_handling": {
+      "description": "All financial tables maintain both local currency and USD amounts",
+      "pattern": "USD amounts suffixed with '_usd' in column names"
+    },
+    "timezone_management": {
+      "description": "Client timezones stored and respected in all time calculations",
+      "pattern": "UTC timestamps for system, local timezone for client metrics"
+    },
+    "status_derivation": {
+      "description": "Multiple derived status fields based on business logic",
+      "pattern": "Effective status calculated from balance, activity, and configuration"
+    },
+    "incremental_loading": {
+      "description": "All tables use ATHENA_LAST_UPDATE for incremental processing",
+      "pattern": "Checkpoint-based loading prevents data duplication"
+    }
+  },
+  "glossary": {
+    "PLA": "Product Listing Ads",
+    "SOV": "Share of Voice",
+    "ROI": "Return on Investment",
+    "CTR": "Click-Through Rate",
+    "CPM": "Cost Per Mille (thousand impressions)",
+    "CPC": "Cost Per Click",
+    "CPA": "Cost Per Acquisition",
+    "SKU": "Stock Keeping Unit",
+    "LMS": "Lead Management System",
+    "SDA": "Store Display Ads",
+    "TTYA": "Take To Your Audience",
+    "Pareto": "Top performing merchants (80/20 rule)",
+    "Hygiene": "Data quality and completeness checks",
+    "Attribution Window": "Time period for crediting conversions to ad interactions"
+  }
+}

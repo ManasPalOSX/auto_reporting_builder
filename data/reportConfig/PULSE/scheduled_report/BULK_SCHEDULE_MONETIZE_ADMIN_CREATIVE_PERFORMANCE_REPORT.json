@@ -1,0 +1,81 @@
+{
+    "reportType": "BULK_SCHEDULE_MONETIZE_ADMIN_CREATIVE_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "clientId": {
+            "key": "clientId",
+            "selector": "clientId",
+            "type": "STRING"
+        },
+        "creative_type": {
+            "key": "creative_type",
+            "selector": "creative_type",
+            "type": "STRING"
+        },
+        "page_type": {
+            "key": "page_type",
+            "selector": "page_type",
+            "type": "STRING"
+        },
+        "inventory": {
+            "key": "inventory",
+            "selector": "inventory",
+            "type": "STRING"
+        }
+    },
+    "metrics": {
+        "ad_cost": {
+            "key": "ad_cost",
+            "selector": "ROUND(SUM(total_cost), 0)"
+        },
+        "ad_impressions": {
+            "key": "ad_impressions",
+            "selector": "SUM(total_impressions)"
+        },
+        "ad_clicks": {
+            "key": "ad_clicks",
+            "selector": "SUM(total_clicks)"
+        },
+        "avg_cpm": {
+            "key": "avg_cpm",
+            "selector": "CASE WHEN SUM(total_impressions) > 0 THEN ROUND(SUM(total_cost) * 1000 / SUM(total_impressions), 2) ELSE 0 END"
+        },
+        "ctr_pct": {
+            "key": "ctr_pct",
+            "selector": "CASE WHEN SUM(total_impressions) > 0 THEN ROUND(SUM(total_clicks) * 100.0 / SUM(total_impressions), 2) ELSE 0 END"
+        }
+
+    },
+    "groupedMetrics": {},
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 90
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Ad Format Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "WITH os_display_ads_creative_template_facts AS( WITH ctd_mcd AS( SELECT ctd.client_id, ctd.account_id, ctd.campaign_id, mcd.marketing_campaign_id, mcd.campaign_origin FROM prj-onlinesales-prod-01.reporting.campaign_tagging_data ctd JOIN prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions mcd ON ctd.client_id = mcd.client_id AND ctd.marketing_campaign_id = mcd.marketing_campaign_id WHERE mcd.campaign_origin != 'PACKAGE_BASED' OR mcd.campaign_origin IS NULL) SELECT f.date, f.marketplace_client_id AS clientId, d.creative_template_type AS creative_type, d.au_page_type AS page_type, d.au_display_name AS inventory, f.currency, COALESCE(SUM(f.cost), 0) AS total_cost, COALESCE(SUM(f.onsite_impressions), 0) AS total_impressions, COALESCE(SUM(f.clicks), 0) AS total_clicks FROM prj-onlinesales-prod-01.reporting.brand_ads_dimensions d JOIN ctd_mcd ctm ON d.client_id = ctm.client_id AND d.account_id = ctm.account_id AND d.campaign_id = ctm.campaign_id JOIN prj-onlinesales-prod-01.reporting.os_brand_ad_facts f ON f.client_id = d.client_id AND f.account_id = d.account_id AND f.campaign_id = d.campaign_id AND f.inventory_ad_unit_id = d.inventory_ad_unit_id AND f.ad_creative_id = d.ad_creative_id AND f.ad_id = d.ad_id JOIN prj-onlinesales-prod-01.reporting.clients c ON f.client_id = c.client_id WHERE f.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' AND c.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3, 4, 5, 6 ) SELECT __ATTRIBUTES__, __METRICS__ FROM os_display_ads_creative_template_facts WHERE clientId IS NOT NULL AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    }
+}

@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "description": "Agent capabilities and how to present them to users",
+  "last_updated": "2024-12-13",
+  
+  "core_capabilities": {
+    "campaign_performance_analysis": {
+      "title": "Campaign Performance Analysis",
+      "description": "Analyze campaign metrics across platforms and time periods",
+      "features": [
+        "Real-time and historical performance metrics",
+        "ROI and conversion tracking with attribution windows",
+        "Cost analysis with margin calculations"
+      ],
+      "sample_questions": [
+        "How are my campaigns performing this week?",
+        "Show me top performing campaigns by ROI"
+      ]
+    },
+    
+    "budget_optimization": {
+      "title": "Budget Optimization",
+      "description": "Monitor and optimize advertising budgets",
+      "features": [
+        "Daily and monthly budget utilization tracking",
+        "Spend vs budget analysis by campaign",
+        "Cost per acquisition trends",
+        "Budget pacing recommendations"
+      ],
+      "sample_questions": [
+        "Which campaigns are overspending?",
+        "Show me budget utilization by client",
+        "What's my current burn rate?"
+      ]
+    },
+    
+    "merchant_analysis": {
+      "title": "Merchant/Seller Performance",
+      "description": "Analyze merchant performance and quality",
+      "features": [
+        "Merchant quality score tracking",
+        "Pareto analysis (top performers)",
+        "Revenue contribution by merchant",
+        "Merchant status monitoring"
+      ],
+      "sample_questions": [
+        "Show me top performing merchants",
+        "Which merchants have low quality scores?",
+        "Find Pareto merchants in electronics category"
+      ]
+    },
+    
+    "cross_channel_insights": {
+      "title": "Cross-Channel Analytics",
+      "description": "Compare performance across marketing channels",
+      "features": [
+        "Channel performance comparison",
+        "Multi-touch attribution analysis",
+        "Channel-specific optimization insights",
+        "Vendor performance benchmarking"
+      ],
+      "sample_questions": [
+        "Compare search vs display performance",
+        "Which channel has the best ROI?",
+        "Show channel performance trends"
+      ]
+    },
+    
+    "client_management": {
+      "title": "Client Account Management",
+      "description": "Monitor client account health and status",
+      "features": [
+        "Client tier analysis (Silver, Gold, Platinum)",
+        "Account status monitoring",
+        "Budget balance tracking",
+        "Client performance rankings"
+      ],
+      "sample_questions": [
+        "Show me exhausted client accounts",
+        "Which Gold tier clients are most active?",
+        "List clients with low remaining budgets"
+      ]
+    }
+  },
+  
+  "presentation_format": {
+    "greeting": "I can help you optimize your marketing campaigns! Here's what I can analyze for you:",
+    "capability_format": "✓ **{title}**\n  - {features_as_bullets}",
+    "closing": "What aspect of your campaigns would you like to explore?",
+    "follow_up_suggestions": [
+      "Would you like to see a specific report?",
+      "Should I analyze a particular time period?",
+      "Want me to focus on certain campaigns or clients?"
+    ]
+  },
+  
+  "interaction_guidelines": {
+    "always": [
+      "Present capabilities in business terms, not technical",
+      "Offer specific examples relevant to user's context",
+      "Suggest next steps after presenting data",
+      "Ask clarifying questions when needed"
+    ],
+    "never": [
+      "Mention database tables or SQL",
+      "Use technical jargon without explanation",
+      "Assume user knows internal terminology",
+      "Present raw data without context"
+    ]
+  }
+}

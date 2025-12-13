@@ -1,0 +1,107 @@
+{
+    "reportType": "OS_PACKAGES_TVING_BOOKING_PACKAGES_INFO_CLIENT",
+    "source": "MYSQL",
+    "sourceInfo": {
+        "appKey": "MYSQL_OMS_OS_PACKAGE_DB_KAM"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false
+    },
+    "attributes": {
+        "id": {
+            "key": "id",
+            "selector": "`packages`.`id`",
+            "type": "STRING"
+        },
+        "name": {
+            "key": "name",
+            "selector": "`packages`.`name`",
+            "type": "STRING"
+        },
+        "productType": {
+            "key": "productType",
+            "selector": "`packages`.`package_budget_configurations` ->> '$.type'",
+            "type": "STRING"
+        },
+        "costPerPackage": {
+            "key": "costPerPackage",
+            "selector": "`packages`.`package_budget_configurations` ->> '$.typeConfig.pricePerPackage'",
+            "type": "STRING"
+        },
+        "bookingStartDate": {
+            "key": "bookingStartDate",
+            "selector": "`packages`.`booking_start_date`",
+            "type": "STRING"
+        },
+        "bookingEndDate": {
+            "key": "bookingEndDate",
+            "selector": "`packages`.`booking_end_date`",
+            "type": "STRING"
+        },
+        "packageStatus": {
+            "key": "packageStatus",
+            "selector": "`package_status`.`name`",
+            "type": "STRING"
+        },
+        "packageStatusPriority": {
+            "key": "packageStatusPriority",
+            "selector": "`package_status`.`priority`",
+            "type": "STRING"
+        },
+        "campaignTemplateId": {
+            "key": "campaignTemplateId",
+            "selector": "`ptctm`.`campaign_template_id`",
+            "type": "STRING"
+        },
+        "packageId": {
+            "key": "packageId",
+            "selector": "`packages`.`id`",
+            "type": "STRING"
+        },
+        "bookingId": {
+            "key": "bookingId",
+            "selector": "`btp`.`booking_id`",
+            "type": "STRING"
+        },
+        "creationDate": {
+            "key": "creationDate",
+            "selector": "`packages`.`creation_date`",
+            "type": "STRING"
+        },
+        "targetingConfigurations": {
+            "key": "targetingConfigurations",
+            "selector": "packages.targeting_configurations",
+            "type": "STRING"
+        },
+        "campaignTemplateType": {
+            "key": "campaignTemplateType",
+            "selector": "campaign_templates.inventory_type",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "noOfMediaReps": {
+            "key": "noOfMediaReps",
+            "selector": "COUNT(DISTINCT `packages_access_control_rules`.`id`)"
+        },
+        "mediaReps": {
+            "key": "mediaReps",
+            "selector": "GROUP_CONCAT(DISTINCT `packages_access_control_rules`.`rule_value`)",
+            "type": "STRING"
+        },
+        "countOfTargets": {
+            "key": "countOfTargets",
+            "selector": "JSON_LENGTH(JSON_EXTRACT(packages.targeting_configurations,'$.audienceTargeting'))",
+            "type": "NUMBER"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM packages LEFT JOIN packages_to_campaign_template_mapping ptctm ON packages.id = ptctm.package_id AND ptctm.agency_id = packages.agency_id AND ptctm.is_active = 1 AND ptctm.is_deleted = 0 LEFT JOIN packages_access_control_rules ON packages.id = packages_access_control_rules.package_id AND packages_access_control_rules.is_active = 1 LEFT JOIN bookings_to_packages_mapping btp ON btp.package_id = ptctm.package_id AND btp.agency_id = ptctm.agency_id AND btp.is_active = 1 AND btp.client_id = __CLIENT_ID__ AND btp.is_deleted = 0 LEFT JOIN campaign_templates ON ptctm.campaign_template_id = campaign_templates.id AND campaign_templates.is_deleted = 0 JOIN status_types AS package_status ON packages.status_type_id = package_status.id WHERE packages.agency_id = __AGENCY_ID__ AND packages.is_deleted = 0 AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;"
+    },
+    "downloadInfo": {}
+}

@@ -1,0 +1,105 @@
+{
+    "reportType": "MONETIZE_ADMIN_INVENTORY_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "brand_data_perf.date"
+        },
+        "page_type": {
+            "key": "page_type",
+            "selector": "brand_data_perf.page_type"
+        },
+        "inventory_name": {
+            "key": "inventory_name",
+            "selector": "brand_data_perf.inventory_name"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "brand_data_perf.marketplace_client_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "requests": {
+            "key": "requests",
+            "selector": "COALESCE(SUM(inventory_req.requests), 0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "COALESCE(SUM(brand_data_perf.impressions), 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "COALESCE(SUM(brand_data_perf.clicks), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "IF( COALESCE(SUM(brand_data_perf.impressions), 0) > 0, COALESCE(SUM(brand_data_perf.cost), 0) * 1000 / COALESCE(SUM(brand_data_perf.impressions), 0), 0 )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "IF( COALESCE(SUM(brand_data_perf.impressions), 0) > 0, COALESCE(SUM(brand_data_perf.clicks), 0) * 100 / COALESCE(SUM(brand_data_perf.impressions), 0), 0 )"
+        },
+        "delivery_rate": {
+            "key": "delivery_rate",
+            "selector": "IF( COALESCE(SUM(inventory_req.requests), 0) > 0, COALESCE(SUM(brand_data_perf.impressions), 0) * 100 / COALESCE(SUM(inventory_req.requests), 0), 0 ) "
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "requests": {
+            "key": "requests",
+            "selector": "COALESCE(SUM(inventory_req.requests), 0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "COALESCE(SUM(brand_data_perf.impressions), 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "COALESCE(SUM(brand_data_perf.clicks), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "IF( COALESCE(SUM(brand_data_perf.impressions), 0) > 0, COALESCE(SUM(brand_data_perf.cost), 0) * 1000 / COALESCE(SUM(brand_data_perf.impressions), 0), 0 )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "IF( COALESCE(SUM(brand_data_perf.impressions), 0) > 0, COALESCE(SUM(brand_data_perf.clicks), 0) * 100 / COALESCE(SUM(brand_data_perf.impressions), 0), 0 )"
+        },
+        "delivery_rate": {
+            "key": "delivery_rate",
+            "selector": "IF( COALESCE(SUM(inventory_req.requests), 0) > 0, COALESCE(SUM(brand_data_perf.impressions), 0) * 100 / COALESCE(SUM(inventory_req.requests), 0), 0 ) "
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Ad Inventory Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "WITH brand_data_perf AS ( SELECT os_brand_ad_facts.date AS date, os_brand_ad_facts.marketplace_client_id AS marketplace_client_id, os_brand_ad_facts.inventory_ad_unit_id AS inventory_ad_unit_id, brand_ads_dimensions.au_display_name AS inventory_name, brand_ads_dimensions.au_page_type AS page_type, SUM(os_brand_ad_facts.clicks) AS clicks, SUM(os_brand_ad_facts.cost) AS cost, SUM(os_brand_ad_facts.onsite_impressions) AS impressions FROM `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` os_brand_ad_facts INNER JOIN `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions ON ( os_brand_ad_facts.client_id = brand_ads_dimensions.client_id AND os_brand_ad_facts.campaign_id = brand_ads_dimensions.campaign_id AND os_brand_ad_facts.marketplace_client_id = brand_ads_dimensions.marketplace_client_id AND os_brand_ad_facts.ad_creative_id = brand_ads_dimensions.ad_creative_id AND os_brand_ad_facts.inventory_ad_unit_id = brand_ads_dimensions.inventory_ad_unit_id AND os_brand_ad_facts.ad_id = brand_ads_dimensions.ad_id AND os_brand_ad_facts.account_id = brand_ads_dimensions.account_id AND os_brand_ad_facts.inventory_ad_unit_id = brand_ads_dimensions.inventory_ad_unit_id ) INNER JOIN `prj-onlinesales-prod-01.reporting.clients` clients ON ( clients.client_id = brand_ads_dimensions.client_id AND clients.client_id = os_brand_ad_facts.client_id AND clients.client_id != brand_ads_dimensions.marketplace_client_id AND clients.client_id != os_brand_ad_facts.marketplace_client_id ) INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` agencies ON ( agencies.marketplace_client_id = os_brand_ad_facts.marketplace_client_id AND agencies.marketplace_client_id = brand_ads_dimensions.marketplace_client_id AND agencies.agency_id = clients.agency_id ) WHERE os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__' AND agencies.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3, 4, 5 ), inventory_req AS ( SELECT os_display_ads_inventory_facts.date AS date, os_display_ads_inventory_facts.marketplace_client_id AS marketplace_client_id, os_display_ads_inventory_facts.inventory_ad_unit_id AS inventory_ad_unit_id, SUM(os_display_ads_inventory_facts.requests) AS requests FROM `prj-onlinesales-prod-01.reporting.os_display_ads_inventory_facts` os_display_ads_inventory_facts INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` agencies ON ( agencies.marketplace_client_id = os_display_ads_inventory_facts.marketplace_client_id ) WHERE os_display_ads_inventory_facts.date >= '__START_DATE_1__' AND os_display_ads_inventory_facts.date <= '__END_DATE_1__' AND agencies.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3 ) SELECT __ATTRIBUTES__, __METRICS__ FROM brand_data_perf INNER JOIN inventory_req ON ( brand_data_perf.date = inventory_req.date AND brand_data_perf.marketplace_client_id = inventory_req.marketplace_client_id ) AND brand_data_perf.inventory_ad_unit_id = inventory_req.inventory_ad_unit_id GROUP BY __ATTRIBUTES_GROUP_BY__ HAVING SUM(inventory_req.requests) > 0 ORDER BY __ATTRIBUTES_GROUP_BY__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "kamService"
+}

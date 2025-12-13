@@ -1,0 +1,271 @@
+{
+    "reportType": "MERCHANDISE_PRODUCT_DIMENSION_GROUPED_SKU_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 300 },
+    "attributes": {
+        "client_id": {
+            "key": "client_id",
+            "selector": "client_id",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "merchant_id",
+            "selector": "merchant_id",
+            "type": "STRING",
+            "applyCaseInsensitiveFilter": true
+        },
+        "e_currency": {
+            "key": "e_currency",
+            "selector": "e_currency",
+            "type": "STRING"
+        },
+        "country_code": {
+            "key": "country_code",
+            "selector": "country_code",
+            "type": "STRING"
+        },
+        "item_group_type": {
+            "key": "item_group_type",
+            "selector": "item_group_type",
+            "type": "STRING"
+        },
+        "e_item_group_id": {
+            "key": "e_item_group_id",
+            "selector": "e_item_group_id",
+            "type": "STRING"
+        },
+        "e_client_sku_id": {
+            "key": "e_client_sku_id",
+            "selector": "e_item_group_id",
+            "type": "STRING"
+        },
+        "last_update_sync_time": {
+            "key": "last_update_sync_time",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d %H:%M:%S',last_update_sync_time)",
+            "type": "STRING"
+        },
+        "is_deleted": {
+            "key": "is_deleted",
+            "selector": "CAST(is_deleted AS INT64)",
+            "type": "STRING"
+        },
+        "sku_id": {
+            "key": "sku_id",
+            "selector": "sku_id",
+            "type": "STRING"
+        },
+        "business_segment": {
+            "key": "business_segment",
+            "selector": "business_segment",
+            "type": "STRING"
+        },
+        "category_l1": {
+            "key": "category_l1",
+            "selector": "category_l1",
+            "type": "STRING"
+        },
+        "category_l2": {
+            "key": "category_l2",
+            "selector": "category_l2",
+            "type": "STRING"
+        },
+        "category_l3": {
+            "key": "category_l3",
+            "selector": "category_l3",
+            "type": "STRING"
+        },
+        "e_availability": {
+            "key": "e_availability",
+            "selector": "e_availability",
+            "type": "STRING"
+        },
+        "e_brand": {
+            "key": "e_brand",
+            "selector": "e_brand",
+            "type": "STRING"
+        },
+        "e_color": {
+            "key": "e_color",
+            "selector": "e_color",
+            "type": "STRING"
+        },
+        "e_condition": {
+            "key": "e_condition",
+            "selector": "e_condition",
+            "type": "STRING"
+        },
+        "e_custom_label_0": {
+            "key": "e_custom_label_0",
+            "selector": "e_custom_label_0",
+            "type": "STRING"
+        },
+        "e_custom_label_1": {
+            "key": "e_custom_label_1",
+            "selector": "e_custom_label_1",
+            "type": "STRING"
+        },
+        "e_custom_label_2": {
+            "key": "e_custom_label_2",
+            "selector": "e_custom_label_2",
+            "type": "OBJECT"
+        },
+        "e_custom_label_3": {
+            "key": "e_custom_label_3",
+            "selector": "e_custom_label_3",
+            "type": "STRING"
+        },
+        "e_custom_label_4": {
+            "key": "e_custom_label_4",
+            "selector": "e_custom_label_4",
+            "type": "STRING"
+        },
+        "e_description": {
+            "key": "e_description",
+            "selector": "e_description",
+            "type": "STRING"
+        },
+        "e_google_product_category": {
+            "key": "e_google_product_category",
+            "selector": "e_google_product_category",
+            "type": "STRING"
+        },
+        "e_image_link": {
+            "key": "e_image_link",
+            "selector": "e_image_link",
+            "type": "STRING"
+        },
+        "e_is_available_for_sale": {
+            "key": "e_is_available_for_sale",
+            "selector": "e_is_available_for_sale",
+            "type": "BOOLEAN"
+        },
+        "e_is_available_for_view": {
+            "key": "e_is_available_for_view",
+            "selector": "e_is_available_for_view",
+            "type": "BOOLEAN"
+        },
+        "e_link": {
+            "key": "e_link",
+            "selector": "e_link",
+            "type": "STRING"
+        },
+        "e_name": {
+            "key": "e_name",
+            "selector": "COALESCE(e_name,'')",
+            "type": "STRING"
+        },
+        "e_price": {
+            "key": "e_price",
+            "selector": "e_price",
+            "type": "NUMBER"
+        },
+        "e_product_type": {
+            "key": "e_product_type",
+            "selector": "e_product_type",
+            "type": "STRING"
+        },
+        "e_sale_price": {
+            "key": "e_sale_price",
+            "selector": "e_sale_price",
+            "type": "NUMBER"
+        },
+        "e_size": {
+            "key": "e_size",
+            "selector": "e_size",
+            "type": "STRING"
+        },
+        "feed_sync_time": {
+            "key": "feed_sync_time",
+            "selector": "FORMAT_TIMESTAMP('%Y-%m-%d %H:%M:%S',feed_sync_time)",
+            "type": "STRING"
+        },
+        "language": {
+            "key": "language",
+            "selector": "language",
+            "type": "STRING"
+        },
+        "marketplace_seller_id": {
+            "key": "marketplace_seller_id",
+            "selector": "marketplace_seller_id",
+            "type": "STRING"
+        },
+        "merchandise_sync_run_id": {
+            "key": "merchandise_sync_run_id",
+            "selector": "merchandise_sync_run_id",
+            "type": "STRING"
+        },
+        "sku_minus_1": {
+            "key": "sku_minus_1",
+            "selector": "sku_minus_1",
+            "type": "STRING"
+        },
+        "sku_minus_2": {
+            "key": "sku_minus_2",
+            "selector": "sku_minus_2",
+            "type": "STRING"
+        },
+        "sku_minus_3": {
+            "key": "sku_minus_3",
+            "selector": "sku_minus_3",
+            "type": "STRING"
+        },
+        "sok_custom_param_1": {
+            "key": "sok_custom_param_1",
+            "selector": "sok_custom_param_1",
+            "type": "STRING"
+        },
+        "sok_custom_param_2": {
+            "key": "sok_custom_param_2",
+            "selector": "sok_custom_param_2",
+            "type": "STRING"
+        },
+        "sok_custom_param_3": {
+            "key": "sok_custom_param_3",
+            "selector": "sok_custom_param_3",
+            "type": "STRING"
+        },
+        "sok_custom_param_4": {
+            "key": "sok_custom_param_4",
+            "selector": "sok_custom_param_4",
+            "type": "STRING"
+        },
+        "sok_custom_param_5": {
+            "key": "sok_custom_param_5",
+            "selector": "sok_custom_param_5",
+            "type": "STRING"
+        },
+        "subvertical": {
+            "key": "subvertical",
+            "selector": "subvertical",
+            "type": "STRING"
+        },
+        "vertical": {
+            "key": "vertical",
+            "selector": "vertical",
+            "type": "STRING"
+        }
+    },
+    "metrics": {},
+    "groupedMetrics": {
+        "e_item_group_id": {
+            "key": "e_item_group_id",
+            "selector": "count(e_item_group_id)"
+        },
+        "e_client_sku_id": {
+            "key": "e_client_sku_id",
+            "selector": "count(e_item_group_id)"
+        }
+    },
+    "advancedFilters": {},
+    "merchantAttributes": {},
+    "merchantMetrics": {},
+    "dateRanges": {},
+    "downloadInfo": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__ FROM `prj-onlinesales-prod-01.reporting.merchandise_product_dimension_grouped_sku` AS merchandise_product_dimension_grouped_sku WHERE client_id = '__CLIENT_ID__' and __FILTER__ LIMIT __LIMIT__ offset __OFFSET__",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.merchandise_product_dimension_grouped_sku` AS merchandise_product_dimension_grouped_sku WHERE client_id = '__CLIENT_ID__' and __FILTER__"
+    }
+}

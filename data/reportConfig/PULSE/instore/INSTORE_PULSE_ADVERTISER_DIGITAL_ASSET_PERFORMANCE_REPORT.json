@@ -1,0 +1,1041 @@
+{
+  "reportType": "INSTORE_PULSE_ADVERTISER_DIGITAL_ASSET_PERFORMANCE_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 900
+  },
+  "attributes": {
+    "date": {
+      "key": "date",
+      "selector": "EXTRACT(DATE from instore_digital_asset_perf_data.date)",
+      "type": "STRING"
+    },
+    "marketplace_client_id": {
+      "key": "marketplace_client_id",
+      "selector": "instore_digital_asset_perf_data.marketplace_client_id",
+      "type": "STRING"
+    },
+    "agencyId": {
+      "key": "agencyId",
+      "selector": "instore_digital_asset_perf_data.agencyId",
+      "type": "STRING"
+    },
+    "clientId": {
+      "key": "clientId",
+      "selector": "instore_digital_asset_perf_data.clientId",
+      "type": "STRING"
+    },
+    "client_name": {
+      "key": "client_name",
+      "selector": "instore_digital_asset_perf_data.client_name",
+      "type": "STRING"
+    },
+    "merchant_id": {
+      "key": "merchant_id",
+      "selector": "instore_digital_asset_perf_data.merchant_id",
+      "type": "STRING"
+    },
+    "campaign_id": {
+      "key": "campaign_id",
+      "selector": "instore_digital_asset_perf_data.campaign_id",
+      "type": "STRING"
+    },
+    "digital_asset_id": {
+      "key": "digital_asset_id",
+      "selector": "instore_digital_asset_perf_data.digital_asset_id",
+      "type": "STRING"
+    },
+    "digital_asset_type_id": {
+      "key": "digital_asset_type_id",
+      "selector": "instore_digital_asset_perf_data.digital_asset_type_id",
+      "type": "STRING"
+    },
+    "store_id": {
+      "key": "store_id",
+      "selector": "instore_digital_asset_perf_data.store_id",
+      "type": "STRING"
+    },
+    "playlist_id": {
+      "key": "playlist_id",
+      "selector": "instore_digital_asset_perf_data.playlist_id",
+      "type": "STRING"
+    },
+    "campaign_name": {
+      "key": "campaign_name",
+      "selector": "instore_digital_asset_perf_data.campaign_name",
+      "type": "STRING"
+    },
+    "campaign_alias": {
+      "key": "campaign_alias",
+      "selector": "instore_digital_asset_perf_data.campaign_alias",
+      "type": "STRING"
+    },
+    "campaign_status_type_name": {
+      "key": "campaign_status_type_name",
+      "selector": "instore_digital_asset_perf_data.campaign_status_type_name",
+      "type": "STRING"
+    },
+    "campaign_effective_status_type_name": {
+      "key": "campaign_effective_status_type_name",
+      "selector": "instore_digital_asset_perf_data.campaign_effective_status_type_name",
+      "type": "STRING"
+    },
+    "campaign_status_type_alias": {
+      "key": "campaign_status_type_alias",
+      "selector": "instore_digital_asset_perf_data.campaign_status_type_alias",
+      "type": "STRING"
+    },
+    "campaign_effective_status_type_alias": {
+      "key": "campaign_effective_status_type_alias",
+      "selector": "instore_digital_asset_perf_data.campaign_effective_status_type_alias",
+      "type": "STRING"
+    },
+    "campaign_start_date": {
+      "key": "campaign_start_date",
+      "selector": "instore_digital_asset_perf_data.campaign_start_date",
+      "type": "STRING"
+    },
+    "campaign_end_date": {
+      "key": "campaign_end_date",
+      "selector": "instore_digital_asset_perf_data.campaign_end_date",
+      "type": "STRING"
+    },
+    "campaign_creation_date": {
+      "key": "campaign_creation_date",
+      "selector": "instore_digital_asset_perf_data.campaign_creation_date",
+      "type": "STRING"
+    },
+    "serving_priority_alias": {
+      "key": "serving_priority_alias",
+      "selector": "instore_digital_asset_perf_data.serving_priority_alias",
+      "type": "STRING"
+    },
+    "serving_priority_name": {
+      "key": "serving_priority_name",
+      "selector": "instore_digital_asset_perf_data.serving_priority_name",
+      "type": "STRING"
+    },
+    "campaign_media_buying_type": {
+      "key": "campaign_media_buying_type",
+      "selector": "instore_digital_asset_perf_data.campaign_media_buying_type",
+      "type": "STRING"
+    },
+    "campaign_bidding_type": {
+      "key": "campaign_bidding_type",
+      "selector": "instore_digital_asset_perf_data.campaign_bidding_type",
+      "type": "STRING"
+    },
+    "digital_asset_name": {
+      "key": "digital_asset_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_name",
+      "type": "STRING"
+    },
+    "digital_asset_alias": {
+      "key": "digital_asset_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_alias",
+      "type": "STRING"
+    },
+    "digital_asset_latitude": {
+      "key": "digital_asset_latitude",
+      "selector": "instore_digital_asset_perf_data.digital_asset_latitude",
+      "type": "STRING"
+    },
+    "digital_asset_longitude": {
+      "key": "digital_asset_longitude",
+      "selector": "instore_digital_asset_perf_data.digital_asset_longitude",
+      "type": "STRING"
+    },
+    "digital_asset_type_alias": {
+      "key": "digital_asset_type_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_type_alias",
+      "type": "STRING"
+    },
+    "digital_asset_type_name": {
+      "key": "digital_asset_type_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_type_name",
+      "type": "STRING"
+    },
+    "digital_asset_vendor_id": {
+      "key": "digital_asset_vendor_id",
+      "selector": "instore_digital_asset_perf_data.digital_asset_vendor_id",
+      "type": "STRING"
+    },
+    "digital_asset_status_type_alias": {
+      "key": "digital_asset_status_type_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_status_type_alias",
+      "type": "STRING"
+    },
+    "digital_asset_status_type_name": {
+      "key": "digital_asset_status_type_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_status_type_name",
+      "type": "STRING"
+    },
+    "digital_asset_placement_name": {
+      "key": "digital_asset_placement_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_placement_name",
+      "type": "STRING"
+    },
+    "digital_asset_placement_alias": {
+      "key": "digital_asset_placement_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_placement_alias",
+      "type": "STRING"
+    },
+    "digital_asset_placement_category_alias": {
+      "key": "digital_asset_placement_category_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_placement_category_alias",
+      "type": "STRING"
+    },
+    "digital_asset_placement_category_name": {
+      "key": "digital_asset_placement_category_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_placement_category_name",
+      "type": "STRING"
+    },
+    "digital_asset_sub_placement_alias": {
+      "key": "digital_asset_sub_placement_alias",
+      "selector": "instore_digital_asset_perf_data.digital_asset_sub_placement_alias",
+      "type": "STRING"
+    },
+    "digital_asset_sub_placement_name": {
+      "key": "digital_asset_sub_placement_name",
+      "selector": "instore_digital_asset_perf_data.digital_asset_sub_placement_name",
+      "type": "STRING"
+    },
+    "store_address": {
+      "key": "store_address",
+      "selector": "instore_digital_asset_perf_data.store_address",
+      "type": "STRING"
+    },
+    "store_alias": {
+      "key": "store_alias",
+      "selector": "instore_digital_asset_perf_data.store_alias",
+      "type": "STRING"
+    },
+    "store_city": {
+      "key": "store_city",
+      "selector": "instore_digital_asset_perf_data.store_city",
+      "type": "STRING"
+    },
+    "store_country": {
+      "key": "store_country",
+      "selector": "instore_digital_asset_perf_data.store_country",
+      "type": "STRING"
+    },
+    "store_latitude": {
+      "key": "store_latitude",
+      "selector": "instore_digital_asset_perf_data.store_latitude",
+      "type": "STRING"
+    },
+    "store_longitude": {
+      "key": "store_longitude",
+      "selector": "instore_digital_asset_perf_data.store_longitude",
+      "type": "STRING"
+    },
+    "store_name": {
+      "key": "store_name",
+      "selector": "instore_digital_asset_perf_data.store_name",
+      "type": "STRING"
+    },
+    "store_postal_code": {
+      "key": "store_postal_code",
+      "selector": "instore_digital_asset_perf_data.store_postal_code",
+      "type": "STRING"
+    },
+    "store_region": {
+      "key": "store_region",
+      "selector": "instore_digital_asset_perf_data.store_region",
+      "type": "STRING"
+    },
+    "store_state": {
+      "key": "store_state",
+      "selector": "instore_digital_asset_perf_data.store_state",
+      "type": "STRING"
+    },
+    "store_timezone": {
+      "key": "store_timezone",
+      "selector": "instore_digital_asset_perf_data.store_timezone",
+      "type": "STRING"
+    },
+    "store_zone": {
+      "key": "store_zone",
+      "selector": "instore_digital_asset_perf_data.store_zone",
+      "type": "STRING"
+    },
+    "store_area": {
+      "key": "store_area",
+      "selector": "instore_digital_asset_perf_data.store_area",
+      "type": "STRING"
+    },
+    "store_model": {
+      "key": "store_model",
+      "selector": "instore_digital_asset_perf_data.store_model",
+      "type": "STRING"
+    }
+  },
+  "metrics": {
+    "campaign_daily_budget": {
+      "key": "campaign_daily_budget",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_daily_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_prev": {
+      "key": "campaign_daily_budget_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_daily_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_change": {
+      "key": "campaign_daily_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_daily_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_daily_budget_perc": {
+      "key": "campaign_daily_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_daily_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget": {
+      "key": "campaign_total_budget",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_total_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_prev": {
+      "key": "campaign_total_budget_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_total_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_change": {
+      "key": "campaign_total_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_total_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget_perc": {
+      "key": "campaign_total_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_total_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(instore_digital_asset_perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.delivered_cost",
+          "previous": "instore_digital_asset_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.delivered_cost",
+          "previous": "instore_digital_asset_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(instore_digital_asset_perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.plays",
+          "previous": "instore_digital_asset_perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.plays",
+          "previous": "instore_digital_asset_perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(instore_digital_asset_perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_starts",
+          "previous": "instore_digital_asset_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_starts",
+          "previous": "instore_digital_asset_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(instore_digital_asset_perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_ends",
+          "previous": "instore_digital_asset_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_ends",
+          "previous": "instore_digital_asset_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(instore_digital_asset_perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_errors",
+          "previous": "instore_digital_asset_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_errors",
+          "previous": "instore_digital_asset_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.gross_impressions",
+          "previous": "instore_digital_asset_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.gross_impressions",
+          "previous": "instore_digital_asset_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.opportunity_impressions",
+          "previous": "instore_digital_asset_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.opportunity_impressions",
+          "previous": "instore_digital_asset_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.impressions",
+          "previous": "instore_digital_asset_perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.impressions",
+          "previous": "instore_digital_asset_perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.campaign_id)",
+      "type": "INTEGER"
+    },
+    "store_count": {
+      "key": "store_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.store_id)",
+      "type": "INTEGER"
+    },
+    "digital_asset_count": {
+      "key": "digital_asset_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.digital_asset_id)",
+      "type": "INTEGER"
+    }
+  },
+  "groupedMetrics": {
+    "campaign_daily_budget": {
+      "key": "campaign_daily_budget",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_daily_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_prev": {
+      "key": "campaign_daily_budget_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_daily_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_daily_budget_change": {
+      "key": "campaign_daily_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_daily_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_daily_budget_perc": {
+      "key": "campaign_daily_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_daily_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_daily_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget": {
+      "key": "campaign_total_budget",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_total_budget)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_prev": {
+      "key": "campaign_total_budget_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.campaign_total_budget_prev)",
+      "type": "FLOAT"
+    },
+    "campaign_total_budget_change": {
+      "key": "campaign_total_budget_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_total_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "campaign_total_budget_perc": {
+      "key": "campaign_total_budget_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.campaign_total_budget",
+          "previous": "instore_digital_asset_perf_data.campaign_total_budget_prev"
+        }
+      }
+    },
+    "delivered_cost": {
+      "key": "delivered_cost",
+      "selector": "SUM(instore_digital_asset_perf_data.delivered_cost)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_prev": {
+      "key": "delivered_cost_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.delivered_cost_prev)",
+      "type": "FLOAT"
+    },
+    "delivered_cost_change": {
+      "key": "delivered_cost_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.delivered_cost",
+          "previous": "instore_digital_asset_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "delivered_cost_perc": {
+      "key": "delivered_cost_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.delivered_cost",
+          "previous": "instore_digital_asset_perf_data.delivered_cost_prev"
+        }
+      }
+    },
+    "plays": {
+      "key": "plays",
+      "selector": "SUM(instore_digital_asset_perf_data.plays)",
+      "type": "INTEGER"
+    },
+    "plays_prev": {
+      "key": "plays_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.plays_prev)",
+      "type": "INTEGER"
+    },
+    "plays_change": {
+      "key": "plays_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.plays",
+          "previous": "instore_digital_asset_perf_data.plays_prev"
+        }
+      }
+    },
+    "plays_perc": {
+      "key": "plays_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.plays",
+          "previous": "instore_digital_asset_perf_data.plays_prev"
+        }
+      }
+    },
+    "play_starts": {
+      "key": "play_starts",
+      "selector": "SUM(instore_digital_asset_perf_data.play_starts)",
+      "type": "INTEGER"
+    },
+    "play_starts_prev": {
+      "key": "play_starts_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_starts_prev)",
+      "type": "INTEGER"
+    },
+    "play_starts_change": {
+      "key": "play_starts_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_starts",
+          "previous": "instore_digital_asset_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_starts_perc": {
+      "key": "play_starts_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_starts",
+          "previous": "instore_digital_asset_perf_data.play_starts_prev"
+        }
+      }
+    },
+    "play_ends": {
+      "key": "play_ends",
+      "selector": "SUM(instore_digital_asset_perf_data.play_ends)",
+      "type": "INTEGER"
+    },
+    "play_ends_prev": {
+      "key": "play_ends_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_ends_prev)",
+      "type": "INTEGER"
+    },
+    "play_ends_change": {
+      "key": "play_ends_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_ends",
+          "previous": "instore_digital_asset_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_ends_perc": {
+      "key": "play_ends_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_ends",
+          "previous": "instore_digital_asset_perf_data.play_ends_prev"
+        }
+      }
+    },
+    "play_errors": {
+      "key": "play_errors",
+      "selector": "SUM(instore_digital_asset_perf_data.play_errors)",
+      "type": "INTEGER"
+    },
+    "play_errors_prev": {
+      "key": "play_errors_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.play_errors_prev)",
+      "type": "INTEGER"
+    },
+    "play_errors_change": {
+      "key": "play_errors_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_errors",
+          "previous": "instore_digital_asset_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "play_errors_perc": {
+      "key": "play_errors_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.play_errors",
+          "previous": "instore_digital_asset_perf_data.play_errors_prev"
+        }
+      }
+    },
+    "gross_impressions": {
+      "key": "gross_impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.gross_impressions)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_prev": {
+      "key": "gross_impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.gross_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "gross_impressions_change": {
+      "key": "gross_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.gross_impressions",
+          "previous": "instore_digital_asset_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "gross_impressions_perc": {
+      "key": "gross_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.gross_impressions",
+          "previous": "instore_digital_asset_perf_data.gross_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions": {
+      "key": "opportunity_impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.opportunity_impressions)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_prev": {
+      "key": "opportunity_impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.opportunity_impressions_prev)",
+      "type": "INTEGER"
+    },
+    "opportunity_impressions_change": {
+      "key": "opportunity_impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.opportunity_impressions",
+          "previous": "instore_digital_asset_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "opportunity_impressions_perc": {
+      "key": "opportunity_impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.opportunity_impressions",
+          "previous": "instore_digital_asset_perf_data.opportunity_impressions_prev"
+        }
+      }
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(instore_digital_asset_perf_data.impressions)",
+      "type": "INTEGER"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "SUM(instore_digital_asset_perf_data.impressions_prev)",
+      "type": "INTEGER"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "function": {
+        "name": "change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.impressions",
+          "previous": "instore_digital_asset_perf_data.impressions_prev"
+        }
+      }
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": true,
+        "args": {
+          "current": "instore_digital_asset_perf_data.impressions",
+          "previous": "instore_digital_asset_perf_data.impressions_prev"
+        }
+      }
+    },
+    "cost_per_play": {
+      "key": "cost_per_play",
+      "selector": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_prev": {
+      "key": "cost_per_play_prev",
+      "selector": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))",
+      "type": "FLOAT"
+    },
+    "cost_per_play_change": {
+      "key": "cost_per_play_change",
+      "function": {
+        "name": "change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))"
+        }
+      }
+    },
+    "cost_per_play_perc": {
+      "key": "cost_per_play_perc",
+      "function": {
+        "name": "percentage_change",
+        "aggregate": false,
+        "args": {
+          "current": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost), SUM(instore_digital_asset_perf_data.plays))",
+          "previous": "SAFE_DIVIDE(SUM(instore_digital_asset_perf_data.delivered_cost_prev), SUM(instore_digital_asset_perf_data.plays_prev))"
+        }
+      }
+    },
+    "campaign_count": {
+      "key": "campaign_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.campaign_id)",
+      "type": "INTEGER"
+    },
+    "store_count": {
+      "key": "store_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.store_id)",
+      "type": "INTEGER"
+    },
+    "digital_asset_count": {
+      "key": "digital_asset_count",
+      "selector": "COUNT(DISTINCT instore_digital_asset_perf_data.digital_asset_id)",
+      "type": "INTEGER"
+    }
+  },
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 90,
+    "maxDataFetchDaysDuration": 90
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Instore DigitalAsset Perf Rept",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH instore_digital_asset_perf_data AS ( SELECT instore_digital_asset_ad_performance_report.date, instore_digital_asset_ad_performance_report.marketplace_client_id, instore_campaign_digital_asset_dimensions.agency_id as agencyId, instore_digital_asset_ad_performance_report.client_id as clientId, clients.alias AS client_name, instore_digital_asset_ad_performance_report.merchant_id, instore_digital_asset_ad_performance_report.campaign_id, instore_digital_asset_ad_performance_report.digital_asset_id, instore_digital_asset_ad_performance_report.store_id, instore_digital_asset_ad_performance_report.playlist_id, instore_campaign_digital_asset_dimensions.digital_asset_type_id, instore_campaign_digital_asset_dimensions.campaign_name, instore_campaign_digital_asset_dimensions.campaign_alias, instore_campaign_digital_asset_dimensions.campaign_status_type_name, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_name, instore_campaign_digital_asset_dimensions.campaign_status_type_alias, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_alias, cast(instore_campaign_digital_asset_dimensions.campaign_start_date as string) as campaign_start_date, cast(instore_campaign_digital_asset_dimensions.campaign_end_date as string) as campaign_end_date, cast(instore_campaign_digital_asset_dimensions.campaign_creation_date as string) as campaign_creation_date, instore_campaign_digital_asset_dimensions.serving_priority_alias, instore_campaign_digital_asset_dimensions.serving_priority_name, instore_campaign_digital_asset_dimensions.campaign_media_buying_type, instore_campaign_digital_asset_dimensions.campaign_bidding_type, instore_campaign_digital_asset_dimensions.digital_asset_name, instore_campaign_digital_asset_dimensions.digital_asset_alias, instore_campaign_digital_asset_dimensions.digital_asset_latitude, instore_campaign_digital_asset_dimensions.digital_asset_longitude, instore_campaign_digital_asset_dimensions.digital_asset_type_alias, instore_campaign_digital_asset_dimensions.digital_asset_type_name, instore_campaign_digital_asset_dimensions.digital_asset_vendor_id, instore_campaign_digital_asset_dimensions.digital_asset_status_type_alias, instore_campaign_digital_asset_dimensions.digital_asset_status_type_name, instore_campaign_digital_asset_dimensions.digital_asset_placement_name, instore_campaign_digital_asset_dimensions.digital_asset_placement_alias, instore_campaign_digital_asset_dimensions.digital_asset_placement_category_alias, instore_campaign_digital_asset_dimensions.digital_asset_placement_category_name, instore_campaign_digital_asset_dimensions.digital_asset_sub_placement_alias, instore_campaign_digital_asset_dimensions.digital_asset_sub_placement_name, instore_campaign_digital_asset_dimensions.store_address, instore_campaign_digital_asset_dimensions.store_alias, instore_campaign_digital_asset_dimensions.store_city, instore_campaign_digital_asset_dimensions.store_country, instore_campaign_digital_asset_dimensions.store_latitude, instore_campaign_digital_asset_dimensions.store_longitude, instore_campaign_digital_asset_dimensions.store_name, instore_campaign_digital_asset_dimensions.store_postal_code, instore_campaign_digital_asset_dimensions.store_region, instore_campaign_digital_asset_dimensions.store_state, instore_campaign_digital_asset_dimensions.store_timezone, instore_campaign_digital_asset_dimensions.store_zone, instore_campaign_digital_asset_dimensions.store_area, instore_campaign_digital_asset_dimensions.store_model, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN SAFE_CAST(instore_campaign_digital_asset_dimensions.campaign_daily_budget as float64) ELSE 0 END ) AS campaign_daily_budget, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ) AS delivered_cost, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ) AS plays, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ) AS play_starts, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ) AS play_ends, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ) AS play_errors, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ) AS gross_impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ) AS opportunity_impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ) AS impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN SAFE_CAST(instore_campaign_digital_asset_dimensions.campaign_daily_budget as float64) ELSE 0 END ) AS campaign_daily_budget_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ) AS delivered_cost_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ) AS plays_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ) AS play_starts_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ) AS play_ends_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ) AS play_errors_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ) AS gross_impressions_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ) AS opportunity_impressions_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ) AS impressions_prev FROM reporting.instore_digital_asset_ad_performance_report JOIN reporting.instore_campaign_digital_asset_dimensions ON instore_digital_asset_ad_performance_report.client_id = instore_campaign_digital_asset_dimensions.client_id AND instore_digital_asset_ad_performance_report.campaign_id = instore_campaign_digital_asset_dimensions.campaign_id AND instore_digital_asset_ad_performance_report.digital_asset_id = instore_campaign_digital_asset_dimensions.digital_asset_id AND instore_digital_asset_ad_performance_report.store_id = instore_campaign_digital_asset_dimensions.store_id AND instore_digital_asset_ad_performance_report.playlist_id = instore_campaign_digital_asset_dimensions.playlist_id JOIN reporting.agencies ON instore_campaign_digital_asset_dimensions.agency_id = agencies.agency_id JOIN reporting.clients ON instore_campaign_digital_asset_dimensions.client_id = clients.client_id AND clients.agency_id = agencies.agency_id AND clients.client_id != agencies.marketplace_client_id WHERE agencies.agency_id = '__AGENCY_ID__' AND ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ) SELECT __ATTRIBUTES__, __METRICS__ FROM instore_digital_asset_perf_data WHERE campaign_id IS NOT NULL AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+    "GROUPED": "WITH instore_digital_asset_perf_data AS ( SELECT instore_digital_asset_ad_performance_report.date, instore_digital_asset_ad_performance_report.marketplace_client_id, instore_campaign_digital_asset_dimensions.agency_id as agencyId, instore_digital_asset_ad_performance_report.client_id as clientId, clients.alias AS client_name, instore_digital_asset_ad_performance_report.merchant_id, instore_digital_asset_ad_performance_report.campaign_id, instore_digital_asset_ad_performance_report.digital_asset_id, instore_digital_asset_ad_performance_report.store_id, instore_digital_asset_ad_performance_report.playlist_id, instore_campaign_digital_asset_dimensions.digital_asset_type_id, instore_campaign_digital_asset_dimensions.campaign_name, instore_campaign_digital_asset_dimensions.campaign_alias, instore_campaign_digital_asset_dimensions.campaign_status_type_name, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_name, instore_campaign_digital_asset_dimensions.campaign_status_type_alias, instore_campaign_digital_asset_dimensions.campaign_effective_status_type_alias, cast(instore_campaign_digital_asset_dimensions.campaign_start_date as string) as campaign_start_date, cast(instore_campaign_digital_asset_dimensions.campaign_end_date as string) as campaign_end_date, cast(instore_campaign_digital_asset_dimensions.campaign_creation_date as string) as campaign_creation_date, instore_campaign_digital_asset_dimensions.serving_priority_alias, instore_campaign_digital_asset_dimensions.serving_priority_name, instore_campaign_digital_asset_dimensions.campaign_media_buying_type, instore_campaign_digital_asset_dimensions.campaign_bidding_type, instore_campaign_digital_asset_dimensions.digital_asset_name, instore_campaign_digital_asset_dimensions.digital_asset_alias, instore_campaign_digital_asset_dimensions.digital_asset_latitude, instore_campaign_digital_asset_dimensions.digital_asset_longitude, instore_campaign_digital_asset_dimensions.digital_asset_type_alias, instore_campaign_digital_asset_dimensions.digital_asset_type_name, instore_campaign_digital_asset_dimensions.digital_asset_vendor_id, instore_campaign_digital_asset_dimensions.digital_asset_status_type_alias, instore_campaign_digital_asset_dimensions.digital_asset_status_type_name, instore_campaign_digital_asset_dimensions.digital_asset_placement_name, instore_campaign_digital_asset_dimensions.digital_asset_placement_alias, instore_campaign_digital_asset_dimensions.digital_asset_placement_category_alias, instore_campaign_digital_asset_dimensions.digital_asset_placement_category_name, instore_campaign_digital_asset_dimensions.digital_asset_sub_placement_alias, instore_campaign_digital_asset_dimensions.digital_asset_sub_placement_name, instore_campaign_digital_asset_dimensions.store_address, instore_campaign_digital_asset_dimensions.store_alias, instore_campaign_digital_asset_dimensions.store_city, instore_campaign_digital_asset_dimensions.store_country, instore_campaign_digital_asset_dimensions.store_latitude, instore_campaign_digital_asset_dimensions.store_longitude, instore_campaign_digital_asset_dimensions.store_name, instore_campaign_digital_asset_dimensions.store_postal_code, instore_campaign_digital_asset_dimensions.store_region, instore_campaign_digital_asset_dimensions.store_state, instore_campaign_digital_asset_dimensions.store_timezone, instore_campaign_digital_asset_dimensions.store_zone, instore_campaign_digital_asset_dimensions.store_area, instore_campaign_digital_asset_dimensions.store_model, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN SAFE_CAST(instore_campaign_digital_asset_dimensions.campaign_daily_budget as float64) ELSE 0 END ) AS campaign_daily_budget, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ) AS delivered_cost, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ) AS plays, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ) AS play_starts, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ) AS play_ends, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ) AS play_errors, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ) AS gross_impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ) AS opportunity_impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ) AS impressions, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN SAFE_CAST(instore_campaign_digital_asset_dimensions.campaign_daily_budget as float64) ELSE 0 END ) AS campaign_daily_budget_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_campaign_digital_asset_dimensions.campaign_total_budget ELSE 0 END ) AS campaign_total_budget_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.delivered_cost ELSE 0 END ) AS delivered_cost_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.plays ELSE 0 END ) AS plays_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_starts ELSE 0 END ) AS play_starts_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_ends ELSE 0 END ) AS play_ends_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.play_errors ELSE 0 END ) AS play_errors_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.gross_impressions ELSE 0 END ) AS gross_impressions_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.opportunity_impressions ELSE 0 END ) AS opportunity_impressions_prev, SUM( CASE WHEN instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' THEN instore_digital_asset_ad_performance_report.impressions ELSE 0 END ) AS impressions_prev FROM reporting.instore_digital_asset_ad_performance_report JOIN reporting.instore_campaign_digital_asset_dimensions ON instore_digital_asset_ad_performance_report.client_id = instore_campaign_digital_asset_dimensions.client_id AND instore_digital_asset_ad_performance_report.campaign_id = instore_campaign_digital_asset_dimensions.campaign_id AND instore_digital_asset_ad_performance_report.digital_asset_id = instore_campaign_digital_asset_dimensions.digital_asset_id AND instore_digital_asset_ad_performance_report.store_id = instore_campaign_digital_asset_dimensions.store_id AND instore_digital_asset_ad_performance_report.playlist_id = instore_campaign_digital_asset_dimensions.playlist_id JOIN reporting.agencies ON instore_campaign_digital_asset_dimensions.agency_id = agencies.agency_id JOIN reporting.clients ON instore_campaign_digital_asset_dimensions.client_id = clients.client_id AND clients.agency_id = agencies.agency_id AND clients.client_id != agencies.marketplace_client_id WHERE agencies.agency_id = '__AGENCY_ID__' AND ( instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' OR instore_digital_asset_ad_performance_report.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 ) SELECT __METRICS__ FROM instore_digital_asset_perf_data WHERE campaign_id IS NOT NULL AND __FILTER__;"
+  }
+}

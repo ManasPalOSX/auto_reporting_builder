@@ -1,0 +1,221 @@
+{
+    "reportType": "IFTTT_SKU_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+      "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+      "isCachingEnabled": true,
+      "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+      "client_id": {
+        "key": "client_id",
+        "selector": "ReportingEntityFlattenDimensions.client_id"
+      },
+      "brand_id": {
+        "key": "brand_id",
+        "selector": "ReportingEntityFlattenDimensions.client_id"
+      },
+      "osmos_agency_id": {
+        "key": "osmos_agency_id",
+        "selector": "ClientsTable.agency_id"
+      },
+      "campaign_id": {
+        "key": "campaign_id",
+        "selector": "ReportingCampaignTaggingDimension.marketing_campaign_id"
+      },
+      "sku_id": {
+        "key": "sku_id",
+        "selector": "ProductPerformanceCTE.sku_id"
+      },
+      "campaign_type": {
+        "key": "campaign_type",
+        "selector": "INITCAP(LOWER(MarketingCampaignDimensionsTable.campaign_type))"
+      },
+      "name": {
+        "key": "name",
+        "selector": "ProductPerformanceCTE.e_name"
+      },
+      "retailer_name": {
+        "key": "retailer_name",
+        "selector": "ReportingEntityFlattenDimensions.rmn_account_alias"
+      },
+      "brand_name": {
+        "key": "brand_name",
+        "selector": "ProductPerformanceCTE.e_brand"
+      },
+      "marketing_campaign_alias": {
+        "key": "marketing_campaign_alias",
+        "selector": "MarketingCampaignDimensionsTable.alias"
+      },
+      "category": {
+        "key": "category",
+        "selector": "ProductPerformanceCTE.e_product_type"
+      },
+      "image_link": {
+        "key": "image_link",
+        "selector": "ProductPerformanceCTE.e_image_link"
+      },
+      "price": {
+        "key": "price",
+        "selector": "ProductPerformanceCTE.e_price"
+      },
+      "sale_price": {
+        "key": "sale_price",
+        "selector": "ProductPerformanceCTE.e_sale_price"
+      },
+      "currency": {
+        "key": "currency",
+        "selector": "ProductPerformanceCTE.currency"
+      },
+      "marketing_campaign_id":{
+        "key": "marketing_campaign_id",
+        "selector": "ReportingCampaignTaggingDimension.rmn_marketing_campaign_id"
+      }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+      "spend": {
+        "key": "spend",
+        "selector": "SUM(ProductPerformanceCTE.cost)"
+      },
+      "spend_margin": {
+        "key": "spend_margin",
+        "selector": "SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin))"
+      },
+      "cost": {
+        "key": "cost",
+        "selector": "SUM(ProductPerformanceCTE.cost)"
+      },
+      "cost_margin": {
+        "key": "cost_margin",
+        "selector": "SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin))"
+      },
+      "impressions": {
+        "key": "impressions",
+        "selector": "SUM(ProductPerformanceCTE.impressions)"
+      },
+      "clicks": {
+        "key": "clicks",
+        "selector": "SUM(ProductPerformanceCTE.clicks)"
+      },
+      "cartsessions": {
+        "key": "cartsessions",
+        "selector": "SUM(ProductPerformanceCTE.program_add_to_cart)"
+      },
+      "revenue": {
+        "key": "revenue",
+        "selector": "SUM(ProductPerformanceCTE.program_sales)"
+      },
+      "orders": {
+        "key": "orders",
+        "selector": "SUM(ProductPerformanceCTE.program_conversions)"
+      },
+      "same_sku_orders": {
+        "key": "same_sku_orders",
+        "selector": "SUM(ProductPerformanceCTE.program_same_sku_conversions)"
+      },
+      "other_sku_orders": {
+        "key": "other_sku_orders",
+        "selector": "SUM(ProductPerformanceCTE.other_skus_conversions)"
+      },
+      "onsite_viewproduct": {
+        "key": "onsite_viewproduct",
+        "selector": "SUM(ProductPerformanceCTE.direct_per_click_timestamp_viewproduct)"
+      },
+      "viewproduct": {
+        "key": "viewproduct",
+        "selector": "SUM(ProductPerformanceCTE.program_viewproduct)"
+      },
+      "add2cart": {
+        "key": "add2cart",
+        "selector": "SUM(ProductPerformanceCTE.program_add_to_cart)"
+      },
+      "ad_revenue": {
+        "key": "ad_revenue",
+        "selector": "SUM(ProductPerformanceCTE.program_sales)"
+      },
+      "same_sku_ad_revenue": {
+        "key": "same_sku_ad_revenue",
+        "selector": "SUM(ProductPerformanceCTE.program_same_sku_sales)"
+      },
+      "other_sku_ad_revenue": {
+        "key": "other_sku_ad_revenue",
+        "selector": "SUM(ProductPerformanceCTE.other_skus_sales)"
+      },
+      "cpc": {
+        "key": "cpc",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.cost), SUM(ProductPerformanceCTE.clicks)), 0)"
+      },
+      "cpc_margin": {
+        "key": "cpc_margin",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin)), SUM(ProductPerformanceCTE.clicks)), 0)"
+      },
+      "cpm": {
+        "key": "cpm",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.cost) * 1000, SUM(ProductPerformanceCTE.impressions)), 0)"
+      },
+      "cpm_margin": {
+        "key": "cpm_margin",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin)) * 1000, SUM(ProductPerformanceCTE.impressions)), 0)"
+      },
+      "ctr": {
+        "key": "ctr",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.clicks) * 100, SUM(ProductPerformanceCTE.impressions)), 0)"
+      },
+      "conversion": {
+        "key": "conversion",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.program_conversions), SUM(ProductPerformanceCTE.clicks)), 0)"
+      },
+      "roi": {
+        "key": "roi",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.program_sales), SUM(ProductPerformanceCTE.cost)), 0)"
+      },
+      "roi_margin": {
+        "key": "roi_margin",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.program_sales), SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin))), 0)"
+      },
+      "same_sku_roi": {
+        "key": "same_sku_roi",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.program_same_sku_sales), SUM(ProductPerformanceCTE.cost)), 0)"
+      },
+      "same_sku_roi_margin": {
+        "key": "same_sku_roi_margin",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.program_same_sku_sales), SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin))), 0)"
+      },
+      "other_sku_roi": {
+        "key": "other_sku_roi",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.other_skus_sales), SUM(ProductPerformanceCTE.cost)), 0)"
+      },
+      "other_sku_roi_margin": {
+        "key": "other_sku_roi_margin",
+        "selector": "COALESCE(SAFE_DIVIDE(SUM(ProductPerformanceCTE.other_skus_sales), SUM(ProductPerformanceCTE.cost + (ProductPerformanceCTE.cost * DailyMarginCTE.margin))), 0)"
+      }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+      "count": 2
+    },
+    "downloadInfo": {
+      "excelProps": {
+        "sheetName": "Sku Performance Report",
+        "headerProps": {
+          "cellFormat": {
+            "border": true,
+            "locked": false
+          },
+          "height": 10,
+          "options": null
+        }
+      }
+    },
+    "query": {
+      "REPORTING": "WITH DailyMarginData AS ( SELECT ReportingDailyMarginTable.agency_id, ReportingDailyMarginTable.client_id, ReportingDailyMarginTable.mcc_advertiser_id, ReportingDailyMarginTable.rmn_account_id, ReportingDailyMarginTable.date, ReportingDailyMarginTable.margin FROM `prj-onlinesales-prod-01.reporting.rmn_daily_margin` AS ReportingDailyMarginTable WHERE ( ReportingDailyMarginTable.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( ReportingDailyMarginTable.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ), ProductPerformanceData AS ( SELECT ProductAdsDeviceProductFactsTable.client_id, ProductAdsDeviceProductFactsTable.account_id , ProductAdsDeviceProductFactsTable.merchant_id, ProductAdsDeviceProductFactsTable.campaign_id, ProductAdsDeviceProductFactsTable.date, ProductAdsDeviceProductFactsTable.clicks, ProductAdsDeviceProductFactsTable.impressions, ProductAdsDeviceProductFactsTable.cost, ProductAdsDeviceProductFactsTable.program_add_to_cart, ProductAdsDeviceProductFactsTable.program_sales, ProductAdsDeviceProductFactsTable.program_conversions, ProductAdsDeviceProductFactsTable.program_same_sku_conversions, ProductAdsDeviceProductFactsTable.other_skus_conversions, ProductAdsDeviceProductFactsTable.direct_per_click_timestamp_viewproduct, ProductAdsDeviceProductFactsTable.program_viewproduct, ProductAdsDeviceProductFactsTable.program_same_sku_sales, ProductAdsDeviceProductFactsTable.other_skus_sales, MerchantMerchandiseProductDimensionsTable.e_name, MerchantMerchandiseProductDimensionsTable.currency, MerchantMerchandiseProductDimensionsTable.sku_id, MerchantMerchandiseProductDimensionsTable.e_brand, MerchantMerchandiseProductDimensionsTable.e_product_type, MerchantMerchandiseProductDimensionsTable.e_image_link, MerchantMerchandiseProductDimensionsTable.e_price, MerchantMerchandiseProductDimensionsTable.e_sale_price FROM `prj-onlinesales-prod-01.reporting.os_product_ads_device_product_facts` AS ProductAdsDeviceProductFactsTable JOIN `prj-onlinesales-prod-01.reporting.merchant_merchandise_product_dimensions` AS MerchantMerchandiseProductDimensionsTable ON ProductAdsDeviceProductFactsTable.client_id = MerchantMerchandiseProductDimensionsTable.client_id AND ProductAdsDeviceProductFactsTable.merchant_id = MerchantMerchandiseProductDimensionsTable.merchant_id AND ProductAdsDeviceProductFactsTable.sku_id = MerchantMerchandiseProductDimensionsTable.sku_id WHERE ( ProductAdsDeviceProductFactsTable.date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( ProductAdsDeviceProductFactsTable.date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ) SELECT __ATTRIBUTES__, __METRICS__ FROM ProductPerformanceData AS ProductPerformanceCTE JOIN `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS ReportingEntityFlattenDimensions ON ReportingEntityFlattenDimensions.ext_account_id = ProductPerformanceCTE.client_id JOIN `prj-onlinesales-prod-01.reporting.entity_mapping_dimensions` AS EntityMappingDimensions ON ReportingEntityFlattenDimensions.client_id = EntityMappingDimensions.entity_id AND ReportingEntityFlattenDimensions.client_entity_type = EntityMappingDimensions.entity_type JOIN `prj-onlinesales-prod-01.reporting.clients` AS ClientsTable ON ReportingEntityFlattenDimensions.ext_account_id = ClientsTable.client_id JOIN `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS ReportingCampaignTaggingDimension ON ReportingCampaignTaggingDimension.rmn_client_id = ReportingEntityFlattenDimensions.client_id JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS CampaignTaggingDataTable ON CampaignTaggingDataTable.client_id = ReportingCampaignTaggingDimension.client_id AND CampaignTaggingDataTable.account_id = ProductPerformanceCTE.account_id AND CampaignTaggingDataTable.marketing_campaign_id = ReportingCampaignTaggingDimension.marketing_campaign_id AND CampaignTaggingDataTable.client_id = ReportingEntityFlattenDimensions.ext_account_id AND CampaignTaggingDataTable.campaign_id = ProductPerformanceCTE.campaign_id JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS MarketingCampaignDimensionsTable ON ReportingCampaignTaggingDimension.rmn_marketing_campaign_id = MarketingCampaignDimensionsTable.marketing_campaign_id AND ReportingCampaignTaggingDimension.rmn_client_id = MarketingCampaignDimensionsTable.client_id JOIN DailyMarginData AS DailyMarginCTE ON DailyMarginCTE.agency_id = ReportingEntityFlattenDimensions.agency_id AND DailyMarginCTE.client_id = ReportingEntityFlattenDimensions.client_id AND DailyMarginCTE.mcc_advertiser_id = ReportingEntityFlattenDimensions.mcc_advertiser_id AND DailyMarginCTE.rmn_account_id = ReportingEntityFlattenDimensions.rmn_account_id AND DailyMarginCTE.date = ProductPerformanceCTE.date WHERE EntityMappingDimensions.entity_type = 'CLIENT' AND EntityMappingDimensions.parent_id = '__ENTITY_ID__' AND EntityMappingDimensions.parent_entity_type = '__ENTITY_TYPE__' AND EntityMappingDimensions.agency_id = '__AGENCY_ID__' AND ReportingEntityFlattenDimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+      "MERCHANT": "",
+      "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+  }

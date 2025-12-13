@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created_date": "2024-12-13",
+    "description": "Essential column definitions for key tables only"
+  },
+  "tables": {
+    "clients": {
+      "client_id": {"type": "STRING", "description": "Unique client identifier"},
+      "agency_id": {"type": "STRING", "description": "Agency identifier for filtering"},
+      "name": {"type": "STRING", "description": "Client business name"},
+      "status": {"type": "STRING", "description": "Account status", "values": ["ACTIVE", "INACTIVE"]},
+      "remaining_budget_amount_usd": {"type": "NUMBER", "description": "Available balance in USD"},
+      "total_spend_amount_usd": {"type": "NUMBER", "description": "Total spend in USD"}
+    },
+    "campaign_performance_facts": {
+      "campaign_id": {"type": "STRING", "description": "Campaign identifier"},
+      "client_id": {"type": "STRING", "description": "Client identifier"},
+      "date": {"type": "DATETIME", "description": "Date of performance data"},
+      "cost_usd": {"type": "FLOAT", "description": "Cost in USD"},
+      "conversion_value": {"type": "FLOAT", "description": "Total revenue (direct_sales + indirect_sales)"},
+      "direct_sales": {"type": "FLOAT", "description": "Direct attribution revenue"},
+      "indirect_sales": {"type": "FLOAT", "description": "Indirect attribution revenue"},
+      "impressions": {"type": "FLOAT", "description": "Number of ad impressions"},
+      "clicks": {"type": "FLOAT", "description": "Number of ad clicks"},
+      "conversions": {"type": "FLOAT", "description": "Number of conversions"}
+    },
+    "marketing_campaign_dimensions": {
+      "marketing_campaign_id": {"type": "STRING", "description": "Campaign ID"},
+      "client_id": {"type": "STRING", "description": "Client identifier"},
+      "date": {"type": "DATE", "description": "Snapshot date"},
+      "status": {"type": "STRING", "description": "Campaign status"},
+      "daily_budget": {"type": "NUMBER", "description": "Daily spending limit"},
+      "spend_cap": {"type": "NUMBER", "description": "Total budget limit"}
+    },
+    "realtime_client_campaign_performance_facts": {
+      "campaign_id": {"type": "STRING", "description": "Campaign identifier"},
+      "client_id": {"type": "STRING", "description": "Client identifier"},
+      "date_hour": {"type": "DATETIME", "description": "Hour timestamp"},
+      "vendor": {"type": "STRING", "description": "Ad platform", "values": ["google", "facebook", "os_ads"]},
+      "impressions": {"type": "NUMBER", "description": "Hourly impressions"},
+      "clicks": {"type": "NUMBER", "description": "Hourly clicks"},
+      "cost_usd": {"type": "FLOAT", "description": "Hourly cost in USD"}
+    },
+    "monetize_merchant_dimensions": {
+      "merchant_id": {"type": "STRING", "description": "Merchant identifier"},
+      "agency_id": {"type": "STRING", "description": "Agency identifier (direct filter)"},
+      "client_id": {"type": "STRING", "description": "Client identifier"},
+      "merchant_status": {"type": "STRING", "description": "Merchant status"},
+      "quality_score": {"type": "NUMBER", "description": "Quality rating 0-100"},
+      "is_seller_pareto": {"type": "BOOLEAN", "description": "Top performer flag"},
+      "total_spend": {"type": "NUMBER", "description": "Total merchant spend"}
+    }
+  }
+}

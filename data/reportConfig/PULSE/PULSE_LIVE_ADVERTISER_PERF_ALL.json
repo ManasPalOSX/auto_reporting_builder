@@ -1,0 +1,201 @@
+{
+    "reportType": "PULSE_LIVE_ADVERTISER_PERF_ALL",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 300
+    },
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "overall_spend": {
+            "key": "overall_spend",
+            "selector": "SUM(cvcpf.cost)"
+        },
+        "overall_clicks": {
+            "key": "overall_clicks",
+            "selector": "SUM(cvcpf.clicks)"
+        },
+        "overall_impressions": {
+            "key": "overall_impressions",
+            "selector": "SUM(cvcpf.impressions)"
+        },
+        "overall_cpc": {
+            "key": "overall_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost), SUM(cvcpf.clicks)),0)"
+        },
+        "overall_ctr": {
+            "key": "overall_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.clicks) * 100, SUM(cvcpf.impressions)),0)"
+        },
+        "overall_cpm": {
+            "key": "overall_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost) * 1000, SUM(cvcpf.impressions)),0)"
+        },
+        "spa_spend": {
+            "key": "spa_spend",
+            "selector": "COALESCE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0)),0)"
+        },
+        "spa_clicks": {
+            "key": "spa_clicks",
+            "selector": "COALESCE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0)),0)"
+        },
+        "spa_impressions": {
+            "key": "spa_impressions",
+            "selector": "COALESCE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0)),0)"
+        },
+        "spa_cpc": {
+            "key": "spa_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0)), SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0))),0)"
+        },
+        "spa_ctr": {
+            "key": "spa_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0)) * 100, SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0))),0)"
+        },
+        "spa_cpm": {
+            "key": "spa_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0)) * 1000, SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0))),0)"
+        },
+        "sda_spend": {
+            "key": "sda_spend",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0))"
+        },
+        "sda_clicks": {
+            "key": "sda_clicks",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0))"
+        },
+        "sda_impressions": {
+            "key": "sda_impressions",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))"
+        },
+        "sda_cpc": {
+            "key": "sda_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0)), SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0))),0)"
+        },
+        "sda_ctr": {
+            "key": "sda_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0)) * 100, SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))),0)"
+        },
+        "sda_cpm": {
+            "key": "sda_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0)) * 1000, SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))),0)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "overall_spend": {
+            "key": "overall_spend",
+            "selector": "SUM(cvcpf.cost)"
+        },
+        "overall_clicks": {
+            "key": "overall_clicks",
+            "selector": "SUM(cvcpf.clicks)"
+        },
+        "overall_impressions": {
+            "key": "overall_impressions",
+            "selector": "SUM(cvcpf.impressions)"
+        },
+        "overall_cpc": {
+            "key": "overall_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost), SUM(cvcpf.clicks)),0)"
+        },
+        "overall_ctr": {
+            "key": "overall_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.clicks) * 100, SUM(cvcpf.impressions)),0)"
+        },
+        "overall_cpm": {
+            "key": "overall_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(cvcpf.cost) * 1000, SUM(cvcpf.impressions)),0)"
+        },
+        "spa_spend": {
+            "key": "spa_spend",
+            "selector": "SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0))"
+        },
+        "spa_clicks": {
+            "key": "spa_clicks",
+            "selector": "SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0))"
+        },
+        "spa_impressions": {
+            "key": "spa_impressions",
+            "selector": "SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0))"
+        },
+        "spa_cpc": {
+            "key": "spa_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0)), SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0))),0)"
+        },
+        "spa_ctr": {
+            "key": "spa_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0)) * 100, SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0))),0)"
+        },
+        "spa_cpm": {
+            "key": "spa_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0)) * 1000, SUM(IF(cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0))),0)"
+        },
+        "sda_spend": {
+            "key": "sda_spend",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0))"
+        },
+        "sda_clicks": {
+            "key": "sda_clicks",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0))"
+        },
+        "sda_impressions": {
+            "key": "sda_impressions",
+            "selector": "SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))"
+        },
+        "sda_cpc": {
+            "key": "sda_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0)), SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0))),0)"
+        },
+        "sda_ctr": {
+            "key": "sda_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0)) * 100, SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))),0)"
+        },
+        "sda_cpm": {
+            "key": "sda_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0)) * 1000, SUM(IF(cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0))),0)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Advertiser Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 3,
+        "maxDataFetchDaysDuration": 1
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.realtime_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions WHERE cvcpf.date_hour >= DATETIME(CURRENT_DATE(c.timezone)) AND cvcpf.date_hour <= DATETIME_TRUNC(DATETIME_ADD(CURRENT_DATETIME(c.timezone), INTERVAL 1 HOUR),HOUR) AND cvcpf.date_hour_utc <= TIMESTAMP(DATETIME_TRUNC(DATETIME_ADD(CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR),HOUR)) AND cvcpf.date_hour_utc >= TIMESTAMP(DATETIME_TRUNC(DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 1 DAY),DAY)) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.agency_id = monetize_merchant_dimensions.agency_id AND c.seller_id = monetize_merchant_dimensions.merchant_id AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.realtime_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions WHERE cvcpf.date_hour >= DATETIME(CURRENT_DATE(c.timezone)) AND cvcpf.date_hour <= DATETIME_TRUNC(DATETIME_ADD(CURRENT_DATETIME(c.timezone), INTERVAL 1 HOUR),HOUR) AND cvcpf.date_hour_utc <= TIMESTAMP(DATETIME_TRUNC(DATETIME_ADD(CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR),HOUR)) AND cvcpf.date_hour_utc >= TIMESTAMP(DATETIME_TRUNC(DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 1 DAY),DAY)) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.agency_id = monetize_merchant_dimensions.agency_id AND c.seller_id = monetize_merchant_dimensions.merchant_id AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__;"
+    }
+}

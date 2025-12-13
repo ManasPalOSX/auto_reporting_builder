@@ -1,0 +1,141 @@
+{
+    "reportType": "PULSE_LIVE_CAMPAIGN_PERF_SDA",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 300
+    },
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "campaign_id": {
+            "key": "Campaign Id",
+            "selector": "campaign_data.marketing_campaign_id",
+            "type": "STRING"
+        },
+        "campaign_name": {
+            "key": "Campaign Name",
+            "selector": "campaign_data.campaign_name",
+            "type": "STRING"
+        },
+        "daily_budget": {
+            "key": "Daily Budget",
+            "selector": "campaign_data.daily_budget",
+            "type": "NUMBER"
+        },
+        "campaign_status": {
+            "key": "Campaign Status",
+            "selector": "campaign_data.campaign_status",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(campaign_data.spend)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(campaign_data.clicks)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(campaign_data.impressions)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.spend), SUM(campaign_data.clicks)),0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.clicks) * 100, SUM(campaign_data.impressions)),0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.spend) * 1000, SUM(campaign_data.impressions)),0)"
+        },
+        "daily_budget": {
+            "key": "daily_budget",
+            "selector": "SUM(campaign_data.daily_budget)"
+        },
+        "budget_utilization": {
+            "key": "budget_utilization",
+            "selector": "LEAST(1, SAFE_DIVIDE(SUM(campaign_data.spend), SUM(campaign_data.daily_budget)))"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(campaign_data.spend)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(campaign_data.clicks)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(campaign_data.impressions)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.spend), SUM(campaign_data.clicks)),0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.clicks) * 100, SUM(campaign_data.impressions)),0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(campaign_data.spend) * 1000, SUM(campaign_data.impressions)),0)"
+        },
+        "total_budget": {
+            "key": "total_budget",
+            "selector": "SUM(campaign_data.daily_budget)"
+        },
+        "budget_utilization": {
+            "key": "budget_utilization",
+            "selector": "LEAST(1, SAFE_DIVIDE(SUM(campaign_data.spend), SUM(campaign_data.daily_budget)))"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Performance Report SDA",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 3,
+        "maxDataFetchDaysDuration": 1
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT c.agency_id AS agency_id, c.seller_id AS merchant_id, mcd.marketing_campaign_id AS marketing_campaign_id, mcd.alias AS campaign_name, mcd.realtime_daily_budget AS daily_budget, CASE WHEN (mcd.effective_status = 'ACTIVE' AND mcd.campaign_subtype != 'PRE_AUCTION') AND SUM(cvcpf.cost) > mcd.realtime_daily_budget THEN 'DAILY BUDGET CAP REACHED' ELSE REPLACE(mcd.effective_status, '_', ' ') END AS campaign_status, SUM(cvcpf.cost) AS spend, SUM(cvcpf.impressions) AS impressions, SUM(cvcpf.clicks) AS clicks FROM `prj-onlinesales-prod-01.reporting.realtime_client_campaign_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` ctd, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` mcd WHERE cvcpf.date_hour >= DATETIME( CURRENT_DATE(c.timezone) ) AND cvcpf.date_hour <= DATETIME_TRUNC( DATETIME_ADD( CURRENT_DATETIME(c.timezone), INTERVAL 1 HOUR ), HOUR ) AND cvcpf.date_hour_utc <= TIMESTAMP( DATETIME_TRUNC( DATETIME_ADD( CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR ), HOUR ) ) AND cvcpf.date_hour_utc >= TIMESTAMP( DATETIME_TRUNC( DATETIME_SUB( CURRENT_DATETIME('UTC'), INTERVAL 1 DAY ), DAY ) ) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.client_id = ctd.client_id AND ctd.client_id = cvcpf.client_id AND ctd.campaign_id = cvcpf.campaign_id AND mcd.client_id = c.client_id AND mcd.client_id = cvcpf.client_id AND mcd.client_id = ctd.client_id AND mcd.marketing_campaign_id = ctd.marketing_campaign_id AND cvcpf.channel = 'os_brand_ads' AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3, 4, 5, mcd.effective_status,  mcd.campaign_subtype ) AS campaign_data JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS monetize_merchant_dimensions ON campaign_data.agency_id = monetize_merchant_dimensions.agency_id AND campaign_data.merchant_id = monetize_merchant_dimensions.merchant_id AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT c.agency_id AS agency_id, c.seller_id AS merchant_id, mcd.alias AS campaign_name, (mcd.realtime_daily_budget * static_currency_conversion.conversion_factor) AS daily_budget, CASE WHEN (mcd.effective_status = 'ACTIVE' AND mcd.campaign_subtype != 'PRE_AUCTION') AND SUM(cvcpf.cost) > SUM(mcd.realtime_daily_budget * static_currency_conversion.conversion_factor) THEN 'DAILY BUDGET CAP REACHED' ELSE REPLACE(mcd.effective_status, '_', ' ') END AS campaign_status, SUM(cvcpf.cost) AS spend, SUM(cvcpf.impressions) AS impressions, SUM(cvcpf.clicks) AS clicks FROM `prj-onlinesales-prod-01.reporting.realtime_client_campaign_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` ctd, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` mcd, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE cvcpf.date_hour >= DATETIME(CURRENT_DATE(c.timezone)) AND cvcpf.date_hour <= DATETIME_TRUNC( DATETIME_ADD(CURRENT_DATETIME(c.timezone), INTERVAL 1 HOUR), HOUR ) AND cvcpf.date_hour_utc <= TIMESTAMP( DATETIME_TRUNC( DATETIME_ADD(CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR), HOUR ) ) AND cvcpf.date_hour_utc >= TIMESTAMP( DATETIME_TRUNC( DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 1 DAY), DAY ) ) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.client_id = ctd.client_id AND ctd.client_id = cvcpf.client_id AND ctd.campaign_id = cvcpf.campaign_id AND mcd.client_id = c.client_id AND mcd.client_id = cvcpf.client_id AND mcd.client_id = ctd.client_id AND mcd.marketing_campaign_id = ctd.marketing_campaign_id AND cvcpf.channel = 'os_brand_ads' AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = cvcpf.agency_id AND marketplace_clients.agency_id = c.agency_id AND marketplace_clients.marketplace_client_id != c.client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency GROUP BY 1, 2, 3, 4, mcd.effective_status,  mcd.campaign_subtype ) AS campaign_data JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS monetize_merchant_dimensions ON campaign_data.agency_id = monetize_merchant_dimensions.agency_id AND campaign_data.merchant_id = monetize_merchant_dimensions.merchant_id AND __FILTER__ AND __SEGMENT_FILTER__"
+    }
+}

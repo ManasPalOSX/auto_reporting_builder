@@ -1,0 +1,522 @@
+{
+    "reportType": "RMN_MCC_ADVERTISER_BRAND_KEYWORD_PERFORMANCE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "status": {
+            "key": "status",
+            "selector": "marketing_campaign_dimensions.status"
+        },
+        "keyword": {
+            "key": "keyword",
+            "selector": "os_ads_keyword_performance_report.matched_keyword"
+        },
+        "campaign_name": {
+            "key": "campaign_name",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "brand_name": {
+            "key": "brand_name",
+            "selector": "rmn_entity_flattern_dimensions.client_alias"
+        },
+        "retailer_name": {
+            "key": "retailer_name",
+            "selector": "rmn_entity_flattern_dimensions.rmn_account_alias"
+        },
+        "ad_type": {
+            "key": "ad_type",
+            "selector": "CASE WHEN campaign_tagging_data.channel = 'os_product_ads' THEN 'Os Product Ads' ELSE 'Auction Display Ads' END"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.clicks END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.clicks END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.clicks END)), 0) * 100"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.impressions END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.impressions END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.impressions END)), 0) * 100"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)"
+        },
+        "spend_change": {
+            "key": "spend_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)"
+        },
+        "spend_perc": {
+            "key": "spend_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.cost END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.cost END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.cost END)), 0) * 100"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_viewproduct end)"
+        },
+        "viewproduct_prev": {
+            "key": "viewproduct_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_viewproduct end)"
+        },
+        "viewproduct_change": {
+            "key": "viewproduct_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_viewproduct end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_viewproduct end)"
+        },
+        "viewproduct_perc": {
+            "key": "viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_viewproduct END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_viewproduct END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_viewproduct END)), 0) * 100"
+        },
+        "add2cart": {
+            "key": "add2cart",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_add_to_cart end)"
+        },
+        "add2cart_prev": {
+            "key": "add2cart_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_add_to_cart end)"
+        },
+        "add2cart_change": {
+            "key": "add2cart_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_add_to_cart end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_add_to_cart end)"
+        },
+        "add2cart_perc": {
+            "key": "add2cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_add_to_cart END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_add_to_cart END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_add_to_cart END)), 0) * 100"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_conversions end)"
+        },
+        "orders_prev": {
+            "key": "orders_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_conversions end)"
+        },
+        "orders_change": {
+            "key": "orders_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_conversions end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_conversions end)"
+        },
+        "orders_perc": {
+            "key": "orders_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_conversions END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_conversions END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_conversions END)), 0) * 100"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end)"
+        },
+        "ad_revenue_prev": {
+            "key": "ad_revenue_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end)"
+        },
+        "ad_revenue_change": {
+            "key": "ad_revenue_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end)"
+        },
+        "ad_revenue_perc": {
+            "key": "ad_revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_sales END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_sales END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_sales END)), 0) * 100"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end)"
+        },
+        "viewproduct_click_prev": {
+            "key": "viewproduct_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end)"
+        },
+        "viewproduct_click_change": {
+            "key": "viewproduct_click_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end)"
+        },
+        "viewproduct_click_perc": {
+            "key": "viewproduct_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct END)), 0) * 100"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end)"
+        },
+        "add2cart_click_prev": {
+            "key": "add2cart_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end)"
+        },
+        "add2cart_click_change": {
+            "key": "add2cart_click_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end)"
+        },
+        "add2cart_click_perc": {
+            "key": "add2cart_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart END)), 0) * 100"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end)"
+        },
+        "orders_click_prev": {
+            "key": "orders_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end)"
+        },
+        "orders_click_change": {
+            "key": "orders_click_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end)"
+        },
+        "orders_click_perc": {
+            "key": "orders_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_conversions END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_conversions END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_per_click_timestamp_conversions END)), 0) * 100"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end)"
+        },
+        "ad_revenue_click_prev": {
+            "key": "ad_revenue_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end)"
+        },
+        "ad_revenue_click_change": {
+            "key": "ad_revenue_click_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end)"
+        },
+        "ad_revenue_click_perc": {
+            "key": "ad_revenue_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM( CASE WHEN( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_sales END) - sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__') THEN os_ads_keyword_performance_report.program_per_click_timestamp_sales END )), sum( CASE WHEN ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) THEN os_ads_keyword_performance_report.program_per_click_timestamp_sales END)), 0) * 100"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)"
+        },
+        "spend_margin_prev": {
+            "key": "spend_margin_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)"
+        },
+        "spend_margin_change": {
+            "key": "spend_margin_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)"
+        },
+        "spend_margin_perc": {
+            "key": "spend_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)), 0) * 100"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)), COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)), 0) * 100"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)), COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)), 0) * 100"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0) - COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)), COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)), 0) * 100"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)), 0)"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)), 0)"
+        },
+        "roi_change": {
+            "key": "roi_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)), 0) - COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)), 0)"
+        },
+        "roi_perc": {
+            "key": "roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)), 0) - COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)), 0)), COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)), 0)), 0) * 100"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end)"
+        },
+        "cpc_margin_prev": {
+            "key": "cpc_margin_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end)"
+        },
+        "cpc_margin_change": {
+            "key": "cpc_margin_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end)"
+        },
+        "cpc_margin_perc": {
+            "key": "cpc_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end)), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) / nullif(os_ads_keyword_performance_report.clicks, 0) end)), 0) * 100"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end)"
+        },
+        "cpm_margin_prev": {
+            "key": "cpm_margin_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end)"
+        },
+        "cpm_margin_change": {
+            "key": "cpm_margin_change",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end)"
+        },
+        "cpm_margin_perc": {
+            "key": "cpm_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end) - sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end)), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) / nullif(os_ads_keyword_performance_report.impressions, 0) end)), 0) * 100"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)"
+        },
+        "roi_margin_prev": {
+            "key": "roi_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)"
+        },
+        "roi_margin_change": {
+            "key": "roi_margin_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0) - COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)"
+        },
+        "roi_margin_perc": {
+            "key": "roi_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0) - COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)), COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)), 0) * 100"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_viewproduct end)"
+        },
+        "viewproduct_prev": {
+            "key": "viewproduct_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_viewproduct end)"
+        },
+        "add2cart": {
+            "key": "add2cart",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_add_to_cart end)"
+        },
+        "add2cart_prev": {
+            "key": "add2cart_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_add_to_cart end)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_conversions end)"
+        },
+        "orders_prev": {
+            "key": "orders_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_conversions end)"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end)"
+        },
+        "ad_revenue_prev": {
+            "key": "ad_revenue_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end)"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end)"
+        },
+        "viewproduct_click_prev": {
+            "key": "viewproduct_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_viewproduct end)"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end)"
+        },
+        "add2cart_click_prev": {
+            "key": "add2cart_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_add_to_cart end)"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end)"
+        },
+        "orders_click_prev": {
+            "key": "orders_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_conversions end)"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end)"
+        },
+        "ad_revenue_click_prev": {
+            "key": "ad_revenue_click_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_per_click_timestamp_sales end)"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)"
+        },
+        "spend_margin_prev": {
+            "key": "spend_margin_prev",
+            "selector": "sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin) end)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.clicks * 100) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.cost end)), 0)"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.cost end)), 0)"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpc_margin_prev": {
+            "key": "cpc_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.clicks end)), 0)"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "cpm_margin_prev": {
+            "key": "cpm_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then ((os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) * 1000) end), sum(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.impressions end)), 0)"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_1__' and os_ads_keyword_performance_report.date <= '__END_DATE_1__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)"
+        },
+        "roi_margin_prev": {
+            "key": "roi_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then os_ads_keyword_performance_report.program_sales end), SUM(case when (os_ads_keyword_performance_report.date >= '__START_DATE_2__' and os_ads_keyword_performance_report.date <= '__END_DATE_2__') then (os_ads_keyword_performance_report.cost + (os_ads_keyword_performance_report.cost * rmn_daily_margin.margin)) end)), 0)"
+        }
+    },
+    "dateRanges": {
+        "count": 2
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Keyword Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS os_ads_keyword_performance_report, `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS rmn_campaign_tagging_dimension, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS rmn_entity_flattern_dimensions, `prj-onlinesales-prod-01.reporting.rmn_daily_margin` AS rmn_daily_margin WHERE rmn_entity_flattern_dimensions.mcc_advertiser_id = '__ENTITY_ID__' AND rmn_entity_flattern_dimensions.mcc_advertiser_entity_type = '__ENTITY_TYPE__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND rmn_campaign_tagging_dimension.rmn_client_id = rmn_entity_flattern_dimensions.client_id AND rmn_campaign_tagging_dimension.client_id = campaign_tagging_data.client_id AND rmn_campaign_tagging_dimension.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND os_ads_keyword_performance_report.client_id = rmn_campaign_tagging_dimension.client_id AND os_ads_keyword_performance_report.campaign_id = campaign_tagging_data.campaign_id AND marketing_campaign_dimensions.client_id = rmn_campaign_tagging_dimension.rmn_client_id AND marketing_campaign_dimensions.marketing_campaign_id = rmn_campaign_tagging_dimension.rmn_marketing_campaign_id AND rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_ads_keyword_performance_report.date AND ( ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) OR ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) ) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.os_ads_keyword_performance_report` AS os_ads_keyword_performance_report, `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS rmn_campaign_tagging_dimension, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` AS rmn_entity_flattern_dimensions, `prj-onlinesales-prod-01.reporting.rmn_daily_margin` AS rmn_daily_margin WHERE rmn_entity_flattern_dimensions.mcc_advertiser_id = '__ENTITY_ID__' AND rmn_entity_flattern_dimensions.mcc_advertiser_entity_type = '__ENTITY_TYPE__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND rmn_campaign_tagging_dimension.rmn_client_id = rmn_entity_flattern_dimensions.client_id AND rmn_campaign_tagging_dimension.client_id = campaign_tagging_data.client_id AND rmn_campaign_tagging_dimension.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND os_ads_keyword_performance_report.client_id = rmn_campaign_tagging_dimension.client_id AND os_ads_keyword_performance_report.campaign_id = campaign_tagging_data.campaign_id AND marketing_campaign_dimensions.client_id = rmn_campaign_tagging_dimension.rmn_client_id AND marketing_campaign_dimensions.marketing_campaign_id = rmn_campaign_tagging_dimension.rmn_marketing_campaign_id AND rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_ads_keyword_performance_report.date AND ( ( os_ads_keyword_performance_report.date >= '__START_DATE_1__' AND os_ads_keyword_performance_report.date <= '__END_DATE_1__' ) OR ( os_ads_keyword_performance_report.date >= '__START_DATE_2__' AND os_ads_keyword_performance_report.date <= '__END_DATE_2__' ) ) AND __FILTER__;"
+    },
+    "application": "irisTestApplication"
+}

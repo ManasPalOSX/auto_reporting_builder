@@ -1,0 +1,474 @@
+ {
+    "reportType": "PULSE_HOME_PERF_ALL",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "Date",
+            "selector": "total_data.date",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        }
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "coalesce(total_data.spend, 0)"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "coalesce(total_data.spend_prev, 0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "coalesce(total_data.impressions, 0)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "coalesce(total_data.impressions_prev, 0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "coalesce(total_data.clicks, 0)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "coalesce(total_data.clicks_prev, 0)"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "coalesce(total_data.program_viewproducts, 0)"
+        },
+        "program_viewproducts_prev": {
+            "key": "program_viewproducts_prev",
+            "selector": "coalesce(total_data.program_viewproducts_prev, 0)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "coalesce(total_data.program_add2carts, 0)"
+        },
+        "program_add2carts_prev": {
+            "key": "program_add2carts_prev",
+            "selector": "coalesce(total_data.program_add2carts_prev, 0)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "coalesce(total_data.program_orders, 0)"
+        },
+        "program_orders_prev": {
+            "key": "program_orders_prev",
+            "selector": "coalesce(total_data.program_orders_prev, 0)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "coalesce(total_data.program_revenue, 0)"
+        },
+        "program_revenue_prev": {
+            "key": "program_revenue_prev",
+            "selector": "coalesce(total_data.program_revenue_prev, 0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "coalesce(total_data.ctr, 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "coalesce(total_data.ctr_prev, 0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "coalesce(total_data.cpm, 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "coalesce(total_data.cpm_prev, 0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "coalesce(total_data.cpc, 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "coalesce(total_data.cpc_prev, 0)"
+        },
+        "program_roi": {
+            "key": "program_roi",
+            "selector": "coalesce(total_data.roi, 0)"
+        },
+        "program_roi_prev": {
+            "key": "program_roi_prev",
+            "selector": "coalesce(total_data.roi_prev, 0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "coalesce(total_data.roi, 0)"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "coalesce(total_data.roi_prev, 0)"
+        },
+        "pla_spend": {
+            "key": "pla_spend",
+            "selector": "coalesce(total_data.pla_spend, 0)"
+        },
+        "pla_spend_prev": {
+            "key": "pla_spend_prev",
+            "selector": "coalesce(total_data.pla_spend_prev, 0)"
+        },
+        "pla_impressions": {
+            "key": "pla_impressions",
+            "selector": "coalesce(total_data.pla_impressions, 0)"
+        },
+        "pla_impressions_prev": {
+            "key": "pla_impressions_prev",
+            "selector": "coalesce(total_data.pla_impressions_prev, 0)"
+        },
+        "pla_clicks": {
+            "key": "pla_clicks",
+            "selector": "coalesce(total_data.pla_clicks, 0)"
+        },
+        "pla_clicks_prev": {
+            "key": "pla_clicks_prev",
+            "selector": "coalesce(total_data.pla_clicks_prev, 0)"
+        },
+        "pla_program_viewproducts": {
+            "key": "pla_program_viewproducts",
+            "selector": "coalesce(total_data.pla_program_viewproducts, 0)"
+        },
+        "pla_program_viewproducts_prev": {
+            "key": "pla_program_viewproducts_prev",
+            "selector": "coalesce(total_data.pla_program_viewproducts_prev, 0)"
+        },
+        "pla_program_add2carts": {
+            "key": "pla_program_add2carts",
+            "selector": "coalesce(total_data.pla_program_add2carts, 0)"
+        },
+        "pla_program_add2carts_prev": {
+            "key": "pla_program_add2carts_prev",
+            "selector": "coalesce(total_data.pla_program_add2carts_prev, 0)"
+        },
+        "pla_program_orders": {
+            "key": "pla_program_orders",
+            "selector": "coalesce(total_data.pla_program_orders, 0)"
+        },
+        "pla_program_orders_prev": {
+            "key": "pla_program_orders_prev",
+            "selector": "coalesce(total_data.pla_program_orders_prev, 0)"
+        },
+        "pla_program_revenue": {
+            "key": "pla_program_revenue",
+            "selector": "coalesce(total_data.pla_program_revenue, 0)"
+        },
+        "pla_program_revenue_prev": {
+            "key": "pla_program_revenue_prev",
+            "selector": "coalesce(total_data.pla_program_revenue_prev, 0)"
+        },
+        "pla_ctr": {
+            "key": "pla_ctr",
+            "selector": "coalesce(total_data.pla_ctr, 0)"
+        },
+        "pla_ctr_prev": {
+            "key": "pla_ctr_prev",
+            "selector": "coalesce(total_data.pla_ctr_prev, 0)"
+        },
+        "pla_cpm": {
+            "key": "pla_cpm",
+            "selector": "coalesce(total_data.pla_cpm, 0)"
+        },
+        "pla_cpm_prev": {
+            "key": "pla_cpm_prev",
+            "selector": "coalesce(total_data.pla_cpm_prev, 0)"
+        },
+        "pla_cpc": {
+            "key": "pla_cpc",
+            "selector": "coalesce(total_data.pla_cpc, 0)"
+        },
+        "pla_cpc_prev": {
+            "key": "pla_cpc_prev",
+            "selector": "coalesce(total_data.pla_cpc_prev, 0)"
+        },
+        "pla_roi": {
+            "key": "pla_roi",
+            "selector": "coalesce(total_data.pla_roi, 0)"
+        },
+        "pla_roi_prev": {
+            "key": "pla_roi_prev",
+            "selector": "coalesce(total_data.pla_roi_prev, 0)"
+        },
+        "display_spend": {
+            "key": "display_spend",
+            "selector": "coalesce(total_data.display_spend, 0)"
+        },
+        "display_spend_prev": {
+            "key": "display_spend_prev",
+            "selector": "coalesce(total_data.display_spend_prev, 0)"
+        },
+        "display_impressions": {
+            "key": "display_impressions",
+            "selector": "coalesce(total_data.display_impressions, 0)"
+        },
+        "display_impressions_prev": {
+            "key": "display_impressions_prev",
+            "selector": "coalesce(total_data.display_impressions_prev, 0)"
+        },
+        "display_clicks": {
+            "key": "display_clicks",
+            "selector": "coalesce(total_data.display_clicks, 0)"
+        },
+        "display_clicks_prev": {
+            "key": "display_clicks_prev",
+            "selector": "coalesce(total_data.display_clicks_prev, 0)"
+        },
+        "display_program_viewproducts": {
+            "key": "display_program_viewproducts",
+            "selector": "coalesce(total_data.display_program_viewproducts, 0)"
+        },
+        "display_program_viewproducts_prev": {
+            "key": "display_program_viewproducts_prev",
+            "selector": "coalesce(total_data.display_program_viewproducts_prev, 0)"
+        },
+        "display_program_add2carts": {
+            "key": "display_program_add2carts",
+            "selector": "coalesce(total_data.display_program_add2carts, 0)"
+        },
+        "display_program_add2carts_prev": {
+            "key": "display_program_add2carts_prev",
+            "selector": "coalesce(total_data.display_program_add2carts_prev, 0)"
+        },
+        "display_program_orders": {
+            "key": "display_program_orders",
+            "selector": "coalesce(total_data.display_program_orders, 0)"
+        },
+        "display_program_orders_prev": {
+            "key": "display_program_orders_prev",
+            "selector": "coalesce(total_data.display_program_orders_prev, 0)"
+        },
+        "display_program_revenue": {
+            "key": "display_program_revenue",
+            "selector": "coalesce(total_data.display_program_revenue, 0)"
+        },
+        "display_program_revenue_prev": {
+            "key": "display_program_revenue_prev",
+            "selector": "coalesce(total_data.display_program_revenue_prev, 0)"
+        },
+        "display_cpm": {
+            "key": "display_cpm",
+            "selector": "coalesce(total_data.display_cpm, 0)"
+        },
+        "display_cpm_prev": {
+            "key": "display_cpm_prev",
+            "selector": "coalesce(total_data.display_cpm_prev, 0)"
+        },
+        "display_ctr": {
+            "key": "display_ctr",
+            "selector": "coalesce(total_data.display_ctr, 0)"
+        },
+        "display_ctr_prev": {
+            "key": "display_ctr_prev",
+            "selector": "coalesce(total_data.display_ctr_prev, 0)"
+        },
+        "display_cpc": {
+            "key": "display_cpc",
+            "selector": "coalesce(total_data.display_cpc, 0)"
+        },
+        "display_cpc_prev": {
+            "key": "display_cpc_prev",
+            "selector": "coalesce(total_data.display_cpc_prev, 0)"
+        },
+        "display_roi": {
+            "key": "display_roi",
+            "selector": "coalesce(total_data.display_roi, 0)"
+        },
+        "display_roi_prev": {
+            "key": "display_roi_prev",
+            "selector": "coalesce(total_data.display_roi_prev, 0)"
+        },
+        "site_viewproducts": {
+            "key": "site_viewproducts",
+            "selector": "coalesce(total_data.site_viewproducts, 0)"
+        },
+        "site_viewproducts_prev": {
+            "key": "site_viewproducts_prev",
+            "selector": "coalesce(total_data.site_viewproducts_prev, 0)"
+        },
+        "site_add2carts": {
+            "key": "site_add2carts",
+            "selector": "coalesce(total_data.site_add2carts, 0)"
+        },
+        "site_add2carts_prev": {
+            "key": "site_add2carts_prev",
+            "selector": "coalesce(total_data.site_add2carts_prev, 0)"
+        },
+        "site_orders": {
+            "key": "site_orders",
+            "selector": "coalesce(total_data.site_orders, 0)"
+        },
+        "site_orders_prev": {
+            "key": "site_orders_prev",
+            "selector": "coalesce(total_data.site_orders_prev, 0)"
+        },
+        "site_sales": {
+            "key": "site_sales",
+            "selector": "coalesce(total_data.site_sales, 0)"
+        },
+        "site_sales_prev": {
+            "key": "site_sales_prev",
+            "selector": "coalesce(total_data.site_sales_prev, 0)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "coalesce(total_data.program_per_click_timestamp_add_to_cart, 0)"
+        },
+        "program_per_click_timestamp_add_to_cart_prev": {
+            "key": "program_per_click_timestamp_add_to_cart_prev",
+            "selector": "coalesce(total_data.program_per_click_timestamp_add_to_cart_prev, 0)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "coalesce(total_data.program_per_click_timestamp_viewproduct, 0)"
+        },
+        "program_per_click_timestamp_viewproduct_prev": {
+            "key": "program_per_click_timestamp_viewproduct_prev",
+            "selector": "coalesce(total_data.program_per_click_timestamp_viewproduct_prev, 0)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "coalesce(total_data.program_per_click_timestamp_conversions, 0)"
+        },
+        "program_per_click_timestamp_conversions_prev": {
+            "key": "program_per_click_timestamp_conversions_prev",
+            "selector": "coalesce(total_data.program_per_click_timestamp_conversions_prev, 0)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "coalesce(total_data.program_per_click_timestamp_sales, 0)"
+        },
+        "program_per_click_timestamp_sales_prev": {
+            "key": "program_per_click_timestamp_sales_prev",
+            "selector": "coalesce(total_data.program_per_click_timestamp_sales_prev, 0)"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "coalesce(total_data.program_per_click_timestamp_roi, 0)"
+        },
+        "program_per_click_timestamp_roi_prev": {
+            "key": "program_per_click_timestamp_roi_prev",
+            "selector": "coalesce(total_data.program_per_click_timestamp_roi_prev, 0)"
+        },
+        "pla_program_per_click_timestamp_add_to_cart": {
+            "key": "pla_program_per_click_timestamp_add_to_cart",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_add_to_cart, 0)"
+        },
+        "pla_program_per_click_timestamp_add_to_cart_prev": {
+            "key": "pla_program_per_click_timestamp_add_to_cart_prev",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_add_to_cart_prev, 0)"
+        },
+        "pla_program_per_click_timestamp_conversions": {
+            "key": "pla_program_per_click_timestamp_conversions",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_conversions, 0)"
+        },
+        "pla_program_per_click_timestamp_conversions_prev": {
+            "key": "pla_program_per_click_timestamp_conversions_prev",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_conversions_prev, 0)"
+        },
+        "pla_program_per_click_timestamp_sales": {
+            "key": "pla_program_per_click_timestamp_sales",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_sales, 0)"
+        },
+        "pla_program_per_click_timestamp_sales_prev": {
+            "key": "pla_program_per_click_timestamp_sales_prev",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_sales_prev, 0)"
+        },
+        "pla_program_per_click_timestamp_viewproduct": {
+            "key": "pla_program_per_click_timestamp_viewproduct",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_viewproduct, 0)"
+        },
+        "pla_program_per_click_timestamp_viewproduct_prev": {
+            "key": "pla_program_per_click_timestamp_viewproduct_prev",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_viewproduct_prev, 0)"
+        },
+        "pla_program_per_click_timestamp_roi": {
+            "key": "pla_program_per_click_timestamp_roi",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_roi, 0)"
+        },
+        "pla_program_per_click_timestamp_roi_prev": {
+            "key": "pla_program_per_click_timestamp_roi_prev",
+            "selector": "coalesce(total_data.pla_program_per_click_timestamp_roi_prev, 0)"
+        },
+        "display_program_per_click_timestamp_add_to_cart": {
+            "key": "display_program_per_click_timestamp_add_to_cart",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_add_to_cart, 0)"
+        },
+        "display_program_per_click_timestamp_add_to_cart_prev": {
+            "key": "display_program_per_click_timestamp_add_to_cart_prev",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_add_to_cart_prev, 0)"
+        },
+        "display_program_per_click_timestamp_conversions": {
+            "key": "display_program_per_click_timestamp_conversions",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_conversions, 0)"
+        },
+        "display_program_per_click_timestamp_conversions_prev": {
+            "key": "display_program_per_click_timestamp_conversions_prev",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_conversions_prev, 0)"
+        },
+        "display_program_per_click_timestamp_sales": {
+            "key": "display_program_per_click_timestamp_sales",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_sales, 0)"
+        },
+        "display_program_per_click_timestamp_sales_prev": {
+            "key": "display_program_per_click_timestamp_sales_prev",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_sales_prev, 0)"
+        },
+        "display_program_per_click_timestamp_viewproduct": {
+            "key": "display_program_per_click_timestamp_viewproduct",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_viewproduct, 0)"
+        },
+        "display_program_per_click_timestamp_viewproduct_prev": {
+            "key": "display_program_per_click_timestamp_viewproduct_prev",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_viewproduct_prev, 0)"
+        },
+        "display_program_per_click_timestamp_roi": {
+            "key": "display_program_per_click_timestamp_roi",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_roi, 0)"
+        },
+        "display_program_per_click_timestamp_roi_prev": {
+            "key": "display_program_per_click_timestamp_roi_prev",
+            "selector": "coalesce(total_data.display_program_per_click_timestamp_roi_prev, 0)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT merchant_perf.date as date, SUM(merchant_perf.spend) AS spend, SUM(merchant_perf.spend_prev) AS spend_prev, SUM(merchant_perf.impressions) as impressions, SUM(merchant_perf.impressions_prev) as impressions_prev, SUM(merchant_perf.clicks) as clicks, SUM(merchant_perf.clicks_prev) as clicks_prev, SUM(merchant_perf.program_viewproducts) as program_viewproducts, SUM(merchant_perf.program_viewproducts_prev) as program_viewproducts_prev, SUM( merchant_perf.program_per_click_timestamp_viewproduct ) as program_per_click_timestamp_viewproduct, SUM( merchant_perf.program_per_click_timestamp_viewproduct_prev ) as program_per_click_timestamp_viewproduct_prev, SUM(merchant_perf.program_add2carts) as program_add2carts, SUM(merchant_perf.program_add2carts_prev) as program_add2carts_prev, SUM( merchant_perf.program_per_click_timestamp_add_to_cart ) as program_per_click_timestamp_add_to_cart, SUM( merchant_perf.program_per_click_timestamp_add_to_cart_prev ) as program_per_click_timestamp_add_to_cart_prev, SUM(merchant_perf.program_orders) as program_orders, SUM(merchant_perf.program_orders_prev) as program_orders_prev, SUM( merchant_perf.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, SUM( merchant_perf.program_per_click_timestamp_conversions_prev ) as program_per_click_timestamp_conversions_prev, SUM(merchant_perf.program_revenue) as program_revenue, SUM(merchant_perf.program_revenue_prev) as program_revenue_prev, SUM(merchant_perf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, SUM( merchant_perf.program_per_click_timestamp_sales_prev ) as program_per_click_timestamp_sales_prev, CASE WHEN SUM(merchant_perf.impressions) > 0 THEN SUM(merchant_perf.clicks) * 100 / SUM(merchant_perf.impressions) ELSE 0 END AS ctr, CASE WHEN SUM(merchant_perf.impressions_prev) > 0 THEN SUM(merchant_perf.clicks_prev) * 100 / SUM(merchant_perf.impressions_prev) ELSE 0 END AS ctr_prev, CASE WHEN SUM(merchant_perf.impressions) > 0 THEN SUM(merchant_perf.spend) * 1000 / SUM(merchant_perf.impressions) ELSE 0 END AS cpm, CASE WHEN SUM(merchant_perf.impressions_prev) > 0 THEN SUM(merchant_perf.spend_prev) * 1000 / SUM(merchant_perf.impressions_prev) ELSE 0 END AS cpm_prev, CASE WHEN SUM(merchant_perf.clicks) > 0 THEN SUM(merchant_perf.spend) / SUM(merchant_perf.clicks) ELSE 0 END AS cpc, CASE WHEN SUM(merchant_perf.clicks_prev) > 0 THEN SUM(merchant_perf.spend_prev) / SUM(merchant_perf.clicks_prev) ELSE 0 END AS cpc_prev, CASE WHEN SUM(merchant_perf.spend) > 0 THEN SUM(merchant_perf.program_revenue) / SUM(merchant_perf.spend) ELSE 0 END AS roi, CASE WHEN SUM(merchant_perf.spend_prev) > 0 THEN SUM(merchant_perf.program_revenue_prev) / SUM(merchant_perf.spend_prev) ELSE 0 END AS roi_prev, CASE WHEN SUM(merchant_perf.spend) > 0 THEN SUM(merchant_perf.program_per_click_timestamp_sales) / SUM(merchant_perf.spend) ELSE 0 END AS program_per_click_timestamp_roi, CASE WHEN SUM(merchant_perf.spend_prev) > 0 THEN SUM( merchant_perf.program_per_click_timestamp_sales_prev ) / SUM(merchant_perf.spend_prev) ELSE 0 END AS program_per_click_timestamp_roi_prev, SUM(merchant_perf.pla_spend) as pla_spend, SUM(merchant_perf.pla_spend_prev) as pla_spend_prev, SUM(merchant_perf.pla_impressions) as pla_impressions, SUM(merchant_perf.pla_impressions_prev) as pla_impressions_prev, SUM(merchant_perf.pla_clicks) as pla_clicks, SUM(merchant_perf.pla_clicks_prev) as pla_clicks_prev, SUM(merchant_perf.pla_program_viewproducts) as pla_program_viewproducts, SUM(merchant_perf.pla_program_viewproducts_prev) as pla_program_viewproducts_prev, SUM(merchant_perf.pla_program_add2carts) as pla_program_add2carts, SUM(merchant_perf.pla_program_add2carts_prev) as pla_program_add2carts_prev, SUM(merchant_perf.pla_program_orders) as pla_program_orders, SUM(merchant_perf.pla_program_orders_prev) as pla_program_orders_prev, SUM(merchant_perf.pla_program_revenue) as pla_program_revenue, SUM(merchant_perf.pla_program_revenue_prev) as pla_program_revenue_prev, SUM( merchant_perf.pla_program_per_click_timestamp_viewproduct ) as pla_program_per_click_timestamp_viewproduct, SUM( merchant_perf.pla_program_per_click_timestamp_viewproduct_prev ) as pla_program_per_click_timestamp_viewproduct_prev, SUM( merchant_perf.pla_program_per_click_timestamp_add_to_cart ) as pla_program_per_click_timestamp_add_to_cart, SUM( merchant_perf.pla_program_per_click_timestamp_add_to_cart_prev ) as pla_program_per_click_timestamp_add_to_cart_prev, SUM( merchant_perf.pla_program_per_click_timestamp_conversions ) as pla_program_per_click_timestamp_conversions, SUM( merchant_perf.pla_program_per_click_timestamp_conversions_prev ) as pla_program_per_click_timestamp_conversions_prev, SUM( merchant_perf.pla_program_per_click_timestamp_sales ) as pla_program_per_click_timestamp_sales, SUM( merchant_perf.pla_program_per_click_timestamp_sales_prev ) as pla_program_per_click_timestamp_sales_prev, CASE WHEN SUM(merchant_perf.pla_impressions) > 0 THEN SUM(merchant_perf.pla_clicks) * 100 / SUM(merchant_perf.pla_impressions) ELSE 0 END AS pla_ctr, CASE WHEN SUM(merchant_perf.pla_impressions_prev) > 0 THEN SUM(merchant_perf.pla_clicks_prev) * 100 / SUM(merchant_perf.pla_impressions_prev) ELSE 0 END AS pla_ctr_prev, CASE WHEN SUM(merchant_perf.pla_impressions) > 0 THEN SUM(merchant_perf.pla_spend) * 1000 / SUM(merchant_perf.pla_impressions) ELSE 0 END AS pla_cpm, CASE WHEN SUM(merchant_perf.pla_impressions_prev) > 0 THEN SUM(merchant_perf.pla_spend_prev) * 1000 / SUM(merchant_perf.pla_impressions_prev) ELSE 0 END AS pla_cpm_prev, CASE WHEN SUM(merchant_perf.pla_clicks) > 0 THEN SUM(merchant_perf.pla_spend) / SUM(merchant_perf.pla_clicks) ELSE 0 END AS pla_cpc, CASE WHEN SUM(merchant_perf.pla_clicks_prev) > 0 THEN SUM(merchant_perf.pla_spend_prev) / SUM(merchant_perf.pla_clicks_prev) ELSE 0 END AS pla_cpc_prev, CASE WHEN SUM(merchant_perf.pla_spend) > 0 THEN SUM(merchant_perf.pla_program_revenue) / SUM(merchant_perf.pla_spend) ELSE 0 END AS pla_roi, CASE WHEN SUM(merchant_perf.pla_spend_prev) > 0 THEN SUM(merchant_perf.pla_program_revenue_prev) / SUM(merchant_perf.pla_spend_prev) ELSE 0 END AS pla_roi_prev, CASE WHEN SUM(merchant_perf.pla_spend) > 0 THEN SUM( merchant_perf.pla_program_per_click_timestamp_sales ) / SUM(merchant_perf.pla_spend) ELSE 0 END AS pla_program_per_click_timestamp_roi, CASE WHEN SUM(merchant_perf.pla_spend_prev) > 0 THEN SUM( merchant_perf.pla_program_per_click_timestamp_sales_prev ) / SUM(merchant_perf.pla_spend_prev) ELSE 0 END AS pla_program_per_click_timestamp_roi_prev, SUM(merchant_perf.display_spend) as display_spend, SUM(merchant_perf.display_spend_prev) as display_spend_prev, SUM(merchant_perf.display_impressions) as display_impressions, SUM(merchant_perf.display_impressions_prev) as display_impressions_prev, SUM(merchant_perf.display_clicks) as display_clicks, SUM(merchant_perf.display_clicks_prev) as display_clicks_prev, SUM(merchant_perf.display_program_viewproducts) as display_program_viewproducts, SUM(merchant_perf.display_program_viewproducts_prev) as display_program_viewproducts_prev, SUM(merchant_perf.display_program_add2carts) as display_program_add2carts, SUM(merchant_perf.display_program_add2carts_prev) as display_program_add2carts_prev, SUM(merchant_perf.display_program_orders) as display_program_orders, SUM(merchant_perf.display_program_orders_prev) as display_program_orders_prev, SUM(merchant_perf.display_program_revenue) as display_program_revenue, SUM(merchant_perf.display_program_revenue_prev) as display_program_revenue_prev, SUM( merchant_perf.display_program_per_click_timestamp_viewproduct ) as display_program_per_click_timestamp_viewproduct, SUM( merchant_perf.display_program_per_click_timestamp_viewproduct_prev ) as display_program_per_click_timestamp_viewproduct_prev, SUM( merchant_perf.display_program_per_click_timestamp_add_to_cart ) as display_program_per_click_timestamp_add_to_cart, SUM( merchant_perf.display_program_per_click_timestamp_add_to_cart_prev ) as display_program_per_click_timestamp_add_to_cart_prev, SUM( merchant_perf.display_program_per_click_timestamp_conversions ) as display_program_per_click_timestamp_conversions, SUM( merchant_perf.display_program_per_click_timestamp_conversions_prev ) as display_program_per_click_timestamp_conversions_prev, SUM( merchant_perf.display_program_per_click_timestamp_sales ) as display_program_per_click_timestamp_sales, SUM( merchant_perf.display_program_per_click_timestamp_sales_prev ) as display_program_per_click_timestamp_sales_prev, CASE WHEN SUM(merchant_perf.display_impressions) > 0 THEN SUM(merchant_perf.display_clicks) * 100 / SUM(merchant_perf.display_impressions) ELSE 0 END AS display_ctr, CASE WHEN SUM(merchant_perf.display_impressions_prev) > 0 THEN SUM(merchant_perf.display_clicks_prev) * 100 / SUM(merchant_perf.display_impressions_prev) ELSE 0 END AS display_ctr_prev, CASE WHEN SUM(merchant_perf.display_impressions) > 0 THEN SUM(merchant_perf.display_spend) * 1000 / SUM(merchant_perf.display_impressions) ELSE 0 END AS display_cpm, CASE WHEN SUM(merchant_perf.display_impressions_prev) > 0 THEN SUM(merchant_perf.display_spend_prev) * 1000 / SUM(merchant_perf.display_impressions_prev) ELSE 0 END AS display_cpm_prev, CASE WHEN SUM(merchant_perf.display_clicks) > 0 THEN SUM(merchant_perf.display_spend) / SUM(merchant_perf.display_clicks) ELSE 0 END AS display_cpc, CASE WHEN SUM(merchant_perf.display_clicks_prev) > 0 THEN SUM(merchant_perf.display_spend_prev) / SUM(merchant_perf.display_clicks_prev) ELSE 0 END AS display_cpc_prev, CASE WHEN SUM(merchant_perf.display_spend) > 0 THEN SUM(merchant_perf.display_program_revenue) / SUM(merchant_perf.display_spend) ELSE 0 END AS display_roi, CASE WHEN SUM(merchant_perf.display_spend_prev) > 0 THEN SUM(merchant_perf.display_program_revenue_prev) / SUM(merchant_perf.display_spend_prev) ELSE 0 END AS display_roi_prev, CASE WHEN SUM(merchant_perf.display_spend) > 0 THEN SUM( merchant_perf.display_program_per_click_timestamp_sales ) / SUM(merchant_perf.display_spend) ELSE 0 END AS display_program_per_click_timestamp_roi, CASE WHEN SUM(merchant_perf.display_spend_prev) > 0 THEN SUM( merchant_perf.display_program_per_click_timestamp_sales_prev ) / SUM(merchant_perf.display_spend_prev) ELSE 0 END AS display_program_per_click_timestamp_roi_prev, SUM(merchant_perf.ean_spend) as ean_spend, SUM(merchant_perf.ean_spend_prev) as ean_spend_prev, SUM(merchant_perf.ean_spend) - SUM(merchant_perf.ean_spend_prev) as ean_spend_change, ( SUM(merchant_perf.ean_spend) - SUM(merchant_perf.ean_spend_prev) ) * 100 / SUM(merchant_perf.ean_spend) as ean_spend_perc, SUM(merchant_perf.ean_impressions) as ean_impressions, SUM(merchant_perf.ean_impressions_prev) as ean_impressions_prev, SUM(merchant_perf.ean_impressions) - SUM(merchant_perf.ean_impressions_prev) as ean_impressions_change, ( SUM(merchant_perf.ean_impressions) - SUM(merchant_perf.ean_impressions_prev) ) * 100 / SUM(merchant_perf.ean_impressions) as ean_impressions_perc, SUM(merchant_perf.ean_clicks) as ean_clicks, SUM(merchant_perf.ean_clicks_prev) as ean_clicks_prev, SUM(merchant_perf.ean_clicks) - SUM(merchant_perf.ean_clicks_prev) as ean_clicks_change, ( SUM(merchant_perf.ean_clicks) - SUM(merchant_perf.ean_clicks_prev) ) * 100 / SUM(merchant_perf.ean_clicks) as ean_clicks_perc, SUM(merchant_perf.ean_program_viewproducts) as ean_program_viewproducts, SUM(merchant_perf.ean_program_viewproducts_prev) as ean_program_viewproducts_prev, SUM(merchant_perf.ean_program_viewproducts) - SUM(merchant_perf.ean_program_viewproducts_prev) as ean_program_viewproducts_change, ( SUM(merchant_perf.ean_program_viewproducts) - SUM(merchant_perf.ean_program_viewproducts_prev) ) * 100 / SUM(merchant_perf.ean_program_viewproducts) as ean_program_viewproducts_perc, SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct ) as ean_program_per_click_timestamp_viewproduct, SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct_prev ) as ean_program_per_click_timestamp_viewproduct_prev, SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct ) - SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct_prev ) as ean_program_per_click_timestamp_viewproduct_change, ( SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct ) - SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct_prev ) ) * 100 / SUM( merchant_perf.ean_program_per_click_timestamp_viewproduct ) as ean_program_per_click_timestamp_viewproduct_perc, SUM(merchant_perf.ean_program_add2carts) as ean_program_add2carts, SUM(merchant_perf.ean_program_add2carts_prev) as ean_program_add2carts_prev, SUM(merchant_perf.ean_program_add2carts) - SUM(merchant_perf.ean_program_add2carts_prev) as ean_program_add2carts_change, ( SUM(merchant_perf.ean_program_add2carts) - SUM(merchant_perf.ean_program_add2carts_prev) ) * 100 / SUM(merchant_perf.ean_program_add2carts) as ean_program_add2carts_perc, SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart ) as ean_program_per_click_timestamp_add_to_cart, SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart_prev ) as ean_program_per_click_timestamp_add_to_cart_prev, SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart ) - SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart_prev ) as ean_program_per_click_timestamp_add_to_cart_change, ( SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart ) - SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart_prev ) ) * 100 / SUM( merchant_perf.ean_program_per_click_timestamp_add_to_cart ) as ean_program_per_click_timestamp_add_to_cart_perc, SUM(merchant_perf.ean_program_orders) as ean_program_orders, SUM(merchant_perf.ean_program_orders_prev) as ean_program_orders_prev, SUM(merchant_perf.ean_program_orders) - SUM(merchant_perf.ean_program_orders_prev) as ean_program_orders_change, ( SUM(merchant_perf.ean_program_orders) - SUM(merchant_perf.ean_program_orders_prev) ) * 100 / SUM(merchant_perf.ean_program_orders) as ean_program_orders_perc, SUM( merchant_perf.ean_program_per_click_timestamp_conversions ) as ean_program_per_click_timestamp_conversions, SUM( merchant_perf.ean_program_per_click_timestamp_conversions_prev ) as ean_program_per_click_timestamp_conversions_prev, SUM( merchant_perf.ean_program_per_click_timestamp_conversions ) - SUM( merchant_perf.ean_program_per_click_timestamp_conversions_prev ) as ean_program_per_click_timestamp_conversions_change, ( SUM( merchant_perf.ean_program_per_click_timestamp_conversions ) - SUM( merchant_perf.ean_program_per_click_timestamp_conversions_prev ) ) * 100 / SUM( merchant_perf.ean_program_per_click_timestamp_conversions ) as ean_program_per_click_timestamp_conversions_perc, SUM(merchant_perf.ean_program_revenue) as ean_program_revenue, SUM(merchant_perf.ean_program_revenue_prev) as ean_program_revenue_prev, SUM(merchant_perf.ean_program_revenue) - SUM(merchant_perf.ean_program_revenue_prev) as ean_program_revenue_change, ( SUM(merchant_perf.ean_program_revenue) - SUM(merchant_perf.ean_program_revenue_prev) ) * 100 / SUM(merchant_perf.ean_program_revenue) as ean_program_revenue_perc, SUM( merchant_perf.ean_program_per_click_timestamp_sales ) as ean_program_per_click_timestamp_sales, SUM( merchant_perf.ean_program_per_click_timestamp_sales_prev ) as ean_program_per_click_timestamp_sales_prev, SUM( merchant_perf.ean_program_per_click_timestamp_sales ) - SUM( merchant_perf.ean_program_per_click_timestamp_sales_prev ) as ean_program_per_click_timestamp_sales_change, ( SUM( merchant_perf.ean_program_per_click_timestamp_sales ) - SUM( merchant_perf.ean_program_per_click_timestamp_sales_prev ) ) * 100 / SUM( merchant_perf.ean_program_per_click_timestamp_sales ) as ean_program_per_click_timestamp_sales_perc, CASE WHEN SUM(merchant_perf.ean_impressions) > 0 THEN SUM(merchant_perf.ean_clicks) * 100 / SUM(merchant_perf.ean_impressions) ELSE 0 END AS ean_ctr, CASE WHEN SUM(merchant_perf.ean_impressions_prev) > 0 THEN SUM(merchant_perf.ean_clicks_prev) * 100 / SUM(merchant_perf.ean_impressions_prev) ELSE 0 END AS ean_ctr_prev, CASE WHEN SUM(merchant_perf.ean_impressions) > 0 THEN SUM(merchant_perf.ean_spend) * 1000 / SUM(merchant_perf.ean_impressions) ELSE 0 END AS ean_cpm, CASE WHEN SUM(merchant_perf.ean_impressions_prev) > 0 THEN SUM(merchant_perf.ean_spend_prev) * 1000 / SUM(merchant_perf.ean_impressions_prev) ELSE 0 END AS ean_cpm_prev, CASE WHEN SUM(merchant_perf.ean_clicks) > 0 THEN SUM(merchant_perf.ean_spend) / SUM(merchant_perf.ean_clicks) ELSE 0 END AS ean_cpc, CASE WHEN SUM(merchant_perf.ean_clicks_prev) > 0 THEN SUM(merchant_perf.ean_spend_prev) / SUM(merchant_perf.ean_clicks_prev) ELSE 0 END AS ean_cpc_prev, CASE WHEN SUM(merchant_perf.ean_spend) > 0 THEN SUM(merchant_perf.ean_program_revenue) / SUM(merchant_perf.ean_spend) ELSE 0 END AS ean_roi, CASE WHEN SUM(merchant_perf.ean_spend_prev) > 0 THEN SUM(merchant_perf.ean_program_revenue_prev) / SUM(merchant_perf.ean_spend_prev) ELSE 0 END AS ean_roi_prev, CASE WHEN SUM(merchant_perf.ean_spend) > 0 THEN SUM( merchant_perf.ean_program_per_click_timestamp_sales ) / SUM(merchant_perf.ean_spend) ELSE 0 END AS ean_program_per_click_timestamp_roi, CASE WHEN SUM(merchant_perf.ean_spend_prev) > 0 THEN SUM( merchant_perf.ean_program_per_click_timestamp_sales_prev ) / SUM(merchant_perf.ean_spend_prev) ELSE 0 END AS ean_program_per_click_timestamp_roi_prev, SUM(merchant_perf.site_viewproducts) as site_viewproducts, SUM(merchant_perf.site_viewproducts_prev) as site_viewproducts_prev, SUM(merchant_perf.site_add2carts) as site_add2carts, SUM(merchant_perf.site_add2carts_prev) as site_add2carts_prev, SUM(merchant_perf.site_orders) as site_orders, SUM(merchant_perf.site_orders_prev) as site_orders_prev, SUM(merchant_perf.site_sales) as site_sales, SUM(merchant_perf.site_sales_prev) as site_sales_prev, SUM(merchant_perf.site_sales) - SUM(merchant_perf.site_sales_prev) as site_sales_change, ( SUM(merchant_perf.site_sales) - SUM(merchant_perf.site_sales_prev) ) * 100 / SUM(merchant_perf.site_sales) as site_sales_perc, SUM(merchant_perf.seller_site_viewproducts) as seller_site_viewproducts, SUM(merchant_perf.seller_site_viewproducts_prev) as seller_site_viewproducts_prev, SUM(merchant_perf.seller_site_add2carts) as seller_site_add2carts, SUM(merchant_perf.seller_site_add2carts_prev) as seller_site_add2carts_prev, SUM(merchant_perf.seller_site_orders) as seller_site_orders, SUM(merchant_perf.seller_site_orders_prev) as seller_site_orders_prev, SUM(merchant_perf.seller_site_sales) as seller_site_sales, SUM(merchant_perf.seller_site_sales_prev) as seller_site_sales_prev, SUM(merchant_perf.brand_site_viewproducts) as brand_site_viewproducts, SUM(merchant_perf.brand_site_viewproducts_prev) as brand_site_viewproducts_prev, SUM(merchant_perf.brand_site_add2carts) as brand_site_add2carts, SUM(merchant_perf.brand_site_add2carts_prev) as brand_site_add2carts_prev, SUM(merchant_perf.brand_site_orders) as brand_site_orders, SUM(merchant_perf.brand_site_orders_prev) as brand_site_orders_prev, SUM(merchant_perf.brand_site_sales) as brand_site_sales, SUM(merchant_perf.brand_site_sales_prev) as brand_site_sales_prev from (  SELECT monetize_merchant_facts.agency_id, monetize_merchant_facts.date, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.cost ) else 0 end ) AS spend, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.cost ) else 0 end ) AS spend_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.impressions else 0 end ) AS impressions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.impressions else 0 end ) AS impressions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.clicks else 0 end ) AS clicks, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.clicks else 0 end ) AS clicks_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_viewproducts else 0 end ) AS program_viewproducts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_viewproducts else 0 end ) AS program_viewproducts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_add2carts else 0 end ) AS program_add2carts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_add2carts else 0 end ) AS program_add2carts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_orders else 0 end ) AS program_orders, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_orders else 0 end ) AS program_orders_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.program_revenue ) else 0 end ) AS program_revenue, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.program_revenue ) else 0 end ) AS program_revenue_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_per_click_timestamp_viewproduct else 0 end ) AS program_per_click_timestamp_viewproduct, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_per_click_timestamp_viewproduct else 0 end ) AS program_per_click_timestamp_viewproduct_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_per_click_timestamp_add_to_cart else 0 end ) AS program_per_click_timestamp_add_to_cart, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_per_click_timestamp_add_to_cart else 0 end ) AS program_per_click_timestamp_add_to_cart_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_per_click_timestamp_conversions else 0 end ) AS program_per_click_timestamp_conversions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_per_click_timestamp_conversions else 0 end ) AS program_per_click_timestamp_conversions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.program_per_click_timestamp_sales else 0 end ) AS program_per_click_timestamp_sales, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.program_per_click_timestamp_sales else 0 end ) AS program_per_click_timestamp_sales_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.pla_cost ) else 0 end ) AS pla_spend, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.pla_cost ) else 0 end ) AS pla_spend_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_impressions else 0 end ) AS pla_impressions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_impressions else 0 end ) AS pla_impressions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_clicks else 0 end ) AS pla_clicks, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_clicks else 0 end ) AS pla_clicks_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_viewproducts else 0 end ) AS pla_program_viewproducts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_viewproducts else 0 end ) AS pla_program_viewproducts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_add2carts else 0 end ) AS pla_program_add2carts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_add2carts else 0 end ) AS pla_program_add2carts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_orders else 0 end ) AS pla_program_orders, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_orders else 0 end ) AS pla_program_orders_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.pla_program_revenue ) else 0 end ) AS pla_program_revenue, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.pla_program_revenue ) else 0 end ) AS pla_program_revenue_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_viewproduct else 0 end ) AS pla_program_per_click_timestamp_viewproduct, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_viewproduct else 0 end ) AS pla_program_per_click_timestamp_viewproduct_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_add_to_cart else 0 end ) AS pla_program_per_click_timestamp_add_to_cart, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_add_to_cart else 0 end ) AS pla_program_per_click_timestamp_add_to_cart_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_conversions else 0 end ) AS pla_program_per_click_timestamp_conversions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_conversions else 0 end ) AS pla_program_per_click_timestamp_conversions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_sales else 0 end ) AS pla_program_per_click_timestamp_sales, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.pla_program_per_click_timestamp_sales else 0 end ) AS pla_program_per_click_timestamp_sales_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.display_cost ) else 0 end ) AS display_spend, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.display_cost ) else 0 end ) AS display_spend_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_impressions else 0 end ) AS display_impressions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_impressions else 0 end ) AS display_impressions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_clicks else 0 end ) AS display_clicks, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_clicks else 0 end ) AS display_clicks_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_viewproducts else 0 end ) AS display_program_viewproducts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_viewproducts else 0 end ) AS display_program_viewproducts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_add2carts else 0 end ) AS display_program_add2carts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_add2carts else 0 end ) AS display_program_add2carts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_orders else 0 end ) AS display_program_orders, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_orders else 0 end ) AS display_program_orders_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.display_program_revenue ) else 0 end ) AS display_program_revenue, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.display_program_revenue ) else 0 end ) AS display_program_revenue_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_per_click_timestamp_viewproduct else 0 end ) AS display_program_per_click_timestamp_viewproduct, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_per_click_timestamp_viewproduct else 0 end ) AS display_program_per_click_timestamp_viewproduct_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_per_click_timestamp_add_to_cart else 0 end ) AS display_program_per_click_timestamp_add_to_cart, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_per_click_timestamp_add_to_cart else 0 end ) AS display_program_per_click_timestamp_add_to_cart_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_per_click_timestamp_conversions else 0 end ) AS display_program_per_click_timestamp_conversions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_per_click_timestamp_conversions else 0 end ) AS display_program_per_click_timestamp_conversions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.display_program_per_click_timestamp_sales else 0 end ) AS display_program_per_click_timestamp_sales, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.display_program_per_click_timestamp_sales else 0 end ) AS display_program_per_click_timestamp_sales_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.ean_cost ) else 0 end ) AS ean_spend, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.ean_cost ) else 0 end ) AS ean_spend_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_impressions else 0 end ) AS ean_impressions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_impressions else 0 end ) AS ean_impressions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_clicks else 0 end ) AS ean_clicks, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_clicks else 0 end ) AS ean_clicks_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_viewproducts else 0 end ) AS ean_program_viewproducts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_viewproducts else 0 end ) AS ean_program_viewproducts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_add2carts else 0 end ) AS ean_program_add2carts, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_add2carts else 0 end ) AS ean_program_add2carts_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_orders else 0 end ) AS ean_program_orders, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_orders else 0 end ) AS ean_program_orders_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then ( monetize_merchant_facts.ean_program_revenue ) else 0 end ) AS ean_program_revenue, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then ( monetize_merchant_facts.ean_program_revenue ) else 0 end ) AS ean_program_revenue_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_viewproduct else 0 end ) AS ean_program_per_click_timestamp_viewproduct, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_viewproduct else 0 end ) AS ean_program_per_click_timestamp_viewproduct_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_add_to_cart else 0 end ) AS ean_program_per_click_timestamp_add_to_cart, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_add_to_cart else 0 end ) AS ean_program_per_click_timestamp_add_to_cart_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_conversions else 0 end ) AS ean_program_per_click_timestamp_conversions, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_conversions else 0 end ) AS ean_program_per_click_timestamp_conversions_prev, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_sales else 0 end ) AS ean_program_per_click_timestamp_sales, SUM( case when ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) then monetize_merchant_facts.ean_program_per_click_timestamp_sales else 0 end ) AS ean_program_per_click_timestamp_sales_prev, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS site_viewproducts, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS site_viewproducts_prev, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS site_add2carts, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS site_add2carts_prev, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS site_orders, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS site_orders_prev, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS site_sales, SUM( CASE WHEN ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS site_sales_prev, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS seller_site_viewproducts, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS seller_site_viewproducts_prev, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS seller_site_add2carts, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS seller_site_add2carts_prev, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS seller_site_orders, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS seller_site_orders_prev, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS seller_site_sales, SUM( CASE WHEN ( monetize_merchant_dimensions.merchant_type IS NULL OR LOWER(monetize_merchant_dimensions.merchant_type) = 'seller' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS seller_site_sales_prev, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS brand_site_viewproducts, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_viewproducts ELSE 0 END ) AS brand_site_viewproducts_prev, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS brand_site_add2carts, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_add2carts ELSE 0 END ) AS brand_site_add2carts_prev, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS brand_site_orders, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN monetize_merchant_facts.total_sok_salecompletes ELSE 0 END ) AS brand_site_orders_prev, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_1__' AND monetize_merchant_facts.date <= '__END_DATE_1__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS brand_site_sales, SUM( CASE WHEN ( lower(monetize_merchant_dimensions.merchant_type) = 'brand' ) AND ( monetize_merchant_facts.date >= '__START_DATE_2__' AND monetize_merchant_facts.date <= '__END_DATE_2__' ) THEN ( monetize_merchant_facts.total_sok_sales ) ELSE 0 END ) AS brand_site_sales_prev FROM `prj-onlinesales-prod-01.reporting.monetize_merchant_facts` AS monetize_merchant_facts RIGHT JOIN `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` AS monetize_merchant_dimensions ON monetize_merchant_dimensions.marketplace_client_id = monetize_merchant_facts.marketplace_client_id AND monetize_merchant_dimensions.agency_id = monetize_merchant_facts.agency_id AND monetize_merchant_dimensions.merchant_id = monetize_merchant_facts.merchant_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND monetize_merchant_facts.agency_id = '__AGENCY_ID__', `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients WHERE marketplace_clients.marketplace_client_id = monetize_merchant_facts.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_facts.agency_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND monetize_merchant_facts.agency_id = '__AGENCY_ID__' AND ( ( monetize_merchant_facts.date >= '__START_DATE_1__' and monetize_merchant_facts.date <= '__END_DATE_1__' ) OR ( monetize_merchant_facts.date >= '__START_DATE_2__' and monetize_merchant_facts.date <= '__END_DATE_2__' ) ) AND __SEGMENT_FILTER__ AND __FILTER__ GROUP BY 1, 2 ) AS merchant_perf GROUP BY 1 ) AS total_data ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

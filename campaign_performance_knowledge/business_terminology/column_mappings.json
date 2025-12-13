@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "description": "Technical column name to human-readable name mappings",
+  "last_updated": "2024-12-13",
+  
+  "mappings": {
+    "identifiers": {
+      "campaign_id": "Campaign",
+      "client_id": "Client Account",
+      "merchant_id": "Merchant/Seller",
+      "agency_id": "Agency",
+      "account_id": "Account",
+      "marketing_campaign_id": "Marketing Campaign",
+      "marketplace_client_id": "Marketplace Client",
+      "vendor": "Advertising Platform",
+      "channel": "Marketing Channel"
+    },
+    
+    "metrics": {
+      "impressions": "Ad Views",
+      "clicks": "Ad Clicks",
+      "conversions": "Sales/Conversions",
+      "revenue": "Revenue Generated",
+      "cost": "Advertising Cost",
+      "cost_usd": "Advertising Spend (USD)",
+      "spend": "Total Spend",
+      "total_spend": "Cumulative Spend",
+      "spend_cap": "Total Budget Cap",
+      "daily_budget": "Daily Budget Limit",
+      "remaining_budget_amount_usd": "Available Balance (USD)",
+      "total_spend_amount_usd": "Total Spend (USD)"
+    },
+    
+    "calculated_metrics": {
+      "ctr": "Click-Through Rate",
+      "cpc": "Cost Per Click",
+      "cpm": "Cost Per Thousand Views",
+      "cpa": "Cost Per Acquisition",
+      "cvr": "Conversion Rate",
+      "roas": "Return on Ad Spend",
+      "roi": "Return on Investment",
+      "aov": "Average Order Value"
+    },
+    
+    "time_fields": {
+      "date": "Date",
+      "date_hour": "Time Period",
+      "created_at": "Created Date",
+      "updated_at": "Last Updated",
+      "start_date": "Start Date",
+      "end_date": "End Date"
+    },
+    
+    "status_fields": {
+      "status": "Current Status",
+      "merchant_status": "Merchant Account Status",
+      "client_status": "Client Status",
+      "client_status_on_ui": "Display Status",
+      "campaign_status": "Campaign Status"
+    },
+    
+    "quality_fields": {
+      "quality_score": "Quality Rating",
+      "hygiene_score": "Data Quality Score",
+      "launch_hygiene": "Launch Readiness",
+      "is_seller_pareto": "Top Performer Status"
+    },
+    
+    "classification_fields": {
+      "persona": "Client Tier",
+      "category": "Product Category",
+      "subcategory": "Product Subcategory",
+      "brand": "Brand Name",
+      "objective_type": "Campaign Objective",
+      "bidding_strategy": "Bidding Strategy",
+      "strategy_id": "Strategy"
+    },
+    
+    "feature_flags": {
+      "is_monetize_enabled": "Monetization Enabled",
+      "is_active": "Active Status",
+      "is_deleted": "Deleted Status",
+      "is_paused": "Paused Status"
+    },
+    
+    "financial_fields": {
+      "aggregated_topup_amount": "Total Top-ups",
+      "total_amount_spent": "Total Amount Spent",
+      "program_revenue_last_30_days_usd": "Last 30 Days Revenue (USD)",
+      "margin": "Profit Margin",
+      "profit": "Net Profit"
+    }
+  },
+  
+  "context_specific_mappings": {
+    "report_headers": {
+      "impressions": "Total Ad Views",
+      "clicks": "Total Clicks",
+      "cost_usd": "Total Ad Spend",
+      "conversions": "Total Conversions"
+    },
+    "dashboard_labels": {
+      "ctr": "CTR %",
+      "roas": "ROAS",
+      "spend": "Spend",
+      "revenue": "Revenue"
+    }
+  },
+  
+  "formatting_rules": {
+    "currency_fields": ["cost", "cost_usd", "revenue", "spend", "daily_budget", "spend_cap"],
+    "percentage_fields": ["ctr", "cvr", "roi", "margin"],
+    "integer_fields": ["impressions", "clicks", "conversions"],
+    "decimal_fields": ["cpc", "cpm", "cpa", "roas", "quality_score"]
+  }
+}

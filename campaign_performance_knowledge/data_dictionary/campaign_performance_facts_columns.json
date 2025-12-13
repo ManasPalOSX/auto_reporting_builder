@@ -1,0 +1,104 @@
+{
+  "table_name": "campaign_performance_facts",
+  "description": "Daily aggregated campaign performance metrics with attribution and conversion tracking",
+  "key_findings": {
+    "conversion_value_calculation": "conversion_value = direct_sales + indirect_sales",
+    "attribution_windows": {
+      "14_day": "14-day attribution window metrics",
+      "30_day": "30-day attribution window metrics"
+    },
+    "multi_channel_vs_single": {
+      "multi_channel": "Includes cross-channel attribution",
+      "single_channel_sofie": "Single channel attribution within the platform"
+    }
+  },
+  "column_categories": {
+    "identifiers": {
+      "campaign_id": "Unique campaign identifier",
+      "client_id": "Client account identifier",
+      "account_id": "Account identifier (vendor-specific)",
+      "vendor": "Advertising platform (google, facebook, etc.)",
+      "date": "Date of the performance data"
+    },
+    "cost_metrics": {
+      "cost": "Campaign cost in local currency",
+      "cost_usd": "Campaign cost converted to USD (use this for ROAS)",
+      "cost_with_margin": "Cost including platform margin",
+      "delivered_cost": "Actual delivered/billed cost"
+    },
+    "revenue_metrics": {
+      "conversion_value": {
+        "description": "Total revenue value from conversions (direct_sales + indirect_sales)",
+        "usage": "Primary metric for ROAS calculation",
+        "formula": "ROAS = conversion_value / cost_usd"
+      },
+      "direct_sales": {
+        "description": "Revenue from direct conversions (user clicked ad and purchased)",
+        "attribution": "Last-click attribution"
+      },
+      "indirect_sales": {
+        "description": "Revenue from indirect conversions (assisted conversions)",
+        "attribution": "Multi-touch attribution"
+      },
+      "program_per_click_timestamp_sales_usd": {
+        "description": "Program-level attributed sales in USD",
+        "usage": "Alternative revenue metric, typically lower than conversion_value"
+      }
+    },
+    "performance_metrics": {
+      "impressions": "Number of times ads were shown",
+      "clicks": "Number of clicks on ads",
+      "unique_clicks": "Number of unique users who clicked",
+      "conversions": "Total number of conversions (purchases/goals)",
+      "direct_conversions": "Conversions from direct clicks",
+      "indirect_conversions": "Conversions from assisted/view-through"
+    },
+    "attribution_window_metrics": {
+      "suffix_patterns": {
+        "_14_d": "14-day attribution window",
+        "_30_d": "30-day attribution window",
+        "_multi_channel_onsite_offsite": "Cross-channel attribution including offline",
+        "_single_channel_sofie_onsite": "Single platform attribution only"
+      },
+      "key_columns": {
+        "conversion_value_single_channel_sofie_onsite_30_d": "30-day single channel revenue",
+        "conversion_value_single_channel_sofie_onsite_14_d": "14-day single channel revenue",
+        "conversions_multi_channel_onsite_offsite_30_d": "30-day multi-channel conversions",
+        "conversions_single_channel_sofie_onsite_30_d": "30-day single channel conversions"
+      }
+    },
+    "funnel_metrics": {
+      "landing_page_*": "Metrics specific to landing page performance",
+      "same_sku_program_*": "Performance for same product conversions",
+      "same_category_program_*": "Performance for same category conversions",
+      "sok_lead_*": "Lead generation and funnel metrics"
+    },
+    "engagement_metrics": {
+      "video_views": "Video ad views",
+      "video_complete": "Video ads watched to completion",
+      "viewable_impressions": "Impressions that met viewability standards",
+      "post_engagement": "Post-click engagement actions"
+    }
+  },
+  "roas_calculation_guide": {
+    "recommended_approach": {
+      "formula": "ROAS = conversion_value / cost_usd",
+      "reason": "conversion_value includes both direct and indirect sales"
+    },
+    "alternative_approaches": {
+      "conservative": "ROAS = direct_sales / cost_usd",
+      "program_based": "ROAS = program_per_click_timestamp_sales_usd / cost_usd",
+      "custom_attribution": "Use specific attribution window columns based on business needs"
+    },
+    "roi_calculation": {
+      "formula": "ROI = ((conversion_value - cost_usd) / cost_usd) * 100",
+      "interpretation": "ROI > 100% means profitable, ROI of 100% means 2x return"
+    }
+  },
+  "usage_notes": {
+    "date_filtering": "Always filter by date for performance queries",
+    "null_handling": "Many columns can be NULL, use COALESCE or null checks",
+    "agency_filtering": "Must JOIN with clients table for agency_id filtering",
+    "aggregation": "Data is daily aggregated, sum for longer periods"
+  }
+}

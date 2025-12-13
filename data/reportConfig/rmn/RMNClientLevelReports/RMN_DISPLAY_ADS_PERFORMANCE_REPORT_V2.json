@@ -1,0 +1,563 @@
+{
+    "reportType": "RMN_DISPLAY_ADS_PERFORMANCE_REPORT_V2",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "creative_id": {
+            "key": "creative_id",
+            "selector": "brand_ads_dimensions.ad_creative_id"
+        },
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "campaign_tagging_data.marketing_campaign_id"
+        },
+        "campaign_type": {
+            "key": "campaign_type",
+            "selector": "brand_ads_dimensions.campaign_type"
+        },
+        "creative_components": {
+            "key": "creative_components",
+            "selector": "brand_ads_dimensions.creative_components"
+        },
+        "ad_name": {
+            "key": "ad_name",
+            "selector": "brand_ads_dimensions.ad_name"
+        },
+        "campaign_name": {
+            "key": "campaign_name",
+            "selector": "marketing_campaign_dimensions.alias"
+        },
+        "creatives": {
+            "key": "creatives",
+            "selector": "brand_ads_dimensions.creatives"
+        },
+        "retailer_name": {
+            "key": "retailer_name",
+            "selector": "rmn_entity_flattern_dimensions.rmn_account_alias"
+        },
+        "inventory_name": {
+            "key": "inventory_name",
+            "selector": "brand_ads_dimensions.au_display_name"
+        }
+    },
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) * 100"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "spend_prev": {
+            "key": "spend_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "spend_change": {
+            "key": "spend_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)"
+        },
+        "spend_perc": {
+            "key": "spend_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) * 100"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) * 100"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0) * 100"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)), 0) * 100"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), 0) * 100"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END) * 100, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), 0) * 100"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_change": {
+            "key": "roi_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_perc": {
+            "key": "roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)), 0) * 100"
+        },
+        "viewproduct": {
+            "key": "viewproduct",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)"
+        },
+        "viewproduct_prev": {
+            "key": "viewproduct_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)"
+        },
+        "viewproduct_change": {
+            "key": "viewproduct_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)"
+        },
+        "viewproduct_perc": {
+            "key": "viewproduct_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_viewproduct, 0) END)), 0) * 100"
+        },
+        "add2cart": {
+            "key": "add2cart",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)"
+        },
+        "add2cart_prev": {
+            "key": "add2cart_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)"
+        },
+        "add2cart_change": {
+            "key": "add2cart_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)"
+        },
+        "add2cart_perc": {
+            "key": "add2cart_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_add2cart, 0) END)), 0) * 100"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)"
+        },
+        "orders_prev": {
+            "key": "orders_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)"
+        },
+        "orders_change": {
+            "key": "orders_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)"
+        },
+        "orders_perc": {
+            "key": "orders_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_conversions, 0) END)), 0) * 100"
+        },
+        "ad_revenue": {
+            "key": "ad_revenue",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)"
+        },
+        "ad_revenue_prev": {
+            "key": "ad_revenue_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)"
+        },
+        "ad_revenue_change": {
+            "key": "ad_revenue_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)"
+        },
+        "ad_revenue_perc": {
+            "key": "ad_revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END)), 0) * 100"
+        },
+        "viewproduct_click": {
+            "key": "viewproduct_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)"
+        },
+        "viewproduct_click_prev": {
+            "key": "viewproduct_click_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)"
+        },
+        "viewproduct_click_change": {
+            "key": "viewproduct_click_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)"
+        },
+        "viewproduct_click_perc": {
+            "key": "viewproduct_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_viewproduct, 0) END)), 0) * 100"
+        },
+        "add2cart_click": {
+            "key": "add2cart_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)"
+        },
+        "add2cart_click_prev": {
+            "key": "add2cart_click_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)"
+        },
+        "add2cart_click_change": {
+            "key": "add2cart_click_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)"
+        },
+        "add2cart_click_perc": {
+            "key": "add2cart_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_add_to_cart, 0) END)), 0) * 100"
+        },
+        "orders_click": {
+            "key": "orders_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)"
+        },
+        "orders_click_prev": {
+            "key": "orders_click_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)"
+        },
+        "orders_click_change": {
+            "key": "orders_click_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)"
+        },
+        "orders_click_perc": {
+            "key": "orders_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_conversions, 0) END)), 0) * 100"
+        },
+        "ad_revenue_click": {
+            "key": "ad_revenue_click",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)"
+        },
+        "ad_revenue_click_prev": {
+            "key": "ad_revenue_click_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)"
+        },
+        "ad_revenue_click_change": {
+            "key": "ad_revenue_click_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)"
+        },
+        "ad_revenue_click_perc": {
+            "key": "ad_revenue_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END)), 0) * 100"
+        },
+        "roi_click": {
+            "key": "roi_click",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_click_prev": {
+            "key": "roi_click_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_click_change": {
+            "key": "roi_click_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)"
+        },
+        "roi_click_perc": {
+            "key": "roi_click_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost, 0) END)), 0)), 0) * 100"
+        },
+        "spend_margin": {
+            "key": "spend_margin",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)"
+        },
+        "spend_margin_prev": {
+            "key": "spend_margin_prev",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)"
+        },
+        "spend_margin_change": {
+            "key": "spend_margin_change",
+            "selector": "SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)"
+        },
+        "spend_margin_perc": {
+            "key": "spend_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) - SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0) * 100"
+        },
+        "cpc_margin": {
+            "key": "cpc_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_margin_prev": {
+            "key": "cpc_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_margin_change": {
+            "key": "cpc_margin_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)"
+        },
+        "cpc_margin_perc": {
+            "key": "cpc_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.clicks, 0) END)), 0)), 0) * 100"
+        },
+        "cpm_margin": {
+            "key": "cpm_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_margin_prev": {
+            "key": "cpm_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_margin_change": {
+            "key": "cpm_margin_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)"
+        },
+        "cpm_margin_perc": {
+            "key": "cpm_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END) * 1000, SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.onsite_impressions, 0) END)), 0)), 0) * 100"
+        },
+        "roi_margin": {
+            "key": "roi_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_margin_prev": {
+            "key": "roi_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_margin_change": {
+            "key": "roi_margin_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_margin_perc": {
+            "key": "roi_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)), 0) * 100"
+        },
+        "roi_click_margin": {
+            "key": "roi_click_margin",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_click_margin_prev": {
+            "key": "roi_click_margin_prev",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_click_margin_change": {
+            "key": "roi_click_margin_change",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)"
+        },
+        "roi_click_margin_perc": {
+            "key": "roi_click_margin_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0) - COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)), COALESCE(SAFE_DIVIDE(SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.program_per_click_timestamp_sales, 0) END), SUM(CASE WHEN (os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__') THEN COALESCE(os_brand_ad_facts.cost + (os_brand_ad_facts.cost * rmn_daily_margin.margin), 0) END)), 0)), 0) * 100"
+        },
+        "indirect_sales_usd": {
+            "key": "indirect_sales_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.indirect_sales_usd), 0)"
+        },
+        "sales": {
+            "key": "sales",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.program_sales), 0)"
+        },
+        "indirect_add_to_cart": {
+            "key": "indirect_add_to_cart",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.indirect_add_to_cart), 0)"
+        },
+        "conversions": {
+            "key": "conversions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.program_conversions), 0)"
+        },
+        "direct_viewproduct": {
+            "key": "direct_viewproduct",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.direct_viewproduct), 0)"
+        },
+        "booked_cost_usd": {
+            "key": "booked_cost_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.booked_cost_usd), 0)"
+        },
+        "indirect_conversions": {
+            "key": "indirect_conversions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.indirect_conversions), 0)"
+        },
+        "direct_conversions": {
+            "key": "direct_conversions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.direct_conversions), 0)"
+        },
+        "direct_sales": {
+            "key": "direct_sales",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.direct_sales), 0)"
+        },
+        "cost_usd": {
+            "key": "cost_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.cost_usd), 0)"
+        },
+        "indirect_viewproduct": {
+            "key": "indirect_viewproduct",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.indirect_viewproduct), 0)"
+        },
+        "sales_usd": {
+            "key": "sales_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.program_sales_usd), 0)"
+        },
+        "booked_impressions": {
+            "key": "booked_impressions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.booked_impressions), 0)"
+        },
+        "booked_cost": {
+            "key": "booked_cost",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.booked_cost), 0)"
+        },
+        "indirect_sales": {
+            "key": "indirect_sales",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.indirect_sales), 0)"
+        },
+        "direct_sales_usd": {
+            "key": "direct_sales_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.direct_sales_usd), 0)"
+        },
+        "onsite_impressions": {
+            "key": "onsite_impressions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.onsite_impressions), 0)"
+        },
+        "direct_add_to_cart": {
+            "key": "direct_add_to_cart",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.direct_add_to_cart), 0)"
+        },
+        "sec_10_views": {
+            "key": "sec_10_views",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.sec_10_views), 0)"
+        },
+        "sec_15_views": {
+            "key": "sec_15_views",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.sec_15_views), 0)"
+        },
+        "sec_3_views": {
+            "key": "sec_3_views",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.sec_3_views), 0)"
+        },
+        "sec_5_views": {
+            "key": "sec_5_views",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.sec_5_views), 0)"
+        },
+        "video_complete": {
+            "key": "video_complete",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.video_complete), 0)"
+        },
+        "video_first_quartile": {
+            "key": "video_first_quartile",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.video_first_quartile), 0)"
+        },
+        "video_midpoint": {
+            "key": "video_midpoint",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.video_midpoint), 0)"
+        },
+        "video_views": {
+            "key": "video_views",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.video_views), 0)"
+        },
+        "viewable_impressions": {
+            "key": "viewable_impressions",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.viewable_impressions), 0)"
+        },
+        "landing_page_add2cart": {
+            "key": "landing_page_add2cart",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.landing_page_add2cart), 0)"
+        },
+        "landing_page_salecomplete": {
+            "key": "landing_page_salecomplete",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.landing_page_salecomplete), 0)"
+        },
+        "landing_page_sales": {
+            "key": "landing_page_sales",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.landing_page_sales), 0)"
+        },
+        "landing_page_sales_usd": {
+            "key": "landing_page_sales_usd",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.landing_page_sales_usd), 0)"
+        },
+        "landing_page_viewproducts": {
+            "key": "landing_page_viewproducts",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.landing_page_viewproducts), 0)"
+        },
+        "reach": {
+            "key": "reach",
+            "selector": "COALESCE(SUM(os_brand_ad_facts.reach), 0)"
+        }
+    },
+    "merchantAttributes": {},
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "advancedFilters": {},
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Search Query Perf Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.rmn_campaign_tagging_dimension` AS campaign_tagging_dimension, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` AS brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` AS os_brand_ad_facts, `prj-onlinesales-prod-01.reporting.rmn_daily_margin` As rmn_daily_margin, `prj-onlinesales-prod-01.reporting.rmn_entity_flattern_dimensions` As rmn_entity_flattern_dimensions WHERE campaign_tagging_dimension.client_id = campaign_tagging_data.client_id AND campaign_tagging_dimension.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND campaign_tagging_dimension.client_id = marketing_campaign_dimensions.client_id AND campaign_tagging_dimension.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND brand_ads_dimensions.client_id = campaign_tagging_dimension.client_id AND brand_ads_dimensions.account_id = campaign_tagging_data.account_id AND os_brand_ad_facts.client_id = campaign_tagging_dimension.client_id AND os_brand_ad_facts.account_id = campaign_tagging_data.account_id AND os_brand_ad_facts.campaign_id = brand_ads_dimensions.campaign_id AND os_brand_ad_facts.campaign_id = campaign_tagging_data.campaign_id AND os_brand_ad_facts.inventory_ad_unit_id = brand_ads_dimensions.inventory_ad_unit_id AND brand_ads_dimensions.ad_id = os_brand_ad_facts.ad_id AND brand_ads_dimensions.ad_creative_id = os_brand_ad_facts.ad_creative_id AND rmn_entity_flattern_dimensions.ext_account_id = os_brand_ad_facts.client_id AND rmn_daily_margin.agency_id = rmn_entity_flattern_dimensions.agency_id AND rmn_daily_margin.mcc_agency_id = rmn_entity_flattern_dimensions.mcc_agency_id AND rmn_daily_margin.mcc_advertiser_id = rmn_entity_flattern_dimensions.mcc_advertiser_id AND rmn_daily_margin.rmn_account_id = rmn_entity_flattern_dimensions.rmn_account_id AND rmn_daily_margin.date = os_brand_ad_facts.date AND rmn_entity_flattern_dimensions.client_id = '__CLIENT_ID__' AND rmn_entity_flattern_dimensions.agency_id = '__AGENCY_ID__' AND ( ( os_brand_ad_facts.date >= '__START_DATE_1__' AND os_brand_ad_facts.date <= '__END_DATE_1__' ) OR ( os_brand_ad_facts.date >= '__START_DATE_2__' AND os_brand_ad_facts.date <= '__END_DATE_2__' ) ) AND ( ( rmn_daily_margin.date >= '__START_DATE_1__' AND rmn_daily_margin.date <= '__END_DATE_1__' ) OR ( rmn_daily_margin.date >= '__START_DATE_2__' AND rmn_daily_margin.date <= '__END_DATE_2__' ) ) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

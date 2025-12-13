@@ -1,0 +1,359 @@
+{
+    "id": "677d253e3d7782473075b906",
+    "reportType": "HYPERLOCAL_KEYWORD_REPORT",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "os_client_id": {
+            "key": "os_client_id",
+            "selector": "hyperlocal_entity_metadata.client_id"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(hyperlocal_entity_metadata.zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(hyperlocal_entity_metadata.region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(hyperlocal_entity_metadata.state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(hyperlocal_entity_metadata.city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "hyperlocal_entity_metadata.partner_name",
+            "type": "STRING"
+        },
+        "keyword": {
+            "key": "audience_id",
+            "selector": "google_keyword_facts.keyword"
+        },
+        "match_type": {
+            "key": "match_type",
+            "selector": "google_keyword_facts.match_type"
+        }, 
+        "date": {
+            "key": "Date",
+            "selector": "google_keyword_facts.date"
+        },
+        "month": {
+            "key": "Month",
+            "selector": "DATETIME_TRUNC(google_keyword_facts.date, month)"
+        },
+        "year": {
+            "key": "Year",
+            "selector": "extract(year from google_keyword_facts.date)"
+        },
+        "week": {
+            "key": "week",
+            "selector": "DATETIME_TRUNC(google_keyword_facts.date, isoweek)"
+        },
+        "partner_status": {
+            "key": "partner_status",
+            "selector": "(CASE WHEN hyperlocal_entity_metadata.status = 'ACTIVE' THEN 'Onboarded' ELSE 'Deboarded' END)"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "spends": {
+            "key": "spends",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_prev": {
+            "key": "spends_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_change": {
+            "key": "spends_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_perc": {
+            "key": "spends_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.cost > 0 ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) ), 1 )"
+        },
+        "paid_leads": {
+            "key": "paid_leads",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_prev": {
+            "key": "paid_leads_prev",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_change": {
+            "key": "paid_leads_change",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0) - ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_perc": {
+            "key": "paid_leads_perc",
+            "selector": "(ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0) - ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0))/NULLIF(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0) * 100"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions  end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.impressions > 0 ) then google_keyword_facts.impressions end ) ), 1 )"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks  end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.clicks > 0 ) then google_keyword_facts.clicks end ) ), 1 )"
+        },
+        "paid_cpl": {
+            "key": "paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "paid_cpl_prev": {
+            "key": "paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_change": {
+            "key": "paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_perc": {
+            "key": "paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 1 ) )"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 1 ) )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100) "
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )) - (COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ))"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 1 ) )"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "spends": {
+            "key": "spends",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_prev": {
+            "key": "spends_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_change": {
+            "key": "spends_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end )"
+        },
+        "spends_perc": {
+            "key": "spends_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.cost > 0 ) then google_keyword_facts.cost * static_currency_conversion.conversion_factor end ) ), 1 )"
+        },
+        "paid_leads": {
+            "key": "paid_leads",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_prev": {
+            "key": "paid_leads_prev",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_change": {
+            "key": "paid_leads_change",
+            "selector": "ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0) - ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0)"
+        },
+        "paid_leads_perc": {
+            "key": "paid_leads_perc",
+            "selector": "(ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0),0) - ROUND(COALESCE(sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.leads_generated  end ),0),0))/NULLIF(sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.leads_generated  end ),0) * 100"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions  end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions  end )"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.impressions end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.impressions > 0 ) then google_keyword_facts.impressions end ) ), 1 )"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks  end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks  end )"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' ) then google_keyword_facts.clicks end ) - sum( case when ( google_keyword_facts.date >= '__START_DATE_2__' and google_keyword_facts.date <= '__END_DATE_2__' ) then google_keyword_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( google_keyword_facts.date >= '__START_DATE_1__' and google_keyword_facts.date <= '__END_DATE_1__' and google_keyword_facts.clicks > 0 ) then google_keyword_facts.clicks end ) ), 1 )"
+        },
+        "paid_cpl": {
+            "key": "paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "paid_cpl_prev": {
+            "key": "paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_change": {
+            "key": "paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_perc": {
+            "key": "paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.leads_generated > 0 THEN google_keyword_facts.leads_generated END END ), 1 ) )"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ), 1 ) )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100) "
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.clicks > 0 THEN google_keyword_facts.clicks END END ) / SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.impressions > 0 THEN google_keyword_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 )) - (COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ))"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ) ) - ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN google_keyword_facts.cost > 0 THEN google_keyword_facts.cost * static_currency_conversion.conversion_factor END END ) / NULLIF(SUM( CASE WHEN ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) THEN google_keyword_facts.impressions END ), 0) * 1000, 1 ) )"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Keyword Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.google_keyword_facts` AS google_keyword_facts INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( google_keyword_facts.client_id = hyperlocal_entity_metadata.client_id AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' ) INNER JOIN `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' ) INNER JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion ON ( google_keyword_facts.currency = static_currency_conversion.from_currency AND hyperlocal_entity_metadata.currency = static_currency_conversion.to_currency ) WHERE ( ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) OR ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) ) AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.google_keyword_facts` AS google_keyword_facts INNER JOIN `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata ON ( google_keyword_facts.client_id = hyperlocal_entity_metadata.client_id AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' ) INNER JOIN `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping ON ( hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' ) INNER JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` AS static_currency_conversion ON ( google_keyword_facts.currency = static_currency_conversion.from_currency AND hyperlocal_entity_metadata.currency = static_currency_conversion.to_currency ) WHERE ( ( google_keyword_facts.date >= '__START_DATE_1__' AND google_keyword_facts.date <= '__END_DATE_1__' ) OR ( google_keyword_facts.date >= '__START_DATE_2__' AND google_keyword_facts.date <= '__END_DATE_2__' ) ) AND __FILTER__ AND __SEGMENT_FILTER__;"
+    },
+    "application": "kamService"
+}

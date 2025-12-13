@@ -1,0 +1,159 @@
+{
+    "reportType": "PULSE_PLA_CATEGORY_CAMPAIGN_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "campaign_category_data.category_l1"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "campaign_category_data.category_l2"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "campaign_category_data.category_l3"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "campaign_id": {
+            "key": "Campaign Id",
+            "selector": "marketing_campaign_dimensions.marketing_campaign_id",
+            "type": "STRING"
+        },
+        "campaign_name": {
+            "key": "Campaign Name",
+            "selector": "marketing_campaign_dimensions.alias",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "Os Client Id",
+            "selector": "marketing_campaign_dimensions.client_id",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "round(case when round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 then 0 else round(monetize_merchant_dimensions.remaning_balance,0) end ,2)",
+            "type": "STRING"
+        },
+        "current_daily_budget": {
+            "key": "Current Daily Budget",
+            "selector": "round(marketing_campaign_dimensions.daily_budget,2)",
+            "type": "STRING"
+        },
+        "bidding_strategy_type": {
+            "key": "bidding_strategy_type",
+            "selector": "case when( marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy = 'AUTO_CPC') then 'Max Performance CPC' when( marketing_campaign_dimensions.objective_name IN('Visitors', 'Visibility') AND marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.bidding_strategy = 'AUTO_CPM' ) then 'Max Performance CPM' when marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN ('CPC', 'CPM') then marketing_campaign_dimensions.bidding_strategy when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then 'ROI' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPM' then 'CPM' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) in ('CPD', 'CPM') then 'Fixed CPM' else 'UNKNOWN' end",
+            "type": "STRING"
+        },
+        "target_value": {
+            "key": "target_value",
+            "selector": "case when( marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN('AUTO_CPC', 'AUTO_CPM')) then 'Auto' when marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN ('CPC', 'CPM') then 'Set at Lower Level' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then CAST( marketing_campaign_dimensions.derived_goal as STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPM' THEN CAST( CASE WHEN CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) > 0 OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) IS NOT NULL THEN coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) * static_currency_conversion.conversion_factor ), 0 ) ELSE coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.biddable' ) AS FLOAT64 ) * static_currency_conversion.conversion_factor ), 0 ) END AS STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) in ('CPD', 'CPM') then 'Set at Inventory Level' else '-' end",
+            "type": "STRING"
+        },
+        "campaign_type": {
+            "key": "campaign_type",
+            "selector": "CASE WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' THEN 'Sponsored Product Ad' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') THEN 'Sponsored Display Ad' ELSE 'Sponsored Offsite Ad' END",
+            "type": "STRING"
+        },
+        "campaign_subtype": {
+            "key": "campaign_subtype",
+            "selector": "CASE WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'SMART_SHOPPING' AND(( marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.bidding_strategy IN ('AUTO_CPC', 'AUTO_CPM') AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility')) OR marketing_campaign_dimensions.objective_name = 'Absolute Revenue' ) THEN 'Smart Shopping' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN ('CPC', 'CPM') THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' END",
+            "type": "STRING"
+        },
+        "geo_targeting_enabled": {
+            "key": "geo_targeting_enabled",
+            "selector": "( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.geo_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END )",
+            "type": "STRING"
+        },
+        "audience_targeting_enabled": {
+            "key": "audience_targeting_enabled",
+            "selector": "( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.audience_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END )",
+            "type": "STRING"
+        },
+        "merchandise_targeting_enabled": {
+            "key": "merchandise_targeting_enabled",
+            "selector": "( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.merchandise_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END )",
+            "type": "STRING"
+        },
+        "bidding_level": {
+            "key": "merchandise_targeting_enabled",
+            "selector": "case when( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.keywordTargetingEnabled') = 'true' ) then 'Keywords' when ( marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN ('AUTO_CPC', 'AUTO_CPM') ) then 'Auto' else 'Category' end",
+            "type": "STRING"
+        },
+        "campaign_status":{
+            "key": "campaign_status",
+            "selector": "REPLACE( marketing_campaign_dimensions.effective_status, '_', ' ' )",
+            "type" : "STRING"
+        },
+        "campaign_start_date":{
+            "key" : "campaign_start_date",
+            "selector": "( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.start_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) )",
+            "type" : "STRING"
+        },
+        "campaign_end_date":{
+            "key" : "campaign_end_date",
+            "selector": "CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) ) >= '2036-01-01' THEN NULL ELSE ( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) ) END",
+            "type" : "STRING"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 6000
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "campaign_category_spend": {
+            "key": "campaign_category_spend",
+            "selector": "round(SUM(campaign_category_data.cost),2)"
+        },
+        "campaign_category_cpc": {
+            "key": "campaign_category_cpc",
+            "selector": "round(case when sum(campaign_category_data.clicks) >  0  then sum(campaign_category_data.cost)/ sum(campaign_category_data.clicks) else 0 end ,2)"
+        },
+        "campaign_category_cpm": {
+            "key": "campaign_category_cpm",
+            "selector": "round(case when sum(campaign_category_data.impressions) >  0  then (sum(campaign_category_data.cost) * 1000)/ sum(campaign_category_data.impressions) else 0 end ,2)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "SPA Category Campaign Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 30,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients, ( select os_product_ads_campaign_category_report_pla.merchant_id, os_product_ads_campaign_category_report_pla.client_id, os_product_ads_campaign_category_report_pla.marketing_campaign_id campaign_id, os_product_ads_campaign_category_report_pla.category_l1 as category_l1, concat( os_product_ads_campaign_category_report_pla.category_l1, concat( ' > ', case when os_product_ads_campaign_category_report_pla.category_l2 is null or os_product_ads_campaign_category_report_pla.category_l2 = '' then 'na' else os_product_ads_campaign_category_report_pla.category_l2 end ) ) as category_l2, concat( os_product_ads_campaign_category_report_pla.category_l1, concat( ' > ', concat( case when os_product_ads_campaign_category_report_pla.category_l2 is null or os_product_ads_campaign_category_report_pla.category_l2 = '' then 'na' else os_product_ads_campaign_category_report_pla.category_l2 end, concat( ' > ', case when os_product_ads_campaign_category_report_pla.category_l3 is null or os_product_ads_campaign_category_report_pla.category_l3 = '' then 'na' else os_product_ads_campaign_category_report_pla.category_l3 end ) ) ) ) as category_l3, sum(cost) cost, sum(clicks) clicks, sum(impressions) impressions  FROM `prj-onlinesales-prod-01.reporting.os_product_ads_campaign_category_report_pla` os_product_ads_campaign_category_report_pla, `prj-onlinesales-prod-01.reporting.agencies` agencies where agencies.marketplace_client_id = os_product_ads_campaign_category_report_pla.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND os_product_ads_campaign_category_report_pla.date >= DATE_SUB( CURRENT_DATE(), INTERVAL 7 DAY ) AND os_product_ads_campaign_category_report_pla.date <= DATE_SUB( CURRENT_DATE(), INTERVAL 1 DAY ) GROUP BY 1, 2, 3, 4, 5, 6 HAVING SUM(product_count)> 0 or cost > 0 ) campaign_category_data where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' and marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id and marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id and lower( monetize_merchant_dimensions.merchant_id ) = lower( campaign_category_data.merchant_id ) and campaign_category_data.client_id = campaign_tagging_data.client_id and campaign_category_data.campaign_id = campaign_tagging_data.marketing_campaign_id and marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id and marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id and __FILTER__ and static_currency_conversion.from_currency = 'USD' and static_currency_conversion.to_currency = monetize_merchant_dimensions.currency group by __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__",
+        "MERCHANT": ""
+    },
+    "application": "irisTestApplication"
+}

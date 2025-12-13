@@ -1,0 +1,133 @@
+{
+    "reportType": "CAMPAIGN_PERF_SCHEDULE_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "overall_perf_data.merchant_id"
+        },
+        "agency_id": {
+            "key": "Agency Id",
+            "selector": "overall_perf_data.agency_id"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "overall_perf_data.merchant_name"
+        },
+        "campaign_name": {
+            "key": "Campaign Name",
+            "selector": "overall_perf_data.campaign_name"
+        },
+        "currency": {
+            "key": "Currency",
+            "selector": "overall_perf_data.currency"
+        },
+        "daily_budget": {
+            "key": "Current Daily Budget",
+            "selector": "overall_perf_data.daily_budget"
+        },
+        "status": {
+            "key": "Status",
+            "selector": "overall_perf_data.status"
+        },
+        "campaign_creation_date": {
+            "key": "Campaign Creation Date",
+            "selector": "overall_perf_data.campaign_creation_date"
+        },
+        "clientId": {
+            "key": "Os Client Id",
+            "selector": "overall_perf_data.client_id"
+        },
+        "campaign_id": {
+            "key": "Campaign Id",
+            "selector": "overall_perf_data.campaign_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "overall_perf_data.spend"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "overall_perf_data.impressions"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "overall_perf_data.clicks"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "overall_perf_data.orders"
+        },
+        "revenue": {
+            "key": "revenue",
+            "selector": "overall_perf_data.revenue"
+        },
+        "same_sku_orders": {
+            "key": "same_sku_orders",
+            "selector": "overall_perf_data.same_sku_orders"
+        },
+        "same_sku_revenue": {
+            "key": "same_sku_revenue",
+            "selector": "overall_perf_data.same_sku_revenue"
+        },
+        "other_sku_orders": {
+            "key": "other_sku_orders",
+            "selector": "overall_perf_data.other_sku_orders"
+        },
+        "other_sku_revenue": {
+            "key": "other_sku_revenue",
+            "selector": "overall_perf_data.other_sku_revenue"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "overall_perf_data.cpc"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "overall_perf_data.cpm"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "overall_perf_data.roi"
+        },
+        "avg_time_in_budget": {
+            "key": "avg_time_in_budget",
+            "selector": "overall_perf_data.avg_time_in_budget"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Peformance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM( SELECT campaign_perf_data.merchant_id AS merchant_id, campaign_perf_data.merchant_name AS merchant_name, campaign_perf_data.campaign_name AS campaign_name, campaign_perf_data.currency AS currency, campaign_perf_data.daily_budget AS daily_budget, campaign_perf_data.status AS status, campaign_perf_data.campaign_creation_date AS campaign_creation_date, CAST(campaign_perf_data.client_id AS INT64) AS client_id, campaign_perf_data.campaign_id AS campaign_id, campaign_perf_data.agency_id AS agency_id, SUM(campaign_perf_data.spend) AS spend, SUM(campaign_perf_data.impressions) AS impressions, SUM(campaign_perf_data.clicks) AS clicks, SUM(campaign_perf_data.orders) AS orders, SUM(campaign_perf_data.revenue) AS revenue, SUM(campaign_perf_data.same_sku_orders) AS same_sku_orders, SUM(campaign_perf_data.same_sku_revenue) AS same_sku_revenue, SUM(campaign_perf_data.other_sku_orders) AS other_sku_orders, SUM(campaign_perf_data.other_sku_revenue) AS other_sku_revenue, CASE WHEN SUM(campaign_perf_data.clicks) = 0.0 THEN 0 ELSE SUM(campaign_perf_data.spend) / SUM(campaign_perf_data.clicks) END cpc, CASE WHEN SUM(campaign_perf_data.spend) = 0.0 THEN 0 ELSE SUM(campaign_perf_data.revenue) / SUM(campaign_perf_data.spend) END roi, AVG( CASE WHEN ( ( TIME( TIMESTAMP_SECONDS( CAST( ROUND( ( ( CASE WHEN budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time) IS NOT NULL THEN ROUND( budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME(CURRENT_DATE(), TIME('1970-01-01 23:59:59')) ) ) ) END ) ), 0 ) AS INT64 ) ) ) ) = '23:59:59' ) THEN 100 ELSE EXTRACT( HOUR FROM TIME( TIMESTAMP_SECONDS( CAST( ( CASE WHEN budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time ) IS NOT NULL THEN ROUND( budget_daily_budget_exhaustion_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME(CURRENT_DATE(), TIME('1970-01-01 23:59:59')) ) ) ) END ) AS INT64 ) ) ) ) * 100 / 24 END ) AS avg_time_in_budget, CASE WHEN SUM(campaign_perf_data.impressions) = 0.0 THEN 0 ELSE ( SUM(campaign_perf_data.spend) / SUM(campaign_perf_data.impressions) ) * 1000 END cpm FROM ( SELECT campaign_performance_facts.date AS date, campaign_tagging_data.marketing_campaign_id AS campaign_id, clients.agency_id AS agency_id, marketing_campaign_dimensions.alias AS campaign_name, campaign_performance_facts.client_id AS client_id, clients.seller_id AS merchant_id, clients.alias AS merchant_name, marketing_campaign_dimensions.daily_budget AS daily_budget, CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.campaign_creation_date, 'UTC' ), clients.timezone ) AS STRING ) AS campaign_creation_date, marketing_campaign_dimensions.effective_status AS status, campaign_performance_facts.currency AS currency, campaign_performance_facts.cost AS spend, campaign_performance_facts.impressions AS impressions, campaign_performance_facts.clicks AS clicks, campaign_performance_facts.conversions AS orders, campaign_performance_facts.conversion_value AS revenue, campaign_performance_facts.same_sku_program_conversions AS same_sku_orders, campaign_performance_facts.same_sku_program_sales AS same_sku_revenue, campaign_performance_facts.conversions - campaign_performance_facts.same_sku_program_conversions AS other_sku_orders, campaign_performance_facts.conversion_value - campaign_performance_facts.same_sku_program_sales AS other_sku_revenue, CASE WHEN campaign_performance_facts.cost = 0.0 THEN 0 ELSE campaign_performance_facts.conversion_value / campaign_performance_facts.cost END AS roi, CASE WHEN campaign_performance_facts.clicks = 0.0 THEN 0 ELSE campaign_performance_facts.cost / campaign_performance_facts.clicks END AS cpc FROM `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients WHERE campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND campaign_performance_facts.account_id = campaign_tagging_data.account_id AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND campaign_performance_facts.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.client_id = campaign_performance_facts.client_id AND clients.client_id = marketing_campaign_dimensions.client_id AND clients.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id ) AS campaign_perf_data LEFT JOIN ( SELECT os_ads_campaign_daily_budget_exhaust_log.date, os_ads_campaign_daily_budget_exhaust_log.client_id AS client_id, os_ads_campaign_daily_budget_exhaust_log.marketing_campaign_id AS campaign_id, marketplace_clients.agency_id AS agency_id, UNIX_SECONDS( ( ( CASE WHEN os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted = TRUE THEN ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted_timestamp_utc, 'UTC' ), marketplace_clients.timezone ) ) ) ) ) ELSE TIMESTAMP( DATETIME(CURRENT_DATE(), TIME('1970-01-01 23:59:59')) ) END ) ) ) AS avg_campaign_daily_exhaustion_time FROM `prj-onlinesales-prod-01.reporting.os_ads_campaign_daily_budget_exhaust_log` os_ads_campaign_daily_budget_exhaust_log, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients WHERE os_ads_campaign_daily_budget_exhaust_log.client_id = monetize_merchant_dimensions.client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND ( ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_1__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_1__' ) ) AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' ) AS budget_daily_budget_exhaustion_data ON campaign_perf_data.date = budget_daily_budget_exhaustion_data.date AND campaign_perf_data.client_id = budget_daily_budget_exhaustion_data.client_id AND campaign_perf_data.campaign_id = budget_daily_budget_exhaustion_data.campaign_id AND campaign_perf_data.agency_id = budget_daily_budget_exhaustion_data.agency_id GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ) AS overall_perf_data WHERE overall_perf_data.agency_id = '__AGENCY_ID__' AND __FILTER__",
+        "MERCHANT": "",
+        "GROUPED": ""
+    },
+    "application": "irisTestApplication"
+}

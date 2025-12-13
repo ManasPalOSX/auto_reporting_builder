@@ -1,0 +1,480 @@
+{
+  "metadata": {
+    "version": "1.1",
+    "created_date": "2025-12-13",
+    "database": "reporting",
+    "description": "Consolidated data dictionary for campaign performance reporting framework",
+    "last_updated": "2025-12-13"
+  },
+  
+  "tables": {
+    "monetize_merchant_dimensions": {
+      "name": "monetize_merchant_dimensions",
+      "description": "Central merchant dimension table containing comprehensive merchant information including performance metrics, demographics, and categorization data",
+      "type": "dimension",
+      "update_frequency": "daily",
+      
+      "primary_keys": ["agency_id", "marketplace_client_id", "merchant_id"],
+      
+      "search_keywords": [
+        "merchant", "seller", "monetize", "performance", "category", 
+        "quality", "hygiene", "campaign", "spend", "revenue", "pareto"
+      ],
+      
+      "key_columns": {
+        "identifiers": ["agency_id", "marketplace_client_id", "merchant_id"],
+        "status_fields": ["merchant_status", "is_seller_pareto"],
+        "financial_metrics": ["total_spend", "program_revenue_last_30_days_usd"],
+        "quality_metrics": ["quality_score"]
+      },
+      
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id", "agency_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links merchants to their client accounts"
+        }
+      ],
+      
+      "common_queries": [
+        {
+          "name": "Find active merchants with high spend",
+          "description": "Identify top-spending active merchants",
+          "sample_filter": "merchant_status = 'ACTIVE' AND total_spend > threshold"
+        },
+        {
+          "name": "Get pareto merchants by category",
+          "description": "Retrieve top performers by merchant category",
+          "sample_filter": "is_seller_pareto = true GROUP BY category"
+        },
+        {
+          "name": "Calculate merchant quality scores",
+          "description": "Analyze merchant quality distribution",
+          "sample_filter": "quality_score IS NOT NULL"
+        },
+        {
+          "name": "Track merchant performance over time",
+          "description": "Monitor merchant metrics trends",
+          "sample_filter": "Time series analysis on performance metrics"
+        }
+      ],
+      
+      "business_rules": {
+        "merchant_status": {
+          "logic": "CASE WHEN status = 'NON_ONBOARDED' THEN 'Non Onboarded' WHEN remaning_balance <= 0.01 AND total_topup > 0 AND client_status = 'ACTIVE' THEN 'Exhausted' WHEN client_status = 'INACTIVE' THEN 'Churned' WHEN remaning_balance > 0.01 AND client_status = 'ACTIVE' THEN 'ACTIVE' WHEN client_status = 'ACTIVE' THEN 'Not Activated' END",
+          "description": "Derived merchant status based on balance and activity"
+        }
+      },
+      
+      "data_quality_checks": [
+        "Primary keys must be non-null",
+        "Quality score must be between 0 and 100",
+        "Financial metrics should be non-negative"
+      ]
+    },
+    
+    "realtime_client_campaign_performance_facts": {
+      "name": "realtime_client_campaign_performance_facts",
+      "description": "Real-time hourly performance metrics for client campaigns across different vendors and channels",
+      "type": "fact",
+      "update_frequency": "hourly",
+      
+      "primary_keys": ["marketplace_client_id", "client_id", "campaign_id", "date_hour"],
+      
+      "search_keywords": [
+        "realtime", "performance", "campaign", "clicks", "impressions", 
+        "cost", "hourly", "vendor", "channel", "metrics"
+      ],
+      
+      "key_columns": {
+        "identifiers": ["marketplace_client_id", "client_id", "campaign_id"],
+        "dimensions": ["vendor", "channel", "date_hour"],
+        "metrics": ["clicks", "impressions", "cost_usd"]
+      },
+      
+      "vendor_values": ["os_ads", "google", "facebook", "amazon", "bing"],
+      "channel_values": ["os_product_ads", "search", "display", "shopping", "video"],
+      
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links performance data to client information"
+        },
+        {
+          "related_table": "marketing_campaign_dimensions",
+          "join_keys": ["campaign_id", "client_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links performance to campaign configuration"
+        }
+      ],
+      
+      "common_queries": [
+        {
+          "name": "Real-time campaign performance monitoring",
+          "description": "Monitor live campaign metrics",
+          "sample_filter": "date_hour >= NOW() - INTERVAL '24 hours'"
+        },
+        {
+          "name": "Hourly budget pacing",
+          "description": "Track spend velocity by hour",
+          "sample_filter": "GROUP BY date_hour, campaign_id"
+        },
+        {
+          "name": "Vendor performance comparison",
+          "description": "Compare metrics across advertising platforms",
+          "sample_filter": "GROUP BY vendor, channel"
+        },
+        {
+          "name": "Click-through rate calculation",
+          "description": "Calculate CTR by campaign and time",
+          "sample_filter": "clicks / NULLIF(impressions, 0) as ctr"
+        }
+      ],
+      
+      "calculated_metrics": [
+        {
+          "name": "ctr",
+          "formula": "clicks / impressions",
+          "description": "Click-through rate"
+        },
+        {
+          "name": "cpc",
+          "formula": "cost_usd / clicks",
+          "description": "Cost per click in USD"
+        },
+        {
+          "name": "cpm",
+          "formula": "(cost_usd / impressions) * 1000",
+          "description": "Cost per thousand impressions in USD"
+        }
+      ],
+      
+      "data_quality_checks": [
+        "All metrics should be non-negative",
+        "date_hour should be within reasonable bounds",
+        "vendor and channel must be from allowed values"
+      ]
+    },
+    
+    "clients": {
+      "name": "clients",
+      "description": "Core client dimension table containing comprehensive client account information, subscription details, and financial metrics",
+      "type": "dimension",
+      "update_frequency": "daily",
+      
+      "primary_keys": ["client_id"],
+      
+      "search_keywords": [
+        "client", "account", "subscription", "budget", "topup", 
+        "spend", "agency", "shop", "seller", "merchant", "balance"
+      ],
+      
+      "key_columns": {
+        "identifiers": ["client_id", "name"],
+        "status_fields": ["status", "client_status_on_ui", "persona"],
+        "financial_metrics": ["total_spend_amount_usd", "remaining_budget_amount_usd"],
+        "feature_flags": ["is_monetize_enabled"]
+      },
+      
+      "status_values": ["ACTIVE", "INACTIVE", "PAUSED", "CHURNED"],
+      "persona_values": ["SILVER", "GOLD", "PLATINUM"],
+      
+      "relationships": [
+        {
+          "related_table": "monetize_merchant_dimensions",
+          "join_keys": ["client_id", "agency_id"],
+          "relationship_type": "one-to-many",
+          "description": "One client can have multiple merchants"
+        },
+        {
+          "related_table": "campaign_tagging_data",
+          "join_keys": ["client_id"],
+          "relationship_type": "one-to-many",
+          "description": "One client can have multiple campaigns"
+        }
+      ],
+      
+      "common_queries": [
+        {
+          "name": "Active clients with positive balance",
+          "description": "Find clients ready to spend",
+          "sample_filter": "status = 'ACTIVE' AND remaining_budget_amount_usd > 0"
+        },
+        {
+          "name": "Client budget utilization",
+          "description": "Analyze spend vs budget",
+          "sample_filter": "total_spend_amount_usd / (total_spend_amount_usd + remaining_budget_amount_usd)"
+        },
+        {
+          "name": "Churned client analysis",
+          "description": "Understand client churn patterns",
+          "sample_filter": "status = 'INACTIVE' OR client_status_on_ui = 'CHURNED'"
+        },
+        {
+          "name": "Client tier distribution",
+          "description": "Distribution across personas",
+          "sample_filter": "GROUP BY persona"
+        }
+      ],
+      
+      "business_rules": {
+        "client_status_on_ui": {
+          "logic": "CASE WHEN (COALESCE(aggregated_topup_amount, 0) - COALESCE(total_amount_spent, 0) <= 0 AND status != 'INACTIVE') THEN 'EXHAUSTED' WHEN status = 'INACTIVE' THEN 'CHURNED' ELSE status END",
+          "description": "UI display status based on balance and activity"
+        }
+      },
+      
+      "data_quality_checks": [
+        "client_id must be unique and non-null",
+        "Financial metrics should be consistent",
+        "Status values must be from allowed list"
+      ]
+    },
+    
+    "campaign_tagging_data": {
+      "name": "campaign_tagging_data",
+      "description": "Contains campaign-level tagging and classification data for marketing campaigns across different advertising platforms",
+      "type": "dimension",
+      "update_frequency": "daily",
+      
+      "primary_keys": ["account_id", "campaign_id", "vendor"],
+      
+      "search_keywords": [
+        "campaign", "tagging", "vendor", "channel", "objective", 
+        "strategy", "facebook", "google", "classification"
+      ],
+      
+      "key_columns": {
+        "identifiers": ["account_id", "campaign_id"],
+        "dimensions": ["vendor", "objective_type"],
+        "strategy": ["strategy_id"]
+      },
+      
+      "vendor_values": ["google", "facebook", "amazon", "bing", "twitter"],
+      "objective_values": ["OUTCOME_SALES", "OUTCOME_ENGAGEMENT", "OUTCOME_AWARENESS", "CONVERSIONS", "TRAFFIC", "LEADS"],
+      
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links campaign tags to client accounts"
+        },
+        {
+          "related_table": "marketing_campaign_dimensions",
+          "join_keys": ["marketing_campaign_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links to campaign configuration"
+        }
+      ],
+      
+      "common_queries": [
+        {
+          "name": "Campaigns by objective type",
+          "description": "Analyze campaign distribution by goals",
+          "sample_filter": "GROUP BY objective_type, vendor"
+        },
+        {
+          "name": "Cross-platform campaign mapping",
+          "description": "Map campaigns across vendors",
+          "sample_filter": "Unified campaign view across platforms"
+        },
+        {
+          "name": "Strategy performance analysis",
+          "description": "Evaluate strategy effectiveness",
+          "sample_filter": "JOIN with performance metrics GROUP BY strategy_id"
+        },
+        {
+          "name": "Vendor distribution",
+          "description": "Campaign count by advertising platform",
+          "sample_filter": "COUNT(*) GROUP BY vendor"
+        }
+      ],
+      
+      "data_quality_checks": [
+        "Primary keys must be non-null",
+        "Vendor must be from allowed values",
+        "Objective type should align with vendor capabilities"
+      ]
+    },
+    
+    "marketing_campaign_dimensions": {
+      "name": "marketing_campaign_dimensions",
+      "description": "Daily snapshot of marketing campaign configuration and metadata. Tracks campaign settings, budgets, and performance goals over time",
+      "type": "dimension",
+      "update_frequency": "daily_snapshot",
+      
+      "primary_keys": ["client_id", "date", "marketing_campaign_id"],
+      
+      "search_keywords": [
+        "marketing", "campaign", "budget", "goal", "status", 
+        "bidding", "spend", "daily", "snapshot", "configuration"
+      ],
+      
+      "key_columns": {
+        "identifiers": ["marketing_campaign_id", "client_id"],
+        "time": ["date"],
+        "status": ["status"],
+        "budget": ["spend_cap", "daily_budget", "spend"],
+        "strategy": ["bidding_strategy"],
+        "quality": ["launch_hygiene"]
+      },
+      
+      "status_values": ["ACTIVE", "PAUSED", "COMPLETED", "DRAFT", "DELETED"],
+      "bidding_values": ["CPC", "CPM", "CPA", "ROAS", "MAX_CLICKS", "MAX_CONVERSIONS"],
+      
+      "relationships": [
+        {
+          "related_table": "clients",
+          "join_keys": ["client_id"],
+          "relationship_type": "many-to-one",
+          "description": "Links campaigns to client accounts"
+        },
+        {
+          "related_table": "campaign_tagging_data",
+          "join_keys": ["marketing_campaign_id"],
+          "relationship_type": "one-to-many",
+          "description": "One marketing campaign can have multiple vendor campaigns"
+        }
+      ],
+      
+      "common_queries": [
+        {
+          "name": "Active campaigns with budget",
+          "description": "Find campaigns ready to serve",
+          "sample_filter": "status = 'ACTIVE' AND (spend_cap - spend) > 0"
+        },
+        {
+          "name": "Campaign budget pacing",
+          "description": "Monitor spend velocity",
+          "sample_filter": "spend / NULLIF(spend_cap, 0) as pacing_percentage"
+        },
+        {
+          "name": "Campaign status distribution",
+          "description": "Campaign counts by status",
+          "sample_filter": "COUNT(*) GROUP BY status, date"
+        },
+        {
+          "name": "Bidding strategy performance",
+          "description": "Analyze effectiveness by strategy",
+          "sample_filter": "JOIN with performance GROUP BY bidding_strategy"
+        }
+      ],
+      
+      "snapshot_behavior": {
+        "description": "Daily snapshots capture campaign state at end of day",
+        "key_changes_tracked": ["status", "budget", "bidding_strategy"],
+        "history_retention": "Maintains full history for trend analysis"
+      },
+      
+      "data_quality_checks": [
+        "Spend should not exceed spend_cap",
+        "Daily budget should be reasonable fraction of spend_cap",
+        "Launch hygiene should be checked for active campaigns"
+      ]
+    }
+  },
+  
+  "common_patterns": {
+    "currency_handling": {
+      "description": "All financial tables maintain both local currency and USD amounts",
+      "pattern": "USD amounts suffixed with '_usd' in column names",
+      "implementation": "Currency conversion happens at data ingestion"
+    },
+    
+    "timezone_management": {
+      "description": "Client timezones stored and respected in all time calculations",
+      "pattern": "UTC timestamps for system, local timezone for client metrics",
+      "implementation": "date_hour fields use client timezone, system timestamps use UTC"
+    },
+    
+    "status_derivation": {
+      "description": "Multiple derived status fields based on business logic",
+      "pattern": "Effective status calculated from balance, activity, and configuration",
+      "examples": ["merchant_status", "client_status_on_ui"]
+    },
+    
+    "incremental_loading": {
+      "description": "All tables use ATHENA_LAST_UPDATE for incremental processing",
+      "pattern": "Checkpoint-based loading prevents data duplication",
+      "implementation": "Each table tracks last update timestamp for ETL"
+    },
+    
+    "hierarchical_keys": {
+      "description": "Multi-level identifiers for proper data segregation",
+      "pattern": "agency_id -> client_id -> merchant_id/campaign_id hierarchy",
+      "implementation": "Composite primary keys ensure uniqueness at each level"
+    }
+  },
+  
+  "data_lineage": {
+    "upstream_sources": {
+      "monetize_platform": ["monetize_merchant_dimensions"],
+      "advertising_apis": ["realtime_client_campaign_performance_facts", "campaign_tagging_data"],
+      "client_management": ["clients"],
+      "campaign_management": ["marketing_campaign_dimensions"]
+    },
+    
+    "downstream_consumers": {
+      "reporting_dashboards": "All tables",
+      "alerting_systems": ["realtime_client_campaign_performance_facts"],
+      "billing_systems": ["clients", "monetize_merchant_dimensions"],
+      "analytics_warehouse": "All tables for historical analysis"
+    }
+  },
+  
+  "glossary": {
+    "business_terms": {
+      "PLA": "Product Listing Ads",
+      "SOV": "Share of Voice", 
+      "ROI": "Return on Investment",
+      "Pareto": "Top performing merchants (80/20 rule)",
+      "Hygiene": "Data quality and completeness checks",
+      "Persona": "Client tier classification (Silver/Gold/Platinum)",
+      "Attribution Window": "Time period for crediting conversions to ad interactions"
+    },
+    
+    "technical_terms": {
+      "CTR": "Click-Through Rate (clicks/impressions)",
+      "CPM": "Cost Per Mille (thousand impressions)",
+      "CPC": "Cost Per Click",
+      "CPA": "Cost Per Acquisition",
+      "ROAS": "Return on Ad Spend",
+      "SKU": "Stock Keeping Unit"
+    },
+    
+    "platform_terms": {
+      "LMS": "Lead Management System",
+      "SDA": "Store Display Ads",
+      "TTYA": "Take To Your Audience",
+      "os_ads": "Platform's native advertising system",
+      "os_product_ads": "Platform's product advertising channel"
+    }
+  },
+  
+  "best_practices": {
+    "querying": [
+      "Always filter by date ranges to improve performance",
+      "Use appropriate joins based on documented relationships",
+      "Consider timezone when querying time-based data",
+      "Leverage indexes on primary keys for faster lookups"
+    ],
+    
+    "data_quality": [
+      "Validate currency conversions when mixing local and USD amounts",
+      "Check for null values in derived status fields",
+      "Ensure campaign and merchant hierarchies are consistent",
+      "Monitor for data freshness using update timestamps"
+    ],
+    
+    "performance": [
+      "Partition large fact tables by date",
+      "Use columnar storage for analytical queries",
+      "Aggregate real-time data for historical reporting",
+      "Cache frequently accessed dimension data"
+    ]
+  }
+}

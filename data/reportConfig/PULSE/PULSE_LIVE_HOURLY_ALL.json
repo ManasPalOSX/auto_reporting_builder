@@ -1,0 +1,336 @@
+{
+    "reportType": "PULSE_LIVE_HOURLY_ALL",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 300
+    },
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(monetize_merchant_dimensions.merchant_type)",
+            "type": "STRING"
+        },
+        "hour": {
+            "key": "Hour",
+            "selector": "hourly_snapshot.hours",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "today_overall_spend": {
+            "key": "today_overall_spend",
+            "selector": "COALESCE(SUM(today_spend), 0)",
+            "type": "FLOAT"
+        },
+        "today_overall_clicks": {
+            "key": "today_overall_clicks",
+            "selector": "COALESCE(SUM(today_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "today_overall_impressions": {
+            "key": "today_overall_impressions",
+            "selector": "COALESCE(SUM(today_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "today_overall_cpc": {
+            "key": "today_overall_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_spend), SUM(today_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "today_overall_ctr": {
+            "key": "today_overall_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_clicks) * 100, SUM(today_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "today_overall_cpm": {
+            "key": "today_overall_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_spend) * 1000, SUM(today_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "today_spa_spend": {
+            "key": "today_spa_spend",
+            "selector": "COALESCE(SUM(today_spa_spend), 0)",
+            "type": "FLOAT"
+        },
+        "today_spa_clicks": {
+            "key": "today_spa_clicks",
+            "selector": "COALESCE(SUM(today_spa_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "today_spa_impressions": {
+            "key": "today_spa_impressions",
+            "selector": "COALESCE(SUM(today_spa_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "today_spa_cpc": {
+            "key": "today_spa_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_spa_spend), SUM(today_spa_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "today_spa_ctr": {
+            "key": "today_spa_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_spa_clicks) * 100, SUM(today_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "today_spa_cpm": {
+            "key": "today_spa_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_spa_spend) * 1000, SUM(today_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "today_sda_spend": {
+            "key": "today_sda_spend",
+            "selector": "COALESCE(SUM(today_sda_spend), 0)",
+            "type": "FLOAT"
+        },
+        "today_sda_clicks": {
+            "key": "today_sda_clicks",
+            "selector": "COALESCE(SUM(today_sda_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "today_sda_impressions": {
+            "key": "today_sda_impressions",
+            "selector": "COALESCE(SUM(today_sda_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "today_sda_cpc": {
+            "key": "today_sda_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_sda_spend), SUM(today_sda_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "today_sda_ctr": {
+            "key": "today_sda_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_sda_clicks) * 100, SUM(today_sda_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "today_sda_cpm": {
+            "key": "today_sda_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(today_sda_spend) * 1000, SUM(today_sda_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_overall_spend": {
+            "key": "yesterday_overall_spend",
+            "selector": "COALESCE(SUM(yesterday_spend), 0)",
+            "type": "FLOAT"
+        },
+        "yesterday_overall_clicks": {
+            "key": "yesterday_overall_clicks",
+            "selector": "COALESCE(SUM(yesterday_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_overall_impressions": {
+            "key": "yesterday_overall_impressions",
+            "selector": "COALESCE(SUM(yesterday_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_overall_cpc": {
+            "key": "yesterday_overall_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_spend), SUM(yesterday_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_overall_ctr": {
+            "key": "yesterday_overall_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_clicks) * 100, SUM(yesterday_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_overall_cpm": {
+            "key": "yesterday_overall_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_spend) * 1000, SUM(yesterday_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_overall_spend": {
+            "key": "same_day_last_week_overall_spend",
+            "selector": "COALESCE(SUM(week_spend), 0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_overall_clicks": {
+            "key": "same_day_last_week_overall_clicks",
+            "selector": "COALESCE(SUM(week_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_overall_impressions": {
+            "key": "same_day_last_week_overall_impressions",
+            "selector": "COALESCE(SUM(week_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_overall_cpc": {
+            "key": "same_day_last_week_overall_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_spend), SUM(week_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_overall_ctr": {
+            "key": "same_day_last_week_overall_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_clicks) * 100, SUM(week_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_overall_cpm": {
+            "key": "same_day_last_week_overall_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_spend) * 1000, SUM(week_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_spa_spend": {
+            "key": "yesterday_spa_spend",
+            "selector": "COALESCE(SUM(yesterday_spa_spend), 0)",
+            "type": "FLOAT"
+        },
+        "yesterday_spa_clicks": {
+            "key": "yesterday_spa_clicks",
+            "selector": "COALESCE(SUM(yesterday_spa_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_spa_impressions": {
+            "key": "yesterday_spa_impressions",
+            "selector": "COALESCE(SUM(yesterday_spa_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_spa_cpc": {
+            "key": "yesterday_spa_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_spa_spend), SUM(yesterday_spa_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_spa_ctr": {
+            "key": "yesterday_spa_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_spa_clicks) * 100, SUM(yesterday_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_spa_cpm": {
+            "key": "yesterday_spa_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_spa_spend) * 1000, SUM(yesterday_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_spa_spend": {
+            "key": "same_day_last_week_spa_spend",
+            "selector": "COALESCE(SUM(week_spa_spend), 0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_spa_clicks": {
+            "key": "same_day_last_week_spa_clicks",
+            "selector": "COALESCE(SUM(week_spa_clicks),0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_spa_impressions": {
+            "key": "same_day_last_week_spa_impressions",
+            "selector": "COALESCE(SUM(week_spa_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_spa_cpc": {
+            "key": "same_day_last_week_spa_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_spa_spend), SUM(week_spa_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_spa_ctr": {
+            "key": "same_day_last_week_spa_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_spa_clicks) * 100, SUM(week_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_spa_cpm": {
+            "key": "same_day_last_week_spa_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_spa_spend) * 1000, SUM(week_spa_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_sda_spend": {
+            "key": "yesterday_sda_spend",
+            "selector": "COALESCE(SUM(yesterday_sda_spend), 0)",
+            "type": "FLOAT"
+        },
+        "yesterday_sda_clicks": {
+            "key": "yesterday_sda_clicks",
+            "selector": "COALESCE(SUM(yesterday_sda_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_sda_impressions": {
+            "key": "yesterday_sda_impressions",
+            "selector": "COALESCE(SUM(yesterday_sda_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "yesterday_sda_cpc": {
+            "key": "yesterday_sda_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_sda_spend), SUM(yesterday_sda_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_sda_ctr": {
+            "key": "yesterday_sda_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_sda_clicks) * 100, SUM(yesterday_sda_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "yesterday_sda_cpm": {
+            "key": "yesterday_sda_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(yesterday_sda_spend) * 1000, SUM(yesterday_sda_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_sda_spend": {
+            "key": "same_day_last_week_sda_spend",
+            "selector": "COALESCE(SUM(week_sda_spend), 0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_sda_clicks": {
+            "key": "same_day_last_week_sda_clicks",
+            "selector": "COALESCE(SUM(week_sda_clicks), 0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_sda_impressions": {
+            "key": "same_day_last_week_sda_impressions",
+            "selector": "COALESCE(SUM(week_sda_impressions), 0)",
+            "type": "INTEGER"
+        },
+        "same_day_last_week_sda_cpc": {
+            "key": "same_day_last_week_sda_cpc",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_sda_spend), SUM(week_sda_clicks)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_sda_ctr": {
+            "key": "same_day_last_week_sda_ctr",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_sda_clicks) * 100, SUM(week_sda_impressions)),0)",
+            "type": "FLOAT"
+        },
+        "same_day_last_week_sda_cpm": {
+            "key": "same_day_last_week_sda_cpm",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(week_sda_spend) * 1000, SUM(week_sda_impressions)),0)",
+            "type": "FLOAT"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "max_availability_client_timezone_hour": {
+            "key": "max_availability_client_timezone_hour",
+            "selector": "EXTRACT(HOUR FROM(max(cvcpf.date_hour)))"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Performance Line Chart",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0,
+        "dataAvailabilityDays": 7,
+        "maxDataFetchDaysDuration": 7
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.hourly_snapshot` hourly_snapshot LEFT JOIN ( SELECT EXTRACT( HOUR FROM cvcpf.date_hour ) AS hour, SUM(cvcpf.cost) as today_spend, SUM(cvcpf.clicks) as today_clicks, SUM(cvcpf.impressions) as today_impressions, SUM( IF(cvcpf.channel = 'os_product_ads', cvcpf.cost, 0) ) as today_spa_spend, SUM( IF( cvcpf.channel = 'os_product_ads', cvcpf.clicks, 0 ) ) as today_spa_clicks, SUM( IF( cvcpf.channel = 'os_product_ads', cvcpf.impressions, 0 ) ) as today_spa_impressions, SUM( IF(cvcpf.channel = 'os_brand_ads', cvcpf.cost, 0) ) as today_sda_spend, SUM( IF(cvcpf.channel = 'os_brand_ads', cvcpf.clicks, 0) ) as today_sda_clicks, SUM( IF( cvcpf.channel = 'os_brand_ads', cvcpf.impressions, 0 ) ) as today_sda_impressions FROM `prj-onlinesales-prod-01.reporting.realtime_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions WHERE cvcpf.date_hour >= DATETIME(CURRENT_DATE(c.timezone)) AND cvcpf.date_hour <= DATETIME_TRUNC( DATETIME_ADD(CURRENT_DATETIME(c.timezone), INTERVAL 1 HOUR), HOUR ) AND cvcpf.date_hour_utc <= TIMESTAMP( DATETIME_TRUNC( DATETIME_ADD(CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR), HOUR ) ) AND cvcpf.date_hour_utc >= TIMESTAMP( DATETIME_TRUNC( DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 1 DAY), DAY ) ) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND c.agency_id = monetize_merchant_dimensions.agency_id AND c.seller_id = monetize_merchant_dimensions.merchant_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY 1 ) todays_report ON todays_report.hour = hourly_snapshot.hours LEFT JOIN ( SELECT EXTRACT( HOUR FROM cvcpf.date_hour ) AS hour, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as yesterday_spend, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as yesterday_clicks, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as yesterday_impressions, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as week_spend, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as week_clicks, SUM( IF( `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as week_impressions, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as yesterday_spa_spend, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as yesterday_spa_clicks, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as yesterday_spa_impressions, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as week_spa_spend, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as week_spa_clicks, SUM( IF( cvcpf.channel = 'os_product_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as week_spa_impressions, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as yesterday_sda_spend, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as yesterday_sda_clicks, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_YESTERDAY_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as yesterday_sda_impressions, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), ( cvcpf.cost * static_currency_conversion.conversion_factor ), 0 ) ) as week_sda_spend, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.clicks, 0 ) ) as week_sda_clicks, SUM( IF( cvcpf.channel = 'os_brand_ads' AND `prj-onlinesales-prod-01.reporting.IS_SAME_DAY_LAST_WEEK_DATE`(cvcpf.date_hour, c.timezone), cvcpf.impressions, 0 ) ) as week_sda_impressions FROM `prj-onlinesales-prod-01.reporting.hourly_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE cvcpf.date_hour_utc < DATETIME_TRUNC( DATETIME_ADD(CURRENT_DATETIME('UTC'), INTERVAL 1 WEEK), HOUR ) AND cvcpf.date_hour_utc >= DATETIME_TRUNC( DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 9 DAY), DAY ) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND c.agency_id = monetize_merchant_dimensions.agency_id AND c.seller_id = monetize_merchant_dimensions.merchant_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY 1 ) yesterday_last_week_report ON yesterday_last_week_report.hour = hourly_snapshot.hours GROUP BY __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.realtime_client_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` c, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions WHERE cvcpf.date_hour >= DATETIME(CURRENT_DATE(c.timezone)) AND cvcpf.date_hour <= DATETIME_TRUNC(CURRENT_DATETIME(c.timezone),HOUR) AND cvcpf.date_hour_utc <= TIMESTAMP(DATETIME_TRUNC(CURRENT_DATETIME('UTC'),HOUR)) AND cvcpf.date_hour_utc >= TIMESTAMP(DATETIME_TRUNC(DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 6 HOUR),HOUR)) AND c.client_id = cvcpf.client_id AND c.agency_id = cvcpf.agency_id AND c.agency_id = '__AGENCY_ID__' AND cvcpf.agency_id = '__AGENCY_ID__' AND c.agency_id = monetize_merchant_dimensions.agency_id AND c.seller_id = monetize_merchant_dimensions.merchant_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __SEGMENT_FILTER__"
+    }
+}

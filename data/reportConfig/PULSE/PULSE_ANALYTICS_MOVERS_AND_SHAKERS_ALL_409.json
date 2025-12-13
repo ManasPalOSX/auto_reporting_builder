@@ -1,0 +1,1803 @@
+{
+  "reportType": "PULSE_ANALYTICS_MOVERS_AND_SHAKERS_ALL", 
+  "agencyId": 409,
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "merchant_id": {
+      "key": "Merchant Id",
+      "selector": "site_data.merchant_id",
+      "type": "STRING"
+    },
+    "os_client_id": {
+      "key": "os_client_id",
+      "selector": "site_data.client_id",
+      "type": "STRING"
+    },
+    "merchant_name": {
+      "key": "Merchant Name",
+      "selector": "site_data.merchant_name",
+      "type": "STRING"
+    },
+    "merchant_type": {
+      "key": "Merchant Type",
+      "selector": "UPPER(site_data.merchant_type)",
+      "type": "STRING"
+    },
+    "channel": {
+      "key": "channel",
+      "selector": "channel",
+      "type": "STRING"
+    },
+    "persona": {
+      "key": "Persona",
+      "selector": "site_data.persona",
+      "type": "STRING"
+    }
+  },
+  "merchantAttributes": {},
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "advancedFilters": {},
+  "metrics": {
+    "spend": {
+      "key": "spend",
+      "selector": "site_data.spend"
+    },
+    "spend_prev": {
+      "key": "spend_prev",
+      "selector": "site_data.spend_prev"
+    },
+    "spend_change": {
+      "key": "spend_change",
+      "selector": "site_data.spend_change"
+    },
+    "spend_perc": {
+      "key": "spend_perc",
+      "selector": "case when site_data.spend > 0 then  site_data.spend_change *100/ site_data.spend else 0 end"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "site_data.impressions"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "site_data.impressions_prev"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "selector": "site_data.impressions_change"
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "selector": "case when site_data.impressions > 0 then  site_data.impressions_change *100/ site_data.impressions else 0 end"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "site_data.clicks"
+    },
+    "clicks_prev": {
+      "key": "clicks_prev",
+      "selector": "site_data.clicks_prev"
+    },
+    "clicks_change": {
+      "key": "clicks_change",
+      "selector": "site_data.clicks_change"
+    },
+    "clicks_perc": {
+      "key": "clicks_perc",
+      "selector": "case when site_data.clicks > 0 then  site_data.clicks_change *100/ site_data.clicks else 0 end"
+    },
+    "program_orders": {
+      "key": "program_orders",
+      "selector": "site_data.program_orders"
+    },
+    "program_orders_prev": {
+      "key": "program_orders_prev",
+      "selector": "site_data.program_orders_prev"
+    },
+    "program_orders_change": {
+      "key": "program_orders_change",
+      "selector": "site_data.program_orders_change"
+    },
+    "program_orders_perc": {
+      "key": "program_orders_perc",
+      "selector": "case when site_data.program_orders > 0 then  site_data.program_orders_change *100/ site_data.program_orders else 0 end"
+    },
+    "program_per_click_timestamp_conversions": {
+      "key": "program_per_click_timestamp_conversions",
+      "selector": "site_data.program_per_click_timestamp_conversions"
+    },
+    "program_per_click_timestamp_conversions_prev": {
+      "key": "program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.program_per_click_timestamp_conversions_prev"
+    },
+    "program_per_click_timestamp_conversions_change": {
+      "key": "program_per_click_timestamp_conversions_change",
+      "selector": "site_data.program_per_click_timestamp_conversions_change"
+    },
+    "program_per_click_timestamp_conversions_perc": {
+      "key": "program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.program_per_click_timestamp_conversions_perc"
+    },
+    "program_revenue": {
+      "key": "program_revenue",
+      "selector": "site_data.program_revenue"
+    },
+    "program_revenue_prev": {
+      "key": "program_revenue_prev",
+      "selector": "site_data.program_revenue_prev"
+    },
+    "program_revenue_change": {
+      "key": "program_revenue_change",
+      "selector": "site_data.program_revenue_change"
+    },
+    "program_revenue_perc": {
+      "key": "program_revenue_perc",
+      "selector": "case when site_data.program_revenue > 0 then  site_data.program_revenue_change *100/ site_data.program_revenue else 0 end"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_click_timestamp_sales",
+      "selector": "site_data.program_per_click_timestamp_sales"
+    },
+    "program_per_click_timestamp_sales_prev": {
+      "key": "program_per_click_timestamp_sales_prev",
+      "selector": "site_data.program_per_click_timestamp_sales_prev"
+    },
+    "program_per_click_timestamp_sales_change": {
+      "key": "program_per_click_timestamp_sales_change",
+      "selector": "site_data.program_per_click_timestamp_sales_change"
+    },
+    "program_per_click_timestamp_sales_perc": {
+      "key": "program_per_click_timestamp_sales_perc",
+      "selector": "site_data.program_per_click_timestamp_sales_perc"
+    },
+    "pla_spend": {
+      "key": "pla_spend",
+      "selector": "site_data.pla_spend"
+    },
+    "pla_spend_prev": {
+      "key": "pla_spend_prev",
+      "selector": "site_data.pla_spend_prev"
+    },
+    "avg_pla_spend": {
+      "key": "avg_pla_spend",
+      "selector": "site_data.avg_pla_spend"
+    },
+    "avg_pla_spend_prev": {
+      "key": "avg_pla_spend_prev",
+      "selector": "site_data.avg_pla_spend_prev"
+    },
+    "avg_pla_spend_change": {
+      "key": "avg_pla_spend_change",
+      "selector": "site_data.avg_pla_spend_change"
+    },
+    "avg_pla_spend_perc": {
+      "key": "avg_pla_spend_perc",
+      "selector": "case when site_data.avg_pla_spend > 0 then  site_data.avg_pla_spend_change *100/ site_data.avg_pla_spend else 0 end"
+    },
+    "avg_display_spend": {
+      "key": "avg_display_spend",
+      "selector": "site_data.avg_display_spend"
+    },
+    "avg_display_spend_prev": {
+      "key": "avg_display_spend_prev",
+      "selector": "site_data.avg_display_spend_prev"
+    },
+    "avg_display_spend_change": {
+      "key": "avg_display_spend_change",
+      "selector": "site_data.avg_display_spend_change"
+    },
+    "avg_display_spend_perc": {
+      "key": "avg_display_spend_perc",
+      "selector": "case when site_data.avg_display_spend > 0 then  site_data.avg_display_spend_change *100/ site_data.avg_display_spend else 0 end"
+    },
+    "pla_spend_change": {
+      "key": "pla_spend_change",
+      "selector": "site_data.pla_spend_change"
+    },
+    "pla_spend_perc": {
+      "key": "pla_spend_perc",
+      "selector": "case when site_data.pla_spend > 0 then  site_data.pla_spend_change *100/ site_data.pla_spend else 0 end"
+    },
+    "pla_impressions": {
+      "key": "pla_impressions",
+      "selector": "site_data.pla_impressions"
+    },
+    "pla_impressions_prev": {
+      "key": "pla_impressions_prev",
+      "selector": "site_data.pla_impressions_prev"
+    },
+    "pla_impressions_change": {
+      "key": "pla_impressions_change",
+      "selector": "site_data.pla_impressions_change"
+    },
+    "pla_impressions_perc": {
+      "key": "pla_impressions_perc",
+      "selector": "case when site_data.pla_impressions > 0 then  site_data.pla_impressions_change *100/ site_data.pla_impressions else 0 end"
+    },
+    "pla_clicks": {
+      "key": "pla_clicks",
+      "selector": "site_data.pla_clicks"
+    },
+    "pla_clicks_prev": {
+      "key": "pla_clicks_prev",
+      "selector": "site_data.pla_clicks_prev"
+    },
+    "pla_clicks_change": {
+      "key": "pla_clicks_change",
+      "selector": "site_data.pla_clicks_change"
+    },
+    "pla_clicks_perc": {
+      "key": "pla_clicks_perc",
+      "selector": "case when site_data.pla_clicks > 0 then  site_data.pla_clicks_change *100/ site_data.pla_clicks else 0 end"
+    },
+    "pla_program_viewproducts": {
+      "key": "pla_program_viewproducts",
+      "selector": "site_data.pla_program_viewproducts"
+    },
+    "pla_program_viewproducts_prev": {
+      "key": "pla_program_viewproducts_prev",
+      "selector": "site_data.pla_program_viewproducts_prev"
+    },
+    "pla_program_viewproducts_change": {
+      "key": "pla_program_viewproducts_change",
+      "selector": "site_data.pla_program_viewproducts_change"
+    },
+    "pla_program_viewproducts_perc": {
+      "key": "pla_program_viewproducts_perc",
+      "selector": "case when site_data.pla_program_viewproducts > 0 then  site_data.pla_program_viewproducts_change *100/ site_data.pla_program_viewproducts else 0 end"
+    },
+    "pla_program_per_click_timestamp_viewproduct": {
+      "key": "pla_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct"
+    },
+    "pla_program_per_click_timestamp_viewproduct_prev": {
+      "key": "pla_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct_prev"
+    },
+    "pla_program_per_click_timestamp_viewproduct_change": {
+      "key": "pla_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct_change"
+    },
+    "pla_program_per_click_timestamp_viewproduct_perc": {
+      "key": "pla_program_per_click_timestamp_viewproduct_perc",
+      "selector": "case when site_data.pla_program_per_click_timestamp_viewproduct > 0 then  site_data.pla_program_per_click_timestamp_viewproduct_change *100/ site_data.pla_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "pla_program_orders": {
+      "key": "pla_program_orders",
+      "selector": "site_data.pla_program_orders"
+    },
+    "pla_program_orders_prev": {
+      "key": "pla_program_orders_prev",
+      "selector": "site_data.pla_program_orders_prev"
+    },
+    "pla_program_orders_change": {
+      "key": "pla_program_orders_change",
+      "selector": "site_data.pla_program_orders_change"
+    },
+    "pla_program_orders_perc": {
+      "key": "pla_program_orders_perc",
+      "selector": "case when site_data.pla_program_orders > 0 then  site_data.pla_program_orders_change *100/ site_data.pla_program_orders else 0 end"
+    },
+    "pla_program_per_click_timestamp_conversions": {
+      "key": "pla_program_per_click_timestamp_conversions",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions"
+    },
+    "pla_program_per_click_timestamp_conversions_prev": {
+      "key": "pla_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_prev"
+    },
+    "pla_program_per_click_timestamp_conversions_change": {
+      "key": "pla_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_change"
+    },
+    "pla_program_per_click_timestamp_conversions_perc": {
+      "key": "pla_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_perc"
+    },
+    "pla_program_revenue": {
+      "key": "pla_program_revenue",
+      "selector": "site_data.pla_program_revenue"
+    },
+    "pla_program_revenue_prev": {
+      "key": "pla_program_revenue_prev",
+      "selector": "site_data.pla_program_revenue_prev"
+    },
+    "pla_program_revenue_change": {
+      "key": "pla_program_revenue_change",
+      "selector": "site_data.pla_program_revenue_change"
+    },
+    "pla_program_revenue_perc": {
+      "key": "pla_program_revenue_perc",
+      "selector": "case when site_data.pla_program_revenue > 0 then  site_data.pla_program_revenue_change *100/ site_data.pla_program_revenue else 0 end"
+    },
+    "pla_program_per_click_timestamp_sales": {
+      "key": "pla_program_per_click_timestamp_sales",
+      "selector": "site_data.pla_program_per_click_timestamp_sales"
+    },
+    "pla_program_per_click_timestamp_sales_prev": {
+      "key": "pla_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_prev"
+    },
+    "pla_program_per_click_timestamp_sales_change": {
+      "key": "pla_program_per_click_timestamp_sales_change",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_change"
+    },
+    "pla_program_per_click_timestamp_sales_perc": {
+      "key": "pla_program_per_click_timestamp_sales_perc",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_perc"
+    },
+    "display_spend": {
+      "key": "display_spend",
+      "selector": "site_data.display_spend"
+    },
+    "display_spend_prev": {
+      "key": "display_spend_prev",
+      "selector": "site_data.display_spend_prev"
+    },
+    "display_spend_change": {
+      "key": "display_spend_change",
+      "selector": "site_data.display_spend_change"
+    },
+    "display_spend_perc": {
+      "key": "display_spend_perc",
+      "selector": "case when site_data.display_spend > 0 then  site_data.display_spend_change *100/ site_data.display_spend else 0 end"
+    },
+    "display_impressions": {
+      "key": "display_impressions",
+      "selector": "site_data.display_impressions"
+    },
+    "display_impressions_prev": {
+      "key": "display_impressions_prev",
+      "selector": "site_data.display_impressions_prev"
+    },
+    "display_impressions_change": {
+      "key": "display_impressions_change",
+      "selector": "site_data.display_impressions_change"
+    },
+    "display_impressions_perc": {
+      "key": "display_impressions_perc",
+      "selector": "case when site_data.display_impressions > 0 then  site_data.display_impressions_change *100/ site_data.display_impressions else 0 end"
+    },
+    "display_clicks": {
+      "key": "display_clicks",
+      "selector": "site_data.display_clicks"
+    },
+    "display_clicks_prev": {
+      "key": "display_clicks_prev",
+      "selector": "site_data.display_clicks_prev"
+    },
+    "display_clicks_change": {
+      "key": "display_clicks_change",
+      "selector": "site_data.display_clicks_change"
+    },
+    "display_clicks_perc": {
+      "key": "display_clicks_perc",
+      "selector": "case when site_data.display_clicks > 0 then  site_data.display_clicks_change *100/ site_data.display_clicks else 0 end"
+    },
+    "display_program_viewproducts": {
+      "key": "display_program_viewproducts",
+      "selector": "site_data.display_program_viewproducts"
+    },
+    "display_program_viewproducts_prev": {
+      "key": "display_program_viewproducts_prev",
+      "selector": "site_data.display_program_viewproducts_prev"
+    },
+    "display_program_viewproducts_change": {
+      "key": "display_program_viewproducts_change",
+      "selector": "site_data.display_program_viewproducts_change"
+    },
+    "display_program_viewproducts_perc": {
+      "key": "display_program_viewproducts_perc",
+      "selector": "case when site_data.display_program_viewproducts > 0 then  site_data.display_program_viewproducts_change *100/ site_data.display_program_viewproducts else 0 end"
+    },
+    "display_program_per_click_timestamp_viewproduct": {
+      "key": "display_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct"
+    },
+    "display_program_per_click_timestamp_viewproduct_prev": {
+      "key": "display_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct_prev"
+    },
+    "display_program_per_click_timestamp_viewproduct_change": {
+      "key": "display_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct_change"
+    },
+    "display_program_per_click_timestamp_viewproduct_perc": {
+      "key": "display_program_per_click_timestamp_viewproduct",
+      "selector": "case when site_data.display_program_per_click_timestamp_viewproduct > 0 then  site_data.display_program_per_click_timestamp_viewproduct_change *100/ site_data.display_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "display_program_orders": {
+      "key": "display_program_orders",
+      "selector": "site_data.display_program_orders"
+    },
+    "display_program_orders_prev": {
+      "key": "display_program_orders_prev",
+      "selector": "site_data.display_program_orders_prev"
+    },
+    "display_program_orders_change": {
+      "key": "display_program_orders_change",
+      "selector": "site_data.display_program_orders_change"
+    },
+    "display_program_orders_perc": {
+      "key": "display_program_orders_perc",
+      "selector": "case when site_data.display_program_orders > 0 then  site_data.display_program_orders_change *100/ site_data.display_program_orders else 0 end"
+    },
+    "display_program_per_click_timestamp_conversions": {
+      "key": "display_program_per_click_timestamp_conversions",
+      "selector": "site_data.display_program_per_click_timestamp_conversions"
+    },
+    "display_program_per_click_timestamp_conversions_prev": {
+      "key": "display_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_prev"
+    },
+    "display_program_per_click_timestamp_conversions_change": {
+      "key": "display_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_change"
+    },
+    "display_program_per_click_timestamp_conversions_perc": {
+      "key": "display_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_perc"
+    },
+    "display_program_revenue": {
+      "key": "display_program_revenue",
+      "selector": "site_data.display_program_revenue"
+    },
+    "display_program_revenue_prev": {
+      "key": "display_program_revenue_prev",
+      "selector": "site_data.display_program_revenue_prev"
+    },
+    "display_program_revenue_change": {
+      "key": "display_program_revenue_change",
+      "selector": "site_data.display_program_revenue_change"
+    },
+    "display_program_revenue_perc": {
+      "key": "display_program_revenue_perc",
+      "selector": "case when site_data.display_program_revenue > 0 then  site_data.display_program_revenue_change *100/ site_data.display_program_revenue else 0 end"
+    },
+    "display_program_per_click_timestamp_sales": {
+      "key": "display_program_per_click_timestamp_sales",
+      "selector": "site_data.display_program_per_click_timestamp_sales"
+    },
+    "display_program_per_click_timestamp_sales_prev": {
+      "key": "display_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.display_program_per_click_timestamp_sales_prev"
+    },
+    "display_program_per_click_timestamp_sales_change": {
+      "key": "display_program_per_click_timestamp_sales_change",
+      "selector": "site_data.display_program_per_click_timestamp_sales_change"
+    },
+    "display_program_per_click_timestamp_sales_perc": {
+      "key": "display_program_per_click_timestamp_sales_perc",
+      "selector": "site_data.display_program_per_click_timestamp_sales_perc"
+    },
+    "ean_spend": {
+      "key": "ean_spend",
+      "selector": "site_data.ean_spend"
+    },
+    "ean_spend_prev": {
+      "key": "ean_spend_prev",
+      "selector": "site_data.ean_spend_prev"
+    },
+    "ean_spend_change": {
+      "key": "ean_spend_change",
+      "selector": "site_data.ean_spend_change"
+    },
+    "ean_spend_perc": {
+      "key": "ean_spend_perc",
+      "selector": "case when site_data.ean_spend > 0 then  site_data.ean_spend_change *100/ site_data.ean_spend else 0 end"
+    },
+    "ean_impressions": {
+      "key": "ean_impressions",
+      "selector": "site_data.ean_impressions"
+    },
+    "ean_impressions_prev": {
+      "key": "ean_impressions_prev",
+      "selector": "site_data.ean_impressions_prev"
+    },
+    "ean_impressions_change": {
+      "key": "ean_impressions_change",
+      "selector": "site_data.ean_impressions_change"
+    },
+    "ean_impressions_perc": {
+      "key": "ean_impressions_perc",
+      "selector": "case when site_data.ean_impressions > 0 then  site_data.ean_impressions_change *100/ site_data.ean_impressions else 0 end"
+    },
+    "ean_clicks": {
+      "key": "ean_clicks",
+      "selector": "site_data.ean_clicks"
+    },
+    "ean_clicks_prev": {
+      "key": "ean_clicks_prev",
+      "selector": "site_data.ean_clicks_prev"
+    },
+    "ean_clicks_change": {
+      "key": "ean_clicks_change",
+      "selector": "site_data.ean_clicks_change"
+    },
+    "ean_clicks_perc": {
+      "key": "ean_clicks_perc",
+      "selector": "case when site_data.ean_clicks > 0 then  site_data.ean_clicks_change *100/ site_data.ean_clicks else 0 end"
+    },
+    "ean_program_orders": {
+      "key": "ean_program_orders",
+      "selector": "site_data.ean_program_orders"
+    },
+    "ean_program_orders_prev": {
+      "key": "ean_program_orders_prev",
+      "selector": "site_data.ean_program_orders_prev"
+    },
+    "ean_program_orders_change": {
+      "key": "ean_program_orders_change",
+      "selector": "site_data.ean_program_orders_change"
+    },
+    "ean_program_orders_perc": {
+      "key": "ean_program_orders_perc",
+      "selector": "case when site_data.ean_program_orders > 0 then  site_data.ean_program_orders_change *100/ site_data.ean_program_orders else 0 end"
+    },
+    "ean_program_per_click_timestamp_conversions": {
+      "key": "ean_program_per_click_timestamp_conversions",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions"
+    },
+    "ean_program_per_click_timestamp_conversions_prev": {
+      "key": "ean_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_prev"
+    },
+    "ean_program_per_click_timestamp_conversions_change": {
+      "key": "ean_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_change"
+    },
+    "ean_program_per_click_timestamp_conversions_perc": {
+      "key": "ean_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_perc"
+    },
+    "ean_program_per_click_timestamp_viewproduct": {
+      "key": "ean_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct"
+    },
+    "ean_program_per_click_timestamp_viewproduct_prev": {
+      "key": "ean_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct_prev"
+    },
+    "ean_program_per_click_timestamp_viewproduct_change": {
+      "key": "ean_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct_change"
+    },
+    "ean_program_per_click_timestamp_viewproduct_perc": {
+      "key": "ean_program_per_click_timestamp_viewproduct_perc",
+      "selector": "case when site_data.ean_program_per_click_timestamp_viewproduct > 0 then  site_data.ean_program_per_click_timestamp_viewproduct_change *100/ site_data.ean_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "ean_program_revenue": {
+      "key": "ean_program_revenue",
+      "selector": "site_data.ean_program_revenue"
+    },
+    "ean_program_revenue_prev": {
+      "key": "ean_program_revenue_prev",
+      "selector": "site_data.ean_program_revenue_prev"
+    },
+    "ean_program_revenue_change": {
+      "key": "ean_program_revenue_change",
+      "selector": "site_data.ean_program_revenue_change"
+    },
+    "ean_program_revenue_perc": {
+      "key": "ean_program_revenue_perc",
+      "selector": "case when site_data.ean_program_revenue > 0 then  site_data.ean_program_revenue_change *100/ site_data.ean_program_revenue else 0 end"
+    },
+    "ean_program_per_click_timestamp_sales": {
+      "key": "ean_program_per_click_timestamp_sales",
+      "selector": "site_data.ean_program_per_click_timestamp_sales"
+    },
+    "ean_program_per_click_timestamp_sales_prev": {
+      "key": "ean_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_sales_prev"
+    },
+    "ean_program_per_click_timestamp_sales_change": {
+      "key": "ean_program_per_click_timestamp_sales_change",
+      "selector": "site_data.ean_program_per_click_timestamp_sales_change"
+    },
+    "ean_program_per_click_timestamp_sales_perc": {
+      "key": "ean_program_per_click_timestamp_sales_perc",
+      "selector": "ean_program_per_click_timestamp_sales_perc"
+    },
+    "ctr": {
+      "key": "ctr",
+      "selector": "site_data.ctr"
+    },
+    "ctr_prev": {
+      "key": "ctr_prev",
+      "selector": "site_data.ctr_prev"
+    },
+    "ctr_change": {
+      "key": "ctr_change",
+      "selector": "(site_data.ctr - site_data.ctr_prev)"
+    },
+    "ctr_perc": {
+      "key": "ctr_perc",
+      "selector": "case when site_data.ctr > 0 then (site_data.ctr - site_data.ctr_prev) *100/ site_data.ctr else 0 end"
+    },
+    "pla_ctr": {
+      "key": "pla_ctr",
+      "selector": "site_data.pla_ctr"
+    },
+    "pla_ctr_prev": {
+      "key": "pla_ctr_prev",
+      "selector": "site_data.pla_ctr_prev"
+    },
+    "pla_ctr_change": {
+      "key": "pla_ctr_change",
+      "selector": "(site_data.pla_ctr - site_data.pla_ctr_prev)"
+    },
+    "pla_ctr_perc": {
+      "key": "pla_ctr_perc",
+      "selector": "case when site_data.pla_ctr > 0 then (site_data.pla_ctr - site_data.pla_ctr_prev) *100/ site_data.pla_ctr else 0 end"
+    },
+    "display_ctr": {
+      "key": "display_ctr",
+      "selector": "site_data.display_ctr"
+    },
+    "display_ctr_prev": {
+      "key": "display_ctr_prev",
+      "selector": "site_data.display_ctr_prev"
+    },
+    "display_ctr_change": {
+      "key": "display_ctr_change",
+      "selector": "(site_data.display_ctr - site_data.display_ctr_prev)"
+    },
+    "display_ctr_perc": {
+      "key": "display_ctr_perc",
+      "selector": "case when site_data.display_ctr > 0 then (site_data.display_ctr - site_data.display_ctr_prev) *100/ site_data.display_ctr else 0 end"
+    },
+    "cpc": {
+      "key": "cpc",
+      "selector": "site_data.cpc"
+    },
+    "cpc_prev": {
+      "key": "cpc_prev",
+      "selector": "site_data.cpc_prev"
+    },
+    "cpc_change": {
+      "key": "cpc_change",
+      "selector": "(site_data.cpc - site_data.cpc_prev)"
+    },
+    "cpc_perc": {
+      "key": "cpc_perc",
+      "selector": "case when site_data.cpc > 0 then (site_data.cpc - site_data.cpc_prev) *100/ site_data.cpc else 0 end"
+    },
+    "pla_cpc": {
+      "key": "pla_cpc",
+      "selector": "site_data.pla_cpc"
+    },
+    "pla_cpc_prev": {
+      "key": "pla_cpc_prev",
+      "selector": "site_data.pla_cpc_prev"
+    },
+    "pla_cpc_change": {
+      "key": "pla_cpc_change",
+      "selector": "(site_data.pla_cpc - site_data.pla_cpc_prev)"
+    },
+    "pla_cpc_perc": {
+      "key": "pla_cpc_perc",
+      "selector": "case when site_data.pla_cpc > 0 then (site_data.pla_cpc - site_data.pla_cpc_prev) *100/ site_data.pla_cpc else 0 end"
+    },
+    "display_cpc": {
+      "key": "display_cpc",
+      "selector": "site_data.display_cpc"
+    },
+    "display_cpc_prev": {
+      "key": "display_cpc_prev",
+      "selector": "site_data.display_cpc_prev"
+    },
+    "display_cpc_change": {
+      "key": "display_cpc_change",
+      "selector": "(site_data.display_cpc - site_data.display_cpc_prev)"
+    },
+    "display_cpc_perc": {
+      "key": "display_cpc_perc",
+      "selector": "case when site_data.display_cpc > 0 then (site_data.display_cpc - site_data.display_cpc_prev) *100/ site_data.display_cpc else 0 end"
+    },
+    "cpm": {
+      "key": "cpm",
+      "selector": "site_data.cpm"
+    },
+    "cpm_prev": {
+      "key": "cpm_prev",
+      "selector": "site_data.cpm_prev"
+    },
+    "cpm_change": {
+      "key": "cpm_change",
+      "selector": "(site_data.cpm - site_data.cpm_prev)"
+    },
+    "cpm_perc": {
+      "key": "cpm_perc",
+      "selector": "case when site_data.cpm > 0 then (site_data.cpm - site_data.cpm_prev) *100/ site_data.cpm else 0 end"
+    },
+    "pla_cpm": {
+      "key": "pla_cpm",
+      "selector": "site_data.pla_cpm"
+    },
+    "pla_cpm_prev": {
+      "key": "pla_cpm_prev",
+      "selector": "site_data.pla_cpm_prev"
+    },
+    "pla_cpm_change": {
+      "key": "pla_cpm_change",
+      "selector": "(site_data.pla_cpm - site_data.pla_cpm_prev)"
+    },
+    "pla_cpm_perc": {
+      "key": "pla_cpm_perc",
+      "selector": "case when site_data.pla_cpm > 0 then (site_data.pla_cpm - site_data.pla_cpm_prev) *100/ site_data.pla_cpm else 0 end"
+    },
+    "display_cpm": {
+      "key": "display_cpm",
+      "selector": "site_data.display_cpm"
+    },
+    "display_cpm_prev": {
+      "key": "display_cpm_prev",
+      "selector": "site_data.display_cpm_prev"
+    },
+    "display_cpm_change": {
+      "key": "display_cpm_change",
+      "selector": "(site_data.display_cpm - site_data.display_cpm_prev)"
+    },
+    "display_cpm_perc": {
+      "key": "display_cpm_perc",
+      "selector": "case when site_data.display_cpm > 0 then (site_data.display_cpm - site_data.display_cpm_prev) *100/ site_data.display_cpm else 0 end"
+    },
+    "roi": {
+      "key": "roi",
+      "selector": "site_data.roi"
+    },
+    "roi_prev": {
+      "key": "roi_prev",
+      "selector": "site_data.roi_prev"
+    },
+    "roi_change": {
+      "key": "roi_change",
+      "selector": "(site_data.roi - site_data.roi_prev)"
+    },
+    "roi_perc": {
+      "key": "roi_perc",
+      "selector": "case when site_data.roi > 0 then (site_data.roi - site_data.roi_prev) *100/ site_data.roi else 0 end"
+    },
+    "pla_roi": {
+      "key": "pla_roi",
+      "selector": "site_data.pla_roi"
+    },
+    "pla_roi_prev": {
+      "key": "pla_roi_prev",
+      "selector": "site_data.pla_roi_prev"
+    },
+    "pla_roi_change": {
+      "key": "pla_roi_change",
+      "selector": "(site_data.pla_roi - site_data.pla_roi_prev)"
+    },
+    "pla_roi_perc": {
+      "key": "pla_roi_perc",
+      "selector": "case when site_data.pla_roi > 0 then (site_data.pla_roi - site_data.pla_roi_prev) *100/ site_data.pla_roi else 0 end"
+    },
+    "display_roi": {
+      "key": "display_roi",
+      "selector": "site_data.display_roi"
+    },
+    "display_roi_prev": {
+      "key": "display_roi_prev",
+      "selector": "site_data.display_roi_prev"
+    },
+    "display_roi_change": {
+      "key": "display_roi_change",
+      "selector": "(site_data.display_roi - site_data.display_roi_prev)"
+    },
+    "display_roi_perc": {
+      "key": "display_roi_perc",
+      "selector": "case when site_data.display_roi > 0 then (site_data.display_roi - site_data.display_roi_prev) *100/ site_data.display_roi else 0 end"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_per_click_timestamp_roi",
+      "selector": "site_data.program_per_click_timestamp_roi"
+    },
+    "program_per_click_timestamp_roi_prev": {
+      "key": "program_per_click_timestamp_roi_prev",
+      "selector": "site_data.program_per_click_timestamp_roi_prev"
+    },
+    "program_per_click_timestamp_roi_change": {
+      "key": "program_per_click_timestamp_roi_change",
+      "selector": "(site_data.program_per_click_timestamp_roi - site_data.program_per_click_timestamp_roi_prev)"
+    },
+    "program_per_click_timestamp_roi_perc": {
+      "key": "program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.program_per_click_timestamp_roi > 0 then (site_data.program_per_click_timestamp_roi - site_data.program_per_click_timestamp_roi_prev) *100/ site_data.program_per_click_timestamp_roi else 0 end"
+    },
+    "pla_program_per_click_timestamp_roi": {
+      "key": "pla_program_per_click_timestamp_roi",
+      "selector": "site_data.pla_program_per_click_timestamp_roi"
+    },
+    "pla_program_per_click_timestamp_roi_prev": {
+      "key": "pla_program_per_click_timestamp_roi_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_roi_prev"
+    },
+    "pla_program_per_click_timestamp_roi_change": {
+      "key": "pla_program_per_click_timestamp_roi_change",
+      "selector": "(site_data.pla_program_per_click_timestamp_roi - site_data.pla_program_per_click_timestamp_roi_prev)"
+    },
+    "pla_program_per_click_timestamp_roi_perc": {
+      "key": "pla_program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.pla_program_per_click_timestamp_roi > 0 then (site_data.pla_program_per_click_timestamp_roi - site_data.pla_program_per_click_timestamp_roi_prev) *100/ site_data.pla_program_per_click_timestamp_roi else 0 end"
+    },
+    "display_program_per_click_timestamp_roi": {
+      "key": "display_program_per_click_timestamp_roi",
+      "selector": "site_data.display_program_per_click_timestamp_roi"
+    },
+    "display_program_per_click_timestamp_roi_prev": {
+      "key": "display_program_per_click_timestamp_roi_prev",
+      "selector": "site_data.display_program_per_click_timestamp_roi_prev"
+    },
+    "display_program_per_click_timestamp_roi_change": {
+      "key": "display_program_per_click_timestamp_roi_change",
+      "selector": "(site_data.display_program_per_click_timestamp_roi - site_data.display_program_per_click_timestamp_roi_prev)"
+    },
+    "display_program_per_click_timestamp_roi_perc": {
+      "key": "display_program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.display_program_per_click_timestamp_roi > 0 then (site_data.display_program_per_click_timestamp_roi - site_data.display_program_per_click_timestamp_roi_prev) *100/ site_data.display_program_per_click_timestamp_roi else 0 end"
+    },
+    "site_viewproducts": {
+      "key": "site_viewproducts",
+      "selector": "site_data.site_viewproducts"
+    },
+    "site_viewproducts_prev": {
+      "key": "site_viewproducts_prev",
+      "selector": "site_data.site_viewproducts_prev"
+    },
+    "site_viewproducts_change": {
+      "key": "site_viewproducts_change",
+      "selector": "site_data.site_viewproducts_change"
+    },
+    "site_viewproducts_perc": {
+      "key": "site_viewproducts_perc",
+      "selector": "case when site_data.site_viewproducts > 0 then  site_data.site_viewproducts_change *100/ site_data.site_viewproducts else 0 end"
+    },
+    "site_add2carts": {
+      "key": "site_add2carts",
+      "selector": "site_data.site_add2carts"
+    },
+    "site_add2carts_prev": {
+      "key": "site_add2carts_prev",
+      "selector": "site_data.site_add2carts_prev"
+    },
+    "site_add2carts_change": {
+      "key": "site_add2carts_change",
+      "selector": "site_data.site_add2carts_change"
+    },
+    "site_add2carts_perc": {
+      "key": "site_add2carts_perc",
+      "selector": "case when site_data.site_add2carts > 0 then  site_data.site_add2carts_change *100/ site_data.site_add2carts else 0 end"
+    },
+    "site_orders": {
+      "key": "site_orders",
+      "selector": "site_data.site_orders"
+    },
+    "site_orders_prev": {
+      "key": "site_orders_prev",
+      "selector": "site_data.site_orders_prev"
+    },
+    "site_orders_change": {
+      "key": "site_orders_change",
+      "selector": "site_data.site_orders_change"
+    },
+    "site_orders_perc": {
+      "key": "site_orders_perc",
+      "selector": "case when site_data.site_orders > 0 then  site_data.site_orders_change *100/ site_data.site_orders else 0 end"
+    },
+    "site_revenue": {
+      "key": "site_revenue",
+      "selector": "site_data.site_revenue"
+    },
+    "site_revenue_prev": {
+      "key": "site_revenue_prev",
+      "selector": "site_data.site_revenue_prev"
+    },
+    "site_revenue_change": {
+      "key": "site_revenue_change",
+      "selector": "site_data.site_revenue_change"
+    },
+    "site_revenue_perc": {
+      "key": "site_revenue_perc",
+      "selector": "case when site_data.site_revenue > 0 then  site_data.site_revenue_change *100/ site_data.site_revenue else 0 end"
+    }
+  },
+  "merchantMetrics": {},
+  "groupedMetrics": {
+    "spend": {
+      "key": "spend",
+      "selector": "site_data.spend"
+    },
+    "spend_prev": {
+      "key": "spend_prev",
+      "selector": "site_data.spend_prev"
+    },
+    "spend_change": {
+      "key": "spend_change",
+      "selector": "site_data.spend_change"
+    },
+    "spend_perc": {
+      "key": "spend_perc",
+      "selector": "case when site_data.spend > 0 then  site_data.spend_change *100/ site_data.spend else 0 end"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "site_data.impressions"
+    },
+    "impressions_prev": {
+      "key": "impressions_prev",
+      "selector": "site_data.impressions_prev"
+    },
+    "impressions_change": {
+      "key": "impressions_change",
+      "selector": "site_data.impressions_change"
+    },
+    "impressions_perc": {
+      "key": "impressions_perc",
+      "selector": "case when site_data.impressions > 0 then  site_data.impressions_change *100/ site_data.impressions else 0 end"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "site_data.clicks"
+    },
+    "clicks_prev": {
+      "key": "clicks_prev",
+      "selector": "site_data.clicks_prev"
+    },
+    "clicks_change": {
+      "key": "clicks_change",
+      "selector": "site_data.clicks_change"
+    },
+    "clicks_perc": {
+      "key": "clicks_perc",
+      "selector": "case when site_data.clicks > 0 then  site_data.clicks_change *100/ site_data.clicks else 0 end"
+    },
+    "program_orders": {
+      "key": "program_orders",
+      "selector": "site_data.program_orders"
+    },
+    "program_orders_prev": {
+      "key": "program_orders_prev",
+      "selector": "site_data.program_orders_prev"
+    },
+    "program_orders_change": {
+      "key": "program_orders_change",
+      "selector": "site_data.program_orders_change"
+    },
+    "program_orders_perc": {
+      "key": "program_orders_perc",
+      "selector": "case when site_data.program_orders > 0 then  site_data.program_orders_change *100/ site_data.program_orders else 0 end"
+    },
+    "program_revenue": {
+      "key": "program_revenue",
+      "selector": "site_data.program_revenue"
+    },
+    "program_revenue_prev": {
+      "key": "program_revenue_prev",
+      "selector": "site_data.program_revenue_prev"
+    },
+    "program_revenue_change": {
+      "key": "program_revenue_change",
+      "selector": "site_data.program_revenue_change"
+    },
+    "program_revenue_perc": {
+      "key": "program_revenue_perc",
+      "selector": "case when site_data.program_revenue > 0 then  site_data.program_revenue_change *100/ site_data.program_revenue else 0 end"
+    },
+    "pla_spend": {
+      "key": "pla_spend",
+      "selector": "site_data.pla_spend"
+    },
+    "pla_spend_prev": {
+      "key": "pla_spend_prev",
+      "selector": "site_data.pla_spend_prev"
+    },
+    "avg_pla_spend": {
+      "key": "avg_pla_spend",
+      "selector": "site_data.avg_pla_spend"
+    },
+    "avg_pla_spend_prev": {
+      "key": "avg_pla_spend_prev",
+      "selector": "site_data.avg_pla_spend_prev"
+    },
+    "avg_pla_spend_change": {
+      "key": "avg_pla_spend_change",
+      "selector": "site_data.avg_pla_spend_change"
+    },
+    "avg_pla_spend_perc": {
+      "key": "avg_pla_spend_perc",
+      "selector": "case when site_data.avg_pla_spend > 0 then  site_data.avg_pla_spend_change *100/ site_data.avg_pla_spend else 0 end"
+    },
+    "avg_display_spend": {
+      "key": "avg_display_spend",
+      "selector": "site_data.avg_display_spend"
+    },
+    "avg_display_spend_prev": {
+      "key": "avg_display_spend_prev",
+      "selector": "site_data.avg_display_spend_prev"
+    },
+    "avg_display_spend_change": {
+      "key": "avg_display_spend_change",
+      "selector": "site_data.avg_display_spend_change"
+    },
+    "avg_display_spend_perc": {
+      "key": "avg_display_spend_perc",
+      "selector": "case when site_data.avg_display_spend > 0 then  site_data.avg_display_spend_change *100/ site_data.avg_display_spend else 0 end"
+    },
+    "pla_spend_change": {
+      "key": "pla_spend_change",
+      "selector": "site_data.pla_spend_change"
+    },
+    "pla_spend_perc": {
+      "key": "pla_spend_perc",
+      "selector": "case when site_data.pla_spend > 0 then  site_data.pla_spend_change *100/ site_data.pla_spend else 0 end"
+    },
+    "pla_impressions": {
+      "key": "pla_impressions",
+      "selector": "site_data.pla_impressions"
+    },
+    "pla_impressions_prev": {
+      "key": "pla_impressions_prev",
+      "selector": "site_data.pla_impressions_prev"
+    },
+    "pla_impressions_change": {
+      "key": "pla_impressions_change",
+      "selector": "site_data.pla_impressions_change"
+    },
+    "pla_impressions_perc": {
+      "key": "pla_impressions_perc",
+      "selector": "case when site_data.pla_impressions > 0 then  site_data.pla_impressions_change *100/ site_data.pla_impressions else 0 end"
+    },
+    "pla_clicks": {
+      "key": "pla_clicks",
+      "selector": "site_data.pla_clicks"
+    },
+    "pla_clicks_prev": {
+      "key": "pla_clicks_prev",
+      "selector": "site_data.pla_clicks_prev"
+    },
+    "pla_clicks_change": {
+      "key": "pla_clicks_change",
+      "selector": "site_data.pla_clicks_change"
+    },
+    "pla_clicks_perc": {
+      "key": "pla_clicks_perc",
+      "selector": "case when site_data.pla_clicks > 0 then  site_data.pla_clicks_change *100/ site_data.pla_clicks else 0 end"
+    },
+    "pla_program_viewproducts": {
+      "key": "pla_program_viewproducts",
+      "selector": "site_data.pla_program_viewproducts"
+    },
+    "pla_program_viewproducts_prev": {
+      "key": "pla_program_viewproducts_prev",
+      "selector": "site_data.pla_program_viewproducts_prev"
+    },
+    "pla_program_viewproducts_change": {
+      "key": "pla_program_viewproducts_change",
+      "selector": "site_data.pla_program_viewproducts_change"
+    },
+    "pla_program_viewproducts_perc": {
+      "key": "pla_program_viewproducts_perc",
+      "selector": "case when site_data.pla_program_viewproducts > 0 then  site_data.pla_program_viewproducts_change *100/ site_data.pla_program_viewproducts else 0 end"
+    },
+    "pla_program_orders": {
+      "key": "pla_program_orders",
+      "selector": "site_data.pla_program_orders"
+    },
+    "pla_program_orders_prev": {
+      "key": "pla_program_orders_prev",
+      "selector": "site_data.pla_program_orders_prev"
+    },
+    "pla_program_orders_change": {
+      "key": "pla_program_orders_change",
+      "selector": "site_data.pla_program_orders_change"
+    },
+    "pla_program_orders_perc": {
+      "key": "pla_program_orders_perc",
+      "selector": "case when site_data.pla_program_orders > 0 then  site_data.pla_program_orders_change *100/ site_data.pla_program_orders else 0 end"
+    },
+    "pla_program_revenue": {
+      "key": "pla_program_revenue",
+      "selector": "site_data.pla_program_revenue"
+    },
+    "pla_program_revenue_prev": {
+      "key": "pla_program_revenue_prev",
+      "selector": "site_data.pla_program_revenue_prev"
+    },
+    "pla_program_revenue_change": {
+      "key": "pla_program_revenue_change",
+      "selector": "site_data.pla_program_revenue_change"
+    },
+    "pla_program_revenue_perc": {
+      "key": "pla_program_revenue_perc",
+      "selector": "case when site_data.pla_program_revenue > 0 then  site_data.pla_program_revenue_change *100/ site_data.pla_program_revenue else 0 end"
+    },
+    "display_spend": {
+      "key": "display_spend",
+      "selector": "site_data.display_spend"
+    },
+    "display_spend_prev": {
+      "key": "display_spend_prev",
+      "selector": "site_data.display_spend_prev"
+    },
+    "display_spend_change": {
+      "key": "display_spend_change",
+      "selector": "site_data.display_spend_change"
+    },
+    "display_spend_perc": {
+      "key": "display_spend_perc",
+      "selector": "case when site_data.display_spend > 0 then  site_data.display_spend_change *100/ site_data.display_spend else 0 end"
+    },
+    "display_impressions": {
+      "key": "display_impressions",
+      "selector": "site_data.display_impressions"
+    },
+    "display_impressions_prev": {
+      "key": "display_impressions_prev",
+      "selector": "site_data.display_impressions_prev"
+    },
+    "display_impressions_change": {
+      "key": "display_impressions_change",
+      "selector": "site_data.display_impressions_change"
+    },
+    "display_impressions_perc": {
+      "key": "display_impressions_perc",
+      "selector": "case when site_data.display_impressions > 0 then  site_data.display_impressions_change *100/ site_data.display_impressions else 0 end"
+    },
+    "display_clicks": {
+      "key": "display_clicks",
+      "selector": "site_data.display_clicks"
+    },
+    "display_clicks_prev": {
+      "key": "display_clicks_prev",
+      "selector": "site_data.display_clicks_prev"
+    },
+    "display_clicks_change": {
+      "key": "display_clicks_change",
+      "selector": "site_data.display_clicks_change"
+    },
+    "display_clicks_perc": {
+      "key": "display_clicks_perc",
+      "selector": "case when site_data.display_clicks > 0 then  site_data.display_clicks_change *100/ site_data.display_clicks else 0 end"
+    },
+    "display_program_viewproducts": {
+      "key": "display_program_viewproducts",
+      "selector": "site_data.display_program_viewproducts"
+    },
+    "display_program_viewproducts_prev": {
+      "key": "display_program_viewproducts_prev",
+      "selector": "site_data.display_program_viewproducts_prev"
+    },
+    "display_program_viewproducts_change": {
+      "key": "display_program_viewproducts_change",
+      "selector": "site_data.display_program_viewproducts_change"
+    },
+    "display_program_viewproducts_perc": {
+      "key": "display_program_viewproducts_perc",
+      "selector": "case when site_data.display_program_viewproducts > 0 then  site_data.display_program_viewproducts_change *100/ site_data.display_program_viewproducts else 0 end"
+    },
+    "display_program_orders": {
+      "key": "display_program_orders",
+      "selector": "site_data.display_program_orders"
+    },
+    "display_program_orders_prev": {
+      "key": "display_program_orders_prev",
+      "selector": "site_data.display_program_orders_prev"
+    },
+    "display_program_orders_change": {
+      "key": "display_program_orders_change",
+      "selector": "site_data.display_program_orders_change"
+    },
+    "display_program_orders_perc": {
+      "key": "display_program_orders_perc",
+      "selector": "case when site_data.display_program_orders > 0 then  site_data.display_program_orders_change *100/ site_data.display_program_orders else 0 end"
+    },
+    "display_program_revenue": {
+      "key": "display_program_revenue",
+      "selector": "site_data.display_program_revenue"
+    },
+    "display_program_revenue_prev": {
+      "key": "display_program_revenue_prev",
+      "selector": "site_data.display_program_revenue_prev"
+    },
+    "display_program_revenue_change": {
+      "key": "display_program_revenue_change",
+      "selector": "site_data.display_program_revenue_change"
+    },
+    "display_program_revenue_perc": {
+      "key": "display_program_revenue_perc",
+      "selector": "case when site_data.display_program_revenue > 0 then  site_data.display_program_revenue_change *100/ site_data.display_program_revenue else 0 end"
+    },
+    "ean_spend": {
+      "key": "ean_spend",
+      "selector": "site_data.ean_spend"
+    },
+    "ean_spend_prev": {
+      "key": "ean_spend_prev",
+      "selector": "site_data.ean_spend_prev"
+    },
+    "ean_spend_change": {
+      "key": "ean_spend_change",
+      "selector": "site_data.ean_spend_change"
+    },
+    "ean_spend_perc": {
+      "key": "ean_spend_perc",
+      "selector": "case when site_data.ean_spend > 0 then  site_data.ean_spend_change *100/ site_data.ean_spend else 0 end"
+    },
+    "ean_impressions": {
+      "key": "ean_impressions",
+      "selector": "site_data.ean_impressions"
+    },
+    "ean_impressions_prev": {
+      "key": "ean_impressions_prev",
+      "selector": "site_data.ean_impressions_prev"
+    },
+    "ean_impressions_change": {
+      "key": "ean_impressions_change",
+      "selector": "site_data.ean_impressions_change"
+    },
+    "ean_impressions_perc": {
+      "key": "ean_impressions_perc",
+      "selector": "case when site_data.ean_impressions > 0 then  site_data.ean_impressions_change *100/ site_data.ean_impressions else 0 end"
+    },
+    "ean_clicks": {
+      "key": "ean_clicks",
+      "selector": "site_data.ean_clicks"
+    },
+    "ean_clicks_prev": {
+      "key": "ean_clicks_prev",
+      "selector": "site_data.ean_clicks_prev"
+    },
+    "ean_clicks_change": {
+      "key": "ean_clicks_change",
+      "selector": "site_data.ean_clicks_change"
+    },
+    "ean_clicks_perc": {
+      "key": "ean_clicks_perc",
+      "selector": "case when site_data.ean_clicks > 0 then  site_data.ean_clicks_change *100/ site_data.ean_clicks else 0 end"
+    },
+    "ean_program_orders": {
+      "key": "ean_program_orders",
+      "selector": "site_data.ean_program_orders"
+    },
+    "ean_program_orders_prev": {
+      "key": "ean_program_orders_prev",
+      "selector": "site_data.ean_program_orders_prev"
+    },
+    "ean_program_orders_change": {
+      "key": "ean_program_orders_change",
+      "selector": "site_data.ean_program_orders_change"
+    },
+    "ean_program_orders_perc": {
+      "key": "ean_program_orders_perc",
+      "selector": "case when site_data.ean_program_orders > 0 then  site_data.ean_program_orders_change *100/ site_data.ean_program_orders else 0 end"
+    },
+    "ean_program_revenue": {
+      "key": "ean_program_revenue",
+      "selector": "site_data.ean_program_revenue"
+    },
+    "ean_program_revenue_prev": {
+      "key": "ean_program_revenue_prev",
+      "selector": "site_data.ean_program_revenue_prev"
+    },
+    "ean_program_revenue_change": {
+      "key": "ean_program_revenue_change",
+      "selector": "site_data.ean_program_revenue_change"
+    },
+    "ean_program_revenue_perc": {
+      "key": "ean_program_revenue_perc",
+      "selector": "case when site_data.ean_program_revenue > 0 then  site_data.ean_program_revenue_change *100/ site_data.ean_program_revenue else 0 end"
+    },
+    "ctr": {
+      "key": "ctr",
+      "selector": "site_data.ctr"
+    },
+    "ctr_prev": {
+      "key": "ctr_prev",
+      "selector": "site_data.ctr_prev"
+    },
+    "ctr_change": {
+      "key": "ctr_change",
+      "selector": "(site_data.ctr - site_data.ctr_prev)"
+    },
+    "ctr_perc": {
+      "key": "ctr_perc",
+      "selector": "case when site_data.ctr > 0 then (site_data.ctr - site_data.ctr_prev) *100/ site_data.ctr else 0 end"
+    },
+    "pla_ctr": {
+      "key": "pla_ctr",
+      "selector": "site_data.pla_ctr"
+    },
+    "pla_ctr_prev": {
+      "key": "pla_ctr_prev",
+      "selector": "site_data.pla_ctr_prev"
+    },
+    "pla_ctr_change": {
+      "key": "pla_ctr_change",
+      "selector": "(site_data.pla_ctr - site_data.pla_ctr_prev)"
+    },
+    "pla_ctr_perc": {
+      "key": "pla_ctr_perc",
+      "selector": "case when site_data.pla_ctr > 0 then (site_data.pla_ctr - site_data.pla_ctr_prev) *100/ site_data.pla_ctr else 0 end"
+    },
+    "display_ctr": {
+      "key": "display_ctr",
+      "selector": "site_data.display_ctr"
+    },
+    "display_ctr_prev": {
+      "key": "display_ctr_prev",
+      "selector": "site_data.display_ctr_prev"
+    },
+    "display_ctr_change": {
+      "key": "display_ctr_change",
+      "selector": "(site_data.display_ctr - site_data.display_ctr_prev)"
+    },
+    "display_ctr_perc": {
+      "key": "display_ctr_perc",
+      "selector": "case when site_data.display_ctr > 0 then (site_data.display_ctr - site_data.display_ctr_prev) *100/ site_data.display_ctr else 0 end"
+    },
+    "cpc": {
+      "key": "cpc",
+      "selector": "site_data.cpc"
+    },
+    "cpc_prev": {
+      "key": "cpc_prev",
+      "selector": "site_data.cpc_prev"
+    },
+    "cpc_change": {
+      "key": "cpc_change",
+      "selector": "(site_data.cpc - site_data.cpc_prev)"
+    },
+    "cpc_perc": {
+      "key": "cpc_perc",
+      "selector": "case when site_data.cpc > 0 then (site_data.cpc - site_data.cpc_prev) *100/ site_data.cpc else 0 end"
+    },
+    "pla_cpc": {
+      "key": "pla_cpc",
+      "selector": "site_data.pla_cpc"
+    },
+    "pla_cpc_prev": {
+      "key": "pla_cpc_prev",
+      "selector": "site_data.pla_cpc_prev"
+    },
+    "pla_cpc_change": {
+      "key": "pla_cpc_change",
+      "selector": "(site_data.pla_cpc - site_data.pla_cpc_prev)"
+    },
+    "pla_cpc_perc": {
+      "key": "pla_cpc_perc",
+      "selector": "case when site_data.pla_cpc > 0 then (site_data.pla_cpc - site_data.pla_cpc_prev) *100/ site_data.pla_cpc else 0 end"
+    },
+    "display_cpc": {
+      "key": "display_cpc",
+      "selector": "site_data.display_cpc"
+    },
+    "display_cpc_prev": {
+      "key": "display_cpc_prev",
+      "selector": "site_data.display_cpc_prev"
+    },
+    "display_cpc_change": {
+      "key": "display_cpc_change",
+      "selector": "(site_data.display_cpc - site_data.display_cpc_prev)"
+    },
+    "display_cpc_perc": {
+      "key": "display_cpc_perc",
+      "selector": "case when site_data.display_cpc > 0 then (site_data.display_cpc - site_data.display_cpc_prev) *100/ site_data.display_cpc else 0 end"
+    },
+    "cpm": {
+      "key": "cpm",
+      "selector": "site_data.cpm"
+    },
+    "cpm_prev": {
+      "key": "cpm_prev",
+      "selector": "site_data.cpm_prev"
+    },
+    "cpm_change": {
+      "key": "cpm_change",
+      "selector": "(site_data.cpm - site_data.cpm_prev)"
+    },
+    "cpm_perc": {
+      "key": "cpm_perc",
+      "selector": "case when site_data.cpm > 0 then (site_data.cpm - site_data.cpm_prev) *100/ site_data.cpm else 0 end"
+    },
+    "pla_cpm": {
+      "key": "pla_cpm",
+      "selector": "site_data.pla_cpm"
+    },
+    "pla_cpm_prev": {
+      "key": "pla_cpm_prev",
+      "selector": "site_data.pla_cpm_prev"
+    },
+    "pla_cpm_change": {
+      "key": "pla_cpm_change",
+      "selector": "(site_data.pla_cpm - site_data.pla_cpm_prev)"
+    },
+    "pla_cpm_perc": {
+      "key": "pla_cpm_perc",
+      "selector": "case when site_data.pla_cpm > 0 then (site_data.pla_cpm - site_data.pla_cpm_prev) *100/ site_data.pla_cpm else 0 end"
+    },
+    "display_cpm": {
+      "key": "display_cpm",
+      "selector": "site_data.display_cpm"
+    },
+    "display_cpm_prev": {
+      "key": "display_cpm_prev",
+      "selector": "site_data.display_cpm_prev"
+    },
+    "display_cpm_change": {
+      "key": "display_cpm_change",
+      "selector": "(site_data.display_cpm - site_data.display_cpm_prev)"
+    },
+    "display_cpm_perc": {
+      "key": "display_cpm_perc",
+      "selector": "case when site_data.display_cpm > 0 then (site_data.display_cpm - site_data.display_cpm_prev) *100/ site_data.display_cpm else 0 end"
+    },
+    "roi": {
+      "key": "roi",
+      "selector": "site_data.roi"
+    },
+    "roi_prev": {
+      "key": "roi_prev",
+      "selector": "site_data.roi_prev"
+    },
+    "roi_change": {
+      "key": "roi_change",
+      "selector": "(site_data.roi - site_data.roi_prev)"
+    },
+    "roi_perc": {
+      "key": "roi_perc",
+      "selector": "case when site_data.roi > 0 then (site_data.roi - site_data.roi_prev) *100/ site_data.roi else 0 end"
+    },
+    "pla_roi": {
+      "key": "pla_roi",
+      "selector": "site_data.pla_roi"
+    },
+    "pla_roi_prev": {
+      "key": "pla_roi_prev",
+      "selector": "site_data.pla_roi_prev"
+    },
+    "pla_roi_change": {
+      "key": "pla_roi_change",
+      "selector": "(site_data.pla_roi - site_data.pla_roi_prev)"
+    },
+    "pla_roi_perc": {
+      "key": "pla_roi_perc",
+      "selector": "case when site_data.pla_roi > 0 then (site_data.pla_roi - site_data.pla_roi_prev) *100/ site_data.pla_roi else 0 end"
+    },
+    "display_roi": {
+      "key": "display_roi",
+      "selector": "site_data.display_roi"
+    },
+    "display_roi_prev": {
+      "key": "display_roi_prev",
+      "selector": "site_data.display_roi_prev"
+    },
+    "display_roi_change": {
+      "key": "display_roi_change",
+      "selector": "(site_data.display_roi - site_data.display_roi_prev)"
+    },
+    "display_roi_perc": {
+      "key": "display_roi_perc",
+      "selector": "case when site_data.display_roi > 0 then (site_data.display_roi - site_data.display_roi_prev) *100/ site_data.display_roi else 0 end"
+    },
+    "site_viewproducts": {
+      "key": "site_viewproducts",
+      "selector": "site_data.site_viewproducts"
+    },
+    "site_viewproducts_prev": {
+      "key": "site_viewproducts_prev",
+      "selector": "site_data.site_viewproducts_prev"
+    },
+    "site_viewproducts_change": {
+      "key": "site_viewproducts_change",
+      "selector": "site_data.site_viewproducts_change"
+    },
+    "site_viewproducts_perc": {
+      "key": "site_viewproducts_perc",
+      "selector": "case when site_data.site_viewproducts > 0 then  site_data.site_viewproducts_change *100/ site_data.site_viewproducts else 0 end"
+    },
+    "site_add2carts": {
+      "key": "site_add2carts",
+      "selector": "site_data.site_add2carts"
+    },
+    "site_add2carts_prev": {
+      "key": "site_add2carts_prev",
+      "selector": "site_data.site_add2carts_prev"
+    },
+    "site_add2carts_change": {
+      "key": "site_add2carts_change",
+      "selector": "site_data.site_add2carts_change"
+    },
+    "site_add2carts_perc": {
+      "key": "site_add2carts_perc",
+      "selector": "case when site_data.site_add2carts > 0 then  site_data.site_add2carts_change *100/ site_data.site_add2carts else 0 end"
+    },
+    "site_orders": {
+      "key": "site_orders",
+      "selector": "site_data.site_orders"
+    },
+    "site_orders_prev": {
+      "key": "site_orders_prev",
+      "selector": "site_data.site_orders_prev"
+    },
+    "site_orders_change": {
+      "key": "site_orders_change",
+      "selector": "site_data.site_orders_change"
+    },
+    "site_orders_perc": {
+      "key": "site_orders_perc",
+      "selector": "case when site_data.site_orders > 0 then  site_data.site_orders_change *100/ site_data.site_orders else 0 end"
+    },
+    "site_revenue": {
+      "key": "site_revenue",
+      "selector": "site_data.site_revenue"
+    },
+    "site_revenue_prev": {
+      "key": "site_revenue_prev",
+      "selector": "site_data.site_revenue_prev"
+    },
+    "site_revenue_change": {
+      "key": "site_revenue_change",
+      "selector": "site_data.site_revenue_change"
+    },
+    "site_revenue_perc": {
+      "key": "site_revenue_perc",
+      "selector": "case when site_data.site_revenue > 0 then  site_data.site_revenue_change *100/ site_data.site_revenue else 0 end"
+    },
+    "program_per_click_timestamp_conversions": {
+      "key": "program_per_click_timestamp_conversions",
+      "selector": "site_data.program_per_click_timestamp_conversions"
+    },
+    "program_per_click_timestamp_conversions_prev": {
+      "key": "program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.program_per_click_timestamp_conversions_prev"
+    },
+    "program_per_click_timestamp_conversions_change": {
+      "key": "program_per_click_timestamp_conversions_change",
+      "selector": "site_data.program_per_click_timestamp_conversions_change"
+    },
+    "program_per_click_timestamp_conversions_perc": {
+      "key": "program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.program_per_click_timestamp_conversions_perc"
+    },
+    "program_per_click_timestamp_sales": {
+      "key": "program_per_click_timestamp_sales",
+      "selector": "site_data.program_per_click_timestamp_sales"
+    },
+    "program_per_click_timestamp_sales_prev": {
+      "key": "program_per_click_timestamp_sales_prev",
+      "selector": "site_data.program_per_click_timestamp_sales_prev"
+    },
+    "program_per_click_timestamp_sales_change": {
+      "key": "program_per_click_timestamp_sales_change",
+      "selector": "site_data.program_per_click_timestamp_sales_change"
+    },
+    "program_per_click_timestamp_sales_perc": {
+      "key": "program_per_click_timestamp_sales_perc",
+      "selector": "site_data.program_per_click_timestamp_sales_perc"
+    },
+    "pla_program_per_click_timestamp_viewproduct": {
+      "key": "pla_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct"
+    },
+    "pla_program_per_click_timestamp_viewproduct_prev": {
+      "key": "pla_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct_prev"
+    },
+    "pla_program_per_click_timestamp_viewproduct_change": {
+      "key": "pla_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.pla_program_per_click_timestamp_viewproduct_change"
+    },
+    "pla_program_per_click_timestamp_viewproduct_perc": {
+      "key": "pla_program_per_click_timestamp_viewproduct_perc",
+      "selector": "case when site_data.pla_program_per_click_timestamp_viewproduct > 0 then  site_data.pla_program_per_click_timestamp_viewproduct_change *100/ site_data.pla_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "pla_program_per_click_timestamp_conversions": {
+      "key": "pla_program_per_click_timestamp_conversions",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions"
+    },
+    "pla_program_per_click_timestamp_conversions_prev": {
+      "key": "pla_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_prev"
+    },
+    "pla_program_per_click_timestamp_conversions_change": {
+      "key": "pla_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_change"
+    },
+    "pla_program_per_click_timestamp_conversions_perc": {
+      "key": "pla_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.pla_program_per_click_timestamp_conversions_perc"
+    },
+    "pla_program_per_click_timestamp_sales": {
+      "key": "pla_program_per_click_timestamp_sales",
+      "selector": "site_data.pla_program_per_click_timestamp_sales"
+    },
+    "pla_program_per_click_timestamp_sales_prev": {
+      "key": "pla_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_prev"
+    },
+    "pla_program_per_click_timestamp_sales_change": {
+      "key": "pla_program_per_click_timestamp_sales_change",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_change"
+    },
+    "pla_program_per_click_timestamp_sales_perc": {
+      "key": "pla_program_per_click_timestamp_sales_perc",
+      "selector": "site_data.pla_program_per_click_timestamp_sales_perc"
+    },
+    "display_program_per_click_timestamp_viewproduct": {
+      "key": "display_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct"
+    },
+    "display_program_per_click_timestamp_viewproduct_prev": {
+      "key": "display_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct_prev"
+    },
+    "display_program_per_click_timestamp_viewproduct_change": {
+      "key": "display_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.display_program_per_click_timestamp_viewproduct_change"
+    },
+    "display_program_per_click_timestamp_viewproduct_perc": {
+      "key": "display_program_per_click_timestamp_viewproduct",
+      "selector": "case when site_data.display_program_per_click_timestamp_viewproduct > 0 then  site_data.display_program_per_click_timestamp_viewproduct_change *100/ site_data.display_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "display_program_per_click_timestamp_conversions": {
+      "key": "display_program_per_click_timestamp_conversions",
+      "selector": "site_data.display_program_per_click_timestamp_conversions"
+    },
+    "display_program_per_click_timestamp_conversions_prev": {
+      "key": "display_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_prev"
+    },
+    "display_program_per_click_timestamp_conversions_change": {
+      "key": "display_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_change"
+    },
+    "display_program_per_click_timestamp_conversions_perc": {
+      "key": "display_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.display_program_per_click_timestamp_conversions_perc"
+    },
+    "display_program_per_click_timestamp_sales": {
+      "key": "display_program_per_click_timestamp_sales",
+      "selector": "site_data.display_program_per_click_timestamp_sales"
+    },
+    "display_program_per_click_timestamp_sales_prev": {
+      "key": "display_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.display_program_per_click_timestamp_sales_prev"
+    },
+    "display_program_per_click_timestamp_sales_change": {
+      "key": "display_program_per_click_timestamp_sales_change",
+      "selector": "site_data.display_program_per_click_timestamp_sales_change"
+    },
+    "display_program_per_click_timestamp_sales_perc": {
+      "key": "display_program_per_click_timestamp_sales_perc",
+      "selector": "site_data.display_program_per_click_timestamp_sales_perc"
+    },
+    "ean_program_per_click_timestamp_conversions": {
+      "key": "ean_program_per_click_timestamp_conversions",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions"
+    },
+    "ean_program_per_click_timestamp_conversions_prev": {
+      "key": "ean_program_per_click_timestamp_conversions_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_prev"
+    },
+    "ean_program_per_click_timestamp_conversions_change": {
+      "key": "ean_program_per_click_timestamp_conversions_change",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_change"
+    },
+    "ean_program_per_click_timestamp_conversions_perc": {
+      "key": "ean_program_per_click_timestamp_conversions_perc",
+      "selector": "site_data.ean_program_per_click_timestamp_conversions_perc"
+    },
+    "ean_program_per_click_timestamp_viewproduct": {
+      "key": "ean_program_per_click_timestamp_viewproduct",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct"
+    },
+    "ean_program_per_click_timestamp_viewproduct_prev": {
+      "key": "ean_program_per_click_timestamp_viewproduct_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct_prev"
+    },
+    "ean_program_per_click_timestamp_viewproduct_change": {
+      "key": "ean_program_per_click_timestamp_viewproduct_change",
+      "selector": "site_data.ean_program_per_click_timestamp_viewproduct_change"
+    },
+    "ean_program_per_click_timestamp_viewproduct_perc": {
+      "key": "ean_program_per_click_timestamp_viewproduct_perc",
+      "selector": "case when site_data.ean_program_per_click_timestamp_viewproduct > 0 then  site_data.ean_program_per_click_timestamp_viewproduct_change *100/ site_data.ean_program_per_click_timestamp_viewproduct else 0 end"
+    },
+    "ean_program_per_click_timestamp_sales": {
+      "key": "ean_program_per_click_timestamp_sales",
+      "selector": "site_data.ean_program_per_click_timestamp_sales"
+    },
+    "ean_program_per_click_timestamp_sales_prev": {
+      "key": "ean_program_per_click_timestamp_sales_prev",
+      "selector": "site_data.ean_program_per_click_timestamp_sales_prev"
+    },
+    "ean_program_per_click_timestamp_sales_change": {
+      "key": "ean_program_per_click_timestamp_sales_change",
+      "selector": "site_data.ean_program_per_click_timestamp_sales_change"
+    },
+    "ean_program_per_click_timestamp_sales_perc": {
+      "key": "ean_program_per_click_timestamp_sales_perc",
+      "selector": "ean_program_per_click_timestamp_sales_perc"
+    },
+    "program_per_click_timestamp_roi": {
+      "key": "program_per_click_timestamp_roi",
+      "selector": "site_data.program_per_click_timestamp_roi"
+    },
+    "program_per_click_timestamp_roi_prev": {
+      "key": "program_per_click_timestamp_roi_prev",
+      "selector": "site_data.program_per_click_timestamp_roi_prev"
+    },
+    "program_per_click_timestamp_roi_change": {
+      "key": "program_per_click_timestamp_roi_change",
+      "selector": "(site_data.program_per_click_timestamp_roi - site_data.program_per_click_timestamp_roi_prev)"
+    },
+    "program_per_click_timestamp_roi_perc": {
+      "key": "program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.program_per_click_timestamp_roi > 0 then (site_data.program_per_click_timestamp_roi - site_data.program_per_click_timestamp_roi_prev) *100/ site_data.program_per_click_timestamp_roi else 0 end"
+    },
+    "pla_program_per_click_timestamp_roi": {
+      "key": "pla_program_per_click_timestamp_roi",
+      "selector": "site_data.pla_program_per_click_timestamp_roi"
+    },
+    "pla_program_per_click_timestamp_roi_prev": {
+      "key": "pla_program_per_click_timestamp_roi_prev",
+      "selector": "site_data.pla_program_per_click_timestamp_roi_prev"
+    },
+    "pla_program_per_click_timestamp_roi_change": {
+      "key": "pla_program_per_click_timestamp_roi_change",
+      "selector": "(site_data.pla_program_per_click_timestamp_roi - site_data.pla_program_per_click_timestamp_roi_prev)"
+    },
+    "pla_program_per_click_timestamp_roi_perc": {
+      "key": "pla_program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.pla_program_per_click_timestamp_roi > 0 then (site_data.pla_program_per_click_timestamp_roi - site_data.pla_program_per_click_timestamp_roi_prev) *100/ site_data.pla_program_per_click_timestamp_roi else 0 end"
+    },
+    "display_program_per_click_timestamp_roi": {
+      "key": "display_program_per_click_timestamp_roi",
+      "selector": "site_data.display_program_per_click_timestamp_roi"
+    },
+    "display_program_per_click_timestamp_roi_prev": {
+      "key": "display_program_per_click_timestamp_roi_prev",
+      "selector": "site_data.display_program_per_click_timestamp_roi_prev"
+    },
+    "display_program_per_click_timestamp_roi_change": {
+      "key": "display_program_per_click_timestamp_roi_change",
+      "selector": "(site_data.display_program_per_click_timestamp_roi - site_data.display_program_per_click_timestamp_roi_prev)"
+    },
+    "display_program_per_click_timestamp_roi_perc": {
+      "key": "display_program_per_click_timestamp_roi_perc",
+      "selector": "case when site_data.display_program_per_click_timestamp_roi > 0 then (site_data.display_program_per_click_timestamp_roi - site_data.display_program_per_click_timestamp_roi_prev) *100/ site_data.display_program_per_click_timestamp_roi else 0 end"
+    }
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Movers and Shakers",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 90,
+    "maxDataFetchDaysDuration": 30
+  },
+  "query": {
+    "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM( SELECT __ATTRIBUTES__, sum(site_data.spend) AS spend, sum(site_data.spend_prev) AS spend_prev, sum(site_data.spend) - sum(site_data.spend_prev) AS spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.spend) - sum(site_data.spend_prev)) * 100, sum(site_data.spend) ), 0 ) AS spend_perc, sum(site_data.impressions) AS impressions, sum(site_data.impressions_prev) AS impressions_prev, sum(site_data.impressions) - sum(site_data.impressions_prev) AS impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.impressions) - sum(site_data.impressions_prev) ) * 100, sum(site_data.impressions) ), 0 ) AS impressions_perc, sum(site_data.clicks) AS clicks, sum(site_data.clicks_prev) AS clicks_prev, sum(site_data.clicks) - sum(site_data.clicks_prev) AS clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.clicks) - sum(site_data.clicks_prev) ) * 100, sum(site_data.clicks) ), 0 ) AS clicks_perc, sum(site_data.program_orders) AS program_orders, sum(site_data.program_orders_prev) AS program_orders_prev, sum(site_data.program_orders) - sum(site_data.program_orders_prev) AS program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_orders) - sum(site_data.program_orders_prev) ) * 100, sum(site_data.program_orders) ), 0 ) AS program_orders_perc, sum( site_data.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, sum( site_data.program_per_click_timestamp_conversions_prev ) AS program_per_click_timestamp_conversions_prev, sum( site_data.program_per_click_timestamp_conversions ) - sum( site_data.program_per_click_timestamp_conversions_prev ) AS program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.program_per_click_timestamp_conversions ) - sum( site_data.program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.program_per_click_timestamp_conversions ) ), 0 ) AS program_per_click_timestamp_conversions_perc, sum(site_data.program_revenue) AS program_revenue, sum(site_data.program_revenue_prev) AS program_revenue_prev, sum(site_data.program_revenue) - sum(site_data.program_revenue_prev) AS program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_revenue) - sum(site_data.program_revenue_prev) ) * 100, sum(site_data.program_revenue) ), 0 ) AS program_revenue_perc, sum(site_data.program_per_click_timestamp_sales) AS program_per_click_timestamp_sales, sum( site_data.program_per_click_timestamp_sales_prev ) AS program_per_click_timestamp_sales_prev, sum(site_data.program_per_click_timestamp_sales) - sum( site_data.program_per_click_timestamp_sales_prev ) AS program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_per_click_timestamp_sales) - sum(site_data.program_per_click_timestamp_sales) ) * 100, sum(site_data.program_per_click_timestamp_sales) ), 0 ) AS program_per_click_timestamp_sales_perc, sum(site_data.pla_spend) AS pla_spend, sum(site_data.pla_spend_prev) AS pla_spend_prev, sum(site_data.avg_pla_spend) AS avg_pla_spend, sum(site_data.avg_pla_spend_prev) AS avg_pla_spend_prev, sum(site_data.avg_pla_spend) - sum(site_data.avg_pla_spend_prev) AS avg_pla_spend_change, sum(site_data.avg_display_spend) AS avg_display_spend, sum(site_data.avg_display_spend_prev) AS avg_display_spend_prev, sum(site_data.avg_display_spend) - sum(site_data.avg_display_spend_prev) AS avg_display_spend_change, sum(site_data.pla_spend) - sum(site_data.pla_spend_prev) AS pla_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_spend) - sum(site_data.pla_spend_prev) ) * 100, sum(site_data.pla_spend) ), 0 ) AS pla_spend_perc, sum(site_data.pla_impressions) AS pla_impressions, sum(site_data.pla_impressions_prev) AS pla_impressions_prev, sum(site_data.pla_impressions) - sum(site_data.pla_impressions_prev) AS pla_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_impressions) - sum(site_data.pla_impressions_prev) ) * 100, sum(site_data.pla_impressions) ), 0 ) AS pla_impressions_perc, sum(site_data.pla_clicks) AS pla_clicks, sum(site_data.pla_clicks_prev) AS pla_clicks_prev, sum(site_data.pla_clicks) - sum(site_data.pla_clicks_prev) AS pla_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_clicks) - sum(site_data.pla_clicks_prev) ) * 100, sum(site_data.pla_clicks) ), 0 ) AS pla_clicks_perc, sum(site_data.pla_program_viewproducts) AS pla_program_viewproducts, sum(site_data.pla_program_viewproducts_prev) AS pla_program_viewproducts_prev, sum(site_data.pla_program_viewproducts) - sum(site_data.pla_program_viewproducts_prev) AS pla_program_viewproducts_change, sum( site_data.pla_program_per_click_timestamp_viewproduct ) AS pla_program_per_click_timestamp_viewproduct, sum( site_data.pla_program_per_click_timestamp_viewproduct_prev ) AS pla_program_per_click_timestamp_viewproduct_prev, sum( site_data.pla_program_per_click_timestamp_viewproduct ) - sum( site_data.pla_program_per_click_timestamp_viewproduct_prev ) AS pla_program_per_click_timestamp_viewproduct_change, sum(site_data.pla_program_orders) AS pla_program_orders, sum(site_data.pla_program_orders_prev) AS pla_program_orders_prev, sum(site_data.pla_program_orders) - sum(site_data.pla_program_orders_prev) AS pla_program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_program_orders) - sum(site_data.pla_program_orders_prev) ) * 100, sum(site_data.pla_program_orders) ), 0 ) AS pla_program_orders_perc, sum( site_data.pla_program_per_click_timestamp_conversions ) AS pla_program_per_click_timestamp_conversions, sum( site_data.pla_program_per_click_timestamp_conversions_prev ) AS pla_program_per_click_timestamp_conversions_prev, sum( site_data.pla_program_per_click_timestamp_conversions ) - sum( site_data.pla_program_per_click_timestamp_conversions_prev ) AS pla_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.pla_program_per_click_timestamp_conversions ) - sum( site_data.pla_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.pla_program_per_click_timestamp_conversions ) ), 0 ) AS pla_program_per_click_timestamp_conversions_perc, sum(site_data.pla_program_revenue) AS pla_program_revenue, sum(site_data.pla_program_revenue_prev) AS pla_program_revenue_prev, sum(site_data.pla_program_revenue) - sum(site_data.pla_program_revenue_prev) AS pla_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_program_revenue) - sum(site_data.pla_program_revenue_prev) ) * 100, sum(site_data.pla_program_revenue) ), 0 ) AS pla_program_revenue_perc, sum( site_data.pla_program_per_click_timestamp_sales ) AS pla_program_per_click_timestamp_sales, sum( site_data.pla_program_per_click_timestamp_sales_prev ) AS pla_program_per_click_timestamp_sales_prev, sum( site_data.pla_program_per_click_timestamp_sales ) - sum( site_data.pla_program_per_click_timestamp_sales_prev ) AS pla_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.pla_program_per_click_timestamp_sales ) - sum( site_data.pla_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.pla_program_per_click_timestamp_sales ) ), 0 ) AS pla_program_per_click_timestamp_sales_perc, sum(site_data.display_spend) AS display_spend, sum(site_data.display_spend_prev) AS display_spend_prev, sum(site_data.display_spend) - sum(site_data.display_spend_prev) AS display_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_spend) - sum(site_data.display_spend_prev) ) * 100, sum(site_data.display_spend) ), 0 ) AS display_spend_perc, sum(site_data.display_impressions) AS display_impressions, sum(site_data.display_impressions_prev) AS display_impressions_prev, sum(site_data.display_impressions) - sum(site_data.display_impressions_prev) AS display_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_impressions) - sum(site_data.display_impressions_prev) ) * 100, sum(site_data.display_impressions) ), 0 ) AS display_impressions_perc, sum(site_data.display_clicks) AS display_clicks, sum(site_data.display_clicks_prev) AS display_clicks_prev, sum(site_data.display_clicks) - sum(site_data.display_clicks_prev) AS display_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_clicks) - sum(site_data.display_clicks_prev) ) * 100, sum(site_data.display_clicks) ), 0 ) AS display_clicks_perc, sum(site_data.display_program_viewproducts) AS display_program_viewproducts, sum(site_data.display_program_viewproducts_prev) AS display_program_viewproducts_prev, sum(site_data.display_program_viewproducts) - sum(site_data.display_program_viewproducts_prev) AS display_program_viewproducts_change, sum( site_data.display_program_per_click_timestamp_viewproduct ) AS display_program_per_click_timestamp_viewproduct, sum( site_data.display_program_per_click_timestamp_viewproduct_prev ) AS display_program_per_click_timestamp_viewproduct_prev, sum( site_data.display_program_per_click_timestamp_viewproduct ) - sum( site_data.display_program_per_click_timestamp_viewproduct_prev ) AS display_program_per_click_timestamp_viewproduct_change, sum(site_data.display_program_orders) AS display_program_orders, sum(site_data.display_program_orders_prev) AS display_program_orders_prev, sum(site_data.display_program_orders) - sum(site_data.display_program_orders_prev) AS display_program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_program_orders) - sum(site_data.display_program_orders_prev) ) * 100, sum(site_data.display_program_orders) ), 0 ) AS display_program_orders_perc, sum( site_data.display_program_per_click_timestamp_conversions ) AS display_program_per_click_timestamp_conversions, sum( site_data.display_program_per_click_timestamp_conversions_prev ) AS display_program_per_click_timestamp_conversions_prev, sum( site_data.display_program_per_click_timestamp_conversions ) - sum( site_data.display_program_per_click_timestamp_conversions_prev ) AS display_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.display_program_per_click_timestamp_conversions ) - sum( site_data.display_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.display_program_per_click_timestamp_conversions ) ), 0 ) AS display_program_per_click_timestamp_conversions_perc, sum(site_data.display_program_revenue) AS display_program_revenue, sum(site_data.display_program_revenue_prev) AS display_program_revenue_prev, sum(site_data.display_program_revenue) - sum(site_data.display_program_revenue_prev) AS display_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_program_revenue) - sum(site_data.display_program_revenue_prev) ) * 100, sum(site_data.display_program_revenue) ), 0 ) AS display_program_revenue_perc, sum( site_data.display_program_per_click_timestamp_sales ) AS display_program_per_click_timestamp_sales, sum( site_data.display_program_per_click_timestamp_sales_prev ) AS display_program_per_click_timestamp_sales_prev, sum( site_data.display_program_per_click_timestamp_sales ) - sum( site_data.display_program_per_click_timestamp_sales_prev ) AS display_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.display_program_per_click_timestamp_sales ) - sum( site_data.display_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.display_program_per_click_timestamp_sales ) ), 0 ) AS display_program_per_click_timestamp_sales_perc, sum(site_data.ean_spend) AS ean_spend, sum(site_data.ean_spend_prev) AS ean_spend_prev, sum(site_data.ean_spend) - sum(site_data.ean_spend_prev) AS ean_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_spend) - sum(site_data.ean_spend_prev) ) * 100, sum(site_data.ean_spend) ), 0 ) AS ean_spend_perc, sum(site_data.ean_impressions) AS ean_impressions, sum(site_data.ean_impressions_prev) AS ean_impressions_prev, sum(site_data.ean_impressions) - sum(site_data.ean_impressions_prev) AS ean_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_impressions) - sum(site_data.ean_impressions_prev) ) * 100, sum(site_data.ean_impressions) ), 0 ) AS ean_impressions_perc, sum(site_data.ean_clicks) AS ean_clicks, sum(site_data.ean_clicks_prev) AS ean_clicks_prev, sum(site_data.ean_clicks) - sum(site_data.ean_clicks_prev) AS ean_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_clicks) - sum(site_data.ean_clicks_prev) ) * 100, sum(site_data.ean_clicks) ), 0 ) AS ean_clicks_perc, sum(site_data.ean_program_orders) AS ean_program_orders, sum(site_data.ean_program_orders_prev) AS ean_program_orders_prev, sum(site_data.ean_program_orders) - sum(site_data.ean_program_orders_prev) AS ean_program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_program_orders) - sum(site_data.ean_program_orders_prev) ) * 100, sum(site_data.ean_program_orders) ), 0 ) AS ean_program_orders_perc, sum( site_data.ean_program_per_click_timestamp_conversions ) AS ean_program_per_click_timestamp_conversions, sum( site_data.ean_program_per_click_timestamp_conversions_prev ) AS ean_program_per_click_timestamp_conversions_prev, sum( site_data.ean_program_per_click_timestamp_conversions ) - sum( site_data.ean_program_per_click_timestamp_conversions_prev ) AS ean_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.ean_program_per_click_timestamp_conversions ) - sum( site_data.ean_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.ean_program_per_click_timestamp_conversions ) ), 0 ) AS ean_program_per_click_timestamp_conversions_perc, sum(site_data.ean_program_revenue) AS ean_program_revenue, sum(site_data.ean_program_revenue_prev) AS ean_program_revenue_prev, sum(site_data.ean_program_revenue) - sum(site_data.ean_program_revenue_prev) AS ean_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_program_revenue) - sum(site_data.ean_program_revenue_prev) ) * 100, sum(site_data.ean_program_revenue) ), 0 ) AS ean_program_revenue_perc, sum( site_data.ean_program_per_click_timestamp_sales ) AS ean_program_per_click_timestamp_sales, sum( site_data.ean_program_per_click_timestamp_sales_prev ) AS ean_program_per_click_timestamp_sales_prev, sum( site_data.ean_program_per_click_timestamp_sales ) - sum( site_data.ean_program_per_click_timestamp_sales_prev ) AS ean_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.ean_program_per_click_timestamp_sales ) - sum( site_data.ean_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.ean_program_per_click_timestamp_sales ) ), 0 ) AS ean_program_per_click_timestamp_sales_perc, sum( site_data.ean_program_per_click_timestamp_viewproduct ) AS ean_program_per_click_timestamp_viewproduct, sum( site_data.ean_program_per_click_timestamp_viewproduct_prev ) AS ean_program_per_click_timestamp_viewproduct_prev, sum( site_data.ean_program_per_click_timestamp_viewproduct ) - sum( site_data.ean_program_per_click_timestamp_viewproduct_prev ) AS ean_program_per_click_timestamp_viewproduct_change, CASE WHEN sum(site_data.impressions) > 0 THEN sum(site_data.clicks) * 100 / sum(site_data.impressions) ELSE 0 END AS ctr, CASE WHEN sum(site_data.impressions_prev) > 0 THEN sum(site_data.clicks_prev) * 100 / sum(site_data.impressions_prev) ELSE 0 END AS ctr_prev, CASE WHEN sum(site_data.pla_impressions) > 0 THEN sum(site_data.pla_clicks) * 100 / sum(site_data.pla_impressions) ELSE 0 END AS pla_ctr, CASE WHEN sum(site_data.pla_impressions_prev) > 0 THEN sum(site_data.pla_clicks_prev) * 100 / sum(site_data.pla_impressions_prev) ELSE 0 END AS pla_ctr_prev, CASE WHEN sum(site_data.display_impressions) > 0 THEN sum(site_data.display_clicks) * 100 / sum(site_data.display_impressions) ELSE 0 END AS display_ctr, CASE WHEN sum(site_data.display_impressions_prev) > 0 THEN sum(site_data.display_clicks_prev) * 100 / sum(site_data.display_impressions_prev) ELSE 0 END AS display_ctr_prev, CASE WHEN sum(site_data.clicks) > 0 THEN sum(site_data.spend) / sum(site_data.clicks) ELSE 0 END AS cpc, CASE WHEN sum(site_data.clicks_prev) > 0 THEN sum(site_data.spend_prev) / sum(site_data.clicks_prev) ELSE 0 END AS cpc_prev, CASE WHEN sum(site_data.pla_clicks) > 0 THEN sum(site_data.pla_spend) / sum(site_data.pla_clicks) ELSE 0 END AS pla_cpc, CASE WHEN sum(site_data.pla_clicks_prev) > 0 THEN sum(site_data.pla_spend_prev) / sum(site_data.pla_clicks_prev) ELSE 0 END AS pla_cpc_prev, CASE WHEN sum(site_data.display_clicks) > 0 THEN sum(site_data.display_spend) / sum(site_data.display_clicks) ELSE 0 END AS display_cpc, CASE WHEN sum(site_data.display_clicks_prev) > 0 THEN sum(site_data.display_spend_prev) / sum(site_data.display_clicks_prev) ELSE 0 END AS display_cpc_prev, CASE WHEN sum(site_data.impressions) > 0 THEN sum(site_data.spend) * 1000 / sum(site_data.impressions) ELSE 0 END AS cpm, CASE WHEN sum(site_data.impressions_prev) > 0 THEN sum(site_data.spend_prev) * 1000 / sum(site_data.impressions_prev) ELSE 0 END AS cpm_prev, CASE WHEN sum(site_data.pla_impressions) > 0 THEN sum(site_data.pla_spend) * 1000 / sum(site_data.pla_impressions) ELSE 0 END AS pla_cpm, CASE WHEN sum(site_data.pla_impressions_prev) > 0 THEN sum(site_data.pla_spend_prev) * 1000 / sum(site_data.pla_impressions_prev) ELSE 0 END AS pla_cpm_prev, CASE WHEN sum(site_data.display_impressions) > 0 THEN sum(site_data.display_spend) * 1000 / sum(site_data.display_impressions) ELSE 0 END AS display_cpm, CASE WHEN sum(site_data.display_impressions_prev) > 0 THEN sum(site_data.display_spend_prev) * 1000 / sum(site_data.display_impressions_prev) ELSE 0 END AS display_cpm_prev, CASE WHEN sum(site_data.spend) > 0 THEN sum(site_data.program_revenue) / sum(site_data.spend) ELSE 0 END AS roi, CASE WHEN sum(site_data.spend_prev) > 0 THEN sum(site_data.program_revenue_prev) / sum(site_data.spend_prev) ELSE 0 END AS roi_prev, CASE WHEN sum(site_data.spend) > 0 THEN sum(site_data.program_per_click_timestamp_sales) / sum(site_data.spend) ELSE 0 END AS program_per_click_timestamp_roi, CASE WHEN sum(site_data.spend_prev) > 0 THEN sum( site_data.program_per_click_timestamp_sales_prev ) / sum(site_data.spend_prev) ELSE 0 END AS program_per_click_timestamp_roi_prev, CASE WHEN sum(site_data.pla_spend) > 0 THEN sum(site_data.pla_program_revenue) / sum(site_data.pla_spend) ELSE 0 END AS pla_roi, CASE WHEN sum(site_data.pla_spend_prev) > 0 THEN sum(site_data.pla_program_revenue_prev) / sum(site_data.pla_spend_prev) ELSE 0 END AS pla_roi_prev, CASE WHEN sum(site_data.pla_spend) > 0 THEN sum( site_data.pla_program_per_click_timestamp_sales ) / sum(site_data.pla_spend) ELSE 0 END AS pla_program_per_click_timestamp_roi, CASE WHEN sum(site_data.pla_spend_prev) > 0 THEN sum( site_data.pla_program_per_click_timestamp_sales_prev ) / sum(site_data.pla_spend_prev) ELSE 0 END AS pla_program_per_click_timestamp_roi_prev, CASE WHEN sum(site_data.display_spend) > 0 THEN sum(site_data.display_program_revenue) / sum(site_data.display_spend) ELSE 0 END AS display_roi, CASE WHEN sum(site_data.display_spend_prev) > 0 THEN sum(site_data.display_program_revenue_prev) / sum(site_data.display_spend_prev) ELSE 0 END AS display_roi_prev, CASE WHEN sum(site_data.display_spend) > 0 THEN sum( site_data.display_program_per_click_timestamp_sales ) / sum(site_data.display_spend) ELSE 0 END AS display_program_per_click_timestamp_roi, CASE WHEN sum(site_data.display_spend_prev) > 0 THEN sum( site_data.display_program_per_click_timestamp_sales_prev ) / sum(site_data.display_spend_prev) ELSE 0 END AS display_program_per_click_timestamp_roi_prev, 0 AS site_viewproducts, 0 AS site_viewproducts_prev, 0 AS site_viewproducts_change, 0 AS site_viewproducts_perc, 0 AS site_add2carts, 0 AS site_add2carts_prev, 0 AS site_add2carts_change, 0 AS site_add2carts_perc, 0 AS site_orders, 0 AS site_orders_prev, 0 AS site_orders_change, 0 AS site_orders_perc, 0 AS site_revenue, 0 AS site_revenue_prev, 0 AS site_revenue_change, 0 AS site_revenue_perc FROM ( SELECT monetize_merchant_dimensions.agency_id AS agency_id, monetize_merchant_dimensions.merchant_id AS merchant_id, monetize_merchant_dimensions.client_id AS client_id, monetize_merchant_dimensions.merchant_name AS merchant_name, monetize_merchant_dimensions.merchant_type, CASE WHEN monetize_merchant_dimensions.persona IS NULL OR monetize_merchant_dimensions.persona = '' THEN 'Others' ELSE monetize_merchant_dimensions.persona END AS persona, CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' ) THEN 'os_product_ads' WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) ) THEN 'os_brand_ads' ELSE vendor END AS channel, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS spend, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS spend_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS impressions, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS impressions_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS clicks, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS clicks_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS program_orders, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS program_orders_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS program_revenue, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS program_revenue_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS program_per_click_timestamp_conversions, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS program_per_click_timestamp_sales, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_1__', '__END_DATE_1__', DAY) ) + 1 ) AS avg_pla_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_2__', '__END_DATE_2__', DAY) ) + 1 ) AS avg_pla_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_1__', '__END_DATE_1__', DAY) ) + 1 ) AS avg_display_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_2__', '__END_DATE_2__', DAY) ) + 1 ) AS avg_display_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS pla_impressions, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS pla_impressions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS pla_clicks, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS pla_clicks_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_viewproducts, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_viewproducts_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_viewproducts, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_viewproducts_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS pla_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS pla_program_per_click_timestamp_viewproduct_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS display_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS display_program_per_click_timestamp_viewproduct_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_orders, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_orders_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_revenue, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_revenue_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS pla_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS pla_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS pla_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS display_impressions, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS display_impressions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS display_clicks, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS display_clicks_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_orders, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_orders_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_program_revenue, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_program_revenue_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS display_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS display_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS display_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS display_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_spend, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_spend_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS ean_impressions, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS ean_impressions_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS ean_clicks, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS ean_clicks_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS ean_program_orders, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS ean_program_orders_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_program_revenue, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_program_revenue_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS ean_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS ean_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS ean_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS ean_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_viewproduct) ELSE 0 END ) AS ean_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_viewproduct) ELSE 0 END ) AS ean_program_per_click_timestamp_viewproduct_prev FROM `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE clients.client_id = cvcpf.client_id AND clients.client_id = monetize_merchant_dimensions.client_id AND clients.agency_id = monetize_merchant_dimensions.agency_id AND clients.agency_id = marketplace_clients.agency_id AND clients.client_id != marketplace_clients.marketplace_client_id AND clients.seller_id = monetize_merchant_dimensions.merchant_id AND cvcpf.client_id = monetize_merchant_dimensions.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND ( ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) OR ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) ) AND __SEGMENT_FILTER__ GROUP BY 1, 2, 3, 4, 5, 6, 7 ) site_data WHERE site_data.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ) AS site_data ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__",
+    "MERCHANT": "",
+    "GROUPED": "SELECT __METRICS__ FROM( SELECT sum(site_data.spend) AS spend, sum(site_data.spend_prev) AS spend_prev, sum(site_data.spend) - sum(site_data.spend_prev) AS spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.spend) - sum(site_data.spend_prev)) * 100, sum(site_data.spend) ), 0 ) AS spend_perc, sum(site_data.impressions) AS impressions, sum(site_data.impressions_prev) AS impressions_prev, sum(site_data.impressions) - sum(site_data.impressions_prev) AS impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.impressions) - sum(site_data.impressions_prev) ) * 100, sum(site_data.impressions) ), 0 ) AS impressions_perc, sum(site_data.clicks) AS clicks, sum(site_data.clicks_prev) AS clicks_prev, sum(site_data.clicks) - sum(site_data.clicks_prev) AS clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.clicks) - sum(site_data.clicks_prev) ) * 100, sum(site_data.clicks) ), 0 ) AS clicks_perc, sum(site_data.program_orders) AS program_orders, sum(site_data.program_orders_prev) AS program_orders_prev, sum(site_data.program_orders) - sum(site_data.program_orders_prev) AS program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_orders) - sum(site_data.program_orders_prev) ) * 100, sum(site_data.program_orders) ), 0 ) AS program_orders_perc, sum( site_data.program_per_click_timestamp_conversions ) AS program_per_click_timestamp_conversions, sum( site_data.program_per_click_timestamp_conversions_prev ) AS program_per_click_timestamp_conversions_prev, sum( site_data.program_per_click_timestamp_conversions ) - sum( site_data.program_per_click_timestamp_conversions_prev ) AS program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.program_per_click_timestamp_conversions ) - sum( site_data.program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.program_per_click_timestamp_conversions ) ), 0 ) AS program_per_click_timestamp_conversions_perc, sum(site_data.program_revenue) AS program_revenue, sum(site_data.program_revenue_prev) AS program_revenue_prev, sum(site_data.program_revenue) - sum(site_data.program_revenue_prev) AS program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_revenue) - sum(site_data.program_revenue_prev) ) * 100, sum(site_data.program_revenue) ), 0 ) AS program_revenue_perc, sum(site_data.program_per_click_timestamp_sales) AS program_per_click_timestamp_sales, sum( site_data.program_per_click_timestamp_sales_prev ) AS program_per_click_timestamp_sales_prev, sum(site_data.program_per_click_timestamp_sales) - sum( site_data.program_per_click_timestamp_sales_prev ) AS program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.program_per_click_timestamp_sales) - sum(site_data.program_per_click_timestamp_sales) ) * 100, sum(site_data.program_per_click_timestamp_sales) ), 0 ) AS program_per_click_timestamp_sales_perc, sum(site_data.pla_spend) AS pla_spend, sum(site_data.pla_spend_prev) AS pla_spend_prev, sum(site_data.avg_pla_spend) AS avg_pla_spend, sum(site_data.avg_pla_spend_prev) AS avg_pla_spend_prev, sum(site_data.avg_pla_spend) - sum(site_data.avg_pla_spend_prev) AS avg_pla_spend_change, sum(site_data.avg_display_spend) AS avg_display_spend, sum(site_data.avg_display_spend_prev) AS avg_display_spend_prev, sum(site_data.avg_display_spend) - sum(site_data.avg_display_spend_prev) AS avg_display_spend_change, sum(site_data.pla_spend) - sum(site_data.pla_spend_prev) AS pla_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_spend) - sum(site_data.pla_spend_prev) ) * 100, sum(site_data.pla_spend) ), 0 ) AS pla_spend_perc, sum(site_data.pla_impressions) AS pla_impressions, sum(site_data.pla_impressions_prev) AS pla_impressions_prev, sum(site_data.pla_impressions) - sum(site_data.pla_impressions_prev) AS pla_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_impressions) - sum(site_data.pla_impressions_prev) ) * 100, sum(site_data.pla_impressions) ), 0 ) AS pla_impressions_perc, sum(site_data.pla_clicks) AS pla_clicks, sum(site_data.pla_clicks_prev) AS pla_clicks_prev, sum(site_data.pla_clicks) - sum(site_data.pla_clicks_prev) AS pla_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_clicks) - sum(site_data.pla_clicks_prev) ) * 100, sum(site_data.pla_clicks) ), 0 ) AS pla_clicks_perc, sum(site_data.pla_program_viewproducts) AS pla_program_viewproducts, sum(site_data.pla_program_viewproducts_prev) AS pla_program_viewproducts_prev, sum(site_data.pla_program_viewproducts) - sum(site_data.pla_program_viewproducts_prev) AS pla_program_viewproducts_change, sum( site_data.pla_program_per_click_timestamp_viewproduct ) AS pla_program_per_click_timestamp_viewproduct, sum( site_data.pla_program_per_click_timestamp_viewproduct_prev ) AS pla_program_per_click_timestamp_viewproduct_prev, sum( site_data.pla_program_per_click_timestamp_viewproduct ) - sum( site_data.pla_program_per_click_timestamp_viewproduct_prev ) AS pla_program_per_click_timestamp_viewproduct_change, sum(site_data.pla_program_orders) AS pla_program_orders, sum(site_data.pla_program_orders_prev) AS pla_program_orders_prev, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_program_orders) - sum(site_data.pla_program_orders_prev) ) * 100, sum(site_data.pla_program_orders) ), 0 ) AS pla_program_orders_perc, sum( site_data.pla_program_per_click_timestamp_conversions ) AS pla_program_per_click_timestamp_conversions, sum( site_data.pla_program_per_click_timestamp_conversions_prev ) AS pla_program_per_click_timestamp_conversions_prev, sum( site_data.pla_program_per_click_timestamp_conversions ) - sum( site_data.pla_program_per_click_timestamp_conversions_prev ) AS pla_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.pla_program_per_click_timestamp_conversions ) - sum( site_data.pla_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.pla_program_per_click_timestamp_conversions ) ), 0 ) AS pla_program_per_click_timestamp_conversions_perc, sum(site_data.pla_program_revenue) AS pla_program_revenue, sum(site_data.pla_program_revenue_prev) AS pla_program_revenue_prev, sum(site_data.pla_program_revenue) - sum(site_data.pla_program_revenue_prev) AS pla_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.pla_program_revenue) - sum(site_data.pla_program_revenue_prev) ) * 100, sum(site_data.pla_program_revenue) ), 0 ) AS pla_program_revenue_perc, sum( site_data.pla_program_per_click_timestamp_sales ) AS pla_program_per_click_timestamp_sales, sum( site_data.pla_program_per_click_timestamp_sales_prev ) AS pla_program_per_click_timestamp_sales_prev, sum( site_data.pla_program_per_click_timestamp_sales ) - sum( site_data.pla_program_per_click_timestamp_sales_prev ) AS pla_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.pla_program_per_click_timestamp_sales ) - sum( site_data.pla_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.pla_program_per_click_timestamp_sales ) ), 0 ) AS pla_program_per_click_timestamp_sales_perc, sum(site_data.display_spend) AS display_spend, sum(site_data.display_spend_prev) AS display_spend_prev, sum(site_data.display_spend) - sum(site_data.display_spend_prev) AS display_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_spend) - sum(site_data.display_spend_prev) ) * 100, sum(site_data.display_spend) ), 0 ) AS display_spend_perc, sum(site_data.display_impressions) AS display_impressions, sum(site_data.display_impressions_prev) AS display_impressions_prev, sum(site_data.display_impressions) - sum(site_data.display_impressions_prev) AS display_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_impressions) - sum(site_data.display_impressions_prev) ) * 100, sum(site_data.display_impressions) ), 0 ) AS display_impressions_perc, sum(site_data.display_clicks) AS display_clicks, sum(site_data.display_clicks_prev) AS display_clicks_prev, sum(site_data.display_clicks) - sum(site_data.display_clicks_prev) AS display_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_clicks) - sum(site_data.display_clicks_prev) ) * 100, sum(site_data.display_clicks) ), 0 ) AS display_clicks_perc, sum(site_data.display_program_viewproducts) AS display_program_viewproducts, sum(site_data.display_program_viewproducts_prev) AS display_program_viewproducts_prev, sum(site_data.display_program_viewproducts) - sum(site_data.display_program_viewproducts_prev) AS display_program_viewproducts_change, sum( site_data.display_program_per_click_timestamp_viewproduct ) AS display_program_per_click_timestamp_viewproduct, sum( site_data.display_program_per_click_timestamp_viewproduct_prev ) AS display_program_per_click_timestamp_viewproduct_prev, sum( site_data.display_program_per_click_timestamp_viewproduct ) - sum( site_data.display_program_per_click_timestamp_viewproduct_prev ) AS display_program_per_click_timestamp_viewproduct_change, sum(site_data.display_program_orders) AS display_program_orders, sum(site_data.display_program_orders_prev) AS display_program_orders_prev, sum(site_data.display_program_orders) - sum(site_data.display_program_orders_prev) AS display_program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_program_orders) - sum(site_data.display_program_orders_prev) ) * 100, sum(site_data.display_program_orders) ), 0 ) AS display_program_orders_perc, sum( site_data.display_program_per_click_timestamp_conversions ) AS display_program_per_click_timestamp_conversions, sum( site_data.display_program_per_click_timestamp_conversions_prev ) AS display_program_per_click_timestamp_conversions_prev, sum( site_data.display_program_per_click_timestamp_conversions ) - sum( site_data.display_program_per_click_timestamp_conversions_prev ) AS display_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.display_program_per_click_timestamp_conversions ) - sum( site_data.display_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.display_program_per_click_timestamp_conversions ) ), 0 ) AS display_program_per_click_timestamp_conversions_perc, sum(site_data.display_program_revenue) AS display_program_revenue, sum(site_data.display_program_revenue_prev) AS display_program_revenue_prev, sum(site_data.display_program_revenue) - sum(site_data.display_program_revenue_prev) AS display_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.display_program_revenue) - sum(site_data.display_program_revenue_prev) ) * 100, sum(site_data.display_program_revenue) ), 0 ) AS display_program_revenue_perc, sum( site_data.display_program_per_click_timestamp_sales ) AS display_program_per_click_timestamp_sales, sum( site_data.display_program_per_click_timestamp_sales_prev ) AS display_program_per_click_timestamp_sales_prev, sum( site_data.display_program_per_click_timestamp_sales ) - sum( site_data.display_program_per_click_timestamp_sales_prev ) AS display_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.display_program_per_click_timestamp_sales ) - sum( site_data.display_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.display_program_per_click_timestamp_sales ) ), 0 ) AS display_program_per_click_timestamp_sales_perc, sum(site_data.ean_spend) AS ean_spend, sum(site_data.ean_spend_prev) AS ean_spend_prev, sum(site_data.ean_spend) - sum(site_data.ean_spend_prev) AS ean_spend_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_spend) - sum(site_data.ean_spend_prev) ) * 100, sum(site_data.ean_spend) ), 0 ) AS ean_spend_perc, sum(site_data.ean_impressions) AS ean_impressions, sum(site_data.ean_impressions_prev) AS ean_impressions_prev, sum(site_data.ean_impressions) - sum(site_data.ean_impressions_prev) AS ean_impressions_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_impressions) - sum(site_data.ean_impressions_prev) ) * 100, sum(site_data.ean_impressions) ), 0 ) AS ean_impressions_perc, sum(site_data.ean_clicks) AS ean_clicks, sum(site_data.ean_clicks_prev) AS ean_clicks_prev, sum(site_data.ean_clicks) - sum(site_data.ean_clicks_prev) AS ean_clicks_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_clicks) - sum(site_data.ean_clicks_prev) ) * 100, sum(site_data.ean_clicks) ), 0 ) AS ean_clicks_perc, sum(site_data.ean_program_orders) AS ean_program_orders, sum(site_data.ean_program_orders_prev) AS ean_program_orders_prev, sum(site_data.ean_program_orders) - sum(site_data.ean_program_orders_prev) AS ean_program_orders_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_program_orders) - sum(site_data.ean_program_orders_prev) ) * 100, sum(site_data.ean_program_orders) ), 0 ) AS ean_program_orders_perc, sum( site_data.ean_program_per_click_timestamp_conversions ) AS ean_program_per_click_timestamp_conversions, sum( site_data.ean_program_per_click_timestamp_conversions_prev ) AS ean_program_per_click_timestamp_conversions_prev, sum( site_data.ean_program_per_click_timestamp_conversions ) - sum( site_data.ean_program_per_click_timestamp_conversions_prev ) AS ean_program_per_click_timestamp_conversions_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.ean_program_per_click_timestamp_conversions ) - sum( site_data.ean_program_per_click_timestamp_conversions_prev ) ) * 100, sum( site_data.ean_program_per_click_timestamp_conversions ) ), 0 ) AS ean_program_per_click_timestamp_conversions_perc, sum(site_data.ean_program_revenue) AS ean_program_revenue, sum(site_data.ean_program_revenue_prev) AS ean_program_revenue_prev, sum(site_data.ean_program_revenue) - sum(site_data.ean_program_revenue_prev) AS ean_program_revenue_change, COALESCE( SAFE_DIVIDE( ( sum(site_data.ean_program_revenue) - sum(site_data.ean_program_revenue_prev) ) * 100, sum(site_data.ean_program_revenue) ), 0 ) AS ean_program_revenue_perc, sum( site_data.ean_program_per_click_timestamp_sales ) AS ean_program_per_click_timestamp_sales, sum( site_data.ean_program_per_click_timestamp_sales_prev ) AS ean_program_per_click_timestamp_sales_prev, sum( site_data.ean_program_per_click_timestamp_sales ) - sum( site_data.ean_program_per_click_timestamp_sales_prev ) AS ean_program_per_click_timestamp_sales_change, COALESCE( SAFE_DIVIDE( ( sum( site_data.ean_program_per_click_timestamp_sales ) - sum( site_data.ean_program_per_click_timestamp_sales_prev ) ) * 100, sum( site_data.ean_program_per_click_timestamp_sales ) ), 0 ) AS ean_program_per_click_timestamp_sales_perc, sum( site_data.ean_program_per_click_timestamp_viewproduct ) AS ean_program_per_click_timestamp_viewproduct, sum( site_data.ean_program_per_click_timestamp_viewproduct_prev ) AS ean_program_per_click_timestamp_viewproduct_prev, sum( site_data.ean_program_per_click_timestamp_viewproduct ) - sum( site_data.ean_program_per_click_timestamp_viewproduct_prev ) AS ean_program_per_click_timestamp_viewproduct_change, CASE WHEN sum(site_data.impressions) > 0 THEN sum(site_data.clicks) * 100 / sum(site_data.impressions) ELSE 0 END AS ctr, CASE WHEN sum(site_data.impressions_prev) > 0 THEN sum(site_data.clicks_prev) * 100 / sum(site_data.impressions_prev) ELSE 0 END AS ctr_prev, CASE WHEN sum(site_data.pla_impressions) > 0 THEN sum(site_data.pla_clicks) * 100 / sum(site_data.pla_impressions) ELSE 0 END AS pla_ctr, CASE WHEN sum(site_data.pla_impressions_prev) > 0 THEN sum(site_data.pla_clicks_prev) * 100 / sum(site_data.pla_impressions_prev) ELSE 0 END AS pla_ctr_prev, CASE WHEN sum(site_data.display_impressions) > 0 THEN sum(site_data.display_clicks) * 100 / sum(site_data.display_impressions) ELSE 0 END AS display_ctr, CASE WHEN sum(site_data.display_impressions_prev) > 0 THEN sum(site_data.display_clicks_prev) * 100 / sum(site_data.display_impressions_prev) ELSE 0 END AS display_ctr_prev, CASE WHEN sum(site_data.clicks) > 0 THEN sum(site_data.spend) / sum(site_data.clicks) ELSE 0 END AS cpc, CASE WHEN sum(site_data.clicks_prev) > 0 THEN sum(site_data.spend_prev) / sum(site_data.clicks_prev) ELSE 0 END AS cpc_prev, CASE WHEN sum(site_data.pla_clicks) > 0 THEN sum(site_data.pla_spend) / sum(site_data.pla_clicks) ELSE 0 END AS pla_cpc, CASE WHEN sum(site_data.pla_clicks_prev) > 0 THEN sum(site_data.pla_spend_prev) / sum(site_data.pla_clicks_prev) ELSE 0 END AS pla_cpc_prev, CASE WHEN sum(site_data.display_clicks) > 0 THEN sum(site_data.display_spend) / sum(site_data.display_clicks) ELSE 0 END AS display_cpc, CASE WHEN sum(site_data.display_clicks_prev) > 0 THEN sum(site_data.display_spend_prev) / sum(site_data.display_clicks_prev) ELSE 0 END AS display_cpc_prev, CASE WHEN sum(site_data.impressions) > 0 THEN sum(site_data.spend) * 1000 / sum(site_data.impressions) ELSE 0 END AS cpm, CASE WHEN sum(site_data.impressions_prev) > 0 THEN sum(site_data.spend_prev) * 1000 / sum(site_data.impressions_prev) ELSE 0 END AS cpm_prev, CASE WHEN sum(site_data.pla_impressions) > 0 THEN sum(site_data.pla_spend) * 1000 / sum(site_data.pla_impressions) ELSE 0 END AS pla_cpm, CASE WHEN sum(site_data.pla_impressions_prev) > 0 THEN sum(site_data.pla_spend_prev) * 1000 / sum(site_data.pla_impressions_prev) ELSE 0 END AS pla_cpm_prev, CASE WHEN sum(site_data.display_impressions) > 0 THEN sum(site_data.display_spend) * 1000 / sum(site_data.display_impressions) ELSE 0 END AS display_cpm, CASE WHEN sum(site_data.display_impressions_prev) > 0 THEN sum(site_data.display_spend_prev) * 1000 / sum(site_data.display_impressions_prev) ELSE 0 END AS display_cpm_prev, CASE WHEN sum(site_data.spend) > 0 THEN sum(site_data.program_revenue) / sum(site_data.spend) ELSE 0 END AS roi, CASE WHEN sum(site_data.spend_prev) > 0 THEN sum(site_data.program_revenue_prev) / sum(site_data.spend_prev) ELSE 0 END AS roi_prev, CASE WHEN sum(site_data.pla_spend) > 0 THEN sum(site_data.pla_program_revenue) / sum(site_data.pla_spend) ELSE 0 END AS pla_roi, CASE WHEN sum(site_data.pla_spend_prev) > 0 THEN sum(site_data.pla_program_revenue_prev) / sum(site_data.pla_spend_prev) ELSE 0 END AS pla_roi_prev, CASE WHEN sum(site_data.display_spend) > 0 THEN sum(site_data.display_program_revenue) / sum(site_data.display_spend) ELSE 0 END AS display_roi, CASE WHEN sum(site_data.display_spend_prev) > 0 THEN sum(site_data.display_program_revenue_prev) / sum(site_data.display_spend_prev) ELSE 0 END AS display_roi_prev, CASE WHEN sum(site_data.spend) > 0 THEN sum(site_data.program_per_click_timestamp_sales) / sum(site_data.spend) ELSE 0 END AS program_per_click_timestamp_roi, CASE WHEN sum(site_data.spend_prev) > 0 THEN sum( site_data.program_per_click_timestamp_sales_prev ) / sum(site_data.spend_prev) ELSE 0 END AS program_per_click_timestamp_roi_prev, CASE WHEN sum(site_data.pla_spend) > 0 THEN sum( site_data.pla_program_per_click_timestamp_sales ) / sum(site_data.pla_spend) ELSE 0 END AS pla_program_per_click_timestamp_roi, CASE WHEN sum(site_data.pla_spend_prev) > 0 THEN sum( site_data.pla_program_per_click_timestamp_sales_prev ) / sum(site_data.pla_spend_prev) ELSE 0 END AS pla_program_per_click_timestamp_roi_prev, CASE WHEN sum(site_data.display_spend) > 0 THEN sum( site_data.display_program_per_click_timestamp_sales ) / sum(site_data.display_spend) ELSE 0 END AS display_program_per_click_timestamp_roi, CASE WHEN sum(site_data.display_spend_prev) > 0 THEN sum( site_data.display_program_per_click_timestamp_sales_prev ) / sum(site_data.display_spend_prev) ELSE 0 END AS display_program_per_click_timestamp_roi_prev, 0 AS site_viewproducts, 0 AS site_viewproducts_prev, 0 AS site_viewproducts_change, 0 AS site_viewproducts_perc, 0 AS site_add2carts, 0 AS site_add2carts_prev, 0 AS site_add2carts_change, 0 AS site_add2carts_perc, 0 AS site_orders, 0 AS site_orders_prev, 0 AS site_orders_change, 0 AS site_orders_perc, 0 AS site_revenue, 0 AS site_revenue_prev, 0 AS site_revenue_change, 0 AS site_revenue_perc FROM ( SELECT monetize_merchant_dimensions.agency_id AS agency_id, monetize_merchant_dimensions.merchant_id AS merchant_id, monetize_merchant_dimensions.client_id AS client_id, monetize_merchant_dimensions.merchant_name AS merchant_name, monetize_merchant_dimensions.merchant_type, CASE WHEN monetize_merchant_dimensions.persona IS NULL OR monetize_merchant_dimensions.persona = '' THEN 'Others' ELSE monetize_merchant_dimensions.persona END AS persona, CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' ) THEN 'os_product_ads' WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) ) THEN 'os_brand_ads' ELSE vendor END AS channel, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS spend, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS spend_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS impressions, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS impressions_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS clicks, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS clicks_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS program_orders, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS program_orders_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS program_revenue, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS program_revenue_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS program_per_click_timestamp_conversions, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS program_per_click_timestamp_sales, sum( CASE WHEN ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_1__', '__END_DATE_1__', DAY) ) + 1 ) AS avg_pla_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_2__', '__END_DATE_2__', DAY) ) + 1 ) AS avg_pla_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_1__', '__END_DATE_1__', DAY) ) + 1 ) AS avg_display_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) /( ABS( DATE_DIFF('__START_DATE_2__', '__END_DATE_2__', DAY) ) + 1 ) AS avg_display_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS pla_impressions, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS pla_impressions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS pla_clicks, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS pla_clicks_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_viewproducts, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_viewproducts_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_viewproducts, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_viewproduct_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_viewproducts_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS pla_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS pla_program_per_click_timestamp_viewproduct_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS display_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_viewproduct ELSE 0 END ) AS display_program_per_click_timestamp_viewproduct_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_orders, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS pla_program_orders_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_revenue, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_revenue_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS pla_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS pla_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS pla_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor = 'os_ads' AND channel = 'os_product_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( program_per_click_timestamp_sales * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS pla_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_spend, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_spend_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS display_impressions, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS display_impressions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS display_clicks, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS display_clicks_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_orders, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS display_program_orders_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_program_revenue, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS display_program_revenue_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS display_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS display_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS display_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor = 'os_ads' AND channel IN ( 'guaranteed_display_ads', 'auction_display_ads' ) AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS display_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_spend, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( cost * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_spend_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN impressions ELSE 0 END ) AS ean_impressions, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN impressions ELSE 0 END ) AS ean_impressions_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN clicks ELSE 0 END ) AS ean_clicks, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN clicks ELSE 0 END ) AS ean_clicks_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS ean_program_orders, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ELSE 0 END ) AS ean_program_orders_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_program_revenue, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN ( sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ) AS ean_program_revenue_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS ean_program_per_click_timestamp_conversions, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN program_per_click_timestamp_conversions ELSE 0 END ) AS ean_program_per_click_timestamp_conversions_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS ean_program_per_click_timestamp_sales, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_sales) ELSE 0 END ) AS ean_program_per_click_timestamp_sales_prev, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) THEN (program_per_click_timestamp_viewproduct) ELSE 0 END ) AS ean_program_per_click_timestamp_viewproduct, sum( CASE WHEN ( vendor <> 'os_ads' AND cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) THEN (program_per_click_timestamp_viewproduct) ELSE 0 END ) AS ean_program_per_click_timestamp_viewproduct_prev FROM `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion WHERE clients.client_id = cvcpf.client_id AND clients.client_id = monetize_merchant_dimensions.client_id AND clients.agency_id = monetize_merchant_dimensions.agency_id AND clients.agency_id = marketplace_clients.agency_id AND clients.client_id != marketplace_clients.marketplace_client_id AND clients.seller_id = monetize_merchant_dimensions.merchant_id AND cvcpf.client_id = monetize_merchant_dimensions.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND ( ( cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' ) OR ( cvcpf.date >= '__START_DATE_2__' AND cvcpf.date <= '__END_DATE_2__' ) ) AND __SEGMENT_FILTER__ GROUP BY 1, 2, 3, 4, 5, 6, 7 ) site_data WHERE site_data.agency_id = '__AGENCY_ID__' AND __FILTER__ ) AS site_data;"
+  },
+  "application": "irisTestApplication"
+}

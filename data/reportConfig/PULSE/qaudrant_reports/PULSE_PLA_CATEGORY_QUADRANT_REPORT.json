@@ -1,0 +1,161 @@
+{
+    "reportType": "PULSE_PLA_CATEGORY_QUADRANT_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "quadrant_data.category_l1"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "concat(quadrant_data.category_l1, concat(' > ', quadrant_data.category_l2))"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "concat(quadrant_data.category_l1, concat(' > ', concat(quadrant_data.category_l2, concat(' > ', quadrant_data.category_l3))))"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 6000
+    },
+    "merchantAttributes": {
+        "category_l1": {
+            "key": "Category L1",
+            "selector": "merchant_category_data.category_l1"
+        },
+        "category_l2": {
+            "key": "Category L2",
+            "selector": "concat(merchant_category_data.category_l1, concat(' > ', case when merchant_category_data.category_l2 is null or merchant_category_data.category_l2 = '' then 'na' else merchant_category_data.category_l2 end))"
+        },
+        "category_l3": {
+            "key": "Category L3",
+            "selector": "concat(merchant_category_data.category_l1, concat(' > ', concat(case when merchant_category_data.category_l2 is null or merchant_category_data.category_l2 = '' then 'na' else merchant_category_data.category_l2 end, concat(' > ', case when merchant_category_data.category_l3 is null or merchant_category_data.category_l3 = '' then 'na' else merchant_category_data.category_l3 end))))"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "monetize_merchant_dimensions.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "monetize_merchant_dimensions.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "case when monetize_merchant_dimensions.persona is null or monetize_merchant_dimensions.persona = '' then 'Others' else monetize_merchant_dimensions.persona end ",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "Os Client Id",
+            "selector": "monetize_merchant_dimensions.client_id",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "case when round(monetize_merchant_dimensions.remaning_balance,0) <= 0.01 then 0 else round(monetize_merchant_dimensions.remaning_balance,0) end ",
+            "type": "STRING"
+        },
+        "tag": {
+            "key": "Merchant Tag",
+            "selector": "case when monetize_merchant_dimensions.client_id is not null then 'onboarded' else 'non_onboarded' end ",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "uniq_spending_merchant_count": {
+            "filter": "",
+            "having": "sum(merchant_category_data.product_count) > 0"
+        }
+    },
+    "metrics": {
+        "request_count": {
+            "key": "request_count",
+            "selector": "round(AVG(quadrant_data.request_count),2)"
+        },
+        "response_count": {
+            "key": "response_count",
+            "selector": "round(AVG(quadrant_data.response_count),2) "
+        },
+        "response_rate": {
+            "key": "response_rate",
+            "selector": "Case When round(AVG(response_percentage),2) > 100 then 100 else  round(AVG(response_percentage),2) end"
+        },
+        "spend": {
+            "key": "spend",
+            "selector": "round(AVG(cost),2)"
+        },
+        "daily_budget": {
+            "key": "daily_budget",
+            "selector": "CASE WHEN AVG(daily_budget) > AVG(cost) THEN ROUND(AVG(daily_budget), 2) ELSE ROUND(AVG(cost), 2) END"
+        },
+        "budget_utilisation_perc": {
+            "key": "budget_utilisation_perc",
+            "selector": "Case When AVG(daily_budget) < AVG(cost) or round(AVG(budget_utilisation_perc),2) > 100 then 100 else round(AVG(budget_utilisation_perc),2) end "
+        },
+        "tag": {
+            "key": "tag",
+            "selector": "Case when round(AVG(response_percentage), 2) > 80 and round(AVG(budget_utilisation_perc), 2) > 80 then 'Scope of Opportunity Expansion' when round(AVG(response_percentage), 2) > 75 and round(AVG(budget_utilisation_perc), 2) < 80 then 'Need More Supply/Increase Pricing' when round(AVG(response_percentage), 2) < 80 and round(AVG(budget_utilisation_perc), 2) > 75 then 'Need More Demand' else 'Need Attention' end"
+        },
+        "spend_potential": {
+            "key": "spend_potential",
+            "selector": "Case when round(AVG(response_percentage), 2) > 85 and round(AVG(budget_utilisation_perc), 2) > 85 then 0 when round(AVG(response_percentage), 2) > 75 and round(AVG(budget_utilisation_perc), 2) < 80 and round(AVG(spend_potential + unused_daily_budget), 2) > 5000 then round(AVG(spend_potential + unused_daily_budget)) when round(AVG(response_percentage), 2) < 80 and round(AVG(budget_utilisation_perc), 2) > 75 and round(AVG(spend_potential + unused_daily_budget), 2) > 5000 then round(AVG(spend_potential + unused_daily_budget)) when round(AVG(response_percentage), 2) < 75 and round(AVG(budget_utilisation_perc), 2) < 75 and round(AVG(spend_potential + unused_daily_budget)) > 5000 then round(AVG(spend_potential + unused_daily_budget)) else 0 end"
+        },
+        "uniq_spending_campaigns_count": {
+            "key": "uniq_spending_campaigns_count",
+            "selector": "count(distinct case when spend > 0 then campaign_id end)"
+        },
+        "uniq_spending_merchant_count": {
+            "key": "uniq_spending_merchant_count",
+            "selector": "count(distinct case when spend > 0 then spends_data.merchant_id end)"
+        },
+        "uniq_campaigns_count": {
+            "key": "uniq_campaigns_count",
+            "selector": "count(distinct campaign_id)"
+        },
+        "uniq_merchant_count": {
+            "key": "uniq_merchant_count",
+            "selector": "count(distinct spends_data.merchant_id)"
+        }
+    },
+    "merchantMetrics": {
+        "merchant_category_spend": {
+            "key": "merchant_category_spend",
+            "selector": "round(sum(merchant_category_data.cost),2)"
+        },
+        "merchant_category_cpc": {
+            "key": "merchant_category_cpc",
+            "selector": "round(case when sum(merchant_category_data.clicks) >  0  then sum(merchant_category_data.cost)/ sum(merchant_category_data.clicks) else 0 end ,2)"
+        },
+        "merchant_category_cpm": {
+            "key": "merchant_category_cpm",
+            "selector": "round(case when sum(merchant_category_data.impressions) >  0  then (sum(merchant_category_data.cost) * 1000)/ sum(merchant_category_data.impressions) else 0 end ,2)"
+        }
+    },
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "SPA Category Quadrant Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 30,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 0 
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select category_l1, category_l2, category_l3, category_breadcrumb, SUM(quadrant_data.requests) as request_count, SUM(quadrant_data.responses) as response_count, CASE WHEN SUM(quadrant_data.responses) > 0 THEN SUM(quadrant_data.responses) * 100 / SUM(quadrant_data.requests) ELSE 0 END as response_percentage, SUM( quadrant_data.cost_usd * static_currency_conversion.conversion_factor ) as cost, SUM( quadrant_data.calculated_budget_usd * static_currency_conversion.conversion_factor ) as daily_budget, CASE WHEN SUM( quadrant_data.calculated_budget_usd ) > 0 THEN ( SUM(quadrant_data.cost_usd) * 100 / SUM( quadrant_data.calculated_budget_usd ) ) ELSE 0 END as budget_utilisation_perc, SUM(quadrant_data.spend_potential * static_currency_conversion.conversion_factor) as spend_potential, SUM( quadrant_data.unused_daily_budget * static_currency_conversion.conversion_factor) as unused_daily_budget from prj-onlinesales-prod-01.reporting.os_product_ads_daily_category_quadrant_report_pla quadrant_data, prj-onlinesales-prod-01.reporting.agencies, prj-onlinesales-prod-01.reporting.static_currency_conversion where static_currency_conversion.from_currency = 'USD' and static_currency_conversion.to_currency = agencies.currency and agencies.marketplace_client_id = quadrant_data.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND quadrant_data.date >= DATE_SUB( CURRENT_DATE(), INTERVAL 7 DAY ) and quadrant_data.category_level = (case when \"__ATTRIBUTES__\" like '%category_l3%' then 'category_l3' when \"__ATTRIBUTES__\" like '%category_l2%' then 'category_l2' when \"__ATTRIBUTES__\" like '%category_l1%' then 'category_l1' end) AND quadrant_data.date <= DATE_SUB( CURRENT_DATE(), INTERVAL 1 DAY ) and category_l1 is not null and category_l1 <> 'na' group by 1, 2, 3, 4 having SUM(quadrant_data.requests) > 5000 ) quadrant_data left join ( select case when category_l1 is null or category_l1 = '' then 'na' else category_l1 end as category_l1, case when category_l2 is null or category_l2 = '' then 'na' else category_l2 end category_l2, case when category_l3 is null or category_l3 = '' then 'na' else category_l3 end category_l3, os_product_ads_campaign_category_report_pla.merchant_id, os_product_ads_campaign_category_report_pla.marketing_campaign_id as campaign_id, sum(cost) spend, sum(product_count) as product_count, FROM prj-onlinesales-prod-01.reporting.os_product_ads_campaign_category_report_pla, prj-onlinesales-prod-01.reporting.agencies where agencies.marketplace_client_id = os_product_ads_campaign_category_report_pla.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND os_product_ads_campaign_category_report_pla.date >= DATE_SUB( CURRENT_DATE(), INTERVAL 7 DAY ) AND os_product_ads_campaign_category_report_pla.date <= DATE_SUB( CURRENT_DATE(), INTERVAL 1 DAY ) GROUP BY 1, 2, 3, 4, 5 Having product_count > 0 or spend > 0) spends_data on lower(quadrant_data.category_l1) = lower(spends_data.category_l1) and (lower(quadrant_data.category_l2) is null or lower(quadrant_data.category_l2) = 'na' or lower(quadrant_data.category_l2) = lower(spends_data.category_l2) ) and (lower(quadrant_data.category_l3) is null or lower(quadrant_data.category_l3) = 'na' or lower(quadrant_data.category_l3) = lower(spends_data.category_l3)) WHERE quadrant_data.category_l1 is not null AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, ( select os_product_ads_campaign_category_report_pla.merchant_id, os_product_ads_campaign_category_report_pla.category_l1 as category_l1, os_product_ads_campaign_category_report_pla.category_l2 as category_l2, os_product_ads_campaign_category_report_pla.category_l3 as category_l3, sum(cost) cost, sum(clicks) clicks, sum(impressions) impressions FROM prj-onlinesales-prod-01.reporting.os_product_ads_campaign_category_report_pla, prj-onlinesales-prod-01.reporting.agencies where agencies.marketplace_client_id = os_product_ads_campaign_category_report_pla.marketplace_client_id and agencies.agency_id = '__AGENCY_ID__' AND os_product_ads_campaign_category_report_pla.date >= DATE_SUB( CURRENT_DATE(), INTERVAL 7 DAY ) AND os_product_ads_campaign_category_report_pla.date <= DATE_SUB( CURRENT_DATE(), INTERVAL 1 DAY ) GROUP BY 1,2,3,4 ) merchant_category_data where monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __FILTER__ and lower(monetize_merchant_dimensions.merchant_id) = lower(merchant_category_data.merchant_id) group by __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;"
+    },
+    "application": "irisTestApplication"
+}

@@ -1,0 +1,113 @@
+{
+    "reportType": "PULSE_BULK_POSITIVE_KEYWORD_ADDITION",
+    "id": "68907b752705bb130f1ad150",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "client_id": {
+            "key": "Os Client Id",
+            "selector": "hyperlocal_entity_metadata_mview.client_id"
+        },
+        "zone": {
+            "key": "Zone",
+            "selector": "COALESCE(hyperlocal_entity_metadata_mview.zone,'NA')"
+        },
+        "region": {
+            "key": "Region",
+            "selector": "COALESCE(hyperlocal_entity_metadata_mview.region,'NA')"
+        },
+        "state": {
+            "key": "State",
+            "selector": "COALESCE(hyperlocal_entity_metadata_mview.state, 'NA')"
+        },
+        "city": {
+            "key": "City",
+            "selector": "COALESCE(hyperlocal_entity_metadata_mview.city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "hyperlocal_entity_metadata_mview.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "hyperlocal_entity_metadata_mview.partner_name",
+            "type": "STRING"
+        },
+        "marketing_campaign_id": {
+            "key": "Marketing Campaign Id",
+            "selector": "CAST(marketing_campaigns_db_v2_marketing_campaigns.id AS STRING)",
+            "type": "STRING"
+        },
+        "marketing_campaign_name": {
+            "key": "Marketing Campaign Name",
+            "selector": "marketing_campaigns_db_v2_marketing_campaigns.name",
+            "type": "STRING"
+        },
+        "marketing_campaign_effective_status": {
+            "key": "Marketing Campaign Effective Status",
+            "selector": "marketing_campaigns_db_v2_effective_status_types.name"
+        },
+        "adgroup_entity_tag": {
+            "key": "Adgroup Entity Tag",
+            "selector": "tagging_db_vendor_adgroups.adgroup_entity_tag",
+            "type": "STRING"
+        },
+        "vendor_adgroup_name": {
+            "key": "Adgroup Name",
+            "selector": "tagging_db_vendor_adgroups.vendor_adgroup_name",
+            "type": "STRING"
+        },
+        "vendor_adgroup_id": {
+            "key": "Adgroup Id",
+            "selector": "tagging_db_vendor_adgroups.vendor_adgroup_id",
+            "type": "STRING"
+        },
+        "vendor_campaign_id": {
+            "key": "Campaign Id",
+            "selector": "tagging_db_vendor_campaigns.vendor_campaign_id"
+        },
+        "vendor_campaign_name": {
+            "key": "Campaign Name",
+            "selector": "tagging_db_vendor_campaigns.vendor_campaign_name"
+        },
+        "vendor_campaign_status": {
+            "key": "Vendor Campaign Status",
+            "selector": "tagging_db_vendor_campaigns.status_type"
+        },
+        "vendor_account_id": {
+            "key": "Vendor Account Id",
+            "selector": "tagging_db_vendor_campaigns.vendor_account_id"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "HYPERLOCAL_GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 300
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {},
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Positive Keyword Addition",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.localium_campaign_management.user_agency_client_mapping_mview` user_agency_client_mapping_mview INNER JOIN `prj-onlinesales-prod-01.localium_campaign_management.marketing_campaigns_db_v2_marketing_campaigns` marketing_campaigns_db_v2_marketing_campaigns ON user_agency_client_mapping_mview.agency_id_int = marketing_campaigns_db_v2_marketing_campaigns.agency_id AND user_agency_client_mapping_mview.client_id_int = marketing_campaigns_db_v2_marketing_campaigns.client_id INNER JOIN `prj-onlinesales-prod-01.localium_campaign_management.hyperlocal_entity_metadata_mview` hyperlocal_entity_metadata_mview ON user_agency_client_mapping_mview.agency_id_int = hyperlocal_entity_metadata_mview.agency_id_int AND user_agency_client_mapping_mview.client_id_int = hyperlocal_entity_metadata_mview.client_id_int INNER JOIN `prj-onlinesales-prod-01.localium_campaign_management.marketing_campaigns_db_v2_status_types` marketing_campaigns_db_v2_status_types ON marketing_campaigns_db_v2_marketing_campaigns.status_type_id = marketing_campaigns_db_v2_status_types.id INNER JOIN `prj-onlinesales-prod-01.localium_campaign_management.marketing_campaigns_db_v2_effective_status_types` marketing_campaigns_db_v2_effective_status_types ON marketing_campaigns_db_v2_marketing_campaigns.effective_status_type_id = marketing_campaigns_db_v2_effective_status_types.id LEFT JOIN `prj-onlinesales-prod-01.localium_campaign_management.tagging_db_vendor_campaigns` tagging_db_vendor_campaigns ON user_agency_client_mapping_mview.agency_id_int = tagging_db_vendor_campaigns.agency_id AND user_agency_client_mapping_mview.client_id_int = tagging_db_vendor_campaigns.client_id AND tagging_db_vendor_campaigns.agency_id = marketing_campaigns_db_v2_marketing_campaigns.agency_id AND tagging_db_vendor_campaigns.client_id = marketing_campaigns_db_v2_marketing_campaigns.client_id AND tagging_db_vendor_campaigns.agency_id = hyperlocal_entity_metadata_mview.agency_id_int AND tagging_db_vendor_campaigns.client_id = hyperlocal_entity_metadata_mview.client_id_int AND lower(tagging_db_vendor_campaigns.status_type) in ('active', 'inactive','paused') AND tagging_db_vendor_campaigns.vendor = 'google.com' LEFT JOIN `prj-onlinesales-prod-01.localium_campaign_management.tagging_db_vendor_adgroups` tagging_db_vendor_adgroups ON user_agency_client_mapping_mview.agency_id_int = tagging_db_vendor_adgroups.agency_id AND user_agency_client_mapping_mview.client_id_int = tagging_db_vendor_adgroups.client_id AND tagging_db_vendor_adgroups.agency_id = marketing_campaigns_db_v2_marketing_campaigns.agency_id AND tagging_db_vendor_adgroups.client_id = marketing_campaigns_db_v2_marketing_campaigns.client_id AND tagging_db_vendor_adgroups.marketing_campaign_id = marketing_campaigns_db_v2_marketing_campaigns.id AND tagging_db_vendor_adgroups.agency_id = tagging_db_vendor_campaigns.agency_id AND tagging_db_vendor_adgroups.client_id = tagging_db_vendor_campaigns.client_id AND tagging_db_vendor_adgroups.marketing_campaign_id = tagging_db_vendor_campaigns.marketing_campaign_id AND tagging_db_vendor_adgroups.vendor_account_id = tagging_db_vendor_campaigns.vendor_account_id AND tagging_db_vendor_adgroups.vendor_campaign_id = tagging_db_vendor_campaigns.vendor_campaign_id AND tagging_db_vendor_adgroups.agency_id = hyperlocal_entity_metadata_mview.agency_id_int AND tagging_db_vendor_adgroups.client_id = hyperlocal_entity_metadata_mview.client_id_int AND tagging_db_vendor_adgroups.vendor = 'google.com' AND __ADDITIONAL_FILTER_1__ WHERE user_agency_client_mapping_mview.agency_id_int = __AGENCY_ID__ AND marketing_campaigns_db_v2_marketing_campaigns.agency_id = __AGENCY_ID__ AND hyperlocal_entity_metadata_mview.agency_id_int = __AGENCY_ID__ AND hyperlocal_entity_metadata_mview.status = 'ACTIVE' AND user_agency_client_mapping_mview.status = 'GRANTED' AND user_agency_client_mapping_mview.user_id = '__USER_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY tagging_db_vendor_adgroups.vendor_adgroup_id LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    },
+    "application": "kamService"
+}

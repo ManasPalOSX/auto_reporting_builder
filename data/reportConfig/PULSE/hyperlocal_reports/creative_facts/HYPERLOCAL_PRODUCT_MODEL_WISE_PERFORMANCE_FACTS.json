@@ -1,0 +1,978 @@
+{
+    "reportType": "HYPERLOCAL_PRODUCT_MODEL_WISE_PERFORMANCE_FACTS",
+    "id": "670ca2f95bf0bd72167b8cb8",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "hyperlocal_ad_creative_performance_facts.date"
+        },
+        "client_id": {
+            "key": "client_id",
+            "selector": "hyperlocal_entity_metadata.client_id"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "hyperlocal_entity_metadata.client_id"
+        },
+        "partner_id": {
+            "key": "partner_id",
+            "selector": "hyperlocal_entity_metadata.partner_id"
+        },
+        "partner_name": {
+            "key": "partner_name",
+            "selector": "hyperlocal_entity_metadata.partner_name"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "hyperlocal_entity_metadata.zone"
+        },
+        "region": {
+            "key": "region",
+            "selector": "hyperlocal_entity_metadata.region"
+        },
+        "state": {
+            "key": "state",
+            "selector": "hyperlocal_entity_metadata.state"
+        },
+        "city": {
+            "key": "city",
+            "selector": "hyperlocal_entity_metadata.city"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "hyperlocal_ad_creative_performance_facts.marketing_campaign_id"
+        },
+        "marketing_campaign_name": {
+            "key": "marketing_campaign_name",
+            "selector": "hyperlocal_ad_creative_performance_facts.marketing_campaign_name"
+        },
+        "vendor": {
+            "key": "vendor",
+            "selector": "hyperlocal_ad_creative_performance_facts.vendor"
+        },
+        "channel": {
+            "key":"channel",
+            "selector":"hyperlocal_ad_creative_performance_facts.channel"
+        },
+        "ad_type": {
+            "key": "ad_type",
+            "selector": "hyperlocal_ad_creative_performance_facts.ad_type"
+        },
+        "ad_sub_type": {
+            "key": "ad_sub_type",
+            "selector": "hyperlocal_ad_creative_performance_facts.ad_sub_type"
+        },
+        "base_sku_id": {
+            "key": "base_sku_id",
+            "selector": "hyperlocal_ad_creative_performance_facts.base_sku_id"
+        },
+        "language": {
+            "key": "language",
+            "selector": "hyperlocal_ad_creative_performance_facts.language"
+        },
+        "template_name": {
+            "key": "template_name",
+            "selector": "hyperlocal_ad_creative_performance_facts.creative_name"
+        },
+        "visual_environment": {
+            "key": "visual_environment",
+            "selector": "hyperlocal_ad_creative_performance_facts.visual_environment"
+        },
+        "product_color": {
+            "key": "product_color",
+            "selector": "hyperlocal_ad_creative_performance_facts.product_color"
+        },
+        "contextual_representation": {
+            "key": "contextual_representation",
+            "selector": "hyperlocal_ad_creative_performance_facts.contextual_representation"
+        },
+        "seasonal_theme": {
+            "key": "seasonal_theme",
+            "selector": "hyperlocal_ad_creative_performance_facts.seasonal_theme"
+        },
+        "unique_selling_point_presentation": {
+            "key": "unique_selling_point_presentation",
+            "selector": "hyperlocal_ad_creative_performance_facts.unique_selling_point_presentation"
+        },
+        "eyecatcher": {
+            "key": "eyecatcher",
+            "selector": "hyperlocal_ad_creative_performance_facts.eyecatcher"
+        },
+        "product_presentation": {
+            "key": "product_presentation",
+            "selector": "hyperlocal_ad_creative_performance_facts.product_presentation"
+        },
+        "availability": {
+            "key":"availability",
+            "selector":"hyperlocal_merchandise_product_dimensions.availability"
+        },
+        "make": {
+            "key":"make",
+            "selector":"hyperlocal_merchandise_product_dimensions.make"
+        },
+        "model": {
+            "key":"model",
+            "selector":"hyperlocal_merchandise_product_dimensions.model"
+        },
+        "description": {
+            "key":"description",
+            "selector":"hyperlocal_merchandise_product_dimensions.description"
+        },
+        "website": {
+            "key":"website",
+            "selector":"hyperlocal_merchandise_product_dimensions.website"
+        },
+        "body_style": {
+            "key":"body_style",
+            "selector":"hyperlocal_merchandise_product_dimensions.body_style"
+        },
+        "transmission": {
+            "key":"transmission",
+            "selector":"hyperlocal_merchandise_product_dimensions.transmission"
+        },
+        "fuel_type": {
+            "key":"fuel_type",
+            "selector":"hyperlocal_merchandise_product_dimensions.fuel_type"
+        },
+        "mileage": {
+            "key":"mileage",
+            "selector":"hyperlocal_merchandise_product_dimensions.mileage"
+        },
+        "vin_number": {
+            "key":"vin_number",
+            "selector":"hyperlocal_merchandise_product_dimensions.vin_number"
+        },
+        "variant": {
+            "key":"variant",
+            "selector":"hyperlocal_merchandise_product_dimensions.variant"
+        },
+        "rto_state": {
+            "key":"rto_state",
+            "selector":"hyperlocal_merchandise_product_dimensions.rto_state"
+        },
+        "kilometers_driven": {
+            "key":"kilometers_driven",
+            "selector":"hyperlocal_merchandise_product_dimensions.kilometers_driven"
+        },
+        "registeration_month_and_year": {
+            "key":"registeration_month_and_year",
+            "selector":"hyperlocal_merchandise_product_dimensions.registeration_month_and_year"
+        },
+        "color": {
+            "key":"color",
+            "selector":"hyperlocal_merchandise_product_dimensions.color"
+        },
+        "condition": {
+            "key":"condition",
+            "selector":"hyperlocal_merchandise_product_dimensions.condition"
+        },
+        "listing_price": {
+            "key":"listing_price",
+            "selector":"hyperlocal_merchandise_product_dimensions.listing_price"
+        },
+        "sale_price": {
+            "key":"sale_price",
+            "selector":"hyperlocal_merchandise_product_dimensions.sale_price"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 720
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"cost_usd": {
+            "key": "cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_prev": {
+            "key": "cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_change": {
+            "key": "cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_perc": {
+            "key": "cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "leads_generated": {
+            "key": "leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_prev": {
+            "key": "leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_change": {
+            "key": "leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_perc": {
+            "key": "leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "paid_cpl": {
+            "key": "paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "paid_cpl_prev": {
+            "key": "paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_change": {
+            "key": "paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_perc": {
+            "key": "paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "google_cost": {
+            "key": "google_cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_prev": {
+            "key": "google_cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_change": {
+            "key": "google_cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_perc": {
+            "key": "google_cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"google_cost_usd": {
+            "key": "google_cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_prev": {
+            "key": "google_cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_change": {
+            "key": "google_cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_perc": {
+            "key": "google_cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "google_impressions": {
+            "key": "google_impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_prev": {
+            "key": "google_impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_change": {
+            "key": "google_impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_perc": {
+            "key": "google_impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "google_clicks": {
+            "key": "google_clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_prev": {
+            "key": "google_clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_change": {
+            "key": "google_clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_perc": {
+            "key": "google_clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "google_leads_generated": {
+            "key": "google_leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_prev": {
+            "key": "google_leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_change": {
+            "key": "google_leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_perc": {
+            "key": "google_leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "google_paid_cpl": {
+            "key": "google_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' )  THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "google_paid_cpl_prev": {
+            "key": "google_paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "google_paid_cpl_change": {
+            "key": "google_paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "google_paid_cpl_perc": {
+            "key": "google_paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0  and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "google_ctr": {
+            "key": "google_ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "google_ctr_prev": {
+            "key": "google_ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'google' hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'google' hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "google_ctr_change": {
+            "key": "google_ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "google_ctr_perc": {
+            "key": "google_ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "google_cpc": {
+            "key": "google_cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_prev": {
+            "key": "google_cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_change": {
+            "key": "google_cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_perc": {
+            "key": "google_cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "facebook_cost": {
+            "key": "facebook_cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_prev": {
+            "key": "facebook_cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_change": {
+            "key": "facebook_cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_perc": {
+            "key": "facebook_cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"facebook_cost_usd": {
+            "key": "facebook_cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_prev": {
+            "key": "facebook_cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_change": {
+            "key": "facebook_cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_perc": {
+            "key": "facebook_cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "facebook_impressions": {
+            "key": "facebook_impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_prev": {
+            "key": "facebook_impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_change": {
+            "key": "facebook_impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_perc": {
+            "key": "facebook_impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "facebook_clicks": {
+            "key": "facebook_clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_prev": {
+            "key": "facebook_clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_change": {
+            "key": "facebook_clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_perc": {
+            "key": "facebook_clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "facebook_leads_generated": {
+            "key": "facebook_leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_prev": {
+            "key": "facebook_leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_change": {
+            "key": "facebook_leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_perc": {
+            "key": "facebook_leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "facebook_paid_cpl": {
+            "key": "facebook_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' )  THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "facebook_paid_cpl_prev": {
+            "key": "facebook_paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "facebook_paid_cpl_change": {
+            "key": "facebook_paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "facebook_paid_cpl_perc": {
+            "key": "facebook_paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0  and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "facebook_ctr": {
+            "key": "facebook_ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "facebook_ctr_prev": {
+            "key": "facebook_ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "facebook_ctr_change": {
+            "key": "facebook_ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "facebook_ctr_perc": {
+            "key": "facebook_ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "facebook_cpc": {
+            "key": "facebook_cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_prev": {
+            "key": "facebook_cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_change": {
+            "key": "facebook_cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_perc": {
+            "key": "facebook_cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "template_preview": {
+            "key": "template_preview",
+            "selector": "max(hyperlocal_ad_creative_performance_facts.template_preview)"
+        }
+    },
+    "groupedMetrics" :{
+        "cost": {
+            "key": "cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"cost_usd": {
+            "key": "cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_prev": {
+            "key": "cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_change": {
+            "key": "cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "cost_usd_perc": {
+            "key": "cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "leads_generated": {
+            "key": "leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_prev": {
+            "key": "leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_change": {
+            "key": "leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "leads_generated_perc": {
+            "key": "leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "paid_cpl": {
+            "key": "paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "paid_cpl_prev": {
+            "key": "paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_change": {
+            "key": "paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "paid_cpl_perc": {
+            "key": "paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "google_cost": {
+            "key": "google_cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_prev": {
+            "key": "google_cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_change": {
+            "key": "google_cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "google_cost_perc": {
+            "key": "google_cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"google_cost_usd": {
+            "key": "google_cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_prev": {
+            "key": "google_cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_change": {
+            "key": "google_cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "google_cost_usd_perc": {
+            "key": "google_cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "google_impressions": {
+            "key": "google_impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_prev": {
+            "key": "google_impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_change": {
+            "key": "google_impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "google_impressions_perc": {
+            "key": "google_impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "google_clicks": {
+            "key": "google_clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_prev": {
+            "key": "google_clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_change": {
+            "key": "google_clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "google_clicks_perc": {
+            "key": "google_clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "google_leads_generated": {
+            "key": "google_leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_prev": {
+            "key": "google_leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_change": {
+            "key": "google_leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "google_leads_generated_perc": {
+            "key": "google_leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "google_paid_cpl": {
+            "key": "google_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' )  THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "google_paid_cpl_prev": {
+            "key": "google_paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "google_paid_cpl_change": {
+            "key": "google_paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "google_paid_cpl_perc": {
+            "key": "google_paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0  and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "google_ctr": {
+            "key": "google_ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "google_ctr_prev": {
+            "key": "google_ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'google' hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'google' hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "google_ctr_change": {
+            "key": "google_ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "google_ctr_perc": {
+            "key": "google_ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "google_cpc": {
+            "key": "google_cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_prev": {
+            "key": "google_cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_change": {
+            "key": "google_cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "google_cpc_perc": {
+            "key": "google_cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'google' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "facebook_cost": {
+            "key": "facebook_cost",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_prev": {
+            "key": "facebook_cost_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_change": {
+            "key": "facebook_cost_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost  end )"
+        },
+        "facebook_cost_perc": {
+            "key": "facebook_cost_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost end ) ), 1 )"
+        },"facebook_cost_usd": {
+            "key": "facebook_cost_usd",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_prev": {
+            "key": "facebook_cost_usd_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_change": {
+            "key": "facebook_cost_usd_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd  end )"
+        },
+        "facebook_cost_usd_perc": {
+            "key": "facebook_cost_usd_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.cost_usd > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.cost_usd end ) ), 1 )"
+        },
+        "facebook_impressions": {
+            "key": "facebook_impressions",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_prev": {
+            "key": "facebook_impressions_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_change": {
+            "key": "facebook_impressions_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions  end )"
+        },
+        "facebook_impressions_perc": {
+            "key": "facebook_impressions_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.impressions > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.impressions end ) ), 1 )"
+        },
+        "facebook_clicks": {
+            "key": "facebook_clicks",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_prev": {
+            "key": "facebook_clicks_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_change": {
+            "key": "facebook_clicks_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks  end )"
+        },
+        "facebook_clicks_perc": {
+            "key": "facebook_clicks_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.clicks > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.clicks end ) ), 1 )"
+        },
+        "facebook_leads_generated": {
+            "key": "facebook_leads_generated",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_prev": {
+            "key": "facebook_leads_generated_prev",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_change": {
+            "key": "facebook_leads_generated_change",
+            "selector": "sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated  end )"
+        },
+        "facebook_leads_generated_perc": {
+            "key": "facebook_leads_generated_perc",
+            "selector": "( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) - sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ) * 100 / COALESCE( ( sum( case when ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' and hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' and hyperlocal_ad_creative_performance_facts.leads_generated > 0 ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' then hyperlocal_ad_creative_performance_facts.leads_generated end ) ), 1 )"
+        },
+        "facebook_paid_cpl": {
+            "key": "facebook_paid_cpl",
+            "selector": "COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' )  THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / NULLIF(SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0) , 0 )"
+        },
+        "facebook_paid_cpl_prev": {
+            "key": "facebook_paid_cpl_prev",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "facebook_paid_cpl_change": {
+            "key": "facebook_paid_cpl_change",
+            "selector": "(COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 )) - (COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ))"
+        },
+        "facebook_paid_cpl_perc": {
+            "key": "facebook_paid_cpl_perc",
+            "selector": "(( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0  and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.leads_generated > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.leads_generated END END ), 1 ) )"
+        },
+        "facebook_ctr": {
+            "key": "facebook_ctr",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100) "
+        },
+        "facebook_ctr_prev": {
+            "key": "facebook_ctr_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 THEN and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 )"
+        },
+        "facebook_ctr_change": {
+            "key": "facebook_ctr_change",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) - ( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) )"
+        },
+        "facebook_ctr_perc": {
+            "key": "facebook_ctr_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 0 ) * 100 ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.impressions > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.impressions END END ), 1 ) * 100 )"
+        },
+        "facebook_cpc": {
+            "key": "facebook_cpc",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_prev": {
+            "key": "facebook_cpc_prev",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_change": {
+            "key": "facebook_cpc_change",
+            "selector": "( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) )"
+        },
+        "facebook_cpc_perc": {
+            "key": "facebook_cpc_perc",
+            "selector": "( ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost  END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) - ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 0 ) ) ) * 100 / ( COALESCE( SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.cost > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.cost END END ) / SUM( CASE WHEN ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) THEN CASE WHEN hyperlocal_ad_creative_performance_facts.clicks > 0 and hyperlocal_ad_creative_performance_facts.vendor = 'facebook' THEN hyperlocal_ad_creative_performance_facts.clicks END END ), 1 ) )"
+        },
+        "template_preview": {
+            "key": "template_preview",
+            "selector": "max(hyperlocal_ad_creative_performance_facts.template_preview)"
+        }
+    },
+    "merchantMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Creative Performance Facts",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.hyperlocal_ad_creative_performance_facts` hyperlocal_ad_creative_performance_facts, `prj-onlinesales-prod-01.reporting.hyperlocal_merchandise_product_dimensions` hyperlocal_merchandise_product_dimensions, `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` hyperlocal_entity_metadata WHERE hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND hyperlocal_entity_metadata.agency_id = hyperlocal_merchandise_product_dimensions.agency_id AND hyperlocal_entity_metadata.client_id = hyperlocal_merchandise_product_dimensions.client_id AND hyperlocal_entity_metadata.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_entity_metadata.client_id = hyperlocal_ad_creative_performance_facts.client_id AND user_agency_client_mapping.agency_id = hyperlocal_merchandise_product_dimensions.agency_id AND user_agency_client_mapping.client_id = hyperlocal_merchandise_product_dimensions.client_id AND user_agency_client_mapping.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND user_agency_client_mapping.client_id = hyperlocal_ad_creative_performance_facts.client_id AND hyperlocal_merchandise_product_dimensions.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = hyperlocal_ad_creative_performance_facts.client_id AND LOWER(hyperlocal_merchandise_product_dimensions.base_sku_id) = LOWER(hyperlocal_ad_creative_performance_facts.base_sku_id) AND (( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) OR ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' )) AND hyperlocal_ad_creative_performance_facts.agency_id = '__AGENCY_ID__' AND hyperlocal_merchandise_product_dimensions.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' AND hyperlocal_ad_creative_performance_facts.client_id = '__CLIENT_ID__' AND hyperlocal_merchandise_product_dimensions.client_id = '__CLIENT_ID__' AND user_agency_client_mapping.client_id = '__CLIENT_ID__' AND hyperlocal_entity_metadata.client_id = '__CLIENT_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.reporting.hyperlocal_ad_creative_performance_facts` hyperlocal_ad_creative_performance_facts, `prj-onlinesales-prod-01.reporting.hyperlocal_merchandise_product_dimensions` hyperlocal_merchandise_product_dimensions, `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` hyperlocal_entity_metadata WHERE hyperlocal_entity_metadata.agency_id = user_agency_client_mapping.agency_id AND hyperlocal_entity_metadata.client_id = user_agency_client_mapping.client_id AND hyperlocal_entity_metadata.agency_id = hyperlocal_merchandise_product_dimensions.agency_id AND hyperlocal_entity_metadata.client_id = hyperlocal_merchandise_product_dimensions.client_id AND hyperlocal_entity_metadata.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_entity_metadata.client_id = hyperlocal_ad_creative_performance_facts.client_id AND user_agency_client_mapping.agency_id = hyperlocal_merchandise_product_dimensions.agency_id AND user_agency_client_mapping.client_id = hyperlocal_merchandise_product_dimensions.client_id AND user_agency_client_mapping.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND user_agency_client_mapping.client_id = hyperlocal_ad_creative_performance_facts.client_id AND hyperlocal_merchandise_product_dimensions.agency_id = hyperlocal_ad_creative_performance_facts.agency_id AND hyperlocal_merchandise_product_dimensions.client_id = hyperlocal_ad_creative_performance_facts.client_id AND LOWER(hyperlocal_merchandise_product_dimensions.base_sku_id) = LOWER(hyperlocal_ad_creative_performance_facts.base_sku_id) AND (( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_1__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_1__' ) OR ( hyperlocal_ad_creative_performance_facts.date >= '__START_DATE_2__' AND hyperlocal_ad_creative_performance_facts.date <= '__END_DATE_2__' )) AND hyperlocal_ad_creative_performance_facts.agency_id = '__AGENCY_ID__' AND hyperlocal_merchandise_product_dimensions.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND user_agency_client_mapping.status = 'GRANTED' AND user_agency_client_mapping.user_id = '__USER_ID__' AND hyperlocal_ad_creative_performance_facts.client_id = '__CLIENT_ID__' AND hyperlocal_merchandise_product_dimensions.client_id = '__CLIENT_ID__' AND user_agency_client_mapping.client_id = '__CLIENT_ID__' AND hyperlocal_entity_metadata.client_id = '__CLIENT_ID__' AND __FILTER__;"
+    },
+    "application": "irisTestApplication"
+}

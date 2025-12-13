@@ -1,0 +1,281 @@
+{
+    "reportType": "INSTORE_DIGITAL_BOOKING_CALENDAR_CAMPAIGN_DETAILS",
+    "application": "kamService",
+    "id": "691aeecbbf841a5f04a57bd8",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "campaignId": {
+            "key": "campaignId",
+            "selector": "cc.campaign_id"
+        },
+        "campaignAlias": {
+            "key": "campaignAlias",
+            "selector": "cc.campaign_alias"
+        },
+        "campaignStatus": {
+            "key": "campaignStatus",
+            "selector": "cc.campaign_status"
+        },
+        "campaignStartDate": {
+            "key": "campaignStartDate",
+            "selector": "CAST(cc.start_date AS STRING)"
+        },
+        "campaignMarketingCampaignId": {
+            "key": "campaignMarketingCampaignId",
+            "selector": "cc.marketing_campaign_id"
+        },
+        "servingPriority": {
+            "key": "servingPriority",
+            "selector": "csp.name"
+        },
+        "campaignEndDate": {
+            "key": "campaignEndDate",
+            "selector": "CAST(cc.end_date AS STRING)"
+        },
+        "digitalCampaignBookingBillingAmount": {
+            "key": "digitalCampaignBookingBillingAmount",
+            "selector": "dcb.billing_amount"
+        },
+        "campaignCreationDate": {
+            "key": "creationDate",
+            "selector": "CAST(dcb.creation_date AS STRING)"
+        },
+        "campaignCreatedBy": {
+            "key": "createdBy",
+            "selector": "JSON_EXTRACT_SCALAR(dcb.created_by, '$.name')"
+        },
+        "storeId": {
+            "key": "storeId",
+            "selector": "s.id"
+        },
+        "storeStoreIdentifier": {
+            "key": "storeStoreIdentifier",
+            "selector": "s.store_identifier"
+        },
+        "storeName": {
+            "key": "storeName",
+            "selector": "s.name"
+        },
+        "storeCity": {
+            "key": "storeCity",
+            "selector": "s.city"
+        },
+        "storeState": {
+            "key": "storeState",
+            "selector": "s.state"
+        },
+        "storeArea": {
+            "key": "storeArea",
+            "selector": "s.area"
+        },
+        "storeRegion": {
+            "key": "storeRegion",
+            "selector": "s.region"
+        },
+        "storeZone": {
+            "key": "storeZone",
+            "selector": "s.zone"
+        },
+        "storeCustomColumn1": {
+            "key": "storeCustomColumn1",
+            "selector": "s.custom_column_1"
+        },
+        "storeCustomColumn2": {
+            "key": "storeCustomColumn2",
+            "selector": "s.custom_column_2"
+        },
+        "storeCustomColumn3": {
+            "key": "storeCustomColumn3",
+            "selector": "s.custom_column_3"
+        },
+        "storeCustomColumn4": {
+            "key": "storeCustomColumn4",
+            "selector": "s.custom_column_4"
+        },
+        "storeCustomColumn5": {
+            "key": "storeCustomColumn5",
+            "selector": "s.custom_column_5"
+        },
+        "storeCustomColumn6": {
+            "key": "storeCustomColumn6",
+            "selector": "s.custom_column_6"
+        },
+        "storeCustomColumn7": {
+            "key": "storeCustomColumn7",
+            "selector": "s.custom_column_7"
+        },
+        "storeCustomColumn8": {
+            "key": "storeCustomColumn8",
+            "selector": "s.custom_column_8"
+        },
+        "storeCustomColumn9": {
+            "key": "storeCustomColumn9",
+            "selector": "s.custom_column_9"
+        },
+        "storeCustomColumn10": {
+            "key": "storeCustomColumn10",
+            "selector": "s.custom_column_10"
+        },
+        "digitalAssetDigitalAssetTypeId": {
+            "key": "digitalAssetDigitalAssetTypeId",
+            "selector": "da.digital_asset_type_id"
+        },
+        "digitalAssetId": {
+            "key": "digitalAssetId",
+            "selector": "da.id"
+        },
+        "digitalAssetName": {
+            "key": "digitalAssetName",
+            "selector": "da.name"
+        },
+        "digitalAssetScreenIdentifier": {
+            "key": "digitalAssetScreenIdentifier",
+            "selector": "da.screen_identifier"
+        },
+        "digitalAssetCustomColumn1": {
+            "key": "digitalAssetCustomColumn1",
+            "selector": "da.custom_column_1"
+        },
+        "digitalAssetCustomColumn2": {
+            "key": "digitalAssetCustomColumn2",
+            "selector": "da.custom_column_2"
+        },
+        "digitalAssetCustomColumn3": {
+            "key": "digitalAssetCustomColumn3",
+            "selector": "da.custom_column_3"
+        },
+        "digitalAssetCustomColumn4": {
+            "key": "digitalAssetCustomColumn4",
+            "selector": "da.custom_column_4"
+        },
+        "digitalAssetCustomColumn5": {
+            "key": "digitalAssetCustomColumn5",
+            "selector": "da.custom_column_5"
+        },
+        "digitalAssetCustomColumn6": {
+            "key": "digitalAssetCustomColumn6",
+            "selector": "da.custom_column_6"
+        },
+        "digitalAssetCustomColumn7": {
+            "key": "digitalAssetCustomColumn7",
+            "selector": "da.custom_column_7"
+        },
+        "digitalAssetCustomColumn8": {
+            "key": "digitalAssetCustomColumn8",
+            "selector": "da.custom_column_8"
+        },
+        "digitalAssetCustomColumn9": {
+            "key": "digitalAssetCustomColumn9",
+            "selector": "da.custom_column_9"
+        },
+        "digitalAssetCustomColumn10": {
+            "key": "digitalAssetCustomColumn10",
+            "selector": "da.custom_column_10"
+        },
+        "playlistId": {
+            "key": "playlistId",
+            "selector": "p.id"
+        },
+        "playlistName": {
+            "key": "playlistName",
+            "selector": "p.name"
+        },
+        "subPlacementId": {
+            "key": "placementId",
+            "selector": "splc.id"
+        },
+        "subPlacementName": {
+            "key": "subPlacementName",
+            "selector": "splc.name"
+        },
+        "placementCategoryId": {
+            "key": "placementCategoryId",
+            "selector": "spc.id"
+        },
+        "placementCategoryName": {
+            "key": "placementCategoryName",
+            "selector": "spc.name"
+        },
+        "campaignAdvertiserId":{
+            "key":"campaignAdvertiserId",
+            "selector":"cc.client_id"
+        },
+         "campaignAdvertiserName":{
+            "key":"campaignAdvertiserName",
+            "selector":"cc.advertiser_name"
+        },
+        "startDateForDay": {
+            "key": "startDateForDay",
+            "selector": "CONCAT(cc.calendar_date, '')"
+        },
+        "endDateForDay": {
+            "key": "endDateForDay",
+            "selector": "CONCAT(cc.calendar_date, '')"
+        },
+         "startDateForWeek": {
+            "key": "startDateForWeek",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(cc.calendar_date, WEEK(MONDAY)) = DATE_TRUNC(DATE('__START_DATE_1__'), WEEK(MONDAY)) THEN DATE('__START_DATE_1__') ELSE DATE_TRUNC(cc.calendar_date, WEEK(MONDAY)) END,'')"
+        },
+        "endDateForWeek": {
+            "key": "endDateForWeek",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(cc.calendar_date, WEEK(MONDAY)) = DATE_TRUNC(DATE('__END_DATE_1__'), WEEK(MONDAY)) THEN DATE('__END_DATE_1__') ELSE DATE_ADD(DATE_TRUNC(cc.calendar_date, WEEK(MONDAY)), INTERVAL 6 DAY) END,'')"
+        },
+        "startDateForMonth": {
+            "key": "startDateForMonth",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(cc.calendar_date, MONTH)=DATE_TRUNC(DATE('__START_DATE_1__'), MONTH) THEN DATE('__START_DATE_1__') ELSE DATE_TRUNC(cc.calendar_date, MONTH) END,'')"
+        },
+        "endDateForMonth": {
+            "key": "endDateForMonth",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(cc.calendar_date, MONTH)=DATE_TRUNC(DATE('__END_DATE_1__'), MONTH) THEN DATE('__END_DATE_1__') ELSE DATE_SUB(DATE_ADD(DATE_TRUNC(cc.calendar_date, MONTH), INTERVAL 1 MONTH), INTERVAL 1 DAY) END,'')"
+        }
+    },
+    "metrics": {
+        "bookedPlays": {
+            "key": "bookedPlays",
+            "selector": "SUM(COALESCE(bd.booked_slots_day, 0))"
+        },
+        "holdPlays": {
+            "key": "holdPlays",
+            "selector": "SUM(COALESCE(bd.hold_slots_day, 0))"
+        },
+        "scheduledCampaigns": {
+            "key": "scheduledCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='SCHEDULED', cc.campaign_id, NULL))"
+        },
+        "activeCampaigns": {
+            "key": "activeCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='ACTIVE', cc.campaign_id, NULL))"
+        },
+        "deliveredCampaigns": {
+            "key": "deliveredCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='DELIVERED', cc.campaign_id, NULL))"
+        },
+        "onHoldCampaigns": {
+            "key": "onHoldCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='ON_HOLD', cc.campaign_id, NULL))"
+        },
+        "underReviewCampaigns": {
+            "key": "underReviewCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='UNDER_REVIEW', cc.campaign_id, NULL))"
+        },
+        "archivedCampaigns": {
+            "key": "archivedCampaigns",
+            "selector": "COUNT(DISTINCT IF(cc.campaign_status='ARCHIVED', cc.campaign_id, NULL))"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": false,
+        "cachingExpiryInSec": 1
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 365,
+        "maxDataFetchDaysDuration": 365
+    },
+    "query": {
+        "REPORTING": "WITH booked_daily AS ( SELECT h.agency_id, h.client_id, h.campaign_id, h.digital_asset_playlist_id, h.booking_date, SUM(CASE WHEN cst.name = 'ON_HOLD' THEN h.booked_slots ELSE 0 END) AS hold_slots_day, SUM(CASE WHEN cst.name != 'ON_HOLD' THEN h.booked_slots ELSE 0 END) AS booked_slots_day FROM `prj-onlinesales-prod-01.instore_db.campaign_digital_asset_slots_booked_hourly___AGENCY_ID__` h JOIN `prj-onlinesales-prod-01.instore_db.campaigns` c ON c.id = h.campaign_id AND c.agency_id = h.agency_id AND c.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.campaign_status_types` cst ON cst.id = c.campaign_status_type_id AND cst.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.playlist_digital_assets_mapping` pdam2 ON pdam2.id = h.digital_asset_playlist_id AND pdam2.agency_id = h.agency_id AND pdam2.is_active = 1 AND pdam2.is_deleted = 0 WHERE h.is_deleted = 0 AND h.booking_date BETWEEN DATE('__START_DATE_1__') AND DATE('__END_DATE_1__') GROUP BY 1,2,3,4,5 ), campaign_calendar AS ( SELECT c.*, bd.booking_date AS calendar_date FROM ( SELECT cdapm.agency_id, cdapm.client_id, cdapm.campaign_id, cdapm.digital_asset_playlist_id, c.start_date, c.end_date, c.marketing_campaign_id, c.alias, COALESCE(c.alias, c.name) AS campaign_alias, cst.name AS campaign_status, clients.name AS advertiser_name FROM `prj-onlinesales-prod-01.instore_db.campaign_digital_asset_playlist_mapping` cdapm JOIN `prj-onlinesales-prod-01.instore_db.campaigns` c ON c.id = cdapm.campaign_id AND c.agency_id = cdapm.agency_id AND c.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.campaign_serving_priority` csp ON csp.id = c.serving_priority_id AND csp.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.campaign_status_types` cst ON cst.id = c.campaign_status_type_id AND cst.is_deleted = 0 JOIN `prj-onlinesales-prod-01.reporting.clients` clients ON CAST(c.client_id AS STRING) = clients.client_id AND CAST(c.agency_id AS STRING) = clients.agency_id WHERE cdapm.agency_id = __AGENCY_ID__ AND cdapm.is_deleted = 0 AND cdapm.is_active = 1 AND __ADDITIONAL_FILTER_1__ ) c JOIN booked_daily bd ON bd.campaign_id = c.campaign_id AND bd.digital_asset_playlist_id = c.digital_asset_playlist_id AND bd.agency_id = c.agency_id AND bd.booking_date BETWEEN c.start_date AND c.end_date ) SELECT __ATTRIBUTES__, __METRICS__ FROM campaign_calendar cc JOIN `prj-onlinesales-prod-01.instore_db.playlist_digital_assets_mapping` pdam ON pdam.id = cc.digital_asset_playlist_id AND pdam.agency_id = cc.agency_id AND pdam.is_active = 1 AND pdam.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.digital_assets` da ON da.id = pdam.digital_asset_id AND da.agency_id = pdam.agency_id AND da.is_deleted = 0 JOIN booked_daily bd ON bd.digital_asset_playlist_id = pdam.id AND bd.agency_id = pdam.agency_id AND bd.campaign_id = cc.campaign_id AND bd.booking_date = cc.calendar_date JOIN `prj-onlinesales-prod-01.instore_db.playlists` p ON p.id = pdam.playlist_id AND p.agency_id = pdam.agency_id AND p.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.stores` s ON s.id = da.store_id AND s.agency_id = da.agency_id AND s.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.digital_campaign_booking` dcb ON dcb.agency_id = cc.agency_id AND dcb.client_id = cc.client_id AND dcb.campaign_id = cc.campaign_id AND dcb.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.sub_placements` splc ON splc.id = da.sub_placement_id AND splc.agency_id = da.agency_id AND splc.is_deleted = 0 JOIN `prj-onlinesales-prod-01.instore_db.placement_categories` spc ON spc.id = da.placement_category_id AND spc.agency_id = da.agency_id AND spc.is_deleted = 0 WHERE cc.agency_id = __AGENCY_ID__ AND cc.campaign_status NOT IN ('DRAFT') AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;"
+    }
+}

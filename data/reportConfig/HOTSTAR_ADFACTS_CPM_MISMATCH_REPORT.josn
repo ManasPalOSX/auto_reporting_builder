@@ -1,0 +1,44 @@
+{
+    "reportType": "HOTSTAR_ADFACTS_CPM_MISMATCH_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": false },
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "hotstar_ad_facts.date",
+            "type": "STRING"
+        },
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "hotstar_ad_facts.campaign_id",
+            "type": "STRING"
+        },
+        "adset_id": {
+            "key": "adset_id",
+            "selector": "hotstar_ad_facts.adset_id",
+            "type": "STRING"
+        },
+        "ad_id": {
+            "key": "ad_id",
+            "selector": "hotstar_ad_facts.ad_id",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "client_id",
+            "selector": "hotstar_ad_facts.client_id",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {},
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.hotstar_ad_facts` hotstar_ad_facts LEFT JOIN `prj-onlinesales-prod-01.reporting.hotstar_adset_daily_cpm` cpm ON cpm.date > '2024-06-01' and hotstar_ad_facts.date = cpm.date AND hotstar_ad_facts.client_id = cpm.client_id AND hotstar_ad_facts.campaign_id = cpm.campaign_id AND hotstar_ad_facts.adset_id = cpm.adset_id WHERE cpm.adset_id IS NULL AND hotstar_ad_facts.date > '2024-06-01';"
+    }
+}

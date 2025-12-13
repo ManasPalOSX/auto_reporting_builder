@@ -1,0 +1,130 @@
+{
+    "application": "iristestapplication",
+    "reportType": "HOTSTAR_INVOICING_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 300 },
+    "attributes": {
+        "parent_agency_id": {
+            "key": "parent_agency_id",
+            "selector": "campaign_adset_tbl.parent_agency_id",
+            "type": "STRING"
+        },
+        "parent_advertiser_id": {
+            "key": "parent_advertiser_id",
+            "selector": "campaign_adset_tbl.parent_advertiser_id",
+            "type": "STRING"
+        },
+        "client_id": {
+            "key": "client_id",
+            "selector": "campaign_adset_tbl.client_id",
+            "type": "STRING"
+        },
+        "deal_no": {
+            "key": "deal_no",
+            "selector": "hotstar_ad_tbl.campaign_id",
+            "type": "STRING"
+        },
+        "text": {
+            "key": "text",
+            "selector": "campaign_adset_tbl.campaign_name",
+            "type": "STRING"
+        },
+        "tournaments": {
+            "key": "tournaments",
+            "selector": "campaign_adset_tbl.tournament_name",
+            "type": "STRING"
+        },
+        "brand": {
+            "key": "brand",
+            "selector": "campaign_adset_tbl.client_name",
+            "type": "STRING"
+        },
+        "campaign": {
+            "key": "campaign",
+            "selector": "campaign_adset_tbl.campaign_name",
+            "type": "STRING"
+        },
+        "estimated_revenue": {
+            "key": "estimated_revenue",
+            "selector": "campaign_adset_tbl.campaign_budget",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "billing_date": {
+            "key": "billing_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY))",
+            "type": "STRING"
+        },
+        "from_date": {
+            "key": "from_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', MIN(hotstar_ad_tbl.billing_cycle_start_date))",
+            "type": "STRING"
+        },
+        "to_date": {
+            "key": "to_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', MAX(hotstar_ad_tbl.billing_cycle_end_date))",
+            "type": "STRING"
+        },
+        "estimated_video": {
+            "key": "estimated_video",
+            "selector": "SUM(campaign_adset_tbl.adset_impressions)",
+            "type": "STRING"
+        },
+        "actual_video": {
+            "key": "actual_video",
+            "selector": "SUM(hotstar_ad_tbl.adset_impression)",
+            "type": "STRING"
+        },
+        "video_revenue": {
+            "key": "video_revenue",
+            "selector": "SUM( LEAST ( GREATEST ( COALESCE( campaign_adset_tbl.adset_budget - hotstar_ad_tbl_before.daily_revenue / 1000, campaign_adset_tbl.adset_budget ), 0 ), hotstar_ad_tbl.daily_revenue / 1000, campaign_adset_tbl.adset_budget ) )",
+            "type": "STRING"
+        },
+        "total_actual_revenue": {
+            "key": "total_actual_revenue",
+            "selector": "SUM( LEAST ( GREATEST ( COALESCE( campaign_adset_tbl.adset_budget - hotstar_ad_tbl_before.daily_revenue / 1000, campaign_adset_tbl.adset_budget ), 0 ), hotstar_ad_tbl.daily_revenue / 1000, campaign_adset_tbl.adset_budget ) )",
+            "type": "STRING"
+        },
+        "ro_number": {
+            "key": "ro_number",
+            "selector": "CONCAT('SS', hotstar_ad_tbl.campaign_id)",
+            "type": "STRING"
+        },
+        "ro_date": {
+            "key": "ro_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', MIN(campaign_adset_tbl.campaign_start_date))",
+            "type": "STRING"
+        },
+        "ro_start_date": {
+            "key": "ro_start_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', MIN(campaign_adset_tbl.campaign_start_date))",
+            "type": "STRING"
+        },
+        "ro_end_date": {
+            "key": "ro_end_date",
+            "selector": "FORMAT_TIMESTAMP('%d.%m.%Y', MIN(campaign_adset_tbl.campaign_end_date))",
+            "type": "STRING"
+        },
+        "serial_number": {
+            "key": "serial_number",
+            "selector": "ROW_NUMBER() OVER (ORDER BY hotstar_ad_tbl.campaign_id)",
+            "type": "STRING"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 32
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT hotstar_ad_facts.client_id AS client_id, hotstar_ad_facts.campaign_id AS campaign_id, hotstar_ad_facts.adset_id AS adset_id, campaign_table.metadata AS camapign_metadata, CASE WHEN JSON_EXTRACT( campaign_table.metadata, '$.isOfferApplied' ) = 'true' THEN sum( hotstar_adset_daily_cpm.discount_cpm * hotstar_ad_facts.impressions ) ELSE sum( hotstar_adset_daily_cpm.cpm * hotstar_ad_facts.impressions ) END AS daily_revenue, MIN( DATE(hotstar_ad_facts.date) ) AS billing_cycle_start_date, MAX( DATE(hotstar_ad_facts.date) ) AS billing_cycle_end_date, SUM( CAST( hotstar_ad_facts.impressions AS INT64 ) ) AS adset_impression FROM `prj-onlinesales-prod-01.reporting.hotstar_ad_facts` AS hotstar_ad_facts JOIN `prj-onlinesales-prod-01.reporting.client_entity_metadata` AS client_entity_metadata ON hotstar_ad_facts.client_id = client_entity_metadata.client_id JOIN `prj-onlinesales-prod-01.reporting.hotstar_adset_daily_cpm` AS hotstar_adset_daily_cpm ON hotstar_adset_daily_cpm.client_id = hotstar_ad_facts.client_id AND hotstar_adset_daily_cpm.campaign_id = hotstar_ad_facts.campaign_id AND hotstar_adset_daily_cpm.adset_id = hotstar_ad_facts.adset_id AND DATE(hotstar_adset_daily_cpm.date) = DATE(hotstar_ad_facts.date) JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS campaign_table ON campaign_table.client_id = hotstar_ad_facts.client_id AND campaign_table.marketing_campaign_id = hotstar_ad_facts.campaign_id WHERE hotstar_ad_facts.date >= '__START_DATE_1__' AND hotstar_ad_facts.date <= '__END_DATE_1__' AND client_entity_metadata.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3, 4 ) AS hotstar_ad_tbl JOIN ( SELECT COALESCE( client_entity_metadata.mcc2_id, client_entity_metadata.mcc1_id, NULL ) AS parent_agency_id, client_entity_metadata.mcc1_id AS parent_advertiser_id, client_entity_metadata.client_id AS client_id, client_entity_metadata.client_name AS client_name, campaign_table.marketing_campaign_id AS campaign_id, campaign_table.alias AS campaign_name, adset_table.marketing_campaign_id AS adset_id, CAST( JSON_EXTRACT( campaign_table.metadata, '$.orderInfo.budget.spendCap' ) AS INT64 ) AS campaign_budget, TIMESTAMP( JSON_EXTRACT_SCALAR( campaign_table.metadata, '$.orderInfo.minStartDate' ) ) AS campaign_start_date, CASE WHEN JSON_EXTRACT_SCALAR( campaign_table.metadata, '$.orderInfo.matchMaxEndDate' ) IS NOT NULL THEN TIMESTAMP( JSON_EXTRACT_SCALAR( campaign_table.metadata, '$.orderInfo.matchMaxEndDate' ) ) ELSE TIMESTAMP( JSON_EXTRACT_SCALAR( campaign_table.metadata, '$.orderInfo.maxEndDate' ) ) END AS campaign_end_date, COALESCE( JSON_EXTRACT_SCALAR( campaign_table.metadata, '$.contentSelection.tournament.name' ), 'GEC' ) AS tournament_name, CAST(adset_table.spend_cap AS INT64) AS adset_budget, CASE WHEN JSON_EXTRACT( campaign_table.metadata, '$.isOfferApplied' ) = 'true' THEN CAST( JSON_EXTRACT_SCALAR( adset_table.metadata, '$.targetedImpression.discountCpm' ) AS float64 ) ELSE CAST( JSON_EXTRACT_SCALAR( adset_table.metadata, '$.targetedImpression.cpm' ) AS float64 ) END AS adset_cpm, CASE WHEN JSON_EXTRACT( campaign_table.metadata, '$.isOfferApplied' ) = 'true' THEN CAST( JSON_EXTRACT_SCALAR( adset_table.metadata, '$.targetedImpression.impressions' ) AS float64 ) + CAST( JSON_EXTRACT_SCALAR( adset_table.metadata, '$.targetedImpression.bonusImpressions' ) AS float64 ) ELSE CAST( JSON_EXTRACT_SCALAR( adset_table.metadata, '$.targetedImpression.impressions' ) AS float64 ) END AS adset_impressions FROM `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS campaign_table JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS adset_table ON campaign_table.client_id = adset_table.client_id AND campaign_table.marketing_campaign_id = adset_table.master_goal_id JOIN `prj-onlinesales-prod-01.reporting.client_entity_metadata` AS client_entity_metadata ON campaign_table.client_id = client_entity_metadata.client_id AND adset_table.client_id = client_entity_metadata.client_id WHERE client_entity_metadata.agency_id = '__AGENCY_ID__' ) AS campaign_adset_tbl ON hotstar_ad_tbl.campaign_id = campaign_adset_tbl.campaign_id AND hotstar_ad_tbl.client_id = campaign_adset_tbl.client_id AND hotstar_ad_tbl.adset_id = campaign_adset_tbl.adset_id LEFT JOIN ( SELECT hotstar_ad_facts.client_id AS client_id, hotstar_ad_facts.campaign_id AS campaign_id, hotstar_ad_facts.adset_id AS adset_id, campaign_table.metadata AS camapign_metadata, CASE WHEN JSON_EXTRACT( campaign_table.metadata, '$.isOfferApplied' ) = 'true' THEN sum( hotstar_adset_daily_cpm.discount_cpm * hotstar_ad_facts.impressions ) ELSE sum( hotstar_adset_daily_cpm.cpm * hotstar_ad_facts.impressions ) END AS daily_revenue, SUM( CAST( hotstar_ad_facts.impressions AS INT64 ) ) AS adset_impression FROM `prj-onlinesales-prod-01.reporting.hotstar_ad_facts` AS hotstar_ad_facts JOIN `prj-onlinesales-prod-01.reporting.client_entity_metadata` AS client_entity_metadata ON hotstar_ad_facts.client_id = client_entity_metadata.client_id JOIN `prj-onlinesales-prod-01.reporting.hotstar_adset_daily_cpm` AS hotstar_adset_daily_cpm ON hotstar_adset_daily_cpm.client_id = hotstar_ad_facts.client_id AND hotstar_adset_daily_cpm.campaign_id = hotstar_ad_facts.campaign_id AND hotstar_adset_daily_cpm.adset_id = hotstar_ad_facts.adset_id AND DATE(hotstar_adset_daily_cpm.date) = DATE(hotstar_ad_facts.date) JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS campaign_table ON campaign_table.client_id = hotstar_ad_facts.client_id AND campaign_table.marketing_campaign_id = hotstar_ad_facts.campaign_id WHERE hotstar_ad_facts.date < '__START_DATE_1__' AND client_entity_metadata.agency_id = '__AGENCY_ID__' GROUP BY 1, 2, 3, 4 ) AS hotstar_ad_tbl_before ON hotstar_ad_tbl.campaign_id = hotstar_ad_tbl_before.campaign_id AND hotstar_ad_tbl.client_id = hotstar_ad_tbl_before.client_id AND hotstar_ad_tbl.adset_id = hotstar_ad_tbl_before.adset_id GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__" 
+    }
+}

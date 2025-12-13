@@ -1,0 +1,64 @@
+{
+  "reportType": "SALES_ANALYTICS_TREND",
+  "source": "GOOGLE_BIG_QUERY",
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 3600
+  },
+  "attributes": {
+    "date": {
+      "key": "date",
+      "selector": "DATE(package_booking_data.purchased_date)",
+      "type": "DATE"
+    }
+  },
+  "metrics": {
+    "package_quantity_sold": {
+      "key": "package_quantity_sold",
+      "selector": "COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_id END) )"
+    },
+    "revenue_booked": {
+      "key": "revenue_booked",
+      "selector": "COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_cost ELSE 0 END), 0)"
+    },
+    "package_quantity_sold_prev": {
+      "key": "package_quantity_sold_prev",
+      "selector": "COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_id END) )"
+    },
+    "package_quantity_sold_change": {
+      "key": "package_quantity_sold_change",
+      "selector": "COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_id END) ) - COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_id END) )"
+    },
+    "package_quantity_sold_perc": {
+      "key": "package_quantity_sold_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_id END) ) - COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_id END) )), COUNT(DISTINCT (CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_id END) )) * 100, 2), 0)"
+    },
+    "revenue_booked_prev": {
+      "key": "revenue_booked_prev",
+      "selector": "COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_cost ELSE 0 END), 0)"
+    },
+    "revenue_booked_change": {
+      "key": "revenue_booked_change",
+      "selector": "COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_cost ELSE 0 END), 0) - COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_cost ELSE 0 END), 0)"
+    },
+    "revenue_booked_perc": {
+      "key": "revenue_booked_perc",
+      "selector": "COALESCE(ROUND(SAFE_DIVIDE((COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__') THEN package_booking_data.booking_cost ELSE 0 END), 0) - COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_cost ELSE 0 END), 0)), COALESCE(SUM( CASE WHEN (package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__') THEN package_booking_data.booking_cost ELSE 0 END), 0)) * 100, 2), 0)"
+    }
+  },
+  "groupedMetrics": {},
+  "advancedFilters": {},
+  "merchantAttributes": {},
+  "merchantMetrics": {},
+  "dateRanges": {
+    "count": 2,
+    "dataAvailabilityDays": 365,
+    "maxDataFetchDaysDuration": 90
+  },
+  "query": {
+    "REPORTING": "WITH package_booking_data AS ( SELECT campaign_ad_packages_dimensions.booking_id AS booking_id, campaign_ad_packages_dimensions.package_id AS package_id, campaign_ad_packages_dimensions.agency_id AS agency_id, campaign_ad_packages_dimensions.booking_name AS booking_name, campaign_ad_packages_dimensions.package_name AS package_name, campaign_ad_packages_dimensions.package_start_date AS package_start_date, campaign_ad_packages_dimensions.package_end_date AS package_end_date, campaign_ad_packages_dimensions.booking_cost AS booking_cost, campaign_ad_packages_dimensions.purchased_date AS purchased_date, campaign_ad_packages_dimensions.purchased_by AS purchased_by, count( campaign_ad_packages_dimensions.marketing_campaign_id ) AS total_campaigns FROM `prj-onlinesales-prod-01.reporting.flexi_campaign_ad_packages_dimensions` AS campaign_ad_packages_dimensions INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` AS agencies ON campaign_ad_packages_dimensions.agency_id = agencies.agency_id WHERE campaign_ad_packages_dimensions.agency_id = '__AGENCY_ID__' AND ( ( campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( campaign_ad_packages_dimensions.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ) SELECT __ATTRIBUTES__, __METRICS__ FROM package_booking_data WHERE package_booking_data.agency_id = '__AGENCY_ID__' AND ( ( package_booking_data.purchased_date BETWEEN '__START_DATE_1__' AND '__END_DATE_1__' ) OR ( package_booking_data.purchased_date BETWEEN '__START_DATE_2__' AND '__END_DATE_2__' ) ) AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __METRICS_FILTERS__ ORDER BY __ATTRIBUTES_ORDER_BY__;"
+  }
+}

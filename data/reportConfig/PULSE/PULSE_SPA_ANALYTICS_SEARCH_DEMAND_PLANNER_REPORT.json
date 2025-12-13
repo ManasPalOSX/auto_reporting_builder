@@ -1,0 +1,173 @@
+{
+    "reportType": "PULSE_SPA_ANALYTICS_SEARCH_DEMAND_PLANNER_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {
+        "category": {
+            "key": "Category",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.category_breadcrumbs",
+            "type": "STRING"
+        },
+        "category_level": {
+            "key": "Category Level",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.category_level",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "category": {
+            "key": "Category",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.category_breadcrumbs",
+            "type": "STRING"
+        },
+        "category_level": {
+            "key": "Category L2",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.category_level",
+            "type": "STRING"
+        },
+        "search_query": {
+            "key": "Search Query",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.search_query",
+            "type": "STRING"
+        },
+        "search_category_count": {
+            "key": "Search Category Count",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.search_category_count",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "total_search_volume_7_d": {
+            "filter": "os_ads_search_demand_planner_snapshot_v2.requests_7d > 0",
+            "having": "SUM(os_ads_search_demand_planner_snapshot_v2.requests_7d) > 0"
+        },
+        "uniq_pareto_search_queries_7_d": {
+            "filter": "os_ads_search_demand_planner_snapshot_v2.is_pareto = true",
+            "having": "COUNT(DISTINCT (CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true THEN os_ads_search_demand_planner_snapshot_v2.search_query END)) > 0"
+        },
+        "total_reponse_volume": {
+            "filter": "",
+            "having": "SUM(os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d) > 0"
+        },
+        "rr_pareto_search_queries_7_d": {
+            "filter": "os_ads_search_demand_planner_snapshot_v2.is_pareto = true",
+            "having": "( SUM(CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true THEN os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d ELSE 0 END) *100 / SUM(CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true AND os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN os_ads_search_demand_planner_snapshot_v2.requests_7d ELSE 1 END) ) > 0"
+        }
+    },
+    "metrics": {
+        "total_search_volume_7_d": {
+            "key": "total_search_volume_7_d",
+            "selector": "SUM(os_ads_search_demand_planner_snapshot_v2.requests_7d)"
+        },
+        "uniq_pareto_search_queries_7_d": {
+            "key": "uniq_pareto_search_queries_7_d",
+            "selector": "COUNT(DISTINCT (CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true THEN os_ads_search_demand_planner_snapshot_v2.search_query END))"
+        },
+        "total_reponse_volume": {
+            "key": "total_reponse_volume",
+            "selector": "SUM(os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d)"
+        },
+        "rr_pareto_search_queries_7_d": {
+            "key": "rr_pareto_search_queries_7_d",
+            "selector": "( SUM(CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true THEN os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d ELSE 0 END) *100 / SUM(CASE WHEN os_ads_search_demand_planner_snapshot_v2.is_pareto = true AND os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN os_ads_search_demand_planner_snapshot_v2.requests_7d ELSE 1 END) )"
+        }
+    },
+    "merchantMetrics": {
+        "search_volume": {
+            "key": "search_volume",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.requests_7d"
+        },
+        "response_volume": {
+            "key": "response_volume",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d"
+        },
+        "response_rate": {
+            "key": "response_rate",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN ((os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d * 100)/os_ads_search_demand_planner_snapshot_v2.requests_7d) ELSE 0 END"
+        },
+        "products_served_greater_than_1": {
+            "key": "products_served_greater_than_1",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_1_7d"
+        },
+        "products_served_greater_than_3": {
+            "key": "products_served_greater_than_3",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_3_7d"
+        },
+        "products_served_greater_than_5": {
+            "key": "products_served_greater_than_5",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_5_7d"
+        },
+        "response_rate_for_products_served_greater_than_1": {
+            "key": "response_rate_for_products_served_greater_than_1",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN ((os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_1_7d * 100)/os_ads_search_demand_planner_snapshot_v2.requests_7d) ELSE 0 END"
+        },
+        "response_rate_for_products_served_greater_than_3": {
+            "key": "response_rate_for_products_served_greater_than_3",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN ((os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_3_7d * 100)/os_ads_search_demand_planner_snapshot_v2.requests_7d) ELSE 0 END"
+        },
+        "response_rate_for_products_served_greater_than_5": {
+            "key": "response_rate_for_products_served_greater_than_5",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.requests_7d > 0 THEN ((os_ads_search_demand_planner_snapshot_v2.products_served_greater_than_5_7d * 100)/os_ads_search_demand_planner_snapshot_v2.requests_7d) ELSE 0 END"
+        },
+        "average_product_responses": {
+            "key": "average_product_responses",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d > 0 THEN (os_ads_search_demand_planner_snapshot_v2.products_served_7d / os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d) ELSE 0 END"
+        },
+        "sq_rank": {
+            "key": "sq_rank",
+            "selector": "rank() over  (ORDER BY os_ads_search_demand_planner_snapshot_v2.search_category_count DESC)"
+        },
+        "search_category_count": {
+            "key": "search_category_count",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.search_category_count",
+            "type": "STRING"
+        },
+        "CPC": {
+            "key": "CPC",
+            "selector": "CASE WHEN clicks_7d > 0 THEN (cost_7d/clicks_7d) ELSE 0 END"
+        },
+        "CPM": {
+            "key": "CPM",
+            "selector": "CASE WHEN impressions_7d > 0 THEN ((cost_7d * 1000)/impressions_7d) ELSE 0 END"
+        },
+        "program_ctr": {
+            "key": "program_ctr",
+            "selector": "CASE WHEN impressions_7d > 0 THEN ((clicks_7d * 100)/impressions_7d) ELSE 0 END"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.impressions_7d"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "os_ads_search_demand_planner_snapshot_v2.clicks_7d"
+        },
+        "impression_responses_ratio": {
+            "key": "impression_responses_ratio",
+            "selector": "CASE WHEN os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d > 0 THEN (os_ads_search_demand_planner_snapshot_v2.impressions_7d / os_ads_search_demand_planner_snapshot_v2.non_zero_responses_7d) ELSE 0 END"
+        }
+    },
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Search Demand Planner Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": { "count": 0 },
+    "query": {
+       "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__  FROM `prj-onlinesales-prod-01.reporting.os_ads_search_demand_planner_snapshot_v2` AS os_ads_search_demand_planner_snapshot_v2 WHERE os_ads_search_demand_planner_snapshot_v2.agency_id = '__AGENCY_ID__' AND os_ads_search_demand_planner_snapshot_v2.search_query_last_update > DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY) AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.os_ads_search_demand_planner_snapshot_v2` AS os_ads_search_demand_planner_snapshot_v2 WHERE os_ads_search_demand_planner_snapshot_v2.agency_id = '__AGENCY_ID__' AND os_ads_search_demand_planner_snapshot_v2.search_query_last_update > DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY) AND __FILTER__ AND __ADDITIONAL_FILTER_1__ AND __ADVANCED_FILTERS_WHERE__ ORDER BY __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;"
+    },
+    "application": "irisTestApplication"
+}

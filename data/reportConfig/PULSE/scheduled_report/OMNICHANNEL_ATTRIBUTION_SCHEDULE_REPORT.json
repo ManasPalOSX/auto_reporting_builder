@@ -1,0 +1,95 @@
+{
+    "reportType": "KAM_OMNICHANNEL_ATTRIBUTION_REPORT",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "attributes": {
+        "campaign_id": {
+            "key": "campaign_id",
+            "selector": "campaign_performance_facts.campaign_id",
+            "type": "STRING"
+        },
+        "campaign_alias": {
+            "key": "campaign_alias",
+            "selector": "marketing_campaign_dimensions.alias",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "clicks": {
+            "key": "clicks",
+            "selector": "SUM(clicks)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "SUM(impressions)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "SUM(program_per_click_timestamp_viewproduct)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "SUM(program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_orders": {
+            "key": "program_per_click_orders",
+            "selector": "SUM(program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_instore_orders": {
+            "key": "program_per_click_instore_orders",
+            "selector": "SUM(offline_program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_ecommerce_orders": {
+            "key": "program_per_click_ecommerce_orders",
+            "selector": "SUM(online_program_per_click_timestamp_conversions)"
+        },
+        "ad_spend": {
+            "key": "ad_spend",
+            "selector": "SUM(cost)"
+        },
+        "total_roas": {
+            "key": "total_roas",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(NULLIF(program_per_click_timestamp_sales,0)), SUM(NULLIF(cost, 0))), 0)"
+        },
+        "instore_roas": {
+            "key": "instore_roas",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(NULLIF(offline_program_per_click_timestamp_sales,0)), SUM(NULLIF(cost, 0))), 0)"
+        },
+        "ecommerce_roas": {
+            "key": "ecommerce_roas",
+            "selector": "COALESCE(SAFE_DIVIDE(SUM(NULLIF(online_program_per_click_timestamp_sales,0)), SUM(NULLIF(cost, 0))), 0)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Omnichannel Attribution Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 30,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.clients` clients WHERE campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' AND campaign_performance_facts.account_id = campaign_tagging_data.account_id AND campaign_performance_facts.campaign_id = campaign_tagging_data.campaign_id AND campaign_performance_facts.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.client_id = campaign_performance_facts.client_id AND clients.client_id = marketing_campaign_dimensions.client_id AND  clients.client_id = campaign_performance_facts.client_id AND clients.client_id = campaign_tagging_data.client_id AND clients.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id GROUP BY __ATTRIBUTES_GROUP_BY__ ;"
+    },
+    "application": "irisTestApplication"
+}

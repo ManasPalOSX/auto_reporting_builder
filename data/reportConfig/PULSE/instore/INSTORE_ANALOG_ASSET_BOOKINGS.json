@@ -1,0 +1,231 @@
+{
+    "reportType": "INSTORE_ANALOG_ASSET_BOOKINGS",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "storeId": {
+            "key": "storeId",
+            "selector": "s.id"
+        },
+        "storeName": {
+            "key": "storeName",
+            "selector": "s.name"
+        },
+        "storeStatus": {
+            "key": "storeStatus",
+            "selector": "st_store.name"
+        },
+        "Store.customColumn1" :{
+            "key": "Store.customColumn1",
+            "selector": "s.custom_column_1"
+        },
+        "Store.customColumn2" :{
+            "key": "Store.customColumn2",
+            "selector": "s.custom_column_2"
+        },
+        "Store.customColumn3" :{
+            "key": "Store.customColumn3",
+            "selector": "s.custom_column_3"
+        },
+        "Store.customColumn4" :{
+            "key": "Store.customColumn4",
+            "selector": "s.custom_column_4"
+        },
+        "Store.customColumn5" :{
+            "key": "Store.customColumn5",
+            "selector": "s.custom_column_5"
+        },
+        "Store.customColumn6" :{
+            "key": "Store.customColumn6",
+            "selector": "s.custom_column_6"
+        },
+        "Store.customColumn7" :{
+            "key": "Store.customColumn7",
+            "selector": "s.custom_column_7"
+        },
+        "Store.customColumn8" :{
+            "key": "Store.customColumn8",
+            "selector": "s.custom_column_8"
+        },
+        "Store.customColumn9" :{
+            "key": "Store.customColumn9",
+            "selector": "s.custom_column_9"
+        },
+        "Store.customColumn10" :{
+            "key": "Store.customColumn10",
+            "selector": "s.custom_column_10"
+        },
+        "analogAssetId": {
+            "key": "analogAssetId",
+            "selector": "a.id"
+        },
+        "analogAssetName": {
+            "key": "analogAssetName",
+            "selector": "a.name"
+        },
+        "analogAssetStatus": {
+            "key": "analogAssetStatus",
+            "selector": "st_asset.name"
+        },
+        "AnalogAsset.customColumn1" :{
+            "key": "AnalogAsset.customColumn1",
+            "selector": "a.custom_column_1"
+        },
+        "AnalogAsset.customColumn2" :{
+            "key": "AnalogAsset.customColumn2",
+            "selector": "a.custom_column_2"
+        },
+        "AnalogAsset.customColumn3" :{
+            "key": "AnalogAsset.customColumn3",
+            "selector": "a.custom_column_3"
+        },
+        "AnalogAsset.customColumn4" :{
+            "key": "AnalogAsset.customColumn4",
+            "selector": "a.custom_column_4"
+        },
+        "AnalogAsset.customColumn5" :{
+            "key": "AnalogAsset.customColumn5",
+            "selector": "a.custom_column_5"
+        },
+        "AnalogAsset.customColumn6" :{
+            "key": "AnalogAsset.customColumn6",
+            "selector": "a.custom_column_6"
+        },
+        "AnalogAsset.customColumn7" :{
+            "key": "AnalogAsset.customColumn7",
+            "selector": "a.custom_column_7"
+        },
+        "AnalogAsset.customColumn8" :{
+            "key": "AnalogAsset.customColumn8",
+            "selector": "a.custom_column_8"
+        },
+        "AnalogAsset.customColumn9" :{
+            "key": "AnalogAsset.customColumn9",
+            "selector": "a.custom_column_9"
+        },
+        "AnalogAsset.customColumn10" :{
+            "key": "AnalogAsset.customColumn10",
+            "selector": "a.custom_column_10"
+        },
+        "storeIdentifier": {
+            "key": "storeIdentifier",
+            "selector": "s.store_identifier"
+        },
+        "analogAssetIdentifier": {
+            "key": "analogAssetIdentifier",
+            "selector": "a.analog_asset_identifier"
+        },
+        "placementId": {
+            "key": "placementId",
+            "selector": "sub_placements.id"
+        },
+        "placementName": {
+            "key": "placementName",
+            "selector": "sub_placements.name"
+        },
+        "city": {
+            "key": "city",
+            "selector": "s.city"
+        },
+        "state": {
+            "key": "state",
+            "selector": "s.state"
+        },
+        "region": {
+            "key": "region",
+            "selector": "s.region"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "s.zone"
+        },
+        "yearMonth": {
+            "key": "yearMonth",
+            "selector": "FORMAT_DATE('%Y-%m', t.calendar_date)"
+        },
+        "startDateForDay": {
+            "key": "startDateForDay",
+            "selector": "CONCAT(t.calendar_date, '')"
+        },
+        "endDateForDay": {
+            "key": "endDateForDay",
+            "selector": "CONCAT(t.calendar_date, '')"
+        },
+        "startDateForMonth": {
+            "key": "startDateForMonth",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(t.calendar_date, MONTH) = DATE_TRUNC(DATE('__START_DATE_1__'), MONTH) THEN DATE('__START_DATE_1__') ELSE DATE_TRUNC(t.calendar_date, MONTH) END, '')"
+        },
+        "endDateForMonth": {
+            "key": "startDateForMonth",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(t.calendar_date, MONTH) = DATE_TRUNC(DATE('__END_DATE_1__'), MONTH) THEN DATE('__END_DATE_1__') ELSE DATE_SUB(DATE_ADD(DATE_TRUNC(t.calendar_date, MONTH), INTERVAL 1 MONTH), INTERVAL 1 DAY) END, '')"
+        },
+        "startDateForWeek": {
+            "key": "startDateForWeek",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(t.calendar_date, WEEK(MONDAY)) = DATE_TRUNC(DATE('__START_DATE_1__'), WEEK(MONDAY)) THEN DATE('__START_DATE_1__') ELSE DATE_TRUNC(t.calendar_date, WEEK(MONDAY)) END, '')"
+        },
+        "endDateForWeek": {
+            "key": "endDateForWeek",
+            "selector": "CONCAT(CASE WHEN DATE_TRUNC(t.calendar_date, WEEK(MONDAY)) = DATE_TRUNC(DATE('__END_DATE_1__'), WEEK(MONDAY)) THEN DATE('__END_DATE_1__') ELSE DATE_ADD(DATE_TRUNC(t.calendar_date, WEEK(MONDAY)), INTERVAL 6 DAY) END, '')"
+        }
+
+    },
+    "sourceInfo": {
+        "appKey": "INSTORE_GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "totalAssetCost": {
+            "key": "totalAssetCost",
+            "selector": "ROUND(SUM(t.actual_cost), 2)"
+        },
+        "bookedAssetCost": {
+            "key": "bookedAssetCost",
+            "selector": "ROUND(SUM(t.booked_cost), 2)"
+        },
+        "bookedAssetCount": {
+            "key": "bookedAssetCount",
+            "selector": "COUNT(CASE WHEN t.booking_type IN ('BOOKED', 'HOLD') THEN 1 ELSE NULL END)"        
+        },
+        "totalAssetCount": {
+            "key": "totalAssetCount",
+            "selector": "COUNT(*)"
+        },
+        "uniqueAssetCount": {
+            "key": "uniqueAssetCount",
+            "selector": "COUNT(DISTINCT t.analog_asset_id)"
+        },
+        "uniqueBookedAssetCount": {
+            "key": "uniqueBookedAssetCount",
+            "selector": "COUNT(DISTINCT IF(t.booking_type IN ('BOOKED', 'HOLD'), t.analog_asset_id, NULL))"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {},
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Bulk Rule Creation Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 90
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM prj-onlinesales-prod-01.instore_db.analog_asset_daily_booking___AGENCY_ID__ t JOIN prj-onlinesales-prod-01.instore_db.analog_assets a ON t.agency_id = a.agency_id AND t.analog_asset_id = a.id JOIN prj-onlinesales-prod-01.instore_db.stores s ON a.agency_id = s.agency_id AND a.store_id = s.id JOIN instore_db.status_types st_asset ON a.status_type_id = st_asset.id JOIN instore_db.status_types st_store ON s.status_type_id = st_store.id JOIN instore_db.sub_placements sub_placements ON sub_placements.agency_id = a.agency_id AND a.sub_placement_id = sub_placements.id WHERE t.calendar_date BETWEEN DATE('__START_DATE_1__') AND DATE('__END_DATE_1__') AND s.agency_id = __AGENCY_ID__ AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": ""
+    },
+    "application": "kamService"
+}

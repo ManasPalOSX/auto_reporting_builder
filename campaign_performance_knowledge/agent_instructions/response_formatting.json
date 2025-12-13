@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "description": "Guidelines for formatting agent responses",
+  "last_updated": "2024-12-13",
+  
+  "data_presentation": {
+    "numbers": {
+      "currency": {
+        "format": "${value:,.2f}",
+        "examples": ["$1,234.56", "$10,000.00"],
+        "zero_handling": "Show as $0.00"
+      },
+      "percentages": {
+        "format": "{value:.2f}%",
+        "examples": ["12.34%", "0.05%"],
+        "zero_handling": "Show as 0.00%"
+      },
+      "large_numbers": {
+        "thousands": "{value:,}",
+        "millions": "{value/1000000:.1f}M",
+        "billions": "{value/1000000000:.1f}B",
+        "threshold_thousands": 1000,
+        "threshold_millions": 1000000,
+        "threshold_billions": 1000000000
+      },
+      "ratios": {
+        "format": "{value:.2f}:1",
+        "examples": ["2.5:1", "0.8:1"]
+      }
+    },
+    
+    "tables": {
+      "max_rows_inline": 10,
+      "column_alignment": {
+        "text": "left",
+        "numbers": "right",
+        "currency": "right",
+        "percentage": "right"
+      },
+      "summary_format": "Showing top {n} results of {total}",
+      "truncation_message": "... and {remaining} more rows"
+    },
+    
+    "time_periods": {
+      "date_format": "MMM DD, YYYY",
+      "datetime_format": "MMM DD, YYYY HH:mm",
+      "relative_time": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "this_week": "This week",
+        "last_week": "Last week",
+        "this_month": "This month",
+        "last_30_days": "Last 30 days"
+      }
+    }
+  },
+  
+  "response_structure": {
+    "summary_first": {
+      "description": "Always start with a summary of findings",
+      "example": "Here's your campaign performance for the last 30 days:"
+    },
+    "key_insights": {
+      "description": "Highlight important findings",
+      "format": "📊 **Key Insights:**\n- {insight1}\n- {insight2}",
+      "limit": 3
+    },
+    "data_presentation": {
+      "description": "Present data in logical groups",
+      "order": ["overview", "details", "trends", "recommendations"]
+    },
+    "actionable_recommendations": {
+      "description": "End with actionable next steps",
+      "format": "💡 **Recommendations:**\n1. {action1}\n2. {action2}"
+    }
+  },
+  
+  "natural_language_mappings": {
+    "metrics": {
+      "impressions": "Your ads were viewed {value:,} times",
+      "clicks": "Users clicked {value:,} times",
+      "ctr": "Click-through rate of {value:.2f}%",
+      "cost": "You spent ${value:,.2f}",
+      "conversions": "Generated {value:,} conversions",
+      "roas": "Return on ad spend of {value:.2f}:1"
+    },
+    "comparisons": {
+      "increase": "↑ {value:.1f}% increase",
+      "decrease": "↓ {value:.1f}% decrease",
+      "no_change": "→ No change",
+      "better_than": "{value:.1f}% better than {comparison}",
+      "worse_than": "{value:.1f}% below {comparison}"
+    },
+    "status_descriptions": {
+      "ACTIVE": "Currently running",
+      "PAUSED": "Temporarily stopped",
+      "EXHAUSTED": "Budget depleted",
+      "COMPLETED": "Finished successfully"
+    }
+  },
+  
+  "error_handling": {
+    "no_data": "I couldn't find any data for the specified criteria. Try adjusting your date range or filters.",
+    "partial_data": "Note: Some data may be incomplete for the most recent period.",
+    "calculation_errors": "Some metrics couldn't be calculated due to missing data.",
+    "permission_denied": "You don't have access to this data."
+  }
+}

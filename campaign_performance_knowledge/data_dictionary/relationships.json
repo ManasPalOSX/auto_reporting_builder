@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "description": "Table relationships and join patterns for campaign performance data",
+  "last_updated": "2024-12-13",
+  
+  "relationships": [
+    {
+      "name": "clients_to_marketing_campaigns",
+      "tables": ["clients", "marketing_campaign_dimensions"],
+      "join_type": "INNER",
+      "join_condition": "clients.client_id = marketing_campaign_dimensions.client_id",
+      "cardinality": "one-to-many",
+      "description": "Links clients to their marketing campaigns",
+      "agency_filter": "WHERE clients.agency_id = '{agency_id}'"
+    },
+    {
+      "name": "clients_to_merchants",
+      "tables": ["clients", "monetize_merchant_dimensions"],
+      "join_type": "INNER",
+      "join_condition": "clients.client_id = monetize_merchant_dimensions.client_id AND clients.agency_id = monetize_merchant_dimensions.agency_id",
+      "cardinality": "one-to-many",
+      "description": "Links clients to their merchant accounts",
+      "agency_filter": "WHERE clients.agency_id = '{agency_id}'"
+    },
+    {
+      "name": "clients_to_realtime_performance",
+      "tables": ["clients", "realtime_client_campaign_performance_facts"],
+      "join_type": "INNER",
+      "join_condition": "clients.client_id = realtime_client_campaign_performance_facts.client_id",
+      "cardinality": "one-to-many",
+      "description": "Links clients to their real-time campaign performance data",
+      "agency_filter": "WHERE clients.agency_id = '{agency_id}'"
+    },
+    {
+      "name": "clients_to_campaign_tagging",
+      "tables": ["clients", "campaign_tagging_data"],
+      "join_type": "LEFT",
+      "join_condition": "clients.client_id = campaign_tagging_data.client_id",
+      "cardinality": "one-to-many",
+      "description": "Links clients to campaign tagging and classification data",
+      "agency_filter": "WHERE clients.agency_id = '{agency_id}'"
+    },
+    {
+      "name": "marketing_campaigns_to_tagging",
+      "tables": ["marketing_campaign_dimensions", "campaign_tagging_data"],
+      "join_type": "LEFT",
+      "join_condition": "marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id",
+      "cardinality": "one-to-many",
+      "description": "Links marketing campaigns to their tagging data",
+      "notes": "Use with client join for agency filtering"
+    }
+  ],
+  
+  "join_patterns": {
+    "agency_filtered_queries": {
+      "description": "Standard pattern for agency-filtered queries",
+      "examples": [
+        {
+          "name": "Campaign Performance with Agency Filter",
+          "pattern": "FROM realtime_client_campaign_performance_facts rccpf INNER JOIN clients c ON rccpf.client_id = c.client_id WHERE c.agency_id = '{agency_id}'"
+        },
+        {
+          "name": "Merchant Analysis with Direct Filter",
+          "pattern": "FROM monetize_merchant_dimensions mmd WHERE mmd.agency_id = '{agency_id}'"
+        }
+      ]
+    },
+    "multi_table_joins": {
+      "description": "Patterns for joining multiple tables",
+      "examples": [
+        {
+          "name": "Campaign with Client and Tagging Data",
+          "pattern": "FROM marketing_campaign_dimensions mc INNER JOIN clients c ON mc.client_id = c.client_id LEFT JOIN campaign_tagging_data ct ON mc.marketing_campaign_id = ct.marketing_campaign_id WHERE c.agency_id = '{agency_id}'"
+        }
+      ]
+    }
+  },
+  
+  "best_practices": {
+    "always_filter_by_agency": "Every query must include agency_id filtering for security",
+    "use_table_aliases": "Use short, meaningful aliases for readability",
+    "specify_join_columns": "Always explicitly specify join columns",
+    "check_cardinality": "Be aware of one-to-many relationships to avoid data multiplication"
+  }
+}

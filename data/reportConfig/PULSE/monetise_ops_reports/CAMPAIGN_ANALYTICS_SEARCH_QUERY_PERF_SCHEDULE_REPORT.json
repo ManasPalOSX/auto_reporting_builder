@@ -1,0 +1,103 @@
+{
+  "reportType": "CAMPAIGN_ANALYTICS_SEARCH_QUERY_PERF_SCHEDULE_REPORT",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "clientId":{
+      "key": "Os Client Id",
+      "selector": "CAST( campaign_level_search_query_perf.client_id AS INT64 )"
+    },
+    "campaign_name": {
+      "key": "Campaign Name",
+      "selector": "campaign_level_search_query_perf.campaign_name"
+    },
+    "campaign_id": {
+      "key": "Campaign Id",
+      "selector": "campaign_level_search_query_perf.campaign_id"
+    },
+    "search_query": {
+      "key": "search_query",
+      "selector": "LOWER(campaign_level_search_query_perf.search_query)"
+    },
+    "matched_keyword": {
+      "key": "matched_keyword",
+      "selector": "campaign_level_search_query_perf.matched_keyword"
+    },
+    "keyword_match_type": {
+      "key": "keyword_match_type",
+      "selector": "campaign_level_search_query_perf.keyword_match_type"
+    },
+    "marketing_campaign_id": {
+      "key": "marketing_campaign_id",
+      "selector": "campaign_tagging_data.marketing_campaign_id"
+    }
+  },
+  "metrics": {
+    "cost": {
+      "key": "cost",
+      "selector": "COALESCE(SUM(campaign_level_search_query_perf.cost), 0)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "COALESCE(SUM(campaign_level_search_query_perf.impressions), 0)"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "COALESCE(SUM(campaign_level_search_query_perf.clicks), 0)"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "COALESCE(CASE WHEN SUM(campaign_level_search_query_perf.clicks) > 0 THEN SUM(campaign_level_search_query_perf.cost) / SUM(campaign_level_search_query_perf.clicks) ELSE 0 END, 0)"
+    },
+    "program_cpm": {
+      "key": "program_cpm",
+      "selector": "COALESCE( CASE WHEN SUM(campaign_level_search_query_perf.impressions) > 0 THEN (SUM(campaign_level_search_query_perf.cost) * 1000) / SUM(campaign_level_search_query_perf.impressions) ELSE 0 END, 0 ) "
+    },
+    "program_ctr": {
+      "key": "program_ctr",
+      "selector": "COALESCE( CASE WHEN SUM(campaign_level_search_query_perf.impressions) > 0 THEN ( SUM(campaign_level_search_query_perf.clicks) * 100 ) / SUM(campaign_level_search_query_perf.impressions) ELSE 0 END, 0 )"
+    },
+    "program_sov": {
+      "key": "program_sov",
+      "selector": "COALESCE( CASE WHEN SUM(overall_search_query_perf.impressions) > 0 THEN ( SUM(campaign_level_search_query_perf.impressions) * 100 ) / SUM(overall_search_query_perf.impressions) ELSE 0 END, 0 )"
+    },
+    "top_search_keyword_impressions_percentage": {
+      "key": "top_search_keyword_impressions_percentage",
+      "selector": "COALESCE( CASE WHEN SUM( campaign_level_search_query_perf.top_search_keyword_impressions ) > 0 THEN ( SUM( campaign_level_search_query_perf.top_search_keyword_impressions ) * 100 ) / SUM(campaign_level_search_query_perf.impressions) ELSE 0 END, 0)"
+    }
+  },
+  "merchantAttributes": {},
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "advancedFilters": {},
+  "merchantMetrics": {},
+  "groupedMetrics": {},
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Search Query Perf Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "dateRanges": {
+    "count": 1,
+    "dataAvailabilityDays": 180,
+    "maxDataFetchDaysDuration": 30
+  },
+  "query": {
+    "REPORTING": "WITH overall_search_query_perf AS ( SELECT os_marketplace_search_query_performance_facts.search_query AS search_query, SUM( os_marketplace_search_query_performance_facts.impressions ) AS impressions, SUM( os_marketplace_search_query_performance_facts.clicks ) AS clicks, SUM( os_marketplace_search_query_performance_facts.cost ) AS cost, SUM( os_marketplace_search_query_performance_facts.cost_usd ) AS cost_usd FROM `prj-onlinesales-prod-01.reporting.os_marketplace_search_query_performance_facts` AS os_marketplace_search_query_performance_facts INNER JOIN `prj-onlinesales-prod-01.reporting.marketplace_clients` AS marketplace_clients ON marketplace_clients.marketplace_client_id = os_marketplace_search_query_performance_facts.marketplace_client_id AND marketplace_clients.agency_id = '__AGENCY_ID__' WHERE os_marketplace_search_query_performance_facts.date >= '__START_DATE_1__' AND os_marketplace_search_query_performance_facts.date <= '__END_DATE_1__' GROUP BY 1 ), campaign_level_search_query_perf AS ( SELECT campaign_tagging_data.client_id AS client_id, marketing_campaign_dimensions.marketing_campaign_id AS campaign_id, marketing_campaign_dimensions.alias AS campaign_name, LOWER( campaign_level_search_query_perf.search_query ) AS search_query, campaign_level_search_query_perf.matched_keyword AS matched_keyword, campaign_level_search_query_perf.keyword_match_type AS keyword_match_type, agencies.agency_id AS agency_id, SUM( campaign_level_search_query_perf.cost ) AS cost, SUM( campaign_level_search_query_perf.impressions ) AS impressions, SUM( campaign_level_search_query_perf.clicks ) AS clicks, SUM( CASE WHEN agencies.is_impression_ad_position_enabled = TRUE THEN ( campaign_level_search_query_perf.top_position_search_impressions ) ELSE ( campaign_level_search_query_perf.top_search_keyword_impressions ) END ) AS top_search_keyword_impressions FROM `prj-onlinesales-prod-01.reporting.os_ads_search_query_performance_report` AS campaign_level_search_query_perf INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data ON campaign_tagging_data.client_id = campaign_level_search_query_perf.client_id AND campaign_tagging_data.account_id = campaign_level_search_query_perf.account_id AND campaign_tagging_data.campaign_id = campaign_level_search_query_perf.campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions ON marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id INNER JOIN `prj-onlinesales-prod-01.reporting.clients` AS clients ON clients.client_id = campaign_tagging_data.client_id AND clients.client_id = campaign_level_search_query_perf.client_id, `prj-onlinesales-prod-01.reporting.agencies` AS agencies WHERE campaign_level_search_query_perf.marketplace_client_id = agencies.marketplace_client_id AND clients.client_id != agencies.marketplace_client_id AND clients.agency_id = '__AGENCY_ID__' AND agencies.agency_id = '__AGENCY_ID__' AND __FILTER__ AND __ADDITIONAL_FILTER_1__ AND campaign_level_search_query_perf.date >= '__START_DATE_1__' AND campaign_level_search_query_perf.date <= '__END_DATE_1__' GROUP BY 1, 2, 3, 4, 5, 6, 7 ) SELECT __ATTRIBUTES__, __METRICS__ FROM campaign_level_search_query_perf LEFT JOIN overall_search_query_perf ON LOWER(overall_search_query_perf.search_query) = LOWER(campaign_level_search_query_perf.search_query) WHERE campaign_level_search_query_perf.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__;",
+    "MERCHANT": "",
+    "GROUPED": ""
+  },
+  "application": "irisTestApplication"
+}

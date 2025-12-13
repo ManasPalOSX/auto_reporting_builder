@@ -1,0 +1,90 @@
+{
+    "reportType": "KAM_DASHBOARD_AD_SPEND_BY_PERSONA",
+    "source": "GOOGLE_BIG_QUERY",
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "attributes": {
+        "persona": {
+            "key": "Persona",
+            "selector": "persona_data.persona",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "persona_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "persona_data.merchant_name",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "persona_data.persona",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "persona_data.remaning_balance",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(persona_data.spend)"
+        },
+        "spend_in_percentage": {
+            "key": "spend_in_percentage",
+            "selector": "case when sum(total_data.spend) > 0 then sum(persona_data.spend)*100/sum(total_data.spend) else 0 end"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "sum(persona_data.merchant_count)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        }
+    },
+    "merchantMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(persona_data.spend)"
+        }
+    },
+    "groupedMetrics": {
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "count(distinct clients.seller_id)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum( cvcpf.cost ) "
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from ( select mmd.agency_id, case when mmd.persona is null or mmd.persona = '' then 'Other' else mmd.persona end as persona, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by mmd.agency_id, mmd.persona order by 1 ) persona_data RIGHT JOIN ( select mmd.agency_id, count(distinct mmd.merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` mmd where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and mmd.client_id = cvcpf.client_id and mmd.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( mmd.merchant_type is null or lower(mmd.merchant_type) = 'seller' ) group by 1 order by 1 ) total_data ON persona_data.agency_id = total_data.agency_id group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from ( select agency_id, case when persona is null or persona = '' then 'Other' else persona end as persona, merchant_id, merchant_name, case when remaning_balance <= 0.01 then 0 else remaning_balance end as remaning_balance, count(distinct merchant_id) as merchant_count, sum(cvcpf.cost) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and monetize_merchant_dimensions.client_id = cvcpf.client_id and agency_id = '__AGENCY_ID__' and ( merchant_type is null or lower(merchant_type) = 'seller' ) and cvcpf.cost > 0 group by 1, 2, 3, 4, 5 order by 1, 2 ) persona_data where persona_data.agency_id = '__AGENCY_ID__' AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.clients` clients where cvcpf.date >= '__START_DATE_1__' and cvcpf.date <= '__END_DATE_1__' and clients.client_id = cvcpf.client_id and clients.agency_id = '__AGENCY_ID__' and cvcpf.cost > 0 and ( clients.merchant_type is null or lower(clients.merchant_type) = 'seller' );"
+    },
+    "application": "irisTestApplication"
+}

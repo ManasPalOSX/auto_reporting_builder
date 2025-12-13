@@ -1,0 +1,7 @@
+google-adk
+google-auth
+google-cloud-bigquery
+python-dotenv
+uvicorn
+fastapi
+pydantic

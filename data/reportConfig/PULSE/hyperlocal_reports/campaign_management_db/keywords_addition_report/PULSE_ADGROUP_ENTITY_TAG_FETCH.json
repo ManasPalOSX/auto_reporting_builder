@@ -1,0 +1,86 @@
+{
+    "reportType": "PULSE_ADGROUP_ENTITY_TAG_FETCH",
+    "id": "68907b4c2705bb130f1ad14b",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "os_client_id": {
+            "key": "Os Client Id",
+            "selector": "hyperlocal_entity_metadata.client_id"
+        },
+        "zone": {
+            "key": "Zone",
+            "selector": "COALESCE(hyperlocal_entity_metadata.zone,'NA')"
+        },
+        "region": {
+            "key": "Region",
+            "selector": "COALESCE(hyperlocal_entity_metadata.region,'NA')"
+        },
+        "state": {
+            "key": "State",
+            "selector": "COALESCE(hyperlocal_entity_metadata.state, 'NA')"
+        },
+        "city": {
+            "key": "City",
+            "selector": "COALESCE(hyperlocal_entity_metadata.city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "hyperlocal_entity_metadata.partner_name",
+            "type": "STRING"
+        },
+        "adgroup_entities": {
+            "key": "adgroup_entities",
+            "selector": "tagging_db_vendor_adgroups.adgroup_entity_tag",
+            "type": "STRING"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "HYPERLOCAL_GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 300
+    },
+
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "adgroup_entities": {
+            "key": "adgroup_entities",
+            "selector": "string_agg(DISTINCT tagging_db_vendor_adgroups.adgroup_entity_tag)",
+            "type": "STRING"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "adgroup_entities": {
+            "key": "adgroup_entities",
+            "selector": "string_agg(DISTINCT tagging_db_vendor_adgroups.adgroup_entity_tag)",
+            "type": "STRING"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Adgroup Entities",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {},
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM `prj-onlinesales-prod-01.localium_campaign_management.user_agency_client_mapping_mview` user_agency_client_mapping_mview, `prj-onlinesales-prod-01.localium_campaign_management.tagging_db_vendor_adgroups` tagging_db_vendor_adgroups WHERE user_agency_client_mapping_mview.client_id_int = tagging_db_vendor_adgroups.client_id AND user_agency_client_mapping_mview.agency_id_int = tagging_db_vendor_adgroups.agency_id AND user_agency_client_mapping_mview.agency_id_int = __AGENCY_ID__ AND tagging_db_vendor_adgroups.agency_id = __AGENCY_ID__ AND user_agency_client_mapping_mview.status = 'GRANTED' AND tagging_db_vendor_adgroups.adgroup_entity_tag IS not null AND user_agency_client_mapping_mview.user_id = '__USER_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__",
+        "GROUPED": "SELECT __METRICS__ FROM `prj-onlinesales-prod-01.localium_campaign_management.user_agency_client_mapping_mview` user_agency_client_mapping_mview, `prj-onlinesales-prod-01.localium_campaign_management.tagging_db_vendor_adgroups` tagging_db_vendor_adgroups WHERE user_agency_client_mapping_mview.client_id = tagging_db_vendor_adgroups.client_id AND user_agency_client_mapping_mview.agency_id_int = tagging_db_vendor_adgroups.agency_id AND user_agency_client_mapping_mview.agency_id_int = __AGENCY_ID__ AND tagging_db_vendor_adgroups.agency_id = __AGENCY_ID__ AND user_agency_client_mapping_mview.status = 'GRANTED' AND tagging_db_vendor_adgroups.adgroup_entity_tag IS not null AND user_agency_client_mapping_mview.user_id = '__USER_ID__' AND __FILTER__"
+    },
+    "application": "irisTestApplication"
+}

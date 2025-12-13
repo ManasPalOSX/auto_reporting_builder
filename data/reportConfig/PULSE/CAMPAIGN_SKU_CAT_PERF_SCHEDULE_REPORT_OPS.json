@@ -1,0 +1,137 @@
+{
+  "reportType": "CAMPAIGN_SKU_CAT_PERF_SCHEDULE_REPORT_OPS",
+  "source": "GOOGLE_BIG_QUERY",
+  "attributes": {
+    "date": {
+      "key": "Date",
+      "selector": "DATE(os_product_ads_device_product_facts.date)"
+    },
+    "campaign_name": {
+      "key": "Campaign Name",
+      "selector": "os_product_ads_device_product_facts.campaign_name"
+    },
+    "product_name": {
+      "key": "Product Name",
+      "selector": "os_product_ads_device_product_facts.product_name"
+    },
+    "product_id": {
+      "key": "Product Id",
+      "selector": "os_product_ads_device_product_facts.sku_id"
+    },
+    "merchant_id": {
+      "key": "Merchant Id",
+      "selector": "os_product_ads_device_product_facts.merchant_id"
+    },
+    "category": {
+      "key": "Category",
+      "selector": "os_product_ads_device_product_facts.category"
+    },
+    "clientId": {
+      "key": "Os Client Id",
+      "selector": "CAST( os_product_ads_device_product_facts.client_id AS INT64 )"
+    },
+    "marketing_campaign_id": {
+      "key": "Marketing Campaign Id",
+      "selector": "os_product_ads_device_product_facts.marketing_campaign_id"
+    },
+    "campaign_subtype": {
+      "key": "Campaign SubType",
+      "selector": "os_product_ads_device_product_facts.campaign_subtype"
+    }
+  },
+  "sourceInfo": {
+    "appKey": "GCP_BQ_KAM_CREDENTIALS"
+  },
+  "cacheInfo": {
+    "isCachingEnabled": true,
+    "cachingExpiryInSec": 7200
+  },
+  "merchantAttributes": {},
+  "advancedFilters": {},
+  "metrics": {
+    "cost": {
+      "key": "cost",
+      "selector": "SUM(os_product_ads_device_product_facts.cost * conversion_factor)"
+    },
+    "impressions": {
+      "key": "impressions",
+      "selector": "SUM(os_product_ads_device_product_facts.impressions)"
+    },
+    "clicks": {
+      "key": "clicks",
+      "selector": "SUM(os_product_ads_device_product_facts.clicks)"
+    },
+    "orders": {
+      "key": "orders",
+      "selector": "SUM(os_product_ads_device_product_facts.program_conversions)"
+    },
+    "same_sku_orders": {
+      "key": "same_sku_orders",
+      "selector": "SUM(os_product_ads_device_product_facts.program_same_sku_conversions)"
+    },
+    "other_sku_orders": {
+      "key": "other_sku_orders",
+      "selector": "SUM(os_product_ads_device_product_facts.other_skus_conversions)"
+    },
+    "viewproducts": {
+      "key": "viewproducts",
+      "selector": "SUM(os_product_ads_device_product_facts.program_viewproduct)"
+    },
+    "add_to_cart": {
+      "key": "add_to_cart",
+      "selector": "SUM(os_product_ads_device_product_facts.program_add_to_cart)"
+    },
+    "revenue": {
+      "key": "revenue",
+      "selector": "SUM(os_product_ads_device_product_facts.program_sales * os_product_ads_device_product_facts.conversion_factor)"
+    },
+    "same_sku_revenue": {
+      "key": "same_sku_revenue",
+      "selector": "SUM(os_product_ads_device_product_facts.program_same_sku_sales * os_product_ads_device_product_facts.conversion_factor)"
+    },
+    "other_sku_revenue": {
+      "key": "other_sku_revenue",
+      "selector": "SUM(os_product_ads_device_product_facts.other_skus_sales * os_product_ads_device_product_facts.conversion_factor)"
+    },
+    "program_ctr": {
+      "key": "program_ctr",
+      "selector": "SAFE_DIVIDE(SUM(os_product_ads_device_product_facts.clicks), SUM(os_product_ads_device_product_facts.impressions))*100"
+    },
+    "program_cpc": {
+      "key": "program_cpc",
+      "selector": "SAFE_DIVIDE(SUM(os_product_ads_device_product_facts.cost * os_product_ads_device_product_facts.conversion_factor), SUM(os_product_ads_device_product_facts.clicks))"
+    },
+    "program_cpm": {
+      "key": "program_cpm",
+      "selector": "SAFE_DIVIDE(SUM(os_product_ads_device_product_facts.cost * os_product_ads_device_product_facts.conversion_factor * 1000), SUM(os_product_ads_device_product_facts.impressions))"
+    },
+    "roi": {
+      "key": "roi",
+      "selector": "SAFE_DIVIDE(SUM(os_product_ads_device_product_facts.program_sales), SUM(os_product_ads_device_product_facts.cost))"
+    }
+  },
+  "merchantMetrics": {},
+  "groupedMetrics": {},
+  "dateRanges": {
+    "count": 1
+  },
+  "downloadInfo": {
+    "excelProps": {
+      "sheetName": "Campaign-SKU-Category Peformance Report",
+      "headerProps": {
+        "cellFormat": {
+          "border": true,
+          "locked": false
+        },
+        "height": 10,
+        "options": null
+      }
+    }
+  },
+  "query": {
+    "REPORTING": "WITH os_product_ads_device_product_facts AS( SELECT agencies.agency_id, os_product_ads_device_product_facts.date, os_product_ads_device_product_facts.client_id, merchant_merchandise_product_dimensions.e_name AS product_name, merchant_merchandise_product_dimensions.e_product_type AS category, campaign_tagging_data.marketing_campaign_id, marketing_campaign_dimensions.alias AS campaign_name, CASE WHEN( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled') = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') ) THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'SMART_SHOPPING' AND ( ( marketing_campaign_dimensions.bidding_strategy IN ('AUTO_CPC', 'AUTO_CPM') AND marketing_campaign_dimensions.objective_name IN ('Visitors', 'Visibility') ) OR marketing_campaign_dimensions.objective_name = 'Absolute Revenue' ) THEN 'Smart Shopping' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name in ('Visitors', 'Visibility') AND marketing_campaign_dimensions.bidding_strategy IN ('CPM', 'CPC') THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' END as campaign_subtype, os_product_ads_device_product_facts.sku_id, os_product_ads_device_product_facts.merchant_id, SUM( COALESCE(os_product_ads_device_product_facts.cost, 0) ) AS cost, SUM( COALESCE( os_product_ads_device_product_facts.impressions, 0 ) ) AS impressions, SUM( COALESCE(os_product_ads_device_product_facts.clicks, 0) ) AS clicks, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_viewproduct ELSE os_product_ads_device_product_facts.program_viewproduct END, 0 ) ) AS program_viewproduct, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_add_to_cart ELSE os_product_ads_device_product_facts.program_add_to_cart END, 0 ) ) AS program_add_to_cart, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_conversions ELSE os_product_ads_device_product_facts.program_conversions END, 0 ) ) AS program_conversions, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_sales ELSE os_product_ads_device_product_facts.program_sales END, 0 ) ) AS program_sales, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_conversions ELSE os_product_ads_device_product_facts.program_same_sku_conversions END, 0 ) ) AS program_same_sku_conversions, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.other_skus_per_click_timestamp_conversions ELSE os_product_ads_device_product_facts.other_skus_conversions END, 0 ) ) AS other_skus_conversions, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.program_per_click_timestamp_same_sku_sales ELSE os_product_ads_device_product_facts.program_same_sku_sales END, 0 ) ) AS program_same_sku_sales, SUM( COALESCE( CASE WHEN agencies.is_click_time_based_attribution_enabled = TRUE THEN os_product_ads_device_product_facts.other_skus_per_click_timestamp_sales ELSE os_product_ads_device_product_facts.other_skus_sales END, 0 ) ) AS other_skus_sales, static_currency_conversion.conversion_factor FROM `prj-onlinesales-prod-01.reporting.os_product_ads_device_product_facts` os_product_ads_device_product_facts INNER JOIN `prj-onlinesales-prod-01.reporting.merchant_merchandise_product_dimensions` merchant_merchandise_product_dimensions ON os_product_ads_device_product_facts.marketplace_client_id = merchant_merchandise_product_dimensions.marketplace_client_id AND os_product_ads_device_product_facts.client_id = merchant_merchandise_product_dimensions.client_id AND os_product_ads_device_product_facts.sku_id = merchant_merchandise_product_dimensions.sku_id AND os_product_ads_device_product_facts.merchant_id = merchant_merchandise_product_dimensions.merchant_id AND __FILTER__ INNER JOIN `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data ON campaign_tagging_data.client_id = os_product_ads_device_product_facts.client_id AND campaign_tagging_data.campaign_id = os_product_ads_device_product_facts.campaign_id AND campaign_tagging_data.account_id = os_product_ads_device_product_facts.account_id INNER JOIN `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` marketing_campaign_dimensions ON marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id INNER JOIN `prj-onlinesales-prod-01.reporting.clients` clients ON clients.client_id = os_product_ads_device_product_facts.client_id AND clients.agency_id = '__AGENCY_ID__' INNER JOIN `prj-onlinesales-prod-01.reporting.agencies` agencies ON agencies.marketplace_client_id = os_product_ads_device_product_facts.marketplace_client_id AND clients.agency_id = agencies.agency_id AND clients.client_id != agencies.marketplace_client_id INNER JOIN `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion ON static_currency_conversion.from_currency = clients.currency AND static_currency_conversion.to_currency = agencies.currency WHERE os_product_ads_device_product_facts.date >= DATE_ADD(CURRENT_DATE(), INTERVAL -62 DAY) GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 22 ) SELECT __ATTRIBUTES__, __METRICS__ FROM os_product_ads_device_product_facts WHERE os_product_ads_device_product_facts.agency_id = '__AGENCY_ID__' AND os_product_ads_device_product_facts.date >= '__START_DATE_1__' AND os_product_ads_device_product_facts.date <= '__END_DATE_1__' AND ( os_product_ads_device_product_facts.cost + os_product_ads_device_product_facts.program_conversions + os_product_ads_device_product_facts.impressions ) > 0 AND __FILTER__ AND __ADDITIONAL_FILTER_1__ GROUP BY __ATTRIBUTES_GROUP_BY__ ORDER BY __ATTRIBUTES_ORDER_BY__",
+    "MERCHANT": "",
+    "GROUPED": ""
+  },
+  "application": "irisTestApplication"
+}

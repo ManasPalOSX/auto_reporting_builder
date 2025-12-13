@@ -1,0 +1,613 @@
+{
+    "reportType": "PULSE_ANALYTICS_CAMPAIGN_PERF_ALL",
+    "agencyId" : 413,
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "perf_data.merchant_id"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "perf_data.merchant_name"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(perf_data.merchant_type)"
+        },
+        "campaign_name": {
+            "key": "Campaign Name",
+            "selector": "perf_data.campaign_name"
+        },
+        "current_daily_budget": {
+            "key": "Current Daily Budget",
+            "selector": "perf_data.current_daily_budget"
+        },
+        "status": {
+            "key": "Status",
+            "selector": "perf_data.status"
+        },
+        "bidding_level": {
+            "key": "Bidding Level",
+            "selector": "perf_data.bidding_level"
+        },
+        "campaign_objective": {
+            "key": "Campaign Objective",
+            "selector": "perf_data.campaign_objective"
+        },
+        "target_value": {
+            "key": "Target Value",
+            "selector": "perf_data.target_value"
+        },
+        "page_type": {
+            "key": "Page Type",
+            "selector": "perf_data.page_type"
+        },
+        "target_bid_value": {
+            "key": "Target Bid Value",
+            "selector": "ROUND(perf_data.target_bid_value,2)"
+        },
+        "target_bid_type": {
+            "key": "Target Bid Type",
+            "selector": "perf_data.target_bid_type"
+        },
+        "chargeable_values": {
+            "key": "Chargeable Values",
+            "selector": "ROUND(perf_data.chargeable_values,2)"
+        },
+        "campaign_priority": {
+            "key": "Campaign Priority",
+            "selector": "perf_data.campaign_priority"
+        },
+        "geo_targeting_enabled": {
+            "key": "Geo Targeting Enabled",
+            "selector": "perf_data.geo_targeting_enabled"
+        },
+        "audience_targeting_enabled": {
+            "key": "Audience Targeting Enabled",
+            "selector": "perf_data.audience_targeting_enabled"
+        },
+        "merchandise_targeting_enabled": {
+            "key": "Merchandise Targeting Enabled",
+            "selector": "perf_data.merchandise_targeting_enabled"
+        },
+        "advertising_skus": {
+            "key": "Advertising Skus",
+            "selector": "perf_data.advertising_skus"
+        },
+        "campaign_creation_date": {
+            "key": "Campaign Creation Date",
+            "selector": "perf_data.campaign_creation_date"
+        },
+        "campaign_end_date": {
+            "key": "Campaign End Date",
+            "selector": "perf_data.campaign_end_date"
+        },
+        "os_client_id": {
+            "key": "Os Client Id",
+            "selector": "CAST(perf_data.os_client_id AS INT64)"
+        },
+        "campaign_id": {
+            "key": "Campaign Id",
+            "selector": "CAST(perf_data.campaign_id AS INT64)"
+        },
+        "campaign_type": {
+            "key": "Campaign Type",
+            "selector": "perf_data.campaign_type"
+        },
+        "campaign_subtype": {
+            "key": "Campaign SubType",
+            "selector": "perf_data.campaign_subtype"
+        },
+        "bidding_strategy_type": {
+            "key": "Bidding Strategy",
+            "selector": "perf_data.bidding_strategy_type"
+        },
+        "campaign_start_date": {
+            "key": "Campaign Start Date",
+            "selector": "perf_data.campaign_start_date"
+        },
+        "campaign_total_spend": {
+            "key": "Campaign Total Spend",
+            "selector": "perf_data.campaign_total_spend"
+        },
+        "campaign_total_budget": {
+            "key": "Campaign Total Budget",
+            "selector": "perf_data.campaign_total_budget"
+        },
+        "campaign_budget_spend_perc": {
+            "key": "Percent of Budget Spend",
+            "selector": "round(perf_data.campaign_budget_spend_perc, 2)"
+        },
+        "campaign_days_left": {
+            "key": "Campaign Days Left to Spend",
+            "selector": "perf_data.campaign_days_left"
+        },
+        "campaign_running_day": {
+            "key": "Campign Running Days",
+            "selector": "perf_data.campaign_running_day"
+        },
+        "campaign_elapsed_perc": {
+            "key": "Percent of Elasped Campaign",
+            "selector": "round(CASE WHEN perf_data.campaign_running_day > 0 THEN (perf_data.campaign_running_day - perf_data.campaign_days_left)*100/perf_data.campaign_running_day ELSE 0 END, 2)"
+        },
+        "campaign_pacing": {
+            "key": "Pacing",
+            "selector": "CASE WHEN ((campaign_total_budget <= 0) OR (campaign_end_date IS NULL)) THEN 0 ELSE round( round(perf_data.campaign_budget_spend_perc, 2) - ( round( CASE WHEN perf_data.campaign_running_day > 0 THEN ( perf_data.campaign_running_day - perf_data.campaign_days_left ) * 100 / perf_data.campaign_running_day ELSE 0 END, 2 ) ), 2 ) END"
+        },
+        "parent_id": {
+            "key": "Parent Id",
+            "selector": "perf_data.parent_id",
+            "type": "STRING"
+        },
+        "parent_name": {
+            "key": "Parent Name",
+            "selector": "perf_data.parent_name",
+            "type": "STRING"
+        },
+        "area": {
+            "key": "Area",
+            "selector": "perf_data.area",
+            "type": "STRING"
+        },
+        "city": {
+            "key": "City",
+            "selector": "perf_data.city",
+            "type": "STRING"
+        }
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 7200
+    },
+    "merchantAttributes": {},
+    "advancedFilters": {},
+    "metrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "(perf_data.cost)"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "(perf_data.cost_prev)"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "(perf_data.cost - perf_data.cost_prev)"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.cost - perf_data.cost_prev) * 100, (perf_data.cost)),0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "(perf_data.impressions)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "(perf_data.impressions_prev)"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "(perf_data.impressions - perf_data.impressions_prev)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.impressions - perf_data.impressions_prev) * 100, (perf_data.impressions)),0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "(perf_data.clicks)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "(perf_data.clicks_prev)"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "(perf_data.clicks - perf_data.clicks_prev)"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.clicks - perf_data.clicks_prev) * 100, (perf_data.clicks)),0)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "(perf_data.orders)"
+        },
+        "orders_prev": {
+            "key": "orders_prev",
+            "selector": "(perf_data.orders_prev)"
+        },
+        "orders_change": {
+            "key": "orders_change",
+            "selector": "(perf_data.orders - perf_data.orders_prev)"
+        },
+        "orders_perc": {
+            "key": "orders_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.orders - perf_data.orders_prev) * 100, (perf_data.orders)),0)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "(perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_conversions_prev": {
+            "key": "program_per_click_timestamp_conversions_prev",
+            "selector": "(perf_data.program_per_click_timestamp_conversions_prev)"
+        },
+        "program_per_click_timestamp_conversions_change": {
+            "key": "program_per_click_timestamp_conversions_change",
+            "selector": "(perf_data.program_per_click_timestamp_conversions - perf_data.program_per_click_timestamp_conversions_prev)"
+        },
+        "program_per_click_timestamp_conversions_perc": {
+            "key": "program_per_click_timestamp_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_conversions - perf_data.program_per_click_timestamp_conversions_prev) * 100, (perf_data.program_per_click_timestamp_conversions)),0)"
+        },
+        "revenue": {
+            "key": "revenue",
+            "selector": "(perf_data.revenue)"
+        },
+        "revenue_prev": {
+            "key": "revenue_prev",
+            "selector": "(perf_data.revenue_prev)"
+        },
+        "revenue_change": {
+            "key": "revenue_change",
+            "selector": "(perf_data.revenue - perf_data.revenue_prev)"
+        },
+        "revenue_perc": {
+            "key": "revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.revenue - perf_data.revenue_prev) * 100, (perf_data.revenue)),0)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "(perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_prev": {
+            "key": "program_per_click_timestamp_sales_prev",
+            "selector": "(perf_data.program_per_click_timestamp_sales_prev)"
+        },
+        "program_per_click_timestamp_sales_change": {
+            "key": "program_per_click_timestamp_sales_change",
+            "selector": "(perf_data.program_per_click_timestamp_sales - perf_data.program_per_click_timestamp_sales_prev)"
+        },
+        "program_per_click_timestamp_sales_perc": {
+            "key": "program_per_click_timestamp_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_sales - perf_data.program_per_click_timestamp_sales_prev) * 100, (perf_data.program_per_click_timestamp_sales)),0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "perf_data.program_ctr"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "perf_data.program_ctr_prev"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "perf_data.program_ctr - perf_data.program_ctr_prev"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_ctr - perf_data.program_ctr_prev) * 100, (perf_data.program_ctr)),0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "perf_data.program_cpc"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "perf_data.program_cpc_prev"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "perf_data.program_cpc - perf_data.program_cpc_prev"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_cpc - perf_data.program_cpc_prev) * 100, (perf_data.program_cpc)),0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "perf_data.program_cpm"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "perf_data.program_cpm_prev"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "perf_data.program_cpm - perf_data.program_cpm_prev"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_cpm - perf_data.program_cpm_prev) * 100, (perf_data.program_cpm)),0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "perf_data.program_roi"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "perf_data.program_roi_prev"
+        },
+        "roi_change": {
+            "key": "roi_change",
+            "selector": "perf_data.program_roi - perf_data.program_roi_prev"
+        },
+        "roi_perc": {
+            "key": "roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_roi - perf_data.program_roi_prev) * 100, (perf_data.program_roi)),0)"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "perf_data.program_per_click_timestamp_roi"
+        },
+        "program_per_click_timestamp_roi_prev": {
+            "key": "program_per_click_timestamp_roi_prev",
+            "selector": "perf_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_change": {
+            "key": "program_per_click_timestamp_roi_change",
+            "selector": "perf_data.program_per_click_timestamp_roi - perf_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_perc": {
+            "key": "program_per_click_timestamp_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_roi - perf_data.program_per_click_timestamp_roi_prev) * 100, (perf_data.program_per_click_timestamp_roi)),0)"
+        },
+        "avg_time_in_budget": {
+            "key": "avg_time_in_budget",
+            "selector": "perf_data.avg_time_in_budget"
+        },
+        "avg_time_in_budget_prev": {
+            "key": "avg_time_in_budget_prev",
+            "selector": "perf_data.avg_time_in_budget_prev"
+        },
+        "avg_time_in_budget_change": {
+            "key": "avg_time_in_budget_change",
+            "selector": "perf_data.avg_time_in_budget - perf_data.avg_time_in_budget_prev"
+        },
+        "avg_time_in_budget_perc": {
+            "key": "avg_time_in_budget_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.avg_time_in_budget - perf_data.avg_time_in_budget_prev) * 100, (perf_data.avg_time_in_budget)),0)"
+        }
+    },
+    "merchantMetrics": {},
+    "groupedMetrics": {
+        "cost": {
+            "key": "cost",
+            "selector": "(perf_data.cost)"
+        },
+        "cost_prev": {
+            "key": "cost_prev",
+            "selector": "(perf_data.cost_prev)"
+        },
+        "cost_change": {
+            "key": "cost_change",
+            "selector": "(perf_data.cost - perf_data.cost_prev)"
+        },
+        "cost_perc": {
+            "key": "cost_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.cost - perf_data.cost_prev) * 100, (perf_data.cost)),0)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "(perf_data.impressions)"
+        },
+        "impressions_prev": {
+            "key": "impressions_prev",
+            "selector": "(perf_data.impressions_prev)"
+        },
+        "impressions_change": {
+            "key": "impressions_change",
+            "selector": "(perf_data.impressions - perf_data.impressions_prev)"
+        },
+        "impressions_perc": {
+            "key": "impressions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.impressions - perf_data.impressions_prev) * 100, (perf_data.impressions)),0)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "(perf_data.clicks)"
+        },
+        "clicks_prev": {
+            "key": "clicks_prev",
+            "selector": "(perf_data.clicks_prev)"
+        },
+        "clicks_change": {
+            "key": "clicks_change",
+            "selector": "(perf_data.clicks - perf_data.clicks_prev)"
+        },
+        "clicks_perc": {
+            "key": "clicks_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.clicks - perf_data.clicks_prev) * 100, (perf_data.clicks)),0)"
+        },
+        "orders": {
+            "key": "orders",
+            "selector": "(perf_data.orders)"
+        },
+        "orders_prev": {
+            "key": "orders_prev",
+            "selector": "(perf_data.orders_prev)"
+        },
+        "orders_change": {
+            "key": "orders_change",
+            "selector": "(perf_data.orders - perf_data.orders_prev)"
+        },
+        "orders_perc": {
+            "key": "orders_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.orders - perf_data.orders_prev) * 100, (perf_data.orders)),0)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "(perf_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_conversions_prev": {
+            "key": "program_per_click_timestamp_conversions_prev",
+            "selector": "(perf_data.program_per_click_timestamp_conversions_prev)"
+        },
+        "program_per_click_timestamp_conversions_change": {
+            "key": "program_per_click_timestamp_conversions_change",
+            "selector": "(perf_data.program_per_click_timestamp_conversions - perf_data.program_per_click_timestamp_conversions_prev)"
+        },
+        "program_per_click_timestamp_conversions_perc": {
+            "key": "program_per_click_timestamp_conversions_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_conversions - perf_data.program_per_click_timestamp_conversions_prev) * 100, (perf_data.program_per_click_timestamp_conversions)),0)"
+        },
+        "revenue": {
+            "key": "revenue",
+            "selector": "(perf_data.revenue)"
+        },
+        "revenue_prev": {
+            "key": "revenue_prev",
+            "selector": "(perf_data.revenue_prev)"
+        },
+        "revenue_change": {
+            "key": "revenue_change",
+            "selector": "(perf_data.revenue - perf_data.revenue_prev)"
+        },
+        "revenue_perc": {
+            "key": "revenue_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.revenue - perf_data.revenue_prev) * 100, (perf_data.revenue)),0)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "(perf_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_prev": {
+            "key": "program_per_click_timestamp_sales_prev",
+            "selector": "(perf_data.program_per_click_timestamp_sales_prev)"
+        },
+        "program_per_click_timestamp_sales_change": {
+            "key": "program_per_click_timestamp_sales_change",
+            "selector": "(perf_data.program_per_click_timestamp_sales - perf_data.program_per_click_timestamp_sales_prev)"
+        },
+        "program_per_click_timestamp_sales_perc": {
+            "key": "program_per_click_timestamp_sales_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_sales - perf_data.program_per_click_timestamp_sales_prev) * 100, (perf_data.program_per_click_timestamp_sales)),0)"
+        },
+        "ctr": {
+            "key": "ctr",
+            "selector": "perf_data.program_ctr"
+        },
+        "ctr_prev": {
+            "key": "ctr_prev",
+            "selector": "perf_data.program_ctr_prev"
+        },
+        "ctr_change": {
+            "key": "ctr_change",
+            "selector": "perf_data.program_ctr - perf_data.program_ctr_prev"
+        },
+        "ctr_perc": {
+            "key": "ctr_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_ctr - perf_data.program_ctr_prev) * 100, (perf_data.program_ctr)),0)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "perf_data.program_cpc"
+        },
+        "cpc_prev": {
+            "key": "cpc_prev",
+            "selector": "perf_data.program_cpc_prev"
+        },
+        "cpc_change": {
+            "key": "cpc_change",
+            "selector": "perf_data.program_cpc - perf_data.program_cpc_prev"
+        },
+        "cpc_perc": {
+            "key": "cpc_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_cpc - perf_data.program_cpc_prev) * 100, (perf_data.program_cpc)),0)"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "perf_data.program_cpm"
+        },
+        "cpm_prev": {
+            "key": "cpm_prev",
+            "selector": "perf_data.program_cpm_prev"
+        },
+        "cpm_change": {
+            "key": "cpm_change",
+            "selector": "perf_data.program_cpm - perf_data.program_cpm_prev"
+        },
+        "cpm_perc": {
+            "key": "cpm_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_cpm - perf_data.program_cpm_prev) * 100, (perf_data.program_cpm)),0)"
+        },
+        "roi": {
+            "key": "roi",
+            "selector": "perf_data.program_roi"
+        },
+        "roi_prev": {
+            "key": "roi_prev",
+            "selector": "perf_data.program_roi_prev"
+        },
+        "roi_change": {
+            "key": "roi_change",
+            "selector": "perf_data.program_roi - perf_data.program_roi_prev"
+        },
+        "roi_perc": {
+            "key": "roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_roi - perf_data.program_roi_prev) * 100, (perf_data.program_roi)),0)"
+        },
+        "program_per_click_timestamp_roi": {
+            "key": "program_per_click_timestamp_roi",
+            "selector": "perf_data.program_per_click_timestamp_roi"
+        },
+        "program_per_click_timestamp_roi_prev": {
+            "key": "program_per_click_timestamp_roi_prev",
+            "selector": "perf_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_change": {
+            "key": "program_per_click_timestamp_roi_change",
+            "selector": "perf_data.program_per_click_timestamp_roi - perf_data.program_per_click_timestamp_roi_prev"
+        },
+        "program_per_click_timestamp_roi_perc": {
+            "key": "program_per_click_timestamp_roi_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.program_per_click_timestamp_roi - perf_data.program_per_click_timestamp_roi_prev) * 100, (perf_data.program_per_click_timestamp_roi)),0)"
+        },
+        "avg_time_in_budget": {
+            "key": "avg_time_in_budget",
+            "selector": "perf_data.avg_time_in_budget"
+        },
+        "avg_time_in_budget_prev": {
+            "key": "avg_time_in_budget_prev",
+            "selector": "perf_data.avg_time_in_budget_prev"
+        },
+        "avg_time_in_budget_change": {
+            "key": "avg_time_in_budget_change",
+            "selector": "perf_data.avg_time_in_budget - perf_data.avg_time_in_budget_prev"
+        },
+        "avg_time_in_budget_perc": {
+            "key": "avg_time_in_budget_perc",
+            "selector": "COALESCE(SAFE_DIVIDE((perf_data.avg_time_in_budget - perf_data.avg_time_in_budget_prev) * 100, (perf_data.avg_time_in_budget)),0)"
+        }
+    },
+    "dateRanges": {
+        "count": 2,
+        "dataAvailabilityDays": 180,
+        "maxDataFetchDaysDuration": 30
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Peformance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT __ATTRIBUTES__, SUM(perf_data.cost) as cost, SUM(perf_data.cost_prev) as cost_prev, SUM(perf_data.impressions) as impressions, SUM(perf_data.impressions_prev) as impressions_prev, SUM(perf_data.clicks) as clicks, SUM(perf_data.clicks_prev) as clicks_prev, SUM(perf_data.orders) as orders, SUM(perf_data.orders_prev) as orders_prev, SUM(perf_data.revenue) as revenue, SUM(perf_data.revenue_prev) as revenue_prev, SUM( perf_data.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, SUM( perf_data.program_per_click_timestamp_sales_prev ) as program_per_click_timestamp_sales_prev, SUM( perf_data.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, SUM( perf_data.program_per_click_timestamp_conversions_prev ) as program_per_click_timestamp_conversions_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.clicks) * 100, SUM(perf_data.impressions) ), 0 ) ) as program_ctr, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.clicks_prev) * 100, SUM(perf_data.impressions_prev) ), 0 ) ) as program_ctr_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost), SUM(perf_data.clicks) ), 0 ) ) as program_cpc, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost_prev), SUM(perf_data.clicks_prev) ), 0 ) ) as program_cpc_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost) * 1000, SUM(perf_data.impressions) ), 0 ) ) as program_cpm, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost_prev) * 1000, SUM(perf_data.impressions_prev) ), 0 ) ) as program_cpm_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.revenue), SUM(perf_data.cost) ), 0 ) ) as program_roi, ( COALESCE( SAFE_DIVIDE( SUM( perf_data.program_per_click_timestamp_sales ), SUM(perf_data.cost) ), 0 ) ) as program_per_click_timestamp_roi, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.revenue_prev), SUM(perf_data.cost_prev) ), 0 ) ) as program_roi_prev, ( COALESCE( SAFE_DIVIDE( SUM( perf_data.program_per_click_timestamp_sales_prev ), SUM(perf_data.cost_prev) ), 0 ) ) as program_per_click_timestamp_roi_prev, AVG( CASE WHEN ( ( TIME( TIMESTAMP_SECONDS( CAST( ROUND( ( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) ), 0 ) AS INT64 ) ) ) ) = '23:59:59' ) THEN 100 ELSE EXTRACT( HOUR FROM TIME( TIMESTAMP_SECONDS( CAST( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) AS INT64 ) ) ) ) * 100 / 24 END ) as avg_time_in_budget, AVG( CASE WHEN ( ( TIME( TIMESTAMP_SECONDS( CAST( ROUND( ( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time_prev = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time_prev ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time_prev ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) ), 0 ) AS INT64 ) ) ) ) = '23:59:59' ) THEN 100 ELSE EXTRACT( HOUR FROM TIME( TIMESTAMP_SECONDS( CAST( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time_prev = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time_prev ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time_prev ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) AS INT64 ) ) ) ) * 100 / 24 END ) as avg_time_in_budget_prev FROM ( select monetize_merchant_dimensions.agency_id as agency_id, campaign_performance_facts.date as date, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.os_custom_param_1 as parent_id, monetize_merchant_dimensions.os_custom_param_2 as parent_name, monetize_merchant_dimensions.os_custom_param_3 as area, monetize_merchant_dimensions.os_custom_param_4 as city, marketing_campaign_dimensions.alias as campaign_name, marketing_campaign_dimensions.daily_budget as current_daily_budget, REPLACE( marketing_campaign_dimensions.effective_status, '_', ' ' ) as status, case when ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.keywordTargetingEnabled' ) = 'true' ) then 'Keywords' when ( marketing_campaign_dimensions.objective_name in ('Visitors') AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto' else 'Category' end as bidding_level, case when ( marketing_campaign_dimensions.objective_name in ('Visitors') AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto CPC' when marketing_campaign_dimensions.objective_name in ('Visitors') then 'CPC' when marketing_campaign_dimensions.objective_name in ( 'Transactions', 'Lead Generation' ) then 'CPL' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then 'ROI' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') then UPPER( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) else 'UNKNOWN' end as campaign_objective, case when ( marketing_campaign_dimensions.objective_name = 'Visitors' AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Max Performance' when marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) <> 'AUTO_CPC' ) then 'CPC' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then 'ROI' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN UPPER( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPM' then 'Fixed CPM' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPD' then 'CPD' else 'UNKNOWN' end as bidding_strategy_type, case WHEN JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') THEN CAST( ( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.eanMaxCPC' ) AS FLOAT64 ) ) * static_currency_conversion_usd.conversion_factor ) AS STRING ) when ( marketing_campaign_dimensions.objective_name = 'Visitors' AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto' when marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) != 'AUTO_CPC' ) then 'Set at Lower Level' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then CAST( marketing_campaign_dimensions.derived_goal as STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) IN ('CPM', 'CPC') THEN CAST( CASE WHEN CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) > 0 OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) IS NOT NULL THEN coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) ELSE coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.biddable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) END AS STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) in ('CPD', 'CPM') then 'Set at Inventory Level' else '-' end as target_value, REPLACE( ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.metadata ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.selectedPageType' ) ELSE '-' END ), '\"', '' ) AS page_type, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL THEN coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.biddable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) ELSE 0 END ) AS target_bid_value, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL THEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) ELSE '0' END ) AS target_bid_type, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 100 THEN 'House Priority' WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 500 THEN 'Price Priority' WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 1000 THEN 'Network Priority' ELSE 'Auto' END ) AS campaign_priority, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.geo_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS geo_targeting_enabled, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.audience_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS audience_targeting_enabled, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.merchandise_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS merchandise_targeting_enabled, CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.campaign_creation_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) as campaign_creation_date, CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) ) >= '2036-01-01' THEN NULL ELSE ( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) ) END as campaign_end_date, marketing_campaign_dimensions.total_skus as advertising_skus, marketing_campaign_dimensions.client_id as os_client_id, marketing_campaign_dimensions.marketing_campaign_id as campaign_id, CASE WHEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') ) THEN 'Offsite Ad' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' THEN 'Sponsored Product Ad' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') THEN 'Sponsored Display Ad' ELSE 'Sponsored Offsite Ad' END as campaign_type, CASE WHEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') ) THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'SMART_SHOPPING' AND ( ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' AND marketing_campaign_dimensions.objective_name = 'Visitors' ) OR marketing_campaign_dimensions.objective_name = 'Absolute Revenue' ) THEN 'Smart Shopping' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) <> 'AUTO_CPC' ) THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' END as campaign_subtype, ( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.start_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) ) as campaign_start_date, marketing_campaign_dimensions.spend as campaign_total_spend, ( CASE WHEN marketing_campaign_dimensions.spend_cap <= 0 THEN 0 ELSE marketing_campaign_dimensions.spend_cap END ) as campaign_total_budget, ( CASE WHEN marketing_campaign_dimensions.spend_cap <= 0 THEN 0 ELSE ( ( marketing_campaign_dimensions.spend * 100 ) / marketing_campaign_dimensions.spend_cap ) END ) as campaign_budget_spend_perc, ( CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) >= '2036-01-01' ) OR ( CURRENT_DATE() > DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) ) THEN 0 ELSE DATE_DIFF( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ), CURRENT_DATE(), DAY ) END ) as campaign_days_left, ( CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) >= '2036-01-01' ) THEN 0 ELSE DATETIME_DIFF( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ), DATE( TIMESTAMP( marketing_campaign_dimensions.start_date, 'UTC' ), marketplace_clients.timezone ), DAY ) END ) as campaign_running_day, coalesce( SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.cost * static_currency_conversion.conversion_factor ELSE 0 END ), 0 ) as cost, coalesce( SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.cost * static_currency_conversion.conversion_factor ELSE 0 END ), 0 ) as cost_prev, SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.clicks ELSE 0 END ) as clicks, SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.clicks ELSE 0 END ) as clicks_prev, sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.impressions ELSE 0 END ) as impressions, sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.impressions ELSE 0 END ) as impressions_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN ( campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as revenue, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN ( campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as revenue_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN( campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ) ELSE 0 END ), 0 ) as orders, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN( campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ) ELSE 0 END ), 0 ) as orders_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN ( campaign_performance_facts.program_per_click_timestamp_sales ) ELSE 0 END ), 0 ) as program_per_click_timestamp_sales, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN ( campaign_performance_facts.program_per_click_timestamp_sales ) ELSE 0 END ), 0 ) as program_per_click_timestamp_sales_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN( campaign_performance_facts.program_per_click_timestamp_conversions ) ELSE 0 END ), 0 ) as program_per_click_timestamp_conversions, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN( campaign_performance_facts.program_per_click_timestamp_conversions ) ELSE 0 END ), 0 ) as program_per_click_timestamp_conversions_prev from `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` as marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion_usd, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where static_currency_conversion.from_currency = campaign_performance_facts.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND static_currency_conversion_usd.from_currency = 'USD' AND static_currency_conversion_usd.to_currency = marketplace_clients.currency AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND marketing_campaign_dimensions.client_id = campaign_performance_facts.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND campaign_performance_facts.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = marketing_campaign_dimensions.client_id AND campaign_tagging_data.campaign_id = campaign_performance_facts.campaign_id AND marketing_campaign_dimensions.client_id = monetize_merchant_dimensions.client_id AND monetize_merchant_dimensions.merchant_id not like 'NULL' AND marketing_campaign_dimensions.campaign_type IN ('PERFORMANCE', 'INVENTORY') AND ( ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) OR ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) ) and marketplace_clients.marketplace_type = 'monetize' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ) perf_data left join ( select os_ads_campaign_daily_budget_exhaust_log.date, os_ads_campaign_daily_budget_exhaust_log.client_id as client_id, os_ads_campaign_daily_budget_exhaust_log.marketing_campaign_id as campaign_id, ( CASE WHEN ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_1__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_1__' ) THEN ( UNIX_SECONDS( ( ( case when os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted_timestamp_utc, 'UTC' ), marketplace_clients.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time, ( CASE WHEN ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_2__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_2__' ) THEN ( UNIX_SECONDS( ( ( case when os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted_timestamp_utc, 'UTC' ), marketplace_clients.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time_prev from `prj-onlinesales-prod-01.reporting.os_ads_campaign_daily_budget_exhaust_log` os_ads_campaign_daily_budget_exhaust_log, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where os_ads_campaign_daily_budget_exhaust_log.client_id = monetize_merchant_dimensions.client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND ( ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_1__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_1__' ) OR ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_2__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_2__' ) ) AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) exh_data ON exh_data.client_id = perf_data.os_client_id and exh_data.campaign_id = perf_data.campaign_id and exh_data.date = perf_data.date WHERE perf_data.agency_id = '__AGENCY_ID__' AND __FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ ) as perf_data ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT SUM(perf_data.cost) as cost, SUM(perf_data.cost_prev) as cost_prev, SUM(perf_data.impressions) as impressions, SUM(perf_data.impressions_prev) as impressions_prev, SUM(perf_data.clicks) as clicks, SUM(perf_data.clicks_prev) as clicks_prev, SUM(perf_data.orders) as orders, SUM(perf_data.orders_prev) as orders_prev, SUM(perf_data.revenue) as revenue, SUM(perf_data.revenue_prev) as revenue_prev, SUM( perf_data.program_per_click_timestamp_sales ) as program_per_click_timestamp_sales, SUM( perf_data.program_per_click_timestamp_sales_prev ) as program_per_click_timestamp_sales_prev, SUM( perf_data.program_per_click_timestamp_conversions ) as program_per_click_timestamp_conversions, SUM( perf_data.program_per_click_timestamp_conversions_prev ) as program_per_click_timestamp_conversions_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.clicks) * 100, SUM(perf_data.impressions) ), 0 ) ) as program_ctr, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.clicks_prev) * 100, SUM(perf_data.impressions_prev) ), 0 ) ) as program_ctr_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost), SUM(perf_data.clicks) ), 0 ) ) as program_cpc, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost_prev), SUM(perf_data.clicks_prev) ), 0 ) ) as program_cpc_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost) * 1000, SUM(perf_data.impressions) ), 0 ) ) as program_cpm, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.cost_prev) * 1000, SUM(perf_data.impressions_prev) ), 0 ) ) as program_cpm_prev, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.revenue), SUM(perf_data.cost) ), 0 ) ) as program_roi, ( COALESCE( SAFE_DIVIDE( SUM( perf_data.program_per_click_timestamp_sales ), SUM(perf_data.cost) ), 0 ) ) as program_per_click_timestamp_roi, ( COALESCE( SAFE_DIVIDE( SUM(perf_data.revenue_prev), SUM(perf_data.cost_prev) ), 0 ) ) as program_roi_prev, ( COALESCE( SAFE_DIVIDE( SUM( perf_data.program_per_click_timestamp_sales_prev ), SUM(perf_data.cost_prev) ), 0 ) ) as program_per_click_timestamp_roi_prev, AVG( CASE WHEN ( ( TIME( TIMESTAMP_SECONDS( CAST( ROUND( ( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) ), 0 ) AS INT64 ) ) ) ) = '23:59:59' ) THEN 100 ELSE EXTRACT( HOUR FROM TIME( TIMESTAMP_SECONDS( CAST( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) AS INT64 ) ) ) ) * 100 / 24 END ) as avg_time_in_budget, AVG( CASE WHEN ( ( TIME( TIMESTAMP_SECONDS( CAST( ROUND( ( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time_prev = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time_prev ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time_prev ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) ), 0 ) AS INT64 ) ) ) ) = '23:59:59' ) THEN 100 ELSE EXTRACT( HOUR FROM TIME( TIMESTAMP_SECONDS( CAST( ( CASE WHEN exh_data.avg_campaign_daily_exhaustion_time_prev = -1 THEN NULL WHEN ( exh_data.avg_campaign_daily_exhaustion_time_prev ) IS NOT NULL THEN ROUND( exh_data.avg_campaign_daily_exhaustion_time_prev ) ELSE ( UNIX_SECONDS( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) ) ) END ) AS INT64 ) ) ) ) * 100 / 24 END ) as avg_time_in_budget_prev FROM ( select monetize_merchant_dimensions.agency_id as agency_id, campaign_performance_facts.date as date, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.os_custom_param_1 as parent_id, monetize_merchant_dimensions.os_custom_param_2 as parent_name, monetize_merchant_dimensions.os_custom_param_3 as area, monetize_merchant_dimensions.os_custom_param_4 as city, marketing_campaign_dimensions.alias as campaign_name, marketing_campaign_dimensions.daily_budget as current_daily_budget, REPLACE( marketing_campaign_dimensions.effective_status, '_', ' ' ) as status, case when ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.keywordTargetingEnabled' ) = 'true' ) then 'Keywords' when ( marketing_campaign_dimensions.objective_name in ('Visitors') AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto' else 'Category' end as bidding_level, case when ( marketing_campaign_dimensions.objective_name in ('Visitors') AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto CPC' when marketing_campaign_dimensions.objective_name in ('Visitors') then 'CPC' when marketing_campaign_dimensions.objective_name in ( 'Transactions', 'Lead Generation' ) then 'CPL' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then 'ROI' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') then UPPER( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) else 'UNKNOWN' end as campaign_objective, case when ( marketing_campaign_dimensions.objective_name = 'Visitors' AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Max Performance' when marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) <> 'AUTO_CPC' ) then 'CPC' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then 'ROI' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN UPPER( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPM' then 'Fixed CPM' when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) = 'CPD' then 'CPD' else 'UNKNOWN' end as bidding_strategy_type, case WHEN JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') THEN CAST( ( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.eanMaxCPC' ) AS FLOAT64 ) ) * static_currency_conversion_usd.conversion_factor ) AS STRING ) when ( marketing_campaign_dimensions.objective_name = 'Visitors' AND JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' ) then 'Auto' when marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) != 'AUTO_CPC' ) then 'Set at Lower Level' when marketing_campaign_dimensions.objective_name in ('Absolute Revenue') then CAST( marketing_campaign_dimensions.derived_goal as STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'AUCTION' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) IN ('CPM', 'CPC') THEN CAST( CASE WHEN CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) > 0 OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) IS NOT NULL THEN coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.chargeable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) ELSE coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.biddable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) END AS STRING ) when marketing_campaign_dimensions.objective_name in ('Visibility', 'Reach') and marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' and JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) in ('CPD', 'CPM') then 'Set at Inventory Level' else '-' end as target_value, REPLACE( ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.metadata ) IS NOT NULL THEN JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.selectedPageType' ) ELSE '-' END ), '\"', '' ) AS page_type, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL THEN coalesce( ( CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.biddable' ) AS FLOAT64 ) * static_currency_conversion_usd.conversion_factor ), 0 ) ELSE 0 END ) AS target_bid_value, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL THEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.bidding_strategy_type' ) ) ELSE '0' END ) AS target_bid_type, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 100 THEN 'House Priority' WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 500 THEN 'Price Priority' WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.campaign_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.campaign_setting_metadata, '$.campaign_priority' ) AS FLOAT64 ) <= 1000 THEN 'Network Priority' ELSE 'Auto' END ) AS campaign_priority, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.geo_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS geo_targeting_enabled, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.audience_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS audience_targeting_enabled, ( CASE WHEN SAFE.PARSE_JSON( marketing_campaign_dimensions.target_setting_metadata ) IS NOT NULL AND CAST( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.target_setting_metadata, '$.merchandise_targeting_enabled' ) AS FLOAT64 ) = 1 THEN 'Yes' ELSE 'No' END ) AS merchandise_targeting_enabled, CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.campaign_creation_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) as campaign_creation_date, CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) ) >= '2036-01-01' THEN NULL ELSE ( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) ) END as campaign_end_date, marketing_campaign_dimensions.total_skus as advertising_skus, marketing_campaign_dimensions.client_id as os_client_id, marketing_campaign_dimensions.marketing_campaign_id as campaign_id, CASE WHEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') ) THEN 'Offsite Ad' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' THEN 'Sponsored Product Ad' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') THEN 'Sponsored Display Ad' ELSE 'Sponsored Offsite Ad' END as campaign_type, CASE WHEN ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.isEanEnabled' ) = 'true' AND campaign_tagging_data.vendor in ('google', 'facebook') ) THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'SMART_SHOPPING' AND ( ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = 'AUTO_CPC' AND marketing_campaign_dimensions.objective_name = 'Visitors' ) OR marketing_campaign_dimensions.objective_name = 'Absolute Revenue' ) THEN 'Smart Shopping' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.objective_name = 'Visitors' AND ( JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) IS NULL OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) = '' OR JSON_EXTRACT_SCALAR( marketing_campaign_dimensions.metadata, '$.biddingStrategyType' ) <> 'AUTO_CPC' ) THEN 'Manual' WHEN marketing_campaign_dimensions.campaign_type = 'PERFORMANCE' AND marketing_campaign_dimensions.campaign_subtype = 'OS_ADS_SEARCH' THEN 'Search-Only' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'AUCTION' THEN 'Auction' WHEN marketing_campaign_dimensions.campaign_type in ('AWARENESS', 'INVENTORY') AND marketing_campaign_dimensions.campaign_subtype = 'BLOCK_BUY' THEN 'Guaranteed' END as campaign_subtype, ( CAST( DATE( TIMESTAMP( marketing_campaign_dimensions.start_date, 'UTC' ), marketplace_clients.timezone ) AS STRING ) ) as campaign_start_date, marketing_campaign_dimensions.spend as campaign_total_spend, ( CASE WHEN marketing_campaign_dimensions.spend_cap <= 0 THEN 0 ELSE marketing_campaign_dimensions.spend_cap END ) as campaign_total_budget, ( CASE WHEN marketing_campaign_dimensions.spend_cap <= 0 THEN 0 ELSE ( ( marketing_campaign_dimensions.spend * 100 ) / marketing_campaign_dimensions.spend_cap ) END ) as campaign_budget_spend_perc, ( CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) >= '2036-01-01' ) OR ( CURRENT_DATE() > DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) ) THEN 0 ELSE DATE_DIFF( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ), CURRENT_DATE(), DAY ) END ) as campaign_days_left, ( CASE WHEN ( DATETIME( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ) >= '2036-01-01' ) THEN 0 ELSE DATETIME_DIFF( DATE( TIMESTAMP( marketing_campaign_dimensions.end_date, 'UTC' ), marketplace_clients.timezone ), DATE( TIMESTAMP( marketing_campaign_dimensions.start_date, 'UTC' ), marketplace_clients.timezone ), DAY ) END ) as campaign_running_day, coalesce( SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.cost * static_currency_conversion.conversion_factor ELSE 0 END ), 0 ) as cost, coalesce( SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.cost * static_currency_conversion.conversion_factor ELSE 0 END ), 0 ) as cost_prev, SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.clicks ELSE 0 END ) as clicks, SUM( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.clicks ELSE 0 END ) as clicks_prev, sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN campaign_performance_facts.impressions ELSE 0 END ) as impressions, sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN campaign_performance_facts.impressions ELSE 0 END ) as impressions_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN ( campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as revenue, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN ( campaign_performance_facts.sok_lead_sales_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) ELSE 0 END ), 0 ) as revenue_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN( campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ) ELSE 0 END ), 0 ) as orders, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN( campaign_performance_facts.sok_lead_funnel_salecomplete_per_lead_timestamp_last_click ) ELSE 0 END ), 0 ) as orders_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN ( campaign_performance_facts.program_per_click_timestamp_sales ) ELSE 0 END ), 0 ) as program_per_click_timestamp_sales, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN ( campaign_performance_facts.program_per_click_timestamp_sales ) ELSE 0 END ), 0 ) as program_per_click_timestamp_sales_prev, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) THEN( campaign_performance_facts.program_per_click_timestamp_conversions ) ELSE 0 END ), 0 ) as program_per_click_timestamp_conversions, coalesce( sum( CASE WHEN ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) THEN( campaign_performance_facts.program_per_click_timestamp_conversions ) ELSE 0 END ), 0 ) as program_per_click_timestamp_conversions_prev from `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` as marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.campaign_performance_facts` campaign_performance_facts, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` campaign_tagging_data, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion_usd, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where static_currency_conversion.from_currency = campaign_performance_facts.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND static_currency_conversion_usd.from_currency = 'USD' AND static_currency_conversion_usd.to_currency = marketplace_clients.currency AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND marketing_campaign_dimensions.client_id = campaign_performance_facts.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND campaign_performance_facts.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = monetize_merchant_dimensions.client_id AND campaign_tagging_data.client_id = marketing_campaign_dimensions.client_id AND campaign_tagging_data.campaign_id = campaign_performance_facts.campaign_id AND marketing_campaign_dimensions.client_id = monetize_merchant_dimensions.client_id AND monetize_merchant_dimensions.merchant_id not like 'NULL' AND marketing_campaign_dimensions.campaign_type IN ('PERFORMANCE', 'INVENTORY') AND ( ( campaign_performance_facts.date >= '__START_DATE_1__' AND campaign_performance_facts.date <= '__END_DATE_1__' ) OR ( campaign_performance_facts.date >= '__START_DATE_2__' AND campaign_performance_facts.date <= '__END_DATE_2__' ) ) and marketplace_clients.marketplace_type = 'monetize' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ) perf_data left join ( select os_ads_campaign_daily_budget_exhaust_log.date, os_ads_campaign_daily_budget_exhaust_log.client_id as client_id, os_ads_campaign_daily_budget_exhaust_log.marketing_campaign_id as campaign_id, ( CASE WHEN ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_1__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_1__' ) THEN ( UNIX_SECONDS( ( ( case when os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted_timestamp_utc, 'UTC' ), marketplace_clients.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time, ( CASE WHEN ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_2__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_2__' ) THEN ( UNIX_SECONDS( ( ( case when os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted = TRUE then ( TIMESTAMP( DATETIME( CURRENT_DATE(), TIME( DATETIME( TIMESTAMP( os_ads_campaign_daily_budget_exhaust_log.daily_budget_exhausted_timestamp_utc, 'UTC' ), marketplace_clients.timezone ) ) ) ) ) else TIMESTAMP( DATETIME( CURRENT_DATE(), TIME('1970-01-01 23:59:59') ) ) end ) ) ) ) ELSE -1 END ) as avg_campaign_daily_exhaustion_time_prev from `prj-onlinesales-prod-01.reporting.os_ads_campaign_daily_budget_exhaust_log` os_ads_campaign_daily_budget_exhaust_log, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` marketplace_clients where os_ads_campaign_daily_budget_exhaust_log.client_id = monetize_merchant_dimensions.client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND ( ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_1__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_1__' ) OR ( os_ads_campaign_daily_budget_exhaust_log.date >= '__START_DATE_2__' AND os_ads_campaign_daily_budget_exhaust_log.date <= '__END_DATE_2__' ) ) AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND __SEGMENT_FILTER__ ) exh_data ON exh_data.client_id = perf_data.os_client_id and exh_data.campaign_id = perf_data.campaign_id and exh_data.date = perf_data.date WHERE perf_data.agency_id = '__AGENCY_ID__' AND __FILTER__ ) as perf_data;"
+    },
+    "application": "irisTestApplication"
+}

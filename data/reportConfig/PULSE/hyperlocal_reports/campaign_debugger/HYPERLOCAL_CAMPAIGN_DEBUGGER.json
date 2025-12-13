@@ -1,0 +1,838 @@
+{
+    "reportType": "HYPERLOCAL_CAMPAIGN_DEBUGGER",
+    "id": "681b7ec5899b91e5b210fc7d",
+    "application":"kamService",
+    "segmentTable": "hyperlocal_entity_metadata",
+    "source": "GOOGLE_BIG_QUERY",
+    "attributes": {
+        "date": {
+            "key": "date",
+            "selector": "CURRENT_DATE()",
+            "type": "DATE"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(city,'NA')"
+        },
+        "partner_id": {
+            "key": "Partner Id",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "Partner Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "dealer_code": {
+            "key": "Dealer Code",
+            "selector": "partner_id",
+            "type": "STRING"
+        },
+        "dealer_name": {
+            "key": "Dealer Name",
+            "selector": "partner_name",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "Client Id",
+            "selector": "client_id",
+            "type": "STRING"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "client_id",
+            "type": "STRING"
+        }
+        
+    },
+    "cacheInfo": {
+        "isCachingEnabled": true,
+        "cachingExpiryInSec": 900
+    },
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "merchantAttributes": {
+        "date": {
+            "key": "date",
+            "selector": "CURRENT_DATE()",
+            "type": "DATE"
+        },
+        "zone": {
+            "key": "zone",
+            "selector": "COALESCE(hyperlocal_entity_metadata.zone,'NA')"
+        },
+        "region": {
+            "key": "region",
+            "selector": "COALESCE(hyperlocal_entity_metadata.region,'NA')"
+        },
+        "state": {
+            "key": "state",
+            "selector": "COALESCE(hyperlocal_entity_metadata.state, 'NA')"
+        },
+        "city": {
+            "key": "city",
+            "selector": "COALESCE(hyperlocal_entity_metadata.city,'NA')"
+        },
+        "partner_id": {
+            "key": "partner_id",
+            "selector": "hyperlocal_entity_metadata.partner_id",
+            "type": "STRING"
+        },
+        "partner_name": {
+            "key": "partner_name",
+            "selector": "hyperlocal_entity_metadata.partner_name",
+            "type": "STRING"
+        },
+        "os_client_id": {
+            "key": "os_client_id",
+            "selector": "hyperlocal_entity_metadata.client_id",
+            "type": "STRING"
+        },
+        "retainer_status": {
+            "key": "retainer_status",
+            "selector": "CASE WHEN hyperlocal_entity_metadata.retainer_status IS NULL THEN 'NOT_AVAILABLE' ELSE hyperlocal_entity_metadata.retainer_status END",
+            "type": "STRING"
+        },
+        "remaining_wallet_balance": {
+            "key": "remaining_wallet_balance",
+            "selector": "hyperlocal_entity_metadata.remaining_wallet_balance",
+            "type": "DOUBLE"
+        },
+        "marketing_campaign_id": {
+            "key": "marketing_campaign_id",
+            "selector": "marketing_campaign_dimensions.marketing_campaign_id",
+            "type": "STRING"
+        },
+        "marketing_campaign_name": {
+            "key": "marketing_campaign_name",
+            "selector": "marketing_campaign_dimensions.marketing_campaign_name",
+            "type": "STRING"
+        },
+        "marketing_campaign_status": {
+            "key": "marketing_campaign_status",
+            "selector": "marketing_campaign_dimensions.effective_status",
+            "type": "STRING"
+        },
+        "daily_budget": {
+            "key": "daily_budget",
+            "selector": "marketing_campaign_dimensions.daily_budget",
+            "type": "DOUBLE"
+        },
+        "yesterday_cost": {
+            "key": "yesterday_cost",
+            "selector": "COALESCE(marketing_campaigns_delivery.yesterday_cost,0)",
+            "type": "DOUBLE"
+        },
+        "clientId": {
+            "key": "clientId",
+            "selector": "marketing_campaign_dimensions.client_id",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {
+        "active_ads": {
+            "filter": "",
+            "having": "SUM(ads_delivery.total_vendor_active_ads) > 0"
+        },
+        "ad_limit_reached": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_TOO_MANY_ADS%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "language_mismatch_error_list": {
+            "filter": "",
+            "having": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%TEMPLATE_LANGUAGE_ERROR%' THEN ads_delivery.error END,r'\"TEMPLATE_LANGUAGE_ERROR\": \"(.+?) language mismatch in template')) > 0"
+        },
+        "language_mismatch_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%TEMPLATE_LANGUAGE_ERROR%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "sku_not_available_list": {
+            "filter": "",
+            "having": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%SKU_NOT_AVAILABLE%' THEN ads_delivery.error END, '\"SKU_NOT_AVAILABLE\": \"(.+?) SKU not present in the Campaign')) > 0"
+        },
+        "sku_not_available": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%SKU_NOT_AVAILABLE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "invalid_targetting": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_INVALID_TARGETING_SELECTED%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "invalid_custom_audience": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and ads_delivery.error like '%INVALID_CUSTOM_AUDIENCE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_budget_order_inactive": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_budget_order_status IS NULL or hyperlocal_partner_hygiene.facebook_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_account_status": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_account_status IS NULL OR hyperlocal_partner_hygiene.facebook_account_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_page_not_linked": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_linked IS NULL OR hyperlocal_partner_hygiene.fb_page_linked = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_page_not_published": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_published IS NULL OR hyperlocal_partner_hygiene.fb_page_published = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_no_pixel_access": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_pixel_access IS NULL OR hyperlocal_partner_hygiene.facebook_pixel_access = '0') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_no_token_access": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token = false OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_toc_not_accepted": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_toc_acceptance_status IS NULL OR hyperlocal_partner_hygiene.fb_toc_acceptance_status = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_ad_rejected": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (ads_delivery.error like '%FACEBOOK_PAGE_RESTRICTION%' OR ads_delivery.error LIKE '%FACEBOOK_ABUSIVE_CONTENT%') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "facebook_missing_lead_form": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and ads_delivery.error like '%FACEBOOK_MISSING_LEAD_FORM%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_account_disabled": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_account_access_status IS NULL OR hyperlocal_partner_hygiene.google_account_access_status = 'DISABLED') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_account_suspended": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and hyperlocal_partner_hygiene.google_account_access_status IS NOT NULL AND hyperlocal_partner_hygiene.google_account_access_status = 'SUSPENDED' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_budget_order_inactive": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_budget_order_status IS NULL or hyperlocal_partner_hygiene.google_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_disapproved_ads": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_disapproved_ads": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_disapproved_ads": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_business_name_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_business_name_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_business_name_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_final_urls_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_final_urls_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_final_urls_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_duplicate_description_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_duplicate_description_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_duplicate_description_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_country_code_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_country_code_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_country_code_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_phone_number_verification_http_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_phone_number_verification_http_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_phone_number_verification_http_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_phone_number_verification_malformed_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_phone_number_verification_malformed_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_phone_number_verification_malformed_url": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_headline_too_long": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_headline_too_long": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_headline_too_long": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_rsa_duplicate_headline_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_call_duplicate_headline_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "google_pmax_duplicate_headline_error": {
+            "filter": "",
+            "having": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END) > 0"
+        },
+        "wallet_balance_threshold": {
+            "filter": "",
+            "having": "remaining_wallet_balance > (daily_budget * 7)"
+        }
+    },
+    "metrics": {
+        "active_ads": {
+            "key": "active_ads",
+            "selector": "SUM(ads_delivery.total_vendor_active_ads)",
+            "type": "INTEGER"
+        },
+        "ad_limit_reached": {
+            "key": "ad_limit_reached",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_TOO_MANY_ADS%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "language_mismatch_error_list": {
+            "key": "language_mismatch_error_list",
+            "selector": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%TEMPLATE_LANGUAGE_ERROR%' THEN ads_delivery.error END,r'\"TEMPLATE_LANGUAGE_ERROR\": \"(.+?) language mismatch in template'))",
+            "type": "STRING"
+        },
+        "language_mismatch_error": {
+            "key": "language_mismatch_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%TEMPLATE_LANGUAGE_ERROR%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "sku_not_available_list": {
+            "key": "sku_not_available_list",
+            "selector": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%SKU_NOT_AVAILABLE%' THEN ads_delivery.error END, '\"SKU_NOT_AVAILABLE\": \"(.+?) SKU not present in the Campaign')) > 0",
+            "type": "STRING"
+        },
+        "sku_not_available": {
+            "key": "sku_not_available",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%SKU_NOT_AVAILABLE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "invalid_targetting": {
+            "key": "invalid_targetting",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_INVALID_TARGETING_SELECTED%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "invalid_custom_audience": {
+            "key": "invalid_custom_audience",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%INVALID_CUSTOM_AUDIENCE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_budget_order_inactive": {
+            "key": "facebook_budget_order_inactive",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_budget_order_status IS NULL or hyperlocal_partner_hygiene.facebook_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_account_status": {
+            "key": "facebook_account_status",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_account_status IS NULL OR hyperlocal_partner_hygiene.facebook_account_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_page_not_linked": {
+            "key": "facebook_page_not_linked",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_linked IS NULL OR hyperlocal_partner_hygiene.fb_page_linked = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_page_not_published": {
+            "key": "facebook_page_not_published",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_published IS NULL OR hyperlocal_partner_hygiene.fb_page_published = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_no_pixel_access": {
+            "key": "facebook_no_pixel_access",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_pixel_access IS NULL OR hyperlocal_partner_hygiene.facebook_pixel_access = '0') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_no_token_access": {
+            "key": "facebook_no_token_access",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token = false OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_toc_not_accepted": {
+            "key": "facebook_toc_not_accepted",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_toc_acceptance_status IS NULL OR hyperlocal_partner_hygiene.fb_toc_acceptance_status = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_ad_rejected": {
+            "key": "facebook_ad_rejected",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (ads_delivery.error like '%FACEBOOK_PAGE_RESTRICTION%' OR ads_delivery.error LIKE '%FACEBOOK_ABUSIVE_CONTENT%') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_missing_lead_form": {
+            "key": "facebook_missing_lead_form",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and ads_delivery.error like '%FACEBOOK_MISSING_LEAD_FORM%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_account_disabled": {
+            "key": "google_account_disabled",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_account_access_status IS NULL OR hyperlocal_partner_hygiene.google_account_access_status = 'DISABLED') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_account_suspended": {
+            "key": "google_account_suspended",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and hyperlocal_partner_hygiene.google_account_access_status IS NOT NULL AND hyperlocal_partner_hygiene.google_account_access_status = 'SUSPENDED' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_budget_order_inactive": {
+            "key": "google_budget_order_inactive",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_budget_order_status IS NULL or hyperlocal_partner_hygiene.google_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_disapproved_ads": {
+            "key": "google_rsa_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_disapproved_ads": {
+            "key": "google_call_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_disapproved_ads": {
+            "key": "google_pmax_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_business_name_error": {
+            "key": "google_rsa_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_business_name_error": {
+            "key": "google_call_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_business_name_error": {
+            "key": "google_pmax_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_final_urls_error": {
+            "key": "google_rsa_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_final_urls_error": {
+            "key": "google_call_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_final_urls_error": {
+            "key": "google_pmax_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_duplicate_description_error": {
+            "key": "google_rsa_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_duplicate_description_error": {
+            "key": "google_call_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_duplicate_description_error": {
+            "key": "google_pmax_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_country_code_error": {
+            "key": "google_rsa_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_country_code_error": {
+            "key": "google_call_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_country_code_error": {
+            "key": "google_pmax_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_phone_number_verification_http_url": {
+            "key": "google_rsa_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_phone_number_verification_http_url": {
+            "key": "google_call_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_phone_number_verification_http_url": {
+            "key": "google_pmax_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_phone_number_verification_malformed_url": {
+            "key": "google_rsa_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_phone_number_verification_malformed_url": {
+            "key": "google_call_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_phone_number_verification_malformed_url": {
+            "key": "google_pmax_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_headline_too_long": {
+            "key": "google_rsa_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_headline_too_long": {
+            "key": "google_call_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_headline_too_long": {
+            "key": "google_pmax_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_duplicate_headline_error": {
+            "key": "google_rsa_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_duplicate_headline_error": {
+            "key": "google_call_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_duplicate_headline_error": {
+            "key": "google_pmax_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        }
+    },
+    "merchantMetrics": {
+        "active_ads": {
+            "key": "active_ads",
+            "selector": "SUM(ads_delivery.total_vendor_active_ads)",
+            "type": "INTEGER"
+        },
+        "ad_limit_reached": {
+            "key": "ad_limit_reached",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_TOO_MANY_ADS%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "language_mismatch_error_list": {
+            "key": "language_mismatch_error_list",
+            "selector": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%TEMPLATE_LANGUAGE_ERROR%' THEN ads_delivery.error END,r'\"TEMPLATE_LANGUAGE_ERROR\": \"(.+?) language mismatch in template'))",
+            "type": "STRING"
+        },
+        "language_mismatch_error": {
+            "key": "language_mismatch_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%TEMPLATE_LANGUAGE_ERROR%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "sku_not_available_list": {
+            "key": "sku_not_available_list",
+            "selector": "STRING_AGG(DISTINCT REGEXP_EXTRACT(CASE WHEN ads_delivery.error LIKE '%SKU_NOT_AVAILABLE%' THEN ads_delivery.error END,r'\"SKU_NOT_AVAILABLE\": \"(.+?) SKU not present in the Campaign'))",
+            "type": "STRING"
+        },
+        "sku_not_available": {
+            "key": "sku_not_available",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%SKU_NOT_AVAILABLE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "invalid_targetting": {
+            "key": "invalid_targetting",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%FACEBOOK_INVALID_TARGETING_SELECTED%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "invalid_custom_audience": {
+            "key": "invalid_custom_audience",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.error like '%INVALID_CUSTOM_AUDIENCE%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_budget_order_inactive": {
+            "key": "facebook_budget_order_inactive",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_budget_order_status IS NULL or hyperlocal_partner_hygiene.facebook_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_account_status": {
+            "key": "facebook_account_status",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_account_status IS NULL OR hyperlocal_partner_hygiene.facebook_account_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_page_not_linked": {
+            "key": "facebook_page_not_linked",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_linked IS NULL OR hyperlocal_partner_hygiene.fb_page_linked = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_page_not_published": {
+            "key": "facebook_page_not_published",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_published IS NULL OR hyperlocal_partner_hygiene.fb_page_published = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_no_pixel_access": {
+            "key": "facebook_no_pixel_access",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.facebook_pixel_access IS NULL OR hyperlocal_partner_hygiene.facebook_pixel_access = '0') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_no_token_access": {
+            "key": "facebook_no_token_access",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_client_token = false OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token IS NULL OR hyperlocal_partner_hygiene.fb_page_admin_access_by_system_token = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_toc_not_accepted": {
+            "key": "facebook_toc_not_accepted",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (hyperlocal_partner_hygiene.fb_toc_acceptance_status IS NULL OR hyperlocal_partner_hygiene.fb_toc_acceptance_status = false) THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_ad_rejected": {
+            "key": "facebook_ad_rejected",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and (ads_delivery.error like '%FACEBOOK_PAGE_RESTRICTION%' OR ads_delivery.error LIKE '%FACEBOOK_ABUSIVE_CONTENT%') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "facebook_missing_lead_form": {
+            "key": "facebook_missing_lead_form",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'facebook' and ads_delivery.error like '%FACEBOOK_MISSING_LEAD_FORM%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_account_disabled": {
+            "key": "google_account_disabled",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_account_access_status IS NULL OR hyperlocal_partner_hygiene.google_account_access_status = 'DISABLED') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_account_suspended": {
+            "key": "google_account_suspended",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and hyperlocal_partner_hygiene.google_account_access_status IS NOT NULL AND hyperlocal_partner_hygiene.google_account_access_status = 'SUSPENDED' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_budget_order_inactive": {
+            "key": "google_budget_order_inactive",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and (hyperlocal_partner_hygiene.google_budget_order_status IS NULL or hyperlocal_partner_hygiene.google_budget_order_status = 'INACTIVE') THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_disapproved_ads": {
+            "key": "google_rsa_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_disapproved_ads": {
+            "key": "google_call_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_disapproved_ads": {
+            "key": "google_pmax_disapproved_ads",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%policy%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_business_name_error": {
+            "key": "google_rsa_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_business_name_error": {
+            "key": "google_call_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_business_name_error": {
+            "key": "google_pmax_business_name_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column business_name%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_final_urls_error": {
+            "key": "google_rsa_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_final_urls_error": {
+            "key": "google_call_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_final_urls_error": {
+            "key": "google_pmax_final_urls_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column final_urls%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_duplicate_description_error": {
+            "key": "google_rsa_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_duplicate_description_error": {
+            "key": "google_call_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_duplicate_description_error": {
+            "key": "google_pmax_duplicate_description_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%descriptions%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_country_code_error": {
+            "key": "google_rsa_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_country_code_error": {
+            "key": "google_call_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_country_code_error": {
+            "key": "google_pmax_country_code_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%error in the column country_code%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_phone_number_verification_http_url": {
+            "key": "google_rsa_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_phone_number_verification_http_url": {
+            "key": "google_call_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_phone_number_verification_http_url": {
+            "key": "google_pmax_phone_number_verification_http_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%http:// or https://%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_phone_number_verification_malformed_url": {
+            "key": "google_rsa_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_phone_number_verification_malformed_url": {
+            "key": "google_call_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_phone_number_verification_malformed_url": {
+            "key": "google_pmax_phone_number_verification_malformed_url",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%phone_number_verification_url%Malformed' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_headline_too_long": {
+            "key": "google_rsa_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_headline_too_long": {
+            "key": "google_call_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_headline_too_long": {
+            "key": "google_pmax_headline_too_long",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%headlines%Too%long' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_rsa_duplicate_headline_error": {
+            "key": "google_rsa_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'RESPONSIVE_SEARCH_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_call_duplicate_headline_error": {
+            "key": "google_call_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'CALL_ONLY_AD' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        },
+        "google_pmax_duplicate_headline_error": {
+            "key": "google_pmax_duplicate_headline_error",
+            "selector": "COUNT(DISTINCT CASE WHEN ads_delivery.vendor = 'google' and ads_delivery.ad_sub_type = 'PERFORMANCE_MAX' AND ads_delivery.error like '%GOOGLE_ADS_ERROR%' AND ads_delivery.error like '%Duplicate%Google%headlines%' THEN hyperlocal_entity_metadata.client_id ELSE NULL END)",
+            "type": "INTEGER"
+        }
+    },
+    "groupedMetrics": {
+
+    },
+    "dateRanges": {
+        "count": 0
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Campaign Debugger",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "query": {
+        "REPORTING": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT CAST(agency_id AS STRING) as agency_id, CAST(client_id AS STRING) client_id, CAST(marketing_campaign_id AS STRING) marketing_campaign_id, error, ad_sub_type, total_vendor_active_ads, vendor FROM `prj-onlinesales-prod-01.reporting.tagging_db_ads_delivery` AS tagging_db_ads_delivery WHERE agency_id = __AGENCY_ID__ AND is_deleted = 0 ) AS ads_delivery, `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.marketing_campaigns_delivery` AS marketing_campaigns_delivery, `prj-onlinesales-prod-01.reporting.hyperlocal_partner_hygiene` AS hyperlocal_partner_hygiene, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata WHERE user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.status = 'ACTIVE' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.effective_status = 'ACTIVE' AND hyperlocal_partner_hygiene.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND marketing_campaigns_delivery.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = user_agency_client_mapping.client_id AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = marketing_campaign_dimensions.client_id AND ads_delivery.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND ads_delivery.agency_id = marketing_campaigns_delivery.agency_id AND ads_delivery.client_id = marketing_campaigns_delivery.client_id AND ads_delivery.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND ads_delivery.agency_id = hyperlocal_entity_metadata.agency_id AND ads_delivery.client_id = hyperlocal_entity_metadata.client_id AND ads_delivery.agency_id = hyperlocal_partner_hygiene.agency_id AND ads_delivery.client_id = hyperlocal_partner_hygiene.client_id AND user_agency_client_mapping.client_id = marketing_campaign_dimensions.client_id AND user_agency_client_mapping.agency_id = marketing_campaigns_delivery.agency_id AND user_agency_client_mapping.client_id = marketing_campaigns_delivery.client_id AND user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = hyperlocal_partner_hygiene.agency_id AND user_agency_client_mapping.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaign_dimensions.client_id = marketing_campaigns_delivery.client_id AND marketing_campaign_dimensions.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND marketing_campaign_dimensions.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaign_dimensions.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_partner_hygiene.client_id AND hyperlocal_partner_hygiene.agency_id = hyperlocal_entity_metadata.agency_id AND hyperlocal_partner_hygiene.client_id = hyperlocal_entity_metadata.client_id AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "MERCHANT": "SELECT __ATTRIBUTES__, __METRICS__ FROM ( SELECT CAST(agency_id AS STRING) as agency_id, CAST(client_id AS STRING) client_id, CAST(marketing_campaign_id AS STRING) marketing_campaign_id, error, ad_sub_type, total_vendor_active_ads, vendor FROM `prj-onlinesales-prod-01.reporting.tagging_db_ads_delivery` AS tagging_db_ads_delivery WHERE agency_id = __AGENCY_ID__ AND is_deleted = 0 ) AS ads_delivery, `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.marketing_campaigns_delivery` AS marketing_campaigns_delivery, `prj-onlinesales-prod-01.reporting.hyperlocal_partner_hygiene` AS hyperlocal_partner_hygiene, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata WHERE user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.status = 'ACTIVE' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.effective_status = 'ACTIVE' AND hyperlocal_partner_hygiene.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND marketing_campaigns_delivery.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = user_agency_client_mapping.client_id AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = marketing_campaign_dimensions.client_id AND ads_delivery.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND ads_delivery.agency_id = marketing_campaigns_delivery.agency_id AND ads_delivery.client_id = marketing_campaigns_delivery.client_id AND ads_delivery.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND ads_delivery.agency_id = hyperlocal_entity_metadata.agency_id AND ads_delivery.client_id = hyperlocal_entity_metadata.client_id AND ads_delivery.agency_id = hyperlocal_partner_hygiene.agency_id AND ads_delivery.client_id = hyperlocal_partner_hygiene.client_id AND user_agency_client_mapping.client_id = marketing_campaign_dimensions.client_id AND user_agency_client_mapping.agency_id = marketing_campaigns_delivery.agency_id AND user_agency_client_mapping.client_id = marketing_campaigns_delivery.client_id AND user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = hyperlocal_partner_hygiene.agency_id AND user_agency_client_mapping.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaign_dimensions.client_id = marketing_campaigns_delivery.client_id AND marketing_campaign_dimensions.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND marketing_campaign_dimensions.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaign_dimensions.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_partner_hygiene.client_id AND hyperlocal_partner_hygiene.agency_id = hyperlocal_entity_metadata.agency_id AND hyperlocal_partner_hygiene.client_id = hyperlocal_entity_metadata.client_id AND __FILTER__ AND __SEGMENT_FILTER__ GROUP BY __ATTRIBUTES_GROUP_BY__ __ADVANCED_FILTERS_HAVING__ ORDER BY __ATTRIBUTES_ORDER_BY__ LIMIT __LIMIT__ OFFSET __OFFSET__;",
+        "GROUPED": "SELECT __METRICS__ FROM ( SELECT CAST(agency_id AS STRING) as agency_id, CAST(client_id AS STRING) client_id, CAST(marketing_campaign_id AS STRING) marketing_campaign_id, error, ad_sub_type, total_vendor_active_ads, vendor FROM `prj-onlinesales-prod-01.reporting.tagging_db_ads_delivery` AS tagging_db_ads_delivery WHERE agency_id = __AGENCY_ID__ AND is_deleted = 0 ) AS ads_delivery, `prj-onlinesales-prod-01.reporting.user_agency_client_mapping` AS user_agency_client_mapping, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.marketing_campaigns_delivery` AS marketing_campaigns_delivery, `prj-onlinesales-prod-01.reporting.hyperlocal_partner_hygiene` AS hyperlocal_partner_hygiene, `prj-onlinesales-prod-01.reporting.hyperlocal_entity_metadata` AS hyperlocal_entity_metadata WHERE user_agency_client_mapping.status = 'GRANTED' AND hyperlocal_entity_metadata.status = 'ACTIVE' AND user_agency_client_mapping.user_id = '__USER_ID__' AND user_agency_client_mapping.agency_id = '__AGENCY_ID__' AND marketing_campaign_dimensions.effective_status = 'ACTIVE' AND hyperlocal_partner_hygiene.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = '__AGENCY_ID__' AND hyperlocal_entity_metadata.agency_id = '__AGENCY_ID__' AND marketing_campaigns_delivery.agency_id = '__AGENCY_ID__' AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = user_agency_client_mapping.client_id AND ads_delivery.agency_id = user_agency_client_mapping.agency_id AND ads_delivery.client_id = marketing_campaign_dimensions.client_id AND ads_delivery.marketing_campaign_id = marketing_campaign_dimensions.marketing_campaign_id AND ads_delivery.agency_id = marketing_campaigns_delivery.agency_id AND ads_delivery.client_id = marketing_campaigns_delivery.client_id AND ads_delivery.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND ads_delivery.agency_id = hyperlocal_entity_metadata.agency_id AND ads_delivery.client_id = hyperlocal_entity_metadata.client_id AND ads_delivery.agency_id = hyperlocal_partner_hygiene.agency_id AND ads_delivery.client_id = hyperlocal_partner_hygiene.client_id AND user_agency_client_mapping.client_id = marketing_campaign_dimensions.client_id AND user_agency_client_mapping.agency_id = marketing_campaigns_delivery.agency_id AND user_agency_client_mapping.client_id = marketing_campaigns_delivery.client_id AND user_agency_client_mapping.agency_id = hyperlocal_entity_metadata.agency_id AND user_agency_client_mapping.client_id = hyperlocal_entity_metadata.client_id AND user_agency_client_mapping.agency_id = hyperlocal_partner_hygiene.agency_id AND user_agency_client_mapping.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaign_dimensions.client_id = marketing_campaigns_delivery.client_id AND marketing_campaign_dimensions.marketing_campaign_id = marketing_campaigns_delivery.marketing_campaign_id AND marketing_campaign_dimensions.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaign_dimensions.client_id = hyperlocal_partner_hygiene.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_entity_metadata.client_id AND marketing_campaigns_delivery.client_id = hyperlocal_partner_hygiene.client_id AND hyperlocal_partner_hygiene.agency_id = hyperlocal_entity_metadata.agency_id AND hyperlocal_partner_hygiene.client_id = hyperlocal_entity_metadata.client_id AND __FILTER__ AND __SEGMENT_FILTER__;"
+    }
+}

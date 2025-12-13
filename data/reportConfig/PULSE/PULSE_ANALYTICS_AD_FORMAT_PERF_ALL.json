@@ -1,0 +1,273 @@
+{
+    "reportType": "PULSE_ANALYTICS_AD_FORMAT_PERF_ALL",
+    "source": "GOOGLE_BIG_QUERY",
+    "sourceInfo": {
+        "appKey": "GCP_BQ_KAM_CREDENTIALS"
+    },
+    "cacheInfo": { "isCachingEnabled": true, "cachingExpiryInSec": 7200 },
+    "attributes": {
+        "ad_format": {
+            "key": "Ad Format",
+            "selector": "ad_format_data.ad_format",
+            "type": "STRING"
+        },
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "ad_format_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "ad_format_data.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(ad_format_data.merchant_type)",
+            "type": "STRING"
+        }
+    },
+    "merchantAttributes": {
+        "merchant_id": {
+            "key": "Merchant Id",
+            "selector": "ad_format_data.merchant_id",
+            "type": "STRING"
+        },
+        "merchant_name": {
+            "key": "Merchant Name",
+            "selector": "ad_format_data.merchant_name",
+            "type": "STRING"
+        },
+        "merchant_type": {
+            "key": "Merchant Type",
+            "selector": "UPPER(ad_format_data.merchant_type)",
+            "type": "STRING"
+        },
+        "persona": {
+            "key": "Persona",
+            "selector": "ad_format_data.persona",
+            "type": "STRING"
+        },
+        "ad_format": {
+            "key": "Ad Format",
+            "selector": "ad_format_data.ad_format",
+            "type": "STRING"
+        },
+        "merchant_remaining_balance": {
+            "key": "Merchant Remaining Balance",
+            "selector": "ad_format_data.remaning_balance",
+            "type": "STRING"
+        }
+    },
+    "advancedFilters": {},
+    "metrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(ad_format_data.spend)"
+        },
+        "spend_in_percentage": {
+            "key": "spend_in_percentage",
+            "selector": "case when sum(total_data.spend) > 0 then sum(ad_format_data.spend)*100/sum(total_data.spend) else 0 end"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN ad_format_data.spend >0 THEN ad_format_data.merchant_id END)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(ad_format_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(ad_format_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(ad_format_data.clicks) > 0 THEN sum(ad_format_data.spend) / sum(ad_format_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(ad_format_data.impressions) > 0 THEN sum(ad_format_data.spend) * 1000 / sum(ad_format_data.impressions) ELSE 0 END )"
+        },
+        "total_impressions": {
+            "key": "total_impressions",
+            "selector": "sum(total_data.impressions)"
+        },
+        "total_clicks": {
+            "key": "total_clicks",
+            "selector": "sum(total_data.clicks)"
+        },
+        "overall_cpc": {
+            "key": "overall_cpc",
+            "selector": "( CASE WHEN sum(total_data.clicks) > 0 THEN sum(total_data.spend) / sum(total_data.clicks) ELSE 0 END )"
+        },
+        "overall_cpm": {
+            "key": "overall_cpm",
+            "selector": "( CASE WHEN sum(total_data.impressions) > 0 THEN sum(total_data.spend) * 1000 / sum(total_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(ad_format_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(ad_format_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(ad_format_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(ad_format_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "merchantMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(ad_format_data.spend)"
+        }
+    },
+    "groupedMetrics": {
+        "spend": {
+            "key": "spend",
+            "selector": "sum(ad_format_data.spend)"
+        },
+        "spend_in_percentage": {
+            "key": "spend_in_percentage",
+            "selector": "case when sum(total_data.spend) > 0 then sum(ad_format_data.spend)*100/sum(total_data.spend) else 0 end"
+        },
+        "merchant_count": {
+            "key": "merchant_count",
+            "selector": "count(DISTINCT CASE WHEN ad_format_data.spend >0 THEN ad_format_data.merchant_id END)"
+        },
+        "total_merchant_count": {
+            "key": "total_merchant_count",
+            "selector": "sum(total_data.merchant_count)"
+        },
+        "total_spend": {
+            "key": "total_spend",
+            "selector": "sum(total_data.spend)"
+        },
+        "impressions": {
+            "key": "impressions",
+            "selector": "sum(ad_format_data.impressions)"
+        },
+        "clicks": {
+            "key": "clicks",
+            "selector": "sum(ad_format_data.clicks)"
+        },
+        "cpc": {
+            "key": "cpc",
+            "selector": "( CASE WHEN sum(ad_format_data.clicks) > 0 THEN sum(ad_format_data.spend) / sum(ad_format_data.clicks) ELSE 0 END )"
+        },
+        "cpm": {
+            "key": "cpm",
+            "selector": "( CASE WHEN sum(ad_format_data.impressions) > 0 THEN sum(ad_format_data.spend) * 1000 / sum(ad_format_data.impressions) ELSE 0 END )"
+        },
+        "total_impressions": {
+            "key": "total_impressions",
+            "selector": "sum(total_data.impressions)"
+        },
+        "total_clicks": {
+            "key": "total_clicks",
+            "selector": "sum(total_data.clicks)"
+        },
+        "overall_cpc": {
+            "key": "overall_cpc",
+            "selector": "( CASE WHEN sum(total_data.clicks) > 0 THEN sum(total_data.spend) / sum(total_data.clicks) ELSE 0 END )"
+        },
+        "overall_cpm": {
+            "key": "overall_cpm",
+            "selector": "( CASE WHEN sum(total_data.impressions) > 0 THEN sum(total_data.spend) * 1000 / sum(total_data.impressions) ELSE 0 END )"
+        },
+        "program_viewproducts": {
+            "key": "program_viewproducts",
+            "selector": "sum(ad_format_data.program_viewproducts)"
+        },
+        "program_add2carts": {
+            "key": "program_add2carts",
+            "selector": "sum(ad_format_data.program_add2carts)"
+        },
+        "program_orders": {
+            "key": "program_orders",
+            "selector": "sum(ad_format_data.program_orders)"
+        },
+        "program_revenue": {
+            "key": "program_revenue",
+            "selector": "sum(ad_format_data.program_revenue)"
+        },
+        "program_per_click_timestamp_add_to_cart": {
+            "key": "program_per_click_timestamp_add_to_cart",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_add_to_cart)"
+        },
+        "program_per_click_timestamp_conversions": {
+            "key": "program_per_click_timestamp_conversions",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_conversions)"
+        },
+        "program_per_click_timestamp_sales": {
+            "key": "program_per_click_timestamp_sales",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_sales)"
+        },
+        "program_per_click_timestamp_sales_usd": {
+            "key": "program_per_click_timestamp_sales_usd",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_sales_usd)"
+        },
+        "program_per_click_timestamp_viewproduct": {
+            "key": "program_per_click_timestamp_viewproduct",
+            "selector": "sum(ad_format_data.program_per_click_timestamp_viewproduct)"
+        }
+    },
+    "downloadInfo": {
+        "excelProps": {
+            "sheetName": "Ad Format Performance Report",
+            "headerProps": {
+                "cellFormat": {
+                    "border": true,
+                    "locked": false
+                },
+                "height": 10,
+                "options": null
+            }
+        }
+    },
+    "dateRanges": {
+        "count": 1,
+        "dataAvailabilityDays": 90,
+        "maxDataFetchDaysDuration": 30
+    },
+    "query": {
+        "REPORTING": "select __ATTRIBUTES__, __METRICS__ from( select merchant_perf.agency_id, merchant_perf.ad_format, merchant_perf.merchant_id, merchant_perf.merchant_name, sum(merchant_perf.merchant_count) as merchant_count, sum(spend) as spend, sum(impressions) as impressions, sum(clicks) as clicks, sum(program_viewproducts) as program_viewproducts, sum(program_add2carts) as program_add2carts, sum(program_orders) as program_orders, sum(program_revenue) as program_revenue, sum(program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from ( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, 'PLA Ad' as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND channel = 'os_product_ads' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, case when creative_type is null or creative_type = '' then 'Others' else creative_type end as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.onsite_impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.direct_viewproduct + cvcpf.indirect_viewproduct ) as program_viewproducts, sum( cvcpf.direct_add_to_cart + cvcpf.indirect_add_to_cart ) as program_add2carts, sum( cvcpf.direct_conversions + cvcpf.indirect_conversions ) as program_orders, sum( (cvcpf.direct_sales + cvcpf.indirect_sales) * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` cvcpf, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.ad_id = cvcpf.ad_id AND brand_ads_dimensions.campaign_id = cvcpf.campaign_id AND brand_ads_dimensions.account_id = cvcpf.account_id AND brand_ads_dimensions.ad_creative_id = cvcpf.ad_creative_id AND campaign_tagging_data.client_id = cvcpf.client_id AND campaign_tagging_data.campaign_id = cvcpf.campaign_id AND campaign_tagging_data.client_id = brand_ads_dimensions.client_id AND campaign_tagging_data.campaign_id = brand_ads_dimensions.campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = cvcpf.client_id AND marketing_campaign_dimensions.client_id = brand_ads_dimensions.client_id AND marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, 'Offsite Ad' as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND vendor != 'os_ads' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 ) merchant_perf group by 1, 2, 3, 4 ) ad_format_data LEFT JOIN ( select monetize_merchant_dimensions.agency_id, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.clicks) as clicks, sum(cvcpf.impressions) as impressions, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND __SEGMENT_FILTER__ group by 1 ) total_data ON ad_format_data.agency_id = total_data.agency_id where ad_format_data.agency_id = '__AGENCY_ID__' AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "MERCHANT": "select __ATTRIBUTES__, __METRICS__ from( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.persona, monetize_merchant_dimensions.merchant_type as merchant_type, 'PLA Ad' as ad_format, case when monetize_merchant_dimensions.remaning_balance <= 0.01 then 0 else monetize_merchant_dimensions.remaning_balance end as remaning_balance, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND channel = 'os_product_ads' AND cvcpf.cost > 0 AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6, 7 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.persona, monetize_merchant_dimensions.merchant_type as merchant_type, case when creative_type is null or creative_type = '' then 'Others' else creative_type end as ad_format, case when monetize_merchant_dimensions.remaning_balance <= 0.01 then 0 else monetize_merchant_dimensions.remaning_balance end as remaning_balance, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend from `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` cvcpf, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.ad_id = cvcpf.ad_id AND brand_ads_dimensions.campaign_id = cvcpf.campaign_id AND brand_ads_dimensions.account_id = cvcpf.account_id AND brand_ads_dimensions.ad_creative_id = cvcpf.ad_creative_id AND campaign_tagging_data.client_id = cvcpf.client_id AND campaign_tagging_data.campaign_id = cvcpf.campaign_id AND campaign_tagging_data.client_id = brand_ads_dimensions.client_id AND campaign_tagging_data.campaign_id = brand_ads_dimensions.campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = cvcpf.client_id AND marketing_campaign_dimensions.client_id = brand_ads_dimensions.client_id AND marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND cvcpf.cost > 0 AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6, 7 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.persona, monetize_merchant_dimensions.merchant_type as merchant_type, 'Offsite Ad' as ad_format, case when monetize_merchant_dimensions.remaning_balance <= 0.01 then 0 else monetize_merchant_dimensions.remaning_balance end as remaning_balance, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND vendor != 'os_ads' AND cvcpf.cost > 0 AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6, 7 ) ad_format_data WHERE ad_format_data.agency_id = '__AGENCY_ID__' AND __FILTER__ group by __ATTRIBUTES_GROUP_BY__ order by __ATTRIBUTES_ORDER_BY__ limit __LIMIT__ offset __OFFSET__;",
+        "GROUPED": "select __METRICS__ from( select merchant_perf.agency_id, merchant_perf.ad_format, merchant_perf.merchant_id, merchant_perf.merchant_name, sum(merchant_perf.merchant_count) as merchant_count, sum(spend) as spend, sum(impressions) as impressions, sum(clicks) as clicks, sum(program_viewproducts) as program_viewproducts, sum(program_add2carts) as program_add2carts, sum(program_orders) as program_orders, sum(program_revenue) as program_revenue, sum(program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from ( select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, 'PLA Ad' as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND channel = 'os_product_ads' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, case when creative_type is null or creative_type = '' then 'Others' else creative_type end as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.onsite_impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.direct_viewproduct + cvcpf.indirect_viewproduct ) as program_viewproducts, sum( cvcpf.direct_add_to_cart + cvcpf.indirect_add_to_cart ) as program_add2carts, sum( cvcpf.direct_conversions + cvcpf.indirect_conversions ) as program_orders, sum( (cvcpf.direct_sales + cvcpf.indirect_sales) * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.os_brand_ad_facts` cvcpf, `prj-onlinesales-prod-01.reporting.brand_ads_dimensions` brand_ads_dimensions, `prj-onlinesales-prod-01.reporting.campaign_tagging_data` AS campaign_tagging_data, `prj-onlinesales-prod-01.reporting.marketing_campaign_dimensions` AS marketing_campaign_dimensions, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.client_id = cvcpf.client_id AND brand_ads_dimensions.ad_id = cvcpf.ad_id AND brand_ads_dimensions.campaign_id = cvcpf.campaign_id AND brand_ads_dimensions.account_id = cvcpf.account_id AND brand_ads_dimensions.ad_creative_id = cvcpf.ad_creative_id AND campaign_tagging_data.client_id = cvcpf.client_id AND campaign_tagging_data.campaign_id = cvcpf.campaign_id AND campaign_tagging_data.client_id = brand_ads_dimensions.client_id AND campaign_tagging_data.campaign_id = brand_ads_dimensions.campaign_id AND marketing_campaign_dimensions.client_id = campaign_tagging_data.client_id AND marketing_campaign_dimensions.marketing_campaign_id = campaign_tagging_data.marketing_campaign_id AND marketing_campaign_dimensions.client_id = cvcpf.client_id AND marketing_campaign_dimensions.client_id = brand_ads_dimensions.client_id AND marketing_campaign_dimensions.campaign_origin != 'PACKAGE_BASED' AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 UNION ALL select monetize_merchant_dimensions.agency_id, monetize_merchant_dimensions.merchant_id as merchant_id, monetize_merchant_dimensions.merchant_name as merchant_name, monetize_merchant_dimensions.merchant_type as merchant_type, monetize_merchant_dimensions.persona, 'Offsite Ad' as ad_format, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.impressions) as impressions, sum(cvcpf.clicks) as clicks, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND vendor != 'os_ads' AND __SEGMENT_FILTER__ group by 1, 2, 3, 4, 5, 6 ) merchant_perf group by 1, 2, 3, 4 ) ad_format_data LEFT JOIN ( select monetize_merchant_dimensions.agency_id, count( distinct monetize_merchant_dimensions.merchant_id ) as merchant_count, sum( cvcpf.cost * static_currency_conversion.conversion_factor ) as spend, sum(cvcpf.clicks) as clicks, sum(cvcpf.impressions) as impressions, sum( cvcpf.sok_lead_viewproduct_per_lead_timestamp_last_click ) as program_viewproducts, sum( cvcpf.sok_lead_funnel_add2cart_per_lead_timestamp_last_click ) as program_add2carts, sum( cvcpf.sok_lead_funnel_salecomplete_program_per_lead_timestamp_last_click ) as program_orders, sum( cvcpf.sok_lead_funnel_sales_program_per_lead_timestamp_last_click * static_currency_conversion.conversion_factor ) as program_revenue, sum(cvcpf.program_per_click_timestamp_add_to_cart) as program_per_click_timestamp_add_to_cart, sum(cvcpf.program_per_click_timestamp_conversions) as program_per_click_timestamp_conversions, sum(cvcpf.program_per_click_timestamp_sales) as program_per_click_timestamp_sales, sum(cvcpf.program_per_click_timestamp_sales_usd) as program_per_click_timestamp_sales_usd, sum(cvcpf.program_per_click_timestamp_viewproduct) as program_per_click_timestamp_viewproduct from `prj-onlinesales-prod-01.reporting.client_vendor_channel_performance_facts` cvcpf, `prj-onlinesales-prod-01.reporting.monetize_merchant_dimensions` monetize_merchant_dimensions, `prj-onlinesales-prod-01.reporting.marketplace_clients` as marketplace_clients, `prj-onlinesales-prod-01.reporting.static_currency_conversion` static_currency_conversion where cvcpf.date >= '__START_DATE_1__' AND cvcpf.date <= '__END_DATE_1__' AND monetize_merchant_dimensions.client_id = cvcpf.client_id AND marketplace_clients.marketplace_client_id = monetize_merchant_dimensions.marketplace_client_id AND marketplace_clients.agency_id = monetize_merchant_dimensions.agency_id AND monetize_merchant_dimensions.agency_id = '__AGENCY_ID__' AND marketplace_clients.agency_id = '__AGENCY_ID__' AND static_currency_conversion.from_currency = cvcpf.currency AND static_currency_conversion.to_currency = marketplace_clients.currency AND __SEGMENT_FILTER__ group by 1 ) total_data ON ad_format_data.agency_id = total_data.agency_id where ad_format_data.agency_id = '__AGENCY_ID__' AND __FILTER__;"
+    },
+    "application": "irisTestApplication"
+}
